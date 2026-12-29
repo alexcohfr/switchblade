@@ -1,0 +1,654 @@
+switchblade-language-v1	nl
+Search apps, files, and commands…	Apps, bestanden en opdrachten zoeken…
+Search files…	Bestanden zoeken…
+Ask	Vragen
+Actions	Acties
+Files	Bestanden
+Screenshots	Schermafbeeldingen
+1 result	1 resultaat
+{n} results	{n} resultaten
+No results for “{q}”	Geen resultaten voor “{q}”
+Check your spelling or press {key} to ask OpenCode	Controleer je spelling of druk op {key} om OpenCode te vragen
+Check your spelling or try a different path	Controleer je spelling of probeer een ander pad
+No matching results	Geen overeenkomende resultaten
+Search for an app, file, or command above	Zoek hierboven naar een app, bestand of opdracht
+Open Switchblade	Switchblade openen
+Settings	Instellingen
+Hide Menu Bar Icon	Menubalkpictogram verbergen
+View	Weergave
+Enter Full Screen	Volledig scherm
+Use ⌘Space (Disable Spotlight)	⌘Space gebruiken (Spotlight uitschakelen)
+Application	Applicatie
+App	App
+Applications	Applicaties
+Command	Opdracht
+Commands	Opdrachten
+Search	Zoeken
+Open	Openen
+Suggestions	Suggesties
+Recent	Recent
+Pinned	Vastgezet
+Running	Actief
+Show in Finder	Toon in Finder
+Copy	Kopiëren
+Paste	Plakken
+Back	Terug
+Continue	Doorgaan
+Skip for Now	Nu overslaan
+Skip	Overslaan
+Done	Klaar
+Delete	Verwijderen
+Cancel	Annuleren
+Quit	Afsluiten
+Edit	Bewerken
+Change	Wijzigen
+Pin	Vastzetten
+Unpin	Losmaken
+Remove	Verwijderen
+Save	Opslaan
+Close	Sluiten
+Start	Starten
+Stop	Stoppen
+Create	Aanmaken
+Reset	Herstellen
+Try Again	Opnieuw proberen
+Loading…	Laden…
+All	Alle
+Add	Toevoegen
+Select	Selecteren
+Show	Tonen
+Hide	Verbergen
+On	Aan
+Off	Uit
+System	Systeem
+Light	Licht
+Dark	Donker
+Automatic	Automatisch
+Enabled	Ingeschakeld
+Disabled	Uitgeschakeld
+Allow	Toestaan
+Granted	Verleend
+Denied	Geweigerd
+Limited	Beperkt
+Restricted	Gelimiteerd
+Unavailable	Niet beschikbaar
+Required	Vereist
+Small	Klein
+Default	Standaard
+Large	Groot
+None	Geen
+Always	Altijd
+Never	Nooit
+Copy Only	Alleen kopiëren
+Paste to App	In app plakken
+Server default	Serverstandaard
+Filter settings…	Instellingen filteren…
+No matching settings	Geen overeenkomende instellingen
+Try another word, like Clipboard or Accent	Probeer een ander woord, zoals Klembord of Accent
+No matching actions	Geen overeenkomende acties
+Filter actions…	Acties filteren…
+Search actions…	Acties zoeken…
+Step {n} of {total}	Stap {n} van {total}
+All set	Helemaal klaar
+No instant answer	Geen direct antwoord
+Try math, a date, a unit, or a feeling	Probeer een berekening, datum, eenheid of gevoel
+A fast, native launcher built in Blood.	Een snelle, native launcher, gebouwd in Blood.
+Summon	Oproepen
+Bind this command to a shortcut	Koppel deze opdracht aan een sneltoets
+in your compositor settings:	in je compositor-instellingen:
+Summon with	Oproepen met
+Space	Space
+Replace Spotlight	Spotlight vervangen
+Alongside Spotlight	Naast Spotlight
+Alternative launcher shortcut	Alternatieve launcher-sneltoets
+Default on Windows	Standaard op Windows
+Turns off Spotlight’s shortcut	Schakelt de sneltoets van Spotlight uit
+The classic launcher chord	De klassieke launcher-sneltoets
+Nothing else changes	Er verandert verder niets
+Change it anytime in Settings.	Je kunt dit altijd wijzigen in Instellingen.
+Instant answers, zero wait.	Directe antwoorden, geen wachttijd.
+Math, dates, units and emoji, as you type.	Rekenen, datums, eenheden en emoji, terwijl je typt.
+Type anything…	Typ iets…
+Paste & expand anywhere.	Overal plakken en uitvouwen.
+Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	Met Toegankelijkheid kan Switchblade klemborditems plakken en snippets automatisch uitvouwen in andere apps.
+Not granted yet	Nog niet verleend
+Open Accessibility Settings	Open Toegankelijkheidsinstellingen
+Switchblade can paste and expand snippets now.	Switchblade kan nu snippets plakken en uitvouwen.
+Optional. You can grant it later in Settings.	Optioneel. Je kunt het later verlenen in Instellingen.
+Set your feel.	Stel je gevoel in.
+Every change applies right away.	Elke wijziging wordt direct toegepast.
+Accent	Accent
+Size	Grootte
+Panel	Paneel
+Expanded	Uitgevouwen
+Compact	Compact
+App Icon	App-pictogram
+Import from Raycast or Alfred…	Importeren uit Raycast of Alfred…
+Try It	Probeer het
+Import from Raycast or Alfred	Importeren uit Raycast of Alfred
+Appearance	Weergave
+General	Algemeen
+Hotkeys	Sneltoetsen
+Clipboard	Klembord
+Extensions	Extensies
+OpenCode	OpenCode
+Permissions	Machtigingen
+Updates	Updates
+Labs	Labs
+Interface Size	Interfacegrootte
+Default Panel	Standaardpaneel
+Glass	Glas
+Glass Knobs	Glasknoppen
+Widgets	Widgets
+Launch at Login	Openen bij aanmelden
+Show Dock Icon	Dock-pictogram tonen
+Show Menu Bar Icon	Menubalkpictogram tonen
+Meeting Reminders	Vergaderherinneringen
+Auto-Expand Snippets	Snippets automatisch uitvouwen
+Hide from Screen Share	Verbergen voor schermdelen
+Replace ⌘Tab Switcher	⌘Tab-wisselaar vervangen
+Hyperkey	Hyperkey
+Window Gaps	Venstermarges
+Aliases	Aliassen
+Fallback Commands	Fallback-opdrachten
+Summon Hotkey	Oproepsneltoets
+Clipboard History	Klembordgeschiedenis
+Retention	Bewaartermijn
+History Size	Geschiedenisgrootte
+Storage Limit	Opslaglimiet
+Return Key	Return-toets
+Ignored Apps	Genegeerde apps
+Ignored Patterns	Genegeerde patronen
+Ignore API Keys & Secrets	API-sleutels en geheimen negeren
+Link Previews	Linkvoorbeelden
+Show Clipboard Items in Search	Klemborditems in zoeken tonen
+Show Files in Search	Bestanden in zoeken tonen
+Default Currency	Standaardvaluta
+Extensions Folder	Extensiemap
+Server URL	Server-URL
+Server Password	Serverwachtwoord
+Configure via CLI	Configureren via CLI
+Default AI Command Model	Standaard AI-opdrachtmodel
+Accessibility	Toegankelijkheid
+Camera	Camera
+Calendar	Agenda
+Contacts	Contacten
+Automatic Updates	Automatische updates
+Check for Updates	Controleren op updates
+Send Feedback	Feedback sturen
+Expand Motion	Uitvouwbeweging
+Hide Row Types	Rijtypen verbergen
+Inline Autocomplete	Inline automatisch aanvullen
+GIF Mode	GIF-modus
+Search copied text & images	Gekopieerde tekst en afbeeldingen zoeken
+Emoji	Emoji
+Search and copy emoji	Emoji zoeken en kopiëren
+Preview and snap a photo	Foto vooraf bekijken en maken
+Processes	Processen
+Inspect processes & listening ports	Processen en luisterende poorten inspecteren
+Weather	Weer
+Current conditions & 7-day forecast	Huidige omstandigheden en 7-daagse voorspelling
+Schedule	Agenda
+Upcoming calendar events & meetings	Komende agenda-afspraken en vergaderingen
+Search Files	Bestanden zoeken
+Browse and fuzzy-search all indexed files	Alle geïndexeerde bestanden doorbladeren en fuzzy doorzoeken
+Ask AI	AI vragen
+Quick read-only answer via OpenCode	Snel alleen-lezen antwoord via OpenCode
+Dictionary & Thesaurus	Woordenboek en synoniemen
+Definitions, synonyms & word origins	Definities, synoniemen en woordherkomst
+Timers & Countdowns	Timers en aftelklokken
+Start countdowns & Pomodoro timers	Aftelklokken en Pomodoro-timers starten
+Browser Tabs	Browsertabbladen
+Search & switch open browser tabs	Open browsertabbladen zoeken en wisselen
+Switch Window	Van venster wisselen
+Search & switch open application windows	Open applicatievensters zoeken en wisselen
+Storage	Opslag
+Explore disk usage by folder and file	Schijfgebruik per map en bestand bekijken
+Play / Pause Media	Media afspelen / pauzeren
+Toggle playback on Music, Spotify or browser	Afspelen in Muziek, Spotify of browser aan/uit
+Toggle playback on Spotify, browser or media player	Afspelen in Spotify, browser of mediaspeler aan/uit
+Next Track	Volgend nummer
+Skip to next track	Naar volgend nummer gaan
+Previous Track	Vorig nummer
+Go back to previous track	Terug naar vorig nummer
+Copy Now Playing	Nu afspelend kopiëren
+Copy current track title & artist	Titel en artiest van huidig nummer kopiëren
+Pick Color	Kleur kiezen
+Sample a color from anywhere on screen	Een kleur overal op het scherm opnemen
+Glass Settings	Glasinstellingen
+Tune glass opacity, backdrop, rim, and frost	Glasdekking, achtergrond, rand en matheid afstellen
+Customize Root widgets and follow a stock or crypto price	Root-widgets aanpassen en een aandelen- of cryptokoers volgen
+Sleep Displays	Schermen slapen
+Turn off monitors	Monitoren uitschakelen
+Lock Screen	Vergrendelscherm
+Lock your Mac	Je Mac vergrendelen
+Lock your session	Je sessie vergrendelen
+Start Screen Saver	Schermbeveiliging starten
+Launch macOS screen saver	macOS-schermbeveiliging starten
+Toggle Dark Mode	Donkere modus omschakelen
+Switch macOS appearance	macOS-weergavemodus wisselen
+Empty Trash	Prullenmand legen
+Permanently empty Finder Trash	Prullenmand van Finder definitief legen
+Reindex Apps & Files	Apps en bestanden opnieuw indexeren
+Rescan applications and rebuild file index	Applicaties opnieuw scannen en bestandsindex opbouwen
+Reload Applications	Applicaties herladen
+Rescan macOS application bundles	macOS-applicatiebundels opnieuw scannen
+Rescan desktop application entries	Desktop-applicatie-items opnieuw scannen
+Reset All Ranking	Alle rangschikking resetten
+Clear all learned frecency & query history	Alle geleerde frecency- en zoekgeschiedenis wissen
+Unhide Hidden Items	Verborgen items zichtbaar maken
+Restore all hidden apps and excluded files	Alle verborgen apps en uitgesloten bestanden herstellen
+Audio & Volume	Audio en volume
+Switch input/output devices & control volume	Invoer- en uitvoerapparaten wisselen en volume regelen
+Bluetooth	Bluetooth
+Connect & disconnect paired Bluetooth devices	Gekoppelde Bluetooth-apparaten verbinden en loskoppelen
+Toggle Mute	Dempen omschakelen
+Mute or unmute system audio	Systeemaudio dempen of undempen
+Volume Up	Volume omhoog
+Increase system volume by 10%	Systeemvolume met 10% verhogen
+Volume Down	Volume omlaag
+Decrease system volume by 10%	Systeemvolume met 10% verlagen
+Next Output Device	Volgend uitvoerapparaat
+Switch to the next audio output	Naar de volgende audio-uitvoer wisselen
+Next Input Device	Volgend invoerapparaat
+Switch to the next audio input	Naar de volgende audio-invoer wisselen
+Screen OCR	Scherm-OCR
+Select screen region and copy text	Schermgebied selecteren en tekst kopiëren
+Snippets	Snippets
+Search and paste reusable text templates	Herbruikbare tekstsjablonen zoeken en plakken
+Create Snippet	Snippet aanmaken
+Save a reusable text template	Herbruikbaar tekstsjabloon opslaan
+Paste Deck	Plakstapel
+Peel & paste queued clips in FIFO order	Clips uit de wachtrij één voor één in FIFO-volgorde plakken
+Preview snippets and Quicklinks	Snippets en Quicklinks vooraf bekijken
+Quicklinks	Quicklinks
+Browse, add, and edit quicklinks in Switchblade	Quicklinks in Switchblade doorbladeren, toevoegen en bewerken
+Save Current Page as Quicklink	Huidige pagina als Quicklink opslaan
+Save the active browser tab as a quicklink	Actief browsertabblad als Quicklink opslaan
+Open Scripts Folder	Scriptsmap openen
+Open ~/.config/switchblade/scripts in Finder	~/.config/switchblade/scripts in Finder openen
+Open ~/.config/switchblade/scripts	~/.config/switchblade/scripts openen
+Reload Scripts	Scripts herladen
+Rescan ~/.config/switchblade/scripts	~/.config/switchblade/scripts opnieuw scannen
+Switch Summon Hotkey	Oproepsneltoets wisselen
+Toggle between ⌘Space and ⌥Space	Wisselen tussen ⌘Space en ⌥Space
+Restore Spotlight ⌘Space	Spotlight ⌘Space herstellen
+Re-enable macOS Spotlight on ⌘Space and switch Switchblade to ⌥Space	macOS Spotlight opnieuw inschakelen op ⌘Space en Switchblade naar ⌥Space wisselen
+Toggle Dock Icon	Dock-pictogram omschakelen
+Show or hide Switchblade in the macOS Dock	Switchblade in het macOS-Dock tonen of verbergen
+Toggle Menu Bar Icon	Menubalkpictogram omschakelen
+Show or hide Switchblade in the macOS menu bar	Switchblade in de macOS-menubalk tonen of verbergen
+Choose the Vamp or Velvet app icon	Kies het Vamp- of Velvet-app-pictogram
+Copy Latest Download	Nieuwste download kopiëren
+Copy the newest file from ~/Downloads	Nieuwste bestand uit ~/Downloads kopiëren
+Open Latest Download	Nieuwste download openen
+Open the newest file in ~/Downloads	Nieuwste bestand in ~/Downloads openen
+Switchblade Settings	Switchblade-instellingen
+Accent, glass, privacy and permissions	Accent, glas, privacy en machtigingen
+Accent, clipboard, updates and labs	Accent, klembord, updates en labs
+Welcome Tour	Welkomsttour
+Replay the interactive first-run walkthrough	De interactieve rondleiding bij de eerste start opnieuw afspelen
+Confetti	Confetti
+Flood the screen with blood from the top, then let it drain	Het scherm van bovenaf met bloed overspoelen en het dan laten weglopen
+Open the GitHub issue form with version details	Het GitHub-issueformulier openen met versiedetails
+Quit Switchblade	Switchblade afsluiten
+Exit Switchblade	Switchblade verlaten
+Restart	Opnieuw starten
+Restart your Mac	Je Mac opnieuw starten
+Restart your computer	Je computer opnieuw starten
+Shut Down	Afsluiten
+Shut down your Mac	Je Mac uitschakelen
+Power off your computer	Je computer uitschakelen
+Log Out	Afmelden
+Log out of your current user account	Afmelden van je huidige gebruikersaccount
+End your current desktop session	Je huidige desktop-sessie beëindigen
+Sleep	Slaapstand
+Put your Mac to sleep	Je Mac in slaapstand zetten
+Suspend your computer	Je computer in slaapstand zetten
+Eject All Disks	Alle schijven uitwerpen
+Unmount and eject external drives & disk images	Externe schijven en schijfkopieën ontkoppelen en uitwerpen
+Toggle Microphone Mute	Microfoondemping omschakelen
+Mute or unmute default microphone	Standaardmicrofoon dempen of undempen
+Keep Awake	Wakker houden
+Toggle Hidden Files	Verborgen bestanden omschakelen
+Show or hide hidden files in Finder	Verborgen bestanden in Finder tonen of verbergen
+Show Desktop	Bureaublad tonen
+Reveal desktop via Mission Control	Bureaublad via Mission Control tonen
+Hide All Apps Except Frontmost	Alle apps behalve de voorste verbergen
+Hide every open app except the current one	Elke open app behalve de huidige verbergen
+Unhide All Apps	Alle apps zichtbaar maken
+Show windows for all hidden applications	Vensters van alle verborgen applicaties tonen
+Restart Frontmost App	Voorste app opnieuw starten
+Quit and relaunch the active application	De actieve applicatie afsluiten en opnieuw starten
+Dismiss Notifications	Meldingen sluiten
+Clear active Notification Center banners	Actieve banners van het Berichtencentrum wissen
+Open Trash	Prullenmand openen
+Open Trash in Finder	Prullenmand in Finder openen
+Open Trash folder	Prullenmandmap openen
+Search Menu Items	Menu-items zoeken
+Search & press menu bar items of the frontmost app	Menu-items van de voorste app zoeken en aanklikken
+Join Next Meeting	Deelnemen aan volgende vergadering
+Open the next calendar video call in Meet, Zoom, Teams or FaceTime	De volgende agendavideocall openen in Meet, Zoom, Teams of FaceTime
+Create Event	Afspraak aanmaken
+Add a calendar event with natural language	Een agenda-afspraak toevoegen in natuurlijke taal
+Calculator History	Rekengeschiedenis
+Browse, copy and paste recent calculations & conversions	Recente berekeningen en omrekeningen doorbladeren, kopiëren en plakken
+Left Half	Linkerhelft
+Tile frontmost window to left half (cycles ½ → ⅔ → ⅓)	Voorste venster aan linkerhelft koppelen (wisselt ½ → ⅔ → ⅓)
+Right Half	Rechterhelft
+Tile frontmost window to right half (cycles ½ → ⅔ → ⅓)	Voorste venster aan rechterhelft koppelen (wisselt ½ → ⅔ → ⅓)
+Top Half	Bovenhelft
+Tile frontmost window to top half (cycles ½ → ⅔ → ⅓)	Voorste venster aan bovenhelft koppelen (wisselt ½ → ⅔ → ⅓)
+Bottom Half	Onderhelft
+Tile frontmost window to bottom half (cycles ½ → ⅔ → ⅓)	Voorste venster aan onderhelft koppelen (wisselt ½ → ⅔ → ⅓)
+First Third	Eerste derde
+Tile frontmost window to leftmost third	Voorste venster aan linkerderde koppelen
+Center Third	Middelste derde
+Tile frontmost window to middle third	Voorste venster aan middelste derde koppelen
+Last Third	Laatste derde
+Tile frontmost window to rightmost third	Voorste venster aan rechterderde koppelen
+First Two Thirds	Eerste twee derde
+Tile frontmost window across left two thirds	Voorste venster over de linker twee derde helften verdelen
+Last Two Thirds	Laatste twee derde
+Tile frontmost window across right two thirds	Voorste venster over de rechter twee derde helften verdelen
+Top-Left Quarter	Linkerbovenkwart
+Tile frontmost window to top-left corner	Voorste venster aan linkerbovenhoek koppelen
+Top-Right Quarter	Rechterbovenkwart
+Tile frontmost window to top-right corner	Voorste venster aan rechterbovenhoek koppelen
+Bottom-Left Quarter	Linkeronderkwart
+Tile frontmost window to bottom-left corner	Voorste venster aan linkeronderhoek koppelen
+Bottom-Right Quarter	Rechteronderkwart
+Tile frontmost window to bottom-right corner	Voorste venster aan rechteronderhoek koppelen
+Maximize	Maximaliseren
+Fill usable display area with frontmost window	Voorste venster het bruikbare schermgebied laten vullen
+Almost Maximize	Bijna maximaliseren
+Resize frontmost window to 90% centered	Voorste venster gecentreerd naar 90% vergroten
+Maximize Width	Breedte maximaliseren
+Stretch frontmost window horizontally across display	Voorste venster horizontaal over het scherm uitrekken
+Maximize Height	Hoogte maximaliseren
+Stretch frontmost window vertically across display	Voorste venster verticaal over het scherm uitrekken
+Center	Centreren
+Center frontmost window on its display without resizing	Voorste venster op het scherm centreren zonder de grootte te wijzigen
+Reasonable Size	Redelijke grootte
+Resize and center frontmost window to comfortable dimensions	Voorste venster naar comfortabele afmetingen aanpassen en centreren
+Restore	Herstellen
+Restore frontmost window to its previous frame	Voorste venster naar vorige positie en grootte herstellen
+Next Display	Volgend scherm
+Move frontmost window to next display	Voorste venster naar volgend scherm verplaatsen
+Previous Display	Vorig scherm
+Move frontmost window to previous display	Voorste venster naar vorig scherm verplaatsen
+Make Larger	Groter maken
+Grow frontmost window symmetrically	Voorste venster symmetrisch vergroten
+Make Smaller	Kleiner maken
+Shrink frontmost window symmetrically	Voorste venster symmetrisch verkleinen
+Move Up	Omhoog verplaatsen
+Nudge frontmost window upward	Voorste venster iets omhoog verschuiven
+Move Down	Omlaag verplaatsen
+Nudge frontmost window downward	Voorste venster iets omlaag verschuiven
+Move Left	Naar links verplaatsen
+Nudge frontmost window left	Voorste venster iets naar links verschuiven
+Move Right	Naar rechts verplaatsen
+Nudge frontmost window right	Voorste venster iets naar rechts verschuiven
+Toggle Fullscreen	Volledig scherm omschakelen
+Enter or exit native fullscreen on frontmost window	Native volledig scherm van het voorste venster openen of sluiten
+Enter or exit fullscreen on frontmost window	Volledig scherm van het voorste venster openen of sluiten
+Search contacts, birthdays & quick actions	Contacten, verjaardagen en snelle acties zoeken
+System Monitor	Systeemmonitor
+CPU, memory, disk, battery & network	CPU, geheugen, schijf, batterij en netwerk
+Translate	Vertalen
+Translate text side by side	Tekst naast elkaar vertalen
+Set Default AI Command Model	Standaard AI-opdrachtmodel instellen
+Edit or reset the default in OpenCode settings	De standaard bewerken of resetten in de OpenCode-instellingen
+GIF	GIF
+Search your GIFs or turn a link into one	Je GIF's zoeken of een link omzetten in een GIF
+Search Screenshots	Schermafbeeldingen zoeken
+Find screenshots on disk by name or text	Schermafbeeldingen op schijf zoeken op naam of tekst
+Quit All Apps	Alle apps afsluiten
+Gracefully quit all open applications	Alle open applicaties netjes afsluiten
+Quit All Apps Except Frontmost	Alle apps behalve de voorste afsluiten
+Gracefully quit every app except the current one	Elke app behalve de huidige netjes afsluiten
+Start with Windows	Starten met Windows
+Show Tray Icon	Systeemvakpictogram tonen
+Replace Alt+Tab Switcher	Alt+Tab-wisselaar vervangen
+Enter Key	Enter-toets
+Backdrop	Achtergrond
+Search for a city…	Zoek een stad…
+Search City	Stad zoeken
+Select City	Stad selecteren
+Fetching forecast…	Voorspelling ophalen…
+Weather unavailable	Weer niet beschikbaar
+Checking current conditions and hourly outlook	Huidige omstandigheden en uurvoorspelling controleren
+Current Location	Huidige locatie
+Feels like	Gevoelstemperatuur
+Precipitation	Neerslag
+Humidity	Luchtvochtigheid
+Wind	Wind
+Sunny	Zonnig
+Clear	Wissen
+Mostly Sunny	Overwegend zonnig
+Mostly Clear	Overwegend helder
+Partly Cloudy	Gedeeltelijk bewolkt
+Overcast	Bewolkt
+Fog	Mist
+Drizzle	Motregen
+Freezing Rain	IJzel
+Rain	Regen
+Snow	Sneeuw
+Showers	Buien
+Thunderstorm	Onweer
+Today	Vandaag
+Tomorrow	Morgen
+Yesterday	Gisteren
+Now	Nu
+Mon	ma
+Tue	di
+Wed	wo
+Thu	do
+Fri	vr
+Sat	za
+Sun	zo
+Color	Kleur
+Quicklink	Quicklink
+Search Web	Web doorzoeken
+Process	Proces
+Calculator	Rekenmachine
+Convert	Omrekenen
+Currency	Valuta
+Date	Datum
+Time	Tijd
+Timestamp	Tijdstempel
+Duration	Duur
+Time Zone	Tijdzone
+World Clock	Wereldklok
+Timer	Timer
+New Event	Nieuwe afspraak
+App Setting	App-instelling
+Setting	Instelling
+Snippet	Snippet
+Script	Script
+Extension	Extensie
+Transform	Transformeren
+Font	Lettertype
+Screenshot	Schermafbeelding
+Text match	Tekstovereenkomst
+Password	Wachtwoord
+Folder	Map
+File	Bestand
+Text	Tekst
+Log	Logboek
+Executable	Uitvoerbaar bestand
+Installer	Installatieprogramma
+Shortcut	Sneltoets
+Library	Bibliotheek
+Archive	Archief
+Registry	Register
+Config	Configuratie
+Undo	Ongedaan maken
+Change Hotkey	Sneltoets wijzigen
+Choose	Kiezen
+Choose App	App kiezen
+Complete	Voltooien
+Confirm	Bevestigen
+Connect	Verbinden
+Continue in Chat	Doorgaan in chat
+Copy All	Alles kopiëren
+Copy Def	Definitie kopiëren
+Copy Email	E-mail kopiëren
+Copy Field	Veld kopiëren
+Copy GIF	GIF kopiëren
+Copy Origin	Herkomst kopiëren
+Copy Phone	Telefoonnummer kopiëren
+Copy URL	URL kopiëren
+Deck	Stapel
+Define	Definiëren
+Delete Alias	Alias verwijderen
+Delete Hotkey	Sneltoets verwijderen
+Dictionary	Woordenboek
+Disconnect	Loskoppelen
+Dismiss	Sluiten
+Drop	Laten vallen
+Edit Alias	Alias bewerken
+Enter Password	Wachtwoord invoeren
+Etymology	Etymologie
+Explore	Verkennen
+Finish	Voltooien
+Focus	Focus
+Follow	Volgen
+Force Quit	Geforceerd afsluiten
+Get OpenCode	OpenCode ophalen
+Inspect	Inspecteren
+Join	Deelnemen
+List	Lijst
+Look Up	Opzoeken
+Make a Combo…	Combinatie maken…
+Mark	Markeren
+Minimize	Minimaliseren
+Move	Verplaatsen
+Move to Trash	Naar prullenmand verplaatsen
+Move to Recycle Bin	Naar prullenbak verplaatsen
+New Line	Nieuwe regel
+Next	Volgende
+Next Field	Volgend veld
+Open Settings	Instellingen openen
+Open OpenCode	OpenCode openen
+Open in OpenCode	Openen in OpenCode
+Paste Next	Volgende plakken
+Play	Afspelen
+Play / Pause	Afspelen / pauzeren
+Presets	Voorinstellingen
+Press	Indrukken
+Preview	Voorbeeld
+Quick Look	Snelle weergave
+Queue 1 Match	1 overeenkomst in wachtrij plaatsen
+Quit & Deep Clean	Afsluiten en grondig opschonen
+Quit & Move to Trash	Afsluiten en naar prullenmand verplaatsen
+Quit & Move to Recycle Bin	Afsluiten en naar prullenbak verplaatsen
+Quit & Uninstall Cask	Afsluiten en Cask verwijderen
+Release to Switch	Loslaten om te wisselen
+Reload	Herladen
+Remove Last	Laatste verwijderen
+Reorder	Volgorde wijzigen
+Resume	Hervatten
+Retry	Opnieuw proberen
+Reveal	Onthullen
+Review Event	Afspraak controleren
+Run	Uitvoeren
+Run Again	Opnieuw uitvoeren
+Run Test	Test uitvoeren
+Save…	Opslaan…
+Save Combo	Combinatie opslaan
+Save Event	Afspraak opslaan
+Scan Again	Opnieuw scannen
+Send	Verzenden
+Sink	Onderaan zetten
+Sort by CPU	Sorteren op CPU
+Sort by Memory	Sorteren op geheugen
+Stack	Stapelen
+Start OpenCode	OpenCode starten
+Start Preset	Voorinstelling starten
+Start Timer	Timer starten
+Steer	Sturen
+Swap	Wisselen
+Switch	Wisselen
+Tab	Tabblad
+Thesaurus	Synoniemenwoordenboek
+Thread	Gesprek
+Toggle	Omschakelen
+Turn Off	Uitschakelen
+Turn On	Inschakelen
+Uninstall	Verwijderen
+Uninstall Cask	Cask verwijderen
+Uninstall & Deep Clean	Verwijderen en grondig opschonen
+Unmark	Markering opheffen
+Audio	Audio
+Emoji Combo	Emoji-combinatie
+Open With	Openen met
+Network	Netwerk
+Tabs	Tabbladen
+Root Widgets	Root-widgets
+Window Layout	Vensterindeling
+Search audio devices…	Audioapparaten zoeken…
+Search calculator history…	Rekengeschiedenis doorzoeken…
+Ask anything…	Vraag maar iets…
+Ask a follow-up…	Stel een vervolgvraag…
+Working…	Bezig…
+Search contacts…	Contacten zoeken…
+Look up a word…	Zoek een woord…
+Search GIFs or paste a link…	GIF's zoeken of een link plakken…
+Search screenshots…	Schermafbeeldingen zoeken…
+Search menu items…	Menu-items zoeken…
+Search…	Zoeken…
+Search applications…	Applicaties zoeken…
+Search quicklinks…	Quicklinks zoeken…
+Search currencies…	Valuta zoeken…
+Search snippets…	Snippets zoeken…
+Filter files and folders…	Bestanden en mappen filteren…
+Search Bluetooth devices…	Bluetooth-apparaten zoeken…
+Search open browser tabs…	Open browsertabbladen zoeken…
+Translating…	Vertalen…
+Filter apps…	Apps filteren…
+Checking for updates…	Controleren op updates…
+Filter processes or :port…	Processen of :port filteren…
+Search emoji…	Emoji zoeken…
+Filter upcoming events…	Komende afspraken filteren…
+Search open windows…	Open vensters zoeken…
+Search clipboard…	Klembord doorzoeken…
+No results	Geen resultaten
+No items	Geen items
+No matching clips	Geen overeenkomende clips
+No matching contacts	Geen overeenkomende contacten
+No matching applications	Geen overeenkomende applicaties
+No matching quicklinks	Geen overeenkomende quicklinks
+No matching snippets	Geen overeenkomende snippets
+No matching tabs	Geen overeenkomende tabbladen
+No matching emoji	Geen overeenkomende emoji
+No matching events	Geen overeenkomende afspraken
+No matching windows	Geen overeenkomende vensters
+No active timers	Geen actieve timers
+No matching calculations	Geen overeenkomende berekeningen
+No calculations yet	Nog geen berekeningen
+No matching processes	Geen overeenkomende processen
+No matching devices	Geen overeenkomende apparaten
+No upcoming events	Geen komende afspraken
+No entry found	Geen vermelding gevonden
+No custom hotkeys	Geen aangepaste sneltoetsen
+No clipboard text available	Geen klembordtekst beschikbaar
+No screenshots found	Geen schermafbeeldingen gevonden
+Results	Resultaten
+Answer	Antwoord
+Answers	Antwoorden
+Clear sky	Helder
+Search {name} for "{q}"	Zoek naar ‘{q}’ op {name}
+@weather	weer in *|het weer in *|weer *
+@to	naar|in
+@convert	converteer
+@decimal	,
+@m	meter|meters
+@km	kilometer|kilometers
+@mi	mijl|mijlen
+@ft	voet|voeten
+@in	duim|inch
+@lb	pond
+@hr	uur|uren
+@min	minuut|minuten
+@s	seconde|seconden

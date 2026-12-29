@@ -1,0 +1,654 @@
+switchblade-language-v1	fi
+Search apps, files, and commands…	Hae sovelluksia, tiedostoja ja komentoja…
+Search files…	Hae tiedostoja…
+Ask	Kysy
+Actions	Toiminnot
+Files	Tiedostot
+Screenshots	Kuvakaappaukset
+1 result	1 tulos
+{n} results	{n} tulosta
+No results for “{q}”	Ei tuloksia haulla “{q}”
+Check your spelling or press {key} to ask OpenCode	Tarkista oikeinkirjoitus tai paina {key} kysyäksesi OpenCodelta
+Check your spelling or try a different path	Tarkista oikeinkirjoitus tai kokeile toista polkua
+No matching results	Ei vastaavia tuloksia
+Search for an app, file, or command above	Hae sovellusta, tiedostoa tai komentoa yllä
+Open Switchblade	Avaa Switchblade
+Settings	Asetukset
+Hide Menu Bar Icon	Piilota valikkopalkin kuvake
+View	Näytä
+Enter Full Screen	Siirry koko näyttöön
+Use ⌘Space (Disable Spotlight)	Käytä ⌘Space (poista Spotlight käytöstä)
+Application	Sovellus
+App	Sovellus
+Applications	Sovellukset
+Command	Komento
+Commands	Komennot
+Search	Haku
+Open	Avaa
+Suggestions	Ehdotukset
+Recent	Viimeisimmät
+Pinned	Kiinnitetyt
+Running	Käynnissä
+Show in Finder	Näytä Finderissa
+Copy	Kopioi
+Paste	Liitä
+Back	Takaisin
+Continue	Jatka
+Skip for Now	Ohita nyt
+Skip	Ohita
+Done	Valmis
+Delete	Poista
+Cancel	Peruuta
+Quit	Lopeta
+Edit	Muokkaa
+Change	Vaihda
+Pin	Kiinnitä
+Unpin	Irrota kiinnitys
+Remove	Poista
+Save	Tallenna
+Close	Sulje
+Start	Aloita
+Stop	Pysäytä
+Create	Luo
+Reset	Nollaa
+Try Again	Yritä uudelleen
+Loading…	Ladataan…
+All	Kaikki
+Add	Lisää
+Select	Valitse
+Show	Näytä
+Hide	Piilota
+On	Päällä
+Off	Pois
+System	Järjestelmä
+Light	Vaalea
+Dark	Tumma
+Automatic	Automaattinen
+Enabled	Käytössä
+Disabled	Pois käytöstä
+Allow	Salli
+Granted	Myönnetty
+Denied	Estetty
+Limited	Rajoitettu
+Restricted	Rajoitettu
+Unavailable	Ei saatavilla
+Required	Pakollinen
+Small	Pieni
+Default	Oletus
+Large	Suuri
+None	Ei mitään
+Always	Aina
+Never	Ei koskaan
+Copy Only	Vain kopioi
+Paste to App	Liitä sovellukseen
+Server default	Palvelimen oletus
+Filter settings…	Suodata asetuksia…
+No matching settings	Ei vastaavia asetuksia
+Try another word, like Clipboard or Accent	Kokeile toista sanaa, kuten Leikepöytä tai Korostusväri
+No matching actions	Ei vastaavia toimintoja
+Filter actions…	Suodata toimintoja…
+Search actions…	Hae toimintoja…
+Step {n} of {total}	Vaihe {n} / {total}
+All set	Kaikki valmista
+No instant answer	Ei pikavastausta
+Try math, a date, a unit, or a feeling	Kokeile laskua, päivämäärää, yksikköä tai tunnetta
+A fast, native launcher built in Blood.	Nopea, natiivi käynnistin, rakennettu Bloodilla.
+Summon	Kutsu
+Bind this command to a shortcut	Sido tämä komento pikanäppäimeen
+in your compositor settings:	ikkunointiohjelmasi asetuksissa:
+Summon with	Kutsu näppäimellä
+Space	Välilyönti
+Replace Spotlight	Korvaa Spotlight
+Alongside Spotlight	Spotlightsin rinnalla
+Alternative launcher shortcut	Vaihtoehtoinen käynnistimen pikanäppäin
+Default on Windows	Oletus Windowsissa
+Turns off Spotlight’s shortcut	Poistaa Spotlightin pikanäppäimen käytöstä
+The classic launcher chord	Perinteinen käynnistimen näppäinyhdistelmä
+Nothing else changes	Mikään muu ei muutu
+Change it anytime in Settings.	Voit vaihtaa sen milloin tahansa Asetuksissa.
+Instant answers, zero wait.	Pikavastaukset ilman odottelua.
+Math, dates, units and emoji, as you type.	Laskut, päivämäärät, yksiköt ja emojit kirjoittaessasi.
+Type anything…	Kirjoita mitä tahansa…
+Paste & expand anywhere.	Liitä ja laajenna missä tahansa.
+Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	Käytettävyysoikeus antaa Switchbladelle mahdollisuuden liittää leikepöydän sisältöä ja laajentaa katkelmia automaattisesti muissa sovelluksissa.
+Not granted yet	Ei vielä myönnetty
+Open Accessibility Settings	Avaa Käytettävyysasetukset
+Switchblade can paste and expand snippets now.	Switchblade voi nyt liittää ja laajentaa katkelmia.
+Optional. You can grant it later in Settings.	Valinnainen. Voit myöntää sen myöhemmin Asetuksissa.
+Set your feel.	Säädä tuntuma mieleiseksi.
+Every change applies right away.	Jokainen muutos tulee heti voimaan.
+Accent	Korostusväri
+Size	Koko
+Panel	Paneeli
+Expanded	Laajennettu
+Compact	Kompakti
+App Icon	Sovelluskuvake
+Import from Raycast or Alfred…	Tuo Raycastista tai Alfredista…
+Try It	Kokeile
+Import from Raycast or Alfred	Tuo Raycastista tai Alfredista
+Appearance	Ulkoasu
+General	Yleiset
+Hotkeys	Pikanäppäimet
+Clipboard	Leikepöytä
+Extensions	Laajennukset
+OpenCode	OpenCode
+Permissions	Oikeudet
+Updates	Päivitykset
+Labs	Laboratorio
+Interface Size	Käyttöliittymän koko
+Default Panel	Oletuspaneeli
+Glass	Lasi
+Glass Knobs	Lasin säätimet
+Widgets	Widgetit
+Launch at Login	Käynnistä kirjautuessa
+Show Dock Icon	Näytä Dock-kuvake
+Show Menu Bar Icon	Näytä valikkopalkin kuvake
+Meeting Reminders	Kokousmuistutukset
+Auto-Expand Snippets	Katkelmien automaattilaajennus
+Hide from Screen Share	Piilota näytönjaosta
+Replace ⌘Tab Switcher	Korvaa ⌘Tab-vaihtaja
+Hyperkey	Hyperkey
+Window Gaps	Ikkunavälit
+Aliases	Aliakset
+Fallback Commands	Varakomennot
+Summon Hotkey	Kutsupikanäppäin
+Clipboard History	Leikepöydän historia
+Retention	Säilytysaika
+History Size	Historian koko
+Storage Limit	Tallennustilan raja
+Return Key	Enter-näppäin
+Ignored Apps	Ohitetut sovellukset
+Ignored Patterns	Ohitetut kuviot
+Ignore API Keys & Secrets	Ohita API-avaimet ja salaisuudet
+Link Previews	Linkkien esikatselut
+Show Clipboard Items in Search	Näytä leikepöydän kohteet haussa
+Show Files in Search	Näytä tiedostot haussa
+Default Currency	Oletusvaluutta
+Extensions Folder	Laajennuskansio
+Server URL	Palvelimen URL
+Server Password	Palvelimen salasana
+Configure via CLI	Määritä komentoriviltä
+Default AI Command Model	AI-komennon oletusmalli
+Accessibility	Käytettävyys
+Camera	Kamera
+Calendar	Kalenteri
+Contacts	Yhteystiedot
+Automatic Updates	Automaattiset päivitykset
+Check for Updates	Tarkista päivitykset
+Send Feedback	Lähetä palaute
+Expand Motion	Laajentumisliike
+Hide Row Types	Piilota rivityypit
+Inline Autocomplete	Rivinsisäinen automaattitäydennys
+GIF Mode	GIF-tila
+Search copied text & images	Hae kopioitua tekstiä ja kuvia
+Emoji	Emoji
+Search and copy emoji	Hae ja kopioi emojeja
+Preview and snap a photo	Esikatsele ja ota kuva
+Processes	Prosessit
+Inspect processes & listening ports	Tarkastele prosesseja ja kuuntelevia portteja
+Weather	Sää
+Current conditions & 7-day forecast	Nykyinen sää ja 7 päivän ennuste
+Schedule	Aikataulu
+Upcoming calendar events & meetings	Tulevat kalenteritapahtumat ja kokoukset
+Search Files	Hae tiedostoja
+Browse and fuzzy-search all indexed files	Selaa ja hae sumeasti kaikkia indeksoituja tiedostoja
+Ask AI	Kysy AI:lta
+Quick read-only answer via OpenCode	Nopea vain luku -vastaus OpenCoden kautta
+Dictionary & Thesaurus	Sanakirja ja synonyymisanakirja
+Definitions, synonyms & word origins	Määritelmät, synonyymit ja sanojen alkuperä
+Timers & Countdowns	Ajastimet ja lähtölaskennat
+Start countdowns & Pomodoro timers	Käynnistä lähtölaskentoja ja Pomodoro-ajastimia
+Browser Tabs	Selaimen välilehdet
+Search & switch open browser tabs	Hae ja vaihda avoimia selaimen välilehtiä
+Switch Window	Vaihda ikkunaa
+Search & switch open application windows	Hae ja vaihda avoimia sovellusikkunoita
+Storage	Tallennustila
+Explore disk usage by folder and file	Tutki levytilaa kansioittain ja tiedostoittain
+Play / Pause Media	Toista / keskeytä media
+Toggle playback on Music, Spotify or browser	Vaihda toiston tilaa Musicissa, Spotifyssa tai selaimessa
+Toggle playback on Spotify, browser or media player	Vaihda toiston tilaa Spotifyssa, selaimessa tai mediasoittimessa
+Next Track	Seuraava kappale
+Skip to next track	Siirry seuraavaan kappaleeseen
+Previous Track	Edellinen kappale
+Go back to previous track	Palaa edelliseen kappaleeseen
+Copy Now Playing	Kopioi nyt soiva
+Copy current track title & artist	Kopioi nykyisen kappaleen nimi ja artisti
+Pick Color	Valitse väri
+Sample a color from anywhere on screen	Poimi väri mistä tahansa näytöltä
+Glass Settings	Lasiasetukset
+Tune glass opacity, backdrop, rim, and frost	Säädä lasin läpinäkyvyyttä, taustaa, reunusta ja huurretta
+Customize Root widgets and follow a stock or crypto price	Mukauta Root-widgettejä ja seuraa osakekurssia tai kryptovaluutan kurssia
+Sleep Displays	Sammuta näytöt
+Turn off monitors	Sammuta näytöt
+Lock Screen	Lukitse näyttö
+Lock your Mac	Lukitse Mac
+Lock your session	Lukitse istuntosi
+Start Screen Saver	Käynnistä näytönsäästäjä
+Launch macOS screen saver	Käynnistä macOS-näytönsäästäjä
+Toggle Dark Mode	Vaihda tumma tila
+Switch macOS appearance	Vaihda macOS:n ulkoasua
+Empty Trash	Tyhjennä roskakori
+Permanently empty Finder Trash	Tyhjennä Finderin roskakori pysyvästi
+Reindex Apps & Files	Indeksoi sovellukset ja tiedostot uudelleen
+Rescan applications and rebuild file index	Skannaa sovellukset uudelleen ja rakenna tiedostoindeksi uudelleen
+Reload Applications	Lataa sovellukset uudelleen
+Rescan macOS application bundles	Skannaa macOS-sovelluspaketit uudelleen
+Rescan desktop application entries	Skannaa työpöydän sovellusmerkinnät uudelleen
+Reset All Ranking	Nollaa kaikki sijoitustiedot
+Clear all learned frecency & query history	Tyhjennä kaikki opittu käyttötiheys ja hakuhistoria
+Unhide Hidden Items	Näytä piilotetut kohteet
+Restore all hidden apps and excluded files	Palauta kaikki piilotetut sovellukset ja pois suljetut tiedostot
+Audio & Volume	Ääni ja äänenvoimakkuus
+Switch input/output devices & control volume	Vaihda tulo- ja lähtölaitteita ja säädä äänenvoimakkuutta
+Bluetooth	Bluetooth
+Connect & disconnect paired Bluetooth devices	Yhdistä ja katkaise pariutetut Bluetooth-laitteet
+Toggle Mute	Vaihda mykistys
+Mute or unmute system audio	Mykistä tai palauta järjestelmän ääni
+Volume Up	Lisää ääntä
+Increase system volume by 10%	Lisää järjestelmän äänenvoimakkuutta 10 %
+Volume Down	Laske ääntä
+Decrease system volume by 10%	Laske järjestelmän äänenvoimakkuutta 10 %
+Next Output Device	Seuraava lähtölaite
+Switch to the next audio output	Vaihda seuraavaan äänilähtöön
+Next Input Device	Seuraava tulolaite
+Switch to the next audio input	Vaihda seuraavaan äänituloon
+Screen OCR	Näytön OCR
+Select screen region and copy text	Valitse näytön alue ja kopioi teksti
+Snippets	Katkelmat
+Search and paste reusable text templates	Hae ja liitä uudelleenkäytettäviä tekstimalleja
+Create Snippet	Luo katkelma
+Save a reusable text template	Tallenna uudelleenkäytettävä tekstimalli
+Paste Deck	Liitä pakka
+Peel & paste queued clips in FIFO order	Kuori ja liitä jonossa olevat leikkeet FIFO-järjestyksessä
+Preview snippets and Quicklinks	Esikatsele katkelmia ja pikalinkkejä
+Quicklinks	Pikalinkit
+Browse, add, and edit quicklinks in Switchblade	Selaa, lisää ja muokkaa pikalinkkejä Switchbladessa
+Save Current Page as Quicklink	Tallenna nykyinen sivu pikalinkiksi
+Save the active browser tab as a quicklink	Tallenna aktiivinen selainvälilehti pikalinkiksi
+Open Scripts Folder	Avaa skriptikansio
+Open ~/.config/switchblade/scripts in Finder	Avaa ~/.config/switchblade/scripts Finderissa
+Open ~/.config/switchblade/scripts	Avaa ~/.config/switchblade/scripts
+Reload Scripts	Lataa skriptit uudelleen
+Rescan ~/.config/switchblade/scripts	Skannaa ~/.config/switchblade/scripts uudelleen
+Switch Summon Hotkey	Vaihda kutsupikanäppäin
+Toggle between ⌘Space and ⌥Space	Vaihtele ⌘Spacen ja ⌥Spacen välillä
+Restore Spotlight ⌘Space	Palauta Spotlightin ⌘Space
+Re-enable macOS Spotlight on ⌘Space and switch Switchblade to ⌥Space	Ota macOS:n Spotlight uudelleen käyttöön näppäimellä ⌘Space ja vaihda Switchblade näppäimeen ⌥Space
+Toggle Dock Icon	Näytä tai piilota Dock-kuvake
+Show or hide Switchblade in the macOS Dock	Näytä tai piilota Switchblade macOS:n Dockissa
+Toggle Menu Bar Icon	Näytä tai piilota valikkopalkin kuvake
+Show or hide Switchblade in the macOS menu bar	Näytä tai piilota Switchblade macOS:n valikkopalkissa
+Choose the Vamp or Velvet app icon	Valitse Vamp- tai Velvet-sovelluskuvake
+Copy Latest Download	Kopioi viimeisin lataus
+Copy the newest file from ~/Downloads	Kopioi uusin tiedosto kansiosta ~/Downloads
+Open Latest Download	Avaa viimeisin lataus
+Open the newest file in ~/Downloads	Avaa uusin tiedosto kansiossa ~/Downloads
+Switchblade Settings	Switchbladen asetukset
+Accent, glass, privacy and permissions	Korostusväri, lasi, yksityisyys ja oikeudet
+Accent, clipboard, updates and labs	Korostusväri, leikepöytä, päivitykset ja laboratorio
+Welcome Tour	Tervetulokierros
+Replay the interactive first-run walkthrough	Toista vuorovaikutteinen ensikäynnin esittely
+Confetti	Konfetti
+Flood the screen with blood from the top, then let it drain	Tulvi näyttö verellä ylhäältä ja anna sen valua pois
+Open the GitHub issue form with version details	Avaa GitHub-ongelmalomake version tiedoilla
+Quit Switchblade	Lopeta Switchblade
+Exit Switchblade	Poistu Switchbladesta
+Restart	Käynnistä uudelleen
+Restart your Mac	Käynnistä Mac uudelleen
+Restart your computer	Käynnistä tietokone uudelleen
+Shut Down	Sammuta
+Shut down your Mac	Sammuta Mac
+Power off your computer	Sammuta tietokone
+Log Out	Kirjaudu ulos
+Log out of your current user account	Kirjaudu ulos nykyisestä käyttäjätilistäsi
+End your current desktop session	Lopeta nykyinen työpöytäistuntosi
+Sleep	Lepotila
+Put your Mac to sleep	Aseta Mac lepotilaan
+Suspend your computer	Aseta tietokone lepotilaan
+Eject All Disks	Poista kaikki levyt
+Unmount and eject external drives & disk images	Irrota ja poista ulkoiset asemat ja levykuvat
+Toggle Microphone Mute	Vaihda mikrofonin mykistys
+Mute or unmute default microphone	Mykistä tai palauta oletusmikrofoni
+Keep Awake	Pidä hereillä
+Toggle Hidden Files	Näytä tai piilota piilotetut tiedostot
+Show or hide hidden files in Finder	Näytä tai piilota piilotetut tiedostot Finderissa
+Show Desktop	Näytä työpöytä
+Reveal desktop via Mission Control	Paljasta työpöytä Mission Controlin kautta
+Hide All Apps Except Frontmost	Piilota kaikki sovellukset paitsi etummainen
+Hide every open app except the current one	Piilota kaikki avoimet sovellukset paitsi nykyinen
+Unhide All Apps	Näytä kaikki sovellukset
+Show windows for all hidden applications	Näytä kaikkien piilotettujen sovellusten ikkunat
+Restart Frontmost App	Käynnistä etummainen sovellus uudelleen
+Quit and relaunch the active application	Lopeta aktiivinen sovellus ja käynnistä se uudelleen
+Dismiss Notifications	Sulje ilmoitukset
+Clear active Notification Center banners	Tyhjennä aktiiviset Ilmoituskeskuksen ilmoitukset
+Open Trash	Avaa roskakori
+Open Trash in Finder	Avaa roskakori Finderissa
+Open Trash folder	Avaa roskakorikansio
+Search Menu Items	Hae valikkokohteita
+Search & press menu bar items of the frontmost app	Hae ja paina etummaisen sovelluksen valikkopalkin kohteita
+Join Next Meeting	Liity seuraavaan kokoukseen
+Open the next calendar video call in Meet, Zoom, Teams or FaceTime	Avaa seuraava kalenterin videopuhelu Meetissä, Zoomissa, Teamsissa tai FaceTimessa
+Create Event	Luo tapahtuma
+Add a calendar event with natural language	Lisää kalenteritapahtuma luonnollisella kielellä
+Calculator History	Laskimen historia
+Browse, copy and paste recent calculations & conversions	Selaa, kopioi ja liitä viimeisimpiä laskuja ja muunnoksia
+Left Half	Vasen puolisko
+Tile frontmost window to left half (cycles ½ → ⅔ → ⅓)	Aseta etummainen ikkuna vasemmalle puoliskolle (vaihtelee ½ → ⅔ → ⅓)
+Right Half	Oikea puolisko
+Tile frontmost window to right half (cycles ½ → ⅔ → ⅓)	Aseta etummainen ikkuna oikealle puoliskolle (vaihtelee ½ → ⅔ → ⅓)
+Top Half	Yläpuolisko
+Tile frontmost window to top half (cycles ½ → ⅔ → ⅓)	Aseta etummainen ikkuna yläpuoliskolle (vaihtelee ½ → ⅔ → ⅓)
+Bottom Half	Alapuolisko
+Tile frontmost window to bottom half (cycles ½ → ⅔ → ⅓)	Aseta etummainen ikkuna alapuoliskolle (vaihtelee ½ → ⅔ → ⅓)
+First Third	Vasen kolmannes
+Tile frontmost window to leftmost third	Aseta etummainen ikkuna vasempaan kolmannekseen
+Center Third	Keskimmäinen kolmannes
+Tile frontmost window to middle third	Aseta etummainen ikkuna keskimmäiseen kolmannekseen
+Last Third	Oikea kolmannes
+Tile frontmost window to rightmost third	Aseta etummainen ikkuna oikeaan kolmannekseen
+First Two Thirds	Vasemmat kaksi kolmannesta
+Tile frontmost window across left two thirds	Aseta etummainen ikkuna vasempien kahden kolmanneksen alueelle
+Last Two Thirds	Oikeat kaksi kolmannesta
+Tile frontmost window across right two thirds	Aseta etummainen ikkuna oikeiden kahden kolmanneksen alueelle
+Top-Left Quarter	Vasen yläkulma
+Tile frontmost window to top-left corner	Aseta etummainen ikkuna vasempaan yläkulmaan
+Top-Right Quarter	Oikea yläkulma
+Tile frontmost window to top-right corner	Aseta etummainen ikkuna oikeaan yläkulmaan
+Bottom-Left Quarter	Vasen alakulma
+Tile frontmost window to bottom-left corner	Aseta etummainen ikkuna vasempaan alakulmaan
+Bottom-Right Quarter	Oikea alakulma
+Tile frontmost window to bottom-right corner	Aseta etummainen ikkuna oikeaan alakulmaan
+Maximize	Maksimoi
+Fill usable display area with frontmost window	Täytä käytettävissä oleva näyttöalue etummaisella ikkunalla
+Almost Maximize	Lähes maksimoi
+Resize frontmost window to 90% centered	Muuta etummainen ikkuna 90 %:n kokoiseksi ja keskitä se
+Maximize Width	Maksimoi leveys
+Stretch frontmost window horizontally across display	Venytä etummainen ikkuna vaakasuunnassa näytön poikki
+Maximize Height	Maksimoi korkeus
+Stretch frontmost window vertically across display	Venytä etummainen ikkuna pystysuunnassa näytön poikki
+Center	Keskitä
+Center frontmost window on its display without resizing	Keskitä etummainen ikkuna näytölleen kokoa muuttamatta
+Reasonable Size	Sopiva koko
+Resize and center frontmost window to comfortable dimensions	Muuta etummainen ikkuna sopiviin mittoihin ja keskitä se
+Restore	Palauta
+Restore frontmost window to its previous frame	Palauta etummainen ikkuna edelliseen sijaintiinsa ja kokoon
+Next Display	Seuraava näyttö
+Move frontmost window to next display	Siirrä etummainen ikkuna seuraavalle näytölle
+Previous Display	Edellinen näyttö
+Move frontmost window to previous display	Siirrä etummainen ikkuna edelliselle näytölle
+Make Larger	Suurenna
+Grow frontmost window symmetrically	Kasvata etummaista ikkunaa symmetrisesti
+Make Smaller	Pienennä
+Shrink frontmost window symmetrically	Pienennä etummainen ikkuna symmetrisesti
+Move Up	Siirrä ylös
+Nudge frontmost window upward	Siirrä etummaista ikkunaa hieman ylöspäin
+Move Down	Siirrä alas
+Nudge frontmost window downward	Siirrä etummaista ikkunaa hieman alaspäin
+Move Left	Siirrä vasemmalle
+Nudge frontmost window left	Siirrä etummaista ikkunaa hieman vasemmalle
+Move Right	Siirrä oikealle
+Nudge frontmost window right	Siirrä etummaista ikkunaa hieman oikealle
+Toggle Fullscreen	Vaihda koko näyttö
+Enter or exit native fullscreen on frontmost window	Siirry etummaisen ikkunan alkuperäiseen koko näyttöön tai poistu siitä
+Enter or exit fullscreen on frontmost window	Siirry etummaisen ikkunan koko näyttöön tai poistu siitä
+Search contacts, birthdays & quick actions	Hae yhteystietoja, syntymäpäiviä ja pikatoimintoja
+System Monitor	Järjestelmämonitori
+CPU, memory, disk, battery & network	Suoritin, muisti, levy, akku ja verkko
+Translate	Käännä
+Translate text side by side	Käännä teksti rinnakkain
+Set Default AI Command Model	Aseta AI-komennon oletusmalli
+Edit or reset the default in OpenCode settings	Muokkaa tai nollaa oletusarvo OpenCoden asetuksissa
+GIF	GIF
+Search your GIFs or turn a link into one	Hae GIFejäsi tai muuta linkki GIFiksi
+Search Screenshots	Hae kuvakaappauksia
+Find screenshots on disk by name or text	Etsi kuvakaappauksia levyltä nimen tai tekstin perusteella
+Quit All Apps	Lopeta kaikki sovellukset
+Gracefully quit all open applications	Lopeta kaikki avoimet sovellukset hallitusti
+Quit All Apps Except Frontmost	Lopeta kaikki paitsi etummainen sovellus
+Gracefully quit every app except the current one	Lopeta kaikki sovellukset paitsi nykyinen hallitusti
+Start with Windows	Käynnistä Windowsin käynnistyessä
+Show Tray Icon	Näytä ilmaisinalueen kuvake
+Replace Alt+Tab Switcher	Korvaa Alt+Tab-vaihtaja
+Enter Key	Enter-näppäin
+Backdrop	Tausta
+Search for a city…	Hae kaupunkia…
+Search City	Hae kaupunki
+Select City	Valitse kaupunki
+Fetching forecast…	Haetaan ennustetta…
+Weather unavailable	Sää ei saatavilla
+Checking current conditions and hourly outlook	Tarkistetaan nykyistä säätilaa ja tuntiennustetta
+Current Location	Nykyinen sijainti
+Feels like	Tuntuu kuin
+Precipitation	Sademäärä
+Humidity	Kosteus
+Wind	Tuuli
+Sunny	Aurinkoista
+Clear	Tyhjennä
+Mostly Sunny	Enimmäkseen aurinkoista
+Mostly Clear	Enimmäkseen selkeää
+Partly Cloudy	Puolipilvistä
+Overcast	Pilvistä
+Fog	Sumua
+Drizzle	Tihkusadetta
+Freezing Rain	Jäätävää sadetta
+Rain	Sadetta
+Snow	Lunta
+Showers	Kuuroja
+Thunderstorm	Ukkosta
+Today	Tänään
+Tomorrow	Huomenna
+Yesterday	Eilen
+Now	Nyt
+Mon	Ma
+Tue	Ti
+Wed	Ke
+Thu	To
+Fri	Pe
+Sat	La
+Sun	Su
+Color	Väri
+Quicklink	Pikalinkki
+Search Web	Hae verkosta
+Process	Prosessi
+Calculator	Laskin
+Convert	Muunna
+Currency	Valuutta
+Date	Päivämäärä
+Time	Aika
+Timestamp	Aikaleima
+Duration	Kesto
+Time Zone	Aikavyöhyke
+World Clock	Maailmankello
+Timer	Ajastin
+New Event	Uusi tapahtuma
+App Setting	Sovellusasetus
+Setting	Asetus
+Snippet	Katkelma
+Script	Skripti
+Extension	Laajennus
+Transform	Muunna
+Font	Fontti
+Screenshot	Kuvakaappaus
+Text match	Tekstiosuma
+Password	Salasana
+Folder	Kansio
+File	Tiedosto
+Text	Teksti
+Log	Loki
+Executable	Suoritettava
+Installer	Asennusohjelma
+Shortcut	Pikakuvake
+Library	Kirjasto
+Archive	Arkisto
+Registry	Rekisteri
+Config	Määritys
+Undo	Kumoa
+Change Hotkey	Vaihda pikanäppäin
+Choose	Valitse
+Choose App	Valitse sovellus
+Complete	Täydennä
+Confirm	Vahvista
+Connect	Yhdistä
+Continue in Chat	Jatka keskustelussa
+Copy All	Kopioi kaikki
+Copy Def	Kopioi määritelmä
+Copy Email	Kopioi sähköposti
+Copy Field	Kopioi kenttä
+Copy GIF	Kopioi GIF
+Copy Origin	Kopioi etymologia
+Copy Phone	Kopioi puhelinnumero
+Copy URL	Kopioi URL
+Deck	Pakka
+Define	Määrittele
+Delete Alias	Poista alias
+Delete Hotkey	Poista pikanäppäin
+Dictionary	Sanakirja
+Disconnect	Katkaise yhteys
+Dismiss	Sulje
+Drop	Poista
+Edit Alias	Muokkaa aliasta
+Enter Password	Anna salasana
+Etymology	Etymologia
+Explore	Tutki
+Finish	Valmis
+Focus	Kohdista
+Follow	Seuraa
+Force Quit	Pakkolopeta
+Get OpenCode	Hanki OpenCode
+Inspect	Tarkastele
+Join	Liity
+List	Luettelo
+Look Up	Hae
+Make a Combo…	Luo yhdistelmä…
+Mark	Merkitse
+Minimize	Pienennä
+Move	Siirrä
+Move to Trash	Siirrä roskakoriin
+Move to Recycle Bin	Siirrä kierrätysastiaan
+New Line	Uusi rivi
+Next	Seuraava
+Next Field	Seuraava kenttä
+Open Settings	Avaa asetukset
+Open OpenCode	Avaa OpenCode
+Open in OpenCode	Avaa OpenCodessa
+Paste Next	Liitä seuraava
+Play	Toista
+Play / Pause	Toista / keskeytä
+Presets	Esiasetukset
+Press	Paina
+Preview	Esikatselu
+Quick Look	Pikakatselu
+Queue 1 Match	Lisää 1 osuma jonoon
+Quit & Deep Clean	Lopeta ja puhdista perusteellisesti
+Quit & Move to Trash	Lopeta ja siirrä roskakoriin
+Quit & Move to Recycle Bin	Lopeta ja siirrä kierrätysastiaan
+Quit & Uninstall Cask	Lopeta ja poista Cask-asennus
+Release to Switch	Vapauta vaihtaaksesi
+Reload	Lataa uudelleen
+Remove Last	Poista viimeisin
+Reorder	Järjestä uudelleen
+Resume	Jatka
+Retry	Yritä uudelleen
+Reveal	Näytä
+Review Event	Tarkista tapahtuma
+Run	Suorita
+Run Again	Suorita uudelleen
+Run Test	Suorita testi
+Save…	Tallenna…
+Save Combo	Tallenna yhdistelmä
+Save Event	Tallenna tapahtuma
+Scan Again	Skannaa uudelleen
+Send	Lähetä
+Sink	Siirrä loppuun
+Sort by CPU	Järjestä suorittimen mukaan
+Sort by Memory	Järjestä muistin mukaan
+Stack	Pinota
+Start OpenCode	Käynnistä OpenCode
+Start Preset	Käynnistä esiasetus
+Start Timer	Käynnistä ajastin
+Steer	Ohjaa
+Swap	Vaihda keskenään
+Switch	Vaihda
+Tab	Välilehti
+Thesaurus	Synonyymisanakirja
+Thread	Keskustelu
+Toggle	Vaihda tila
+Turn Off	Kytke pois päältä
+Turn On	Kytke päälle
+Uninstall	Poista asennus
+Uninstall Cask	Poista Cask-asennus
+Uninstall & Deep Clean	Poista asennus ja puhdista perusteellisesti
+Unmark	Poista merkintä
+Audio	Ääni
+Emoji Combo	Emojiyhdistelmä
+Open With	Avaa sovelluksella
+Network	Verkko
+Tabs	Välilehdet
+Root Widgets	Root-widgetit
+Window Layout	Ikkuna-asettelu
+Search audio devices…	Hae äänilaitteita…
+Search calculator history…	Hae laskimen historiasta…
+Ask anything…	Kysy mitä tahansa…
+Ask a follow-up…	Kysy jatkokysymys…
+Working…	Työstetään…
+Search contacts…	Hae yhteystietoja…
+Look up a word…	Hae sanaa…
+Search GIFs or paste a link…	Hae GIFejä tai liitä linkki…
+Search screenshots…	Hae kuvakaappauksia…
+Search menu items…	Hae valikkokohteita…
+Search…	Hae…
+Search applications…	Hae sovelluksia…
+Search quicklinks…	Hae pikalinkkejä…
+Search currencies…	Hae valuuttoja…
+Search snippets…	Hae katkelmia…
+Filter files and folders…	Suodata tiedostoja ja kansioita…
+Search Bluetooth devices…	Hae Bluetooth-laitteita…
+Search open browser tabs…	Hae avoimia selaimen välilehtiä…
+Translating…	Käännetään…
+Filter apps…	Suodata sovelluksia…
+Checking for updates…	Tarkistetaan päivityksiä…
+Filter processes or :port…	Suodata prosesseja tai :port…
+Search emoji…	Hae emojeja…
+Filter upcoming events…	Suodata tulevia tapahtumia…
+Search open windows…	Hae avoimia ikkunoita…
+Search clipboard…	Hae leikepöydästä…
+No results	Ei tuloksia
+No items	Ei kohteita
+No matching clips	Ei vastaavia leikkeitä
+No matching contacts	Ei vastaavia yhteystietoja
+No matching applications	Ei vastaavia sovelluksia
+No matching quicklinks	Ei vastaavia pikalinkkejä
+No matching snippets	Ei vastaavia katkelmia
+No matching tabs	Ei vastaavia välilehtiä
+No matching emoji	Ei vastaavia emojeja
+No matching events	Ei vastaavia tapahtumia
+No matching windows	Ei vastaavia ikkunoita
+No active timers	Ei aktiivisia ajastimia
+No matching calculations	Ei vastaavia laskuja
+No calculations yet	Ei laskuja vielä
+No matching processes	Ei vastaavia prosesseja
+No matching devices	Ei vastaavia laitteita
+No upcoming events	Ei tulevia tapahtumia
+No entry found	Merkintää ei löytynyt
+No custom hotkeys	Ei mukautettuja pikanäppäimiä
+No clipboard text available	Leikepöydällä ei ole tekstiä
+No screenshots found	Kuvakaappauksia ei löytynyt
+Results	Tulokset
+Answer	Vastaus
+Answers	Vastaukset
+Clear sky	Selkeää
+Search {name} for "{q}"	Hae ”{q}” palvelusta {name}
+@weather	sää *|saa *|* sää
+@to	->
+@convert	muunna
+@decimal	,
+@m	metri|metriä|metreinä
+@km	kilometri|kilometriä|kilometreinä
+@mi	maili|mailia
+@ft	jalka|jalkaa
+@in	tuuma|tuumaa
+@lb	pauna|paunaa
+@hr	tunti|tuntia
+@min	minuutti|minuuttia
+@s	sekunti|sekuntia

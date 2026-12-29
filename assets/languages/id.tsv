@@ -1,0 +1,654 @@
+switchblade-language-v1	id
+Search apps, files, and commands…	Cari aplikasi, file, dan perintah…
+Search files…	Cari file…
+Ask	Tanya
+Actions	Aksi
+Files	File
+Screenshots	Tangkapan Layar
+1 result	1 hasil
+{n} results	{n} hasil
+No results for “{q}”	Tidak ada hasil untuk “{q}”
+Check your spelling or press {key} to ask OpenCode	Periksa ejaan Anda atau tekan {key} untuk bertanya ke OpenCode
+Check your spelling or try a different path	Periksa ejaan Anda atau coba jalur lain
+No matching results	Tidak ada hasil yang cocok
+Search for an app, file, or command above	Cari aplikasi, file, atau perintah di atas
+Open Switchblade	Buka Switchblade
+Settings	Pengaturan
+Hide Menu Bar Icon	Sembunyikan Ikon Bilah Menu
+View	Tampilan
+Enter Full Screen	Masuk Layar Penuh
+Use ⌘Space (Disable Spotlight)	Gunakan ⌘Space (Nonaktifkan Spotlight)
+Application	Aplikasi
+App	Aplikasi
+Applications	Aplikasi
+Command	Perintah
+Commands	Perintah
+Search	Cari
+Open	Buka
+Suggestions	Saran
+Recent	Terbaru
+Pinned	Disematkan
+Running	Berjalan
+Show in Finder	Tampilkan di Finder
+Copy	Salin
+Paste	Tempel
+Back	Kembali
+Continue	Lanjutkan
+Skip for Now	Lewati untuk Sekarang
+Skip	Lewati
+Done	Selesai
+Delete	Hapus
+Cancel	Batal
+Quit	Keluar
+Edit	Edit
+Change	Ubah
+Pin	Sematkan
+Unpin	Lepas Sematan
+Remove	Hapus
+Save	Simpan
+Close	Tutup
+Start	Mulai
+Stop	Hentikan
+Create	Buat
+Reset	Atur Ulang
+Try Again	Coba Lagi
+Loading…	Memuat…
+All	Semua
+Add	Tambah
+Select	Pilih
+Show	Tampilkan
+Hide	Sembunyikan
+On	Aktif
+Off	Nonaktif
+System	Sistem
+Light	Terang
+Dark	Gelap
+Automatic	Otomatis
+Enabled	Diaktifkan
+Disabled	Dinonaktifkan
+Allow	Izinkan
+Granted	Diberikan
+Denied	Ditolak
+Limited	Terbatas
+Restricted	Dibatasi
+Unavailable	Tidak Tersedia
+Required	Diperlukan
+Small	Kecil
+Default	Bawaan
+Large	Besar
+None	Tidak Ada
+Always	Selalu
+Never	Tidak Pernah
+Copy Only	Hanya Salin
+Paste to App	Tempel ke Aplikasi
+Server default	Bawaan server
+Filter settings…	Saring pengaturan…
+No matching settings	Tidak ada pengaturan yang cocok
+Try another word, like Clipboard or Accent	Coba kata lain, seperti Papan Klip atau Aksen
+No matching actions	Tidak ada aksi yang cocok
+Filter actions…	Saring aksi…
+Search actions…	Cari aksi…
+Step {n} of {total}	Langkah {n} dari {total}
+All set	Semua siap
+No instant answer	Tidak ada jawaban instan
+Try math, a date, a unit, or a feeling	Coba matematika, tanggal, satuan, atau suasana hati
+A fast, native launcher built in Blood.	Peluncur native yang cepat, dibuat dengan Blood.
+Summon	Panggil
+Bind this command to a shortcut	Ikat perintah ini ke pintasan
+in your compositor settings:	di pengaturan compositor Anda:
+Summon with	Panggil dengan
+Space	Spasi
+Replace Spotlight	Ganti Spotlight
+Alongside Spotlight	Bersama Spotlight
+Alternative launcher shortcut	Pintasan peluncur alternatif
+Default on Windows	Bawaan di Windows
+Turns off Spotlight’s shortcut	Menonaktifkan pintasan Spotlight
+The classic launcher chord	Kombinasi klasik peluncur
+Nothing else changes	Tidak ada yang berubah
+Change it anytime in Settings.	Ubah kapan saja di Pengaturan.
+Instant answers, zero wait.	Jawaban instan, tanpa menunggu.
+Math, dates, units and emoji, as you type.	Matematika, tanggal, satuan, dan emoji, saat Anda mengetik.
+Type anything…	Ketik apa saja…
+Paste & expand anywhere.	Tempel & perluas di mana saja.
+Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	Aksesibilitas memungkinkan Switchblade menempelkan item papan klip dan memperluas cuplikan secara otomatis di aplikasi lain.
+Not granted yet	Belum diberikan
+Open Accessibility Settings	Buka Pengaturan Aksesibilitas
+Switchblade can paste and expand snippets now.	Switchblade kini dapat menempelkan dan memperluas cuplikan.
+Optional. You can grant it later in Settings.	Opsional. Anda dapat memberikannya nanti di Pengaturan.
+Set your feel.	Atur suasana Anda.
+Every change applies right away.	Setiap perubahan langsung berlaku.
+Accent	Aksen
+Size	Ukuran
+Panel	Panel
+Expanded	Diperluas
+Compact	Ringkas
+App Icon	Ikon Aplikasi
+Import from Raycast or Alfred…	Impor dari Raycast atau Alfred…
+Try It	Coba
+Import from Raycast or Alfred	Impor dari Raycast atau Alfred
+Appearance	Tampilan
+General	Umum
+Hotkeys	Pintasan
+Clipboard	Papan Klip
+Extensions	Ekstensi
+OpenCode	OpenCode
+Permissions	Izin
+Updates	Pembaruan
+Labs	Labs
+Interface Size	Ukuran Antarmuka
+Default Panel	Panel Bawaan
+Glass	Kaca
+Glass Knobs	Knob Kaca
+Widgets	Widget
+Launch at Login	Jalankan saat Masuk
+Show Dock Icon	Tampilkan Ikon Dock
+Show Menu Bar Icon	Tampilkan Ikon Bilah Menu
+Meeting Reminders	Pengingat Rapat
+Auto-Expand Snippets	Perluas Cuplikan Otomatis
+Hide from Screen Share	Sembunyikan dari Berbagi Layar
+Replace ⌘Tab Switcher	Ganti Pengalih ⌘Tab
+Hyperkey	Hyperkey
+Window Gaps	Celah Jendela
+Aliases	Alias
+Fallback Commands	Perintah Cadangan
+Summon Hotkey	Pintasan Panggil
+Clipboard History	Riwayat Papan Klip
+Retention	Retensi
+History Size	Ukuran Riwayat
+Storage Limit	Batas Penyimpanan
+Return Key	Tombol Return
+Ignored Apps	Aplikasi Diabaikan
+Ignored Patterns	Pola Diabaikan
+Ignore API Keys & Secrets	Abaikan Kunci API & Rahasia
+Link Previews	Pratinjau Tautan
+Show Clipboard Items in Search	Tampilkan Item Papan Klip dalam Pencarian
+Show Files in Search	Tampilkan File dalam Pencarian
+Default Currency	Mata Uang Bawaan
+Extensions Folder	Folder Ekstensi
+Server URL	URL Server
+Server Password	Kata Sandi Server
+Configure via CLI	Konfigurasi via CLI
+Default AI Command Model	Model Perintah AI Bawaan
+Accessibility	Aksesibilitas
+Camera	Kamera
+Calendar	Kalender
+Contacts	Kontak
+Automatic Updates	Pembaruan Otomatis
+Check for Updates	Periksa Pembaruan
+Send Feedback	Kirim Masukan
+Expand Motion	Perluas Gerakan
+Hide Row Types	Sembunyikan Jenis Baris
+Inline Autocomplete	Pelengkapan Otomatis Sebaris
+GIF Mode	Mode GIF
+Search copied text & images	Cari teks & gambar yang disalin
+Emoji	Emoji
+Search and copy emoji	Cari dan salin emoji
+Preview and snap a photo	Pratinjau dan ambil foto
+Processes	Proses
+Inspect processes & listening ports	Periksa proses & port mendengarkan
+Weather	Cuaca
+Current conditions & 7-day forecast	Kondisi saat ini & prakiraan 7 hari
+Schedule	Jadwal
+Upcoming calendar events & meetings	Acara kalender & rapat mendatang
+Search Files	Cari File
+Browse and fuzzy-search all indexed files	Jelajahi dan cari semua file terindeks secara fuzzy
+Ask AI	Tanya AI
+Quick read-only answer via OpenCode	Jawaban baca-saja cepat via OpenCode
+Dictionary & Thesaurus	Kamus & Tesaurus
+Definitions, synonyms & word origins	Definisi, sinonim & asal kata
+Timers & Countdowns	Pengatur Waktu & Hitung Mundur
+Start countdowns & Pomodoro timers	Mulai hitung mundur & pengatur waktu Pomodoro
+Browser Tabs	Tab Browser
+Search & switch open browser tabs	Cari & pindah tab browser yang terbuka
+Switch Window	Pindah Jendela
+Search & switch open application windows	Cari & pindah jendela aplikasi yang terbuka
+Storage	Penyimpanan
+Explore disk usage by folder and file	Jelajahi penggunaan disk per folder dan file
+Play / Pause Media	Putar / Jeda Media
+Toggle playback on Music, Spotify or browser	Alihkan pemutaran di Music, Spotify, atau browser
+Toggle playback on Spotify, browser or media player	Alihkan pemutaran di Spotify, browser, atau pemutar media
+Next Track	Trek Berikutnya
+Skip to next track	Lewati ke trek berikutnya
+Previous Track	Trek Sebelumnya
+Go back to previous track	Kembali ke trek sebelumnya
+Copy Now Playing	Salin Sedang Diputar
+Copy current track title & artist	Salin judul & artis trek saat ini
+Pick Color	Ambil Warna
+Sample a color from anywhere on screen	Ambil warna dari mana saja di layar
+Glass Settings	Pengaturan Kaca
+Tune glass opacity, backdrop, rim, and frost	Sesuaikan opasitas kaca, latar, tepi, dan embun
+Customize Root widgets and follow a stock or crypto price	Sesuaikan widget Root dan pantau harga saham atau kripto
+Sleep Displays	Tidurkan Layar
+Turn off monitors	Matikan monitor
+Lock Screen	Kunci Layar
+Lock your Mac	Kunci Mac Anda
+Lock your session	Kunci sesi Anda
+Start Screen Saver	Mulai Screensaver
+Launch macOS screen saver	Jalankan screen saver macOS
+Toggle Dark Mode	Alihkan Mode Gelap
+Switch macOS appearance	Ganti tampilan macOS
+Empty Trash	Kosongkan Tempat Sampah
+Permanently empty Finder Trash	Kosongkan Tempat Sampah Finder secara permanen
+Reindex Apps & Files	Indeks Ulang Aplikasi & File
+Rescan applications and rebuild file index	Pindai ulang aplikasi dan bangun ulang indeks file
+Reload Applications	Muat Ulang Aplikasi
+Rescan macOS application bundles	Pindai ulang bundel aplikasi macOS
+Rescan desktop application entries	Pindai ulang entri aplikasi desktop
+Reset All Ranking	Atur Ulang Semua Peringkat
+Clear all learned frecency & query history	Hapus semua riwayat frecency & kueri yang dipelajari
+Unhide Hidden Items	Tampilkan Item Tersembunyi
+Restore all hidden apps and excluded files	Pulihkan semua aplikasi tersembunyi dan file yang dikecualikan
+Audio & Volume	Audio & Volume
+Switch input/output devices & control volume	Ganti perangkat input/output & atur volume
+Bluetooth	Bluetooth
+Connect & disconnect paired Bluetooth devices	Sambungkan & putuskan perangkat Bluetooth yang dipasangkan
+Toggle Mute	Alihkan Bisu
+Mute or unmute system audio	Bisukan atau bunyikan audio sistem
+Volume Up	Perbesar Volume
+Increase system volume by 10%	Naikkan volume sistem sebesar 10%
+Volume Down	Perkecil Volume
+Decrease system volume by 10%	Turunkan volume sistem sebesar 10%
+Next Output Device	Perangkat Output Berikutnya
+Switch to the next audio output	Beralih ke output audio berikutnya
+Next Input Device	Perangkat Input Berikutnya
+Switch to the next audio input	Beralih ke input audio berikutnya
+Screen OCR	OCR Layar
+Select screen region and copy text	Pilih wilayah layar dan salin teks
+Snippets	Cuplikan
+Search and paste reusable text templates	Cari dan tempel templat teks yang dapat digunakan ulang
+Create Snippet	Buat Cuplikan
+Save a reusable text template	Simpan templat teks yang dapat digunakan ulang
+Paste Deck	Dek Tempel
+Peel & paste queued clips in FIFO order	Kupas & tempel klip antrean dalam urutan FIFO
+Preview snippets and Quicklinks	Pratinjau cuplikan dan Quicklink
+Quicklinks	Quicklink
+Browse, add, and edit quicklinks in Switchblade	Jelajahi, tambah, dan edit quicklink di Switchblade
+Save Current Page as Quicklink	Simpan Halaman Saat Ini sebagai Quicklink
+Save the active browser tab as a quicklink	Simpan tab browser aktif sebagai quicklink
+Open Scripts Folder	Buka Folder Skrip
+Open ~/.config/switchblade/scripts in Finder	Buka ~/.config/switchblade/scripts di Finder
+Open ~/.config/switchblade/scripts	Buka ~/.config/switchblade/scripts
+Reload Scripts	Muat Ulang Skrip
+Rescan ~/.config/switchblade/scripts	Pindai ulang ~/.config/switchblade/scripts
+Switch Summon Hotkey	Ganti Pintasan Panggil
+Toggle between ⌘Space and ⌥Space	Beralih antara ⌘Space dan ⌥Space
+Restore Spotlight ⌘Space	Pulihkan Spotlight ⌘Space
+Re-enable macOS Spotlight on ⌘Space and switch Switchblade to ⌥Space	Aktifkan kembali macOS Spotlight pada ⌘Space dan alihkan Switchblade ke ⌥Space
+Toggle Dock Icon	Alihkan Ikon Dock
+Show or hide Switchblade in the macOS Dock	Tampilkan atau sembunyikan Switchblade di Dock macOS
+Toggle Menu Bar Icon	Alihkan Ikon Bilah Menu
+Show or hide Switchblade in the macOS menu bar	Tampilkan atau sembunyikan Switchblade di bilah menu macOS
+Choose the Vamp or Velvet app icon	Pilih ikon aplikasi Vamp atau Velvet
+Copy Latest Download	Salin Unduhan Terbaru
+Copy the newest file from ~/Downloads	Salin file terbaru dari ~/Downloads
+Open Latest Download	Buka Unduhan Terbaru
+Open the newest file in ~/Downloads	Buka file terbaru di ~/Downloads
+Switchblade Settings	Pengaturan Switchblade
+Accent, glass, privacy and permissions	Aksen, kaca, privasi, dan izin
+Accent, clipboard, updates and labs	Aksen, papan klip, pembaruan, dan labs
+Welcome Tour	Tur Perkenalan
+Replay the interactive first-run walkthrough	Putar ulang panduan interaktif pertama kali
+Confetti	Konfeti
+Flood the screen with blood from the top, then let it drain	Banjiri layar dengan darah dari atas, lalu biarkan mengalir
+Open the GitHub issue form with version details	Buka formulir masalah GitHub dengan detail versi
+Quit Switchblade	Keluar dari Switchblade
+Exit Switchblade	Keluar dari Switchblade
+Restart	Mulai Ulang
+Restart your Mac	Mulai ulang Mac Anda
+Restart your computer	Mulai ulang komputer Anda
+Shut Down	Matikan
+Shut down your Mac	Matikan Mac Anda
+Power off your computer	Matikan komputer Anda
+Log Out	Keluar Akun
+Log out of your current user account	Keluar dari akun pengguna saat ini
+End your current desktop session	Akhiri sesi desktop saat ini
+Sleep	Tidur
+Put your Mac to sleep	Tidurkan Mac Anda
+Suspend your computer	Tangguhkan komputer Anda
+Eject All Disks	Keluarkan Semua Disk
+Unmount and eject external drives & disk images	Lepas dan keluarkan drive eksternal & image disk
+Toggle Microphone Mute	Alihkan Bisukan Mikrofon
+Mute or unmute default microphone	Bisukan atau bunyikan mikrofon bawaan
+Keep Awake	Cegah Tidur
+Toggle Hidden Files	Alihkan File Tersembunyi
+Show or hide hidden files in Finder	Tampilkan atau sembunyikan file tersembunyi di Finder
+Show Desktop	Tampilkan Desktop
+Reveal desktop via Mission Control	Tampilkan desktop via Mission Control
+Hide All Apps Except Frontmost	Sembunyikan Semua Aplikasi Kecuali yang Terdepan
+Hide every open app except the current one	Sembunyikan semua aplikasi terbuka kecuali yang saat ini
+Unhide All Apps	Tampilkan Semua Aplikasi
+Show windows for all hidden applications	Tampilkan jendela untuk semua aplikasi tersembunyi
+Restart Frontmost App	Mulai Ulang Aplikasi Terdepan
+Quit and relaunch the active application	Keluar dan jalankan ulang aplikasi aktif
+Dismiss Notifications	Tutup Notifikasi
+Clear active Notification Center banners	Hapus banner Pusat Notifikasi yang aktif
+Open Trash	Buka Tempat Sampah
+Open Trash in Finder	Buka Tempat Sampah di Finder
+Open Trash folder	Buka folder Tempat Sampah
+Search Menu Items	Cari Item Menu
+Search & press menu bar items of the frontmost app	Cari & tekan item bilah menu aplikasi terdepan
+Join Next Meeting	Ikuti Rapat Berikutnya
+Open the next calendar video call in Meet, Zoom, Teams or FaceTime	Buka panggilan video kalender berikutnya di Meet, Zoom, Teams, atau FaceTime
+Create Event	Buat Acara
+Add a calendar event with natural language	Tambah acara kalender dengan bahasa alami
+Calculator History	Riwayat Kalkulator
+Browse, copy and paste recent calculations & conversions	Jelajahi, salin, dan tempel perhitungan & konversi terbaru
+Left Half	Setengah Kiri
+Tile frontmost window to left half (cycles ½ → ⅔ → ⅓)	Susun jendela terdepan ke setengah kiri (siklus ½ → ⅔ → ⅓)
+Right Half	Setengah Kanan
+Tile frontmost window to right half (cycles ½ → ⅔ → ⅓)	Susun jendela terdepan ke setengah kanan (siklus ½ → ⅔ → ⅓)
+Top Half	Setengah Atas
+Tile frontmost window to top half (cycles ½ → ⅔ → ⅓)	Susun jendela terdepan ke setengah atas (siklus ½ → ⅔ → ⅓)
+Bottom Half	Setengah Bawah
+Tile frontmost window to bottom half (cycles ½ → ⅔ → ⅓)	Susun jendela terdepan ke setengah bawah (siklus ½ → ⅔ → ⅓)
+First Third	Sepertiga Pertama
+Tile frontmost window to leftmost third	Susun jendela terdepan ke sepertiga paling kiri
+Center Third	Sepertiga Tengah
+Tile frontmost window to middle third	Susun jendela terdepan ke sepertiga tengah
+Last Third	Sepertiga Terakhir
+Tile frontmost window to rightmost third	Susun jendela terdepan ke sepertiga paling kanan
+First Two Thirds	Dua Pertiga Pertama
+Tile frontmost window across left two thirds	Susun jendela terdepan melintasi dua pertiga kiri
+Last Two Thirds	Dua Pertiga Terakhir
+Tile frontmost window across right two thirds	Susun jendela terdepan melintasi dua pertiga kanan
+Top-Left Quarter	Seperempat Kiri Atas
+Tile frontmost window to top-left corner	Susun jendela terdepan ke sudut kiri atas
+Top-Right Quarter	Seperempat Kanan Atas
+Tile frontmost window to top-right corner	Susun jendela terdepan ke sudut kanan atas
+Bottom-Left Quarter	Seperempat Kiri Bawah
+Tile frontmost window to bottom-left corner	Susun jendela terdepan ke sudut kiri bawah
+Bottom-Right Quarter	Seperempat Kanan Bawah
+Tile frontmost window to bottom-right corner	Susun jendela terdepan ke sudut kanan bawah
+Maximize	Maksimalkan
+Fill usable display area with frontmost window	Isi area layar yang dapat digunakan dengan jendela terdepan
+Almost Maximize	Hampir Maksimalkan
+Resize frontmost window to 90% centered	Ubah ukuran jendela terdepan ke 90% di tengah
+Maximize Width	Maksimalkan Lebar
+Stretch frontmost window horizontally across display	Regangkan jendela terdepan secara horizontal di seluruh layar
+Maximize Height	Maksimalkan Tinggi
+Stretch frontmost window vertically across display	Regangkan jendela terdepan secara vertikal di seluruh layar
+Center	Tengah
+Center frontmost window on its display without resizing	Pusatkan jendela terdepan di layarnya tanpa mengubah ukuran
+Reasonable Size	Ukuran Wajar
+Resize and center frontmost window to comfortable dimensions	Ubah ukuran dan pusatkan jendela terdepan ke dimensi yang nyaman
+Restore	Pulihkan
+Restore frontmost window to its previous frame	Pulihkan jendela terdepan ke bingkai sebelumnya
+Next Display	Layar Berikutnya
+Move frontmost window to next display	Pindahkan jendela terdepan ke layar berikutnya
+Previous Display	Layar Sebelumnya
+Move frontmost window to previous display	Pindahkan jendela terdepan ke layar sebelumnya
+Make Larger	Perbesar
+Grow frontmost window symmetrically	Perbesar jendela terdepan secara simetris
+Make Smaller	Perkecil
+Shrink frontmost window symmetrically	Perkecil jendela terdepan secara simetris
+Move Up	Pindah ke Atas
+Nudge frontmost window upward	Geser jendela terdepan sedikit ke atas
+Move Down	Pindah ke Bawah
+Nudge frontmost window downward	Geser jendela terdepan sedikit ke bawah
+Move Left	Pindah ke Kiri
+Nudge frontmost window left	Geser jendela terdepan ke kiri
+Move Right	Pindah ke Kanan
+Nudge frontmost window right	Geser jendela terdepan ke kanan
+Toggle Fullscreen	Alihkan Layar Penuh
+Enter or exit native fullscreen on frontmost window	Masuk atau keluar layar penuh native pada jendela terdepan
+Enter or exit fullscreen on frontmost window	Masuk atau keluar layar penuh pada jendela terdepan
+Search contacts, birthdays & quick actions	Cari kontak, ulang tahun & aksi cepat
+System Monitor	Pemantau Sistem
+CPU, memory, disk, battery & network	CPU, memori, disk, baterai & jaringan
+Translate	Terjemahkan
+Translate text side by side	Terjemahkan teks berdampingan
+Set Default AI Command Model	Atur Model Perintah AI Bawaan
+Edit or reset the default in OpenCode settings	Edit atau atur ulang bawaan di pengaturan OpenCode
+GIF	GIF
+Search your GIFs or turn a link into one	Cari GIF Anda atau ubah tautan menjadi GIF
+Search Screenshots	Cari Tangkapan Layar
+Find screenshots on disk by name or text	Temukan tangkapan layar di disk berdasarkan nama atau teks
+Quit All Apps	Keluar dari Semua Aplikasi
+Gracefully quit all open applications	Keluar dengan rapi dari semua aplikasi yang terbuka
+Quit All Apps Except Frontmost	Keluar dari Semua Aplikasi Kecuali yang Terdepan
+Gracefully quit every app except the current one	Keluar dengan rapi dari semua aplikasi kecuali yang saat ini
+Start with Windows	Mulai bersama Windows
+Show Tray Icon	Tampilkan Ikon Baki
+Replace Alt+Tab Switcher	Ganti Pengalih Alt+Tab
+Enter Key	Tombol Enter
+Backdrop	Latar Belakang
+Search for a city…	Cari kota…
+Search City	Cari Kota
+Select City	Pilih Kota
+Fetching forecast…	Mengambil prakiraan…
+Weather unavailable	Cuaca tidak tersedia
+Checking current conditions and hourly outlook	Memeriksa kondisi saat ini dan prakiraan per jam
+Current Location	Lokasi Saat Ini
+Feels like	Terasa seperti
+Precipitation	Curah Hujan
+Humidity	Kelembapan
+Wind	Angin
+Sunny	Cerah
+Clear	Hapus
+Mostly Sunny	Sebagian Besar Cerah
+Mostly Clear	Sebagian Besar Cerah
+Partly Cloudy	Berawan Sebagian
+Overcast	Mendung
+Fog	Kabut
+Drizzle	Gerimis
+Freezing Rain	Hujan Beku
+Rain	Hujan
+Snow	Salju
+Showers	Hujan Lokal
+Thunderstorm	Badai Petir
+Today	Hari Ini
+Tomorrow	Besok
+Yesterday	Kemarin
+Now	Sekarang
+Mon	Sen
+Tue	Sel
+Wed	Rab
+Thu	Kam
+Fri	Jum
+Sat	Sab
+Sun	Min
+Color	Warna
+Quicklink	Quicklink
+Search Web	Cari di Web
+Process	Proses
+Calculator	Kalkulator
+Convert	Konversi
+Currency	Mata Uang
+Date	Tanggal
+Time	Waktu
+Timestamp	Stempel Waktu
+Duration	Durasi
+Time Zone	Zona Waktu
+World Clock	Jam Dunia
+Timer	Pengatur Waktu
+New Event	Acara Baru
+App Setting	Pengaturan Aplikasi
+Setting	Pengaturan
+Snippet	Cuplikan
+Script	Skrip
+Extension	Ekstensi
+Transform	Transformasi
+Font	Font
+Screenshot	Tangkapan Layar
+Text match	Kecocokan Teks
+Password	Kata Sandi
+Folder	Folder
+File	File
+Text	Teks
+Log	Log
+Executable	Dapat Dieksekusi
+Installer	Penginstal
+Shortcut	Pintasan
+Library	Pustaka
+Archive	Arsip
+Registry	Registry
+Config	Konfigurasi
+Undo	Urungkan
+Change Hotkey	Ubah Pintasan
+Choose	Pilih
+Choose App	Pilih Aplikasi
+Complete	Lengkapi
+Confirm	Konfirmasi
+Connect	Sambungkan
+Continue in Chat	Lanjutkan di Chat
+Copy All	Salin Semua
+Copy Def	Salin Definisi
+Copy Email	Salin Email
+Copy Field	Salin Bidang
+Copy GIF	Salin GIF
+Copy Origin	Salin Asal Kata
+Copy Phone	Salin Telepon
+Copy URL	Salin URL
+Deck	Dek
+Define	Definisikan
+Delete Alias	Hapus Alias
+Delete Hotkey	Hapus Pintasan
+Dictionary	Kamus
+Disconnect	Putuskan
+Dismiss	Tutup
+Drop	Buang
+Edit Alias	Edit Alias
+Enter Password	Masukkan Kata Sandi
+Etymology	Etimologi
+Explore	Jelajahi
+Finish	Selesai
+Focus	Fokus
+Follow	Ikuti
+Force Quit	Paksa Keluar
+Get OpenCode	Dapatkan OpenCode
+Inspect	Periksa
+Join	Gabung
+List	Daftar
+Look Up	Cari Arti
+Make a Combo…	Buat Kombinasi…
+Mark	Tandai
+Minimize	Minimalkan
+Move	Pindah
+Move to Trash	Pindah ke Tempat Sampah
+Move to Recycle Bin	Pindah ke Tempat Sampah
+New Line	Baris Baru
+Next	Berikutnya
+Next Field	Bidang Berikutnya
+Open Settings	Buka Pengaturan
+Open OpenCode	Buka OpenCode
+Open in OpenCode	Buka di OpenCode
+Paste Next	Tempel Berikutnya
+Play	Putar
+Play / Pause	Putar / Jeda
+Presets	Prasetel
+Press	Tekan
+Preview	Pratinjau
+Quick Look	Lihat Cepat
+Queue 1 Match	Antrekan 1 Hasil
+Quit & Deep Clean	Keluar & Bersihkan Mendalam
+Quit & Move to Trash	Keluar & Pindah ke Tempat Sampah
+Quit & Move to Recycle Bin	Keluar & Pindah ke Tempat Sampah
+Quit & Uninstall Cask	Keluar & Copot Cask
+Release to Switch	Lepaskan untuk Beralih
+Reload	Muat Ulang
+Remove Last	Keluarkan Terakhir
+Reorder	Urutkan Ulang
+Resume	Lanjutkan
+Retry	Coba Lagi
+Reveal	Tampilkan
+Review Event	Tinjau Acara
+Run	Jalankan
+Run Again	Jalankan Lagi
+Run Test	Jalankan Tes
+Save…	Simpan…
+Save Combo	Simpan Kombinasi
+Save Event	Simpan Acara
+Scan Again	Pindai Lagi
+Send	Kirim
+Sink	Pindah ke bawah
+Sort by CPU	Urutkan menurut CPU
+Sort by Memory	Urutkan menurut Memori
+Stack	Tumpuk
+Start OpenCode	Mulai OpenCode
+Start Preset	Mulai Prasetel
+Start Timer	Mulai Pengatur Waktu
+Steer	Arahkan
+Swap	Tukar
+Switch	Beralih
+Tab	Tab
+Thesaurus	Tesaurus
+Thread	Utas
+Toggle	Alihkan
+Turn Off	Matikan
+Turn On	Nyalakan
+Uninstall	Copot
+Uninstall Cask	Copot Cask
+Uninstall & Deep Clean	Copot & Bersihkan Mendalam
+Unmark	Batal Tandai
+Audio	Audio
+Emoji Combo	Kombinasi Emoji
+Open With	Buka Dengan
+Network	Jaringan
+Tabs	Tab
+Root Widgets	Widget Root
+Window Layout	Tata Letak Jendela
+Search audio devices…	Cari perangkat audio…
+Search calculator history…	Cari riwayat kalkulator…
+Ask anything…	Tanya apa saja…
+Ask a follow-up…	Tanya lanjutan…
+Working…	Bekerja…
+Search contacts…	Cari kontak…
+Look up a word…	Cari kata…
+Search GIFs or paste a link…	Cari GIF atau tempel tautan…
+Search screenshots…	Cari tangkapan layar…
+Search menu items…	Cari item menu…
+Search…	Cari…
+Search applications…	Cari aplikasi…
+Search quicklinks…	Cari quicklink…
+Search currencies…	Cari mata uang…
+Search snippets…	Cari cuplikan…
+Filter files and folders…	Saring file dan folder…
+Search Bluetooth devices…	Cari perangkat Bluetooth…
+Search open browser tabs…	Cari tab browser yang terbuka…
+Translating…	Menerjemahkan…
+Filter apps…	Saring aplikasi…
+Checking for updates…	Memeriksa pembaruan…
+Filter processes or :port…	Saring proses atau :port…
+Search emoji…	Cari emoji…
+Filter upcoming events…	Saring acara mendatang…
+Search open windows…	Cari jendela yang terbuka…
+Search clipboard…	Cari papan klip…
+No results	Tidak ada hasil
+No items	Tidak ada item
+No matching clips	Tidak ada klip yang cocok
+No matching contacts	Tidak ada kontak yang cocok
+No matching applications	Tidak ada aplikasi yang cocok
+No matching quicklinks	Tidak ada quicklink yang cocok
+No matching snippets	Tidak ada cuplikan yang cocok
+No matching tabs	Tidak ada tab yang cocok
+No matching emoji	Tidak ada emoji yang cocok
+No matching events	Tidak ada acara yang cocok
+No matching windows	Tidak ada jendela yang cocok
+No active timers	Tidak ada pengatur waktu aktif
+No matching calculations	Tidak ada perhitungan yang cocok
+No calculations yet	Belum ada perhitungan
+No matching processes	Tidak ada proses yang cocok
+No matching devices	Tidak ada perangkat yang cocok
+No upcoming events	Tidak ada acara mendatang
+No entry found	Entri tidak ditemukan
+No custom hotkeys	Tidak ada pintasan kustom
+No clipboard text available	Tidak ada teks papan klip yang tersedia
+No screenshots found	Tangkapan layar tidak ditemukan
+Results	Hasil
+Answer	Jawaban
+Answers	Jawaban
+Clear sky	Cerah
+Search {name} for "{q}"	Cari “{q}” di {name}
+@weather	cuaca di *|cuaca *
+@to	ke|dalam
+@convert	konversi
+@decimal	,
+@m	meter
+@km	kilometer
+@mi	mil
+@ft	kaki
+@in	inci
+@lb	pon
+@hr	jam
+@min	menit
+@s	detik

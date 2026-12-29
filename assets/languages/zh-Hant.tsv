@@ -1,0 +1,654 @@
+switchblade-language-v1	zh-Hant
+Search apps, files, and commands…	搜尋 App、檔案與命令…
+Search files…	搜尋檔案…
+Ask	詢問
+Actions	動作
+Files	檔案
+Screenshots	截圖
+1 result	1 個結果
+{n} results	{n} 個結果
+No results for “{q}”	找不到「{q}」的結果
+Check your spelling or press {key} to ask OpenCode	檢查拼字，或按 {key} 詢問 OpenCode
+Check your spelling or try a different path	檢查拼字或嘗試其他路徑
+No matching results	沒有符合的結果
+Search for an app, file, or command above	在上方搜尋 App、檔案或命令
+Open Switchblade	開啟 Switchblade
+Settings	設定
+Hide Menu Bar Icon	隱藏選單列圖示
+View	檢視
+Enter Full Screen	進入全螢幕
+Use ⌘Space (Disable Spotlight)	使用 ⌘Space（停用 Spotlight）
+Application	應用程式
+App	App
+Applications	應用程式
+Command	命令
+Commands	命令
+Search	搜尋
+Open	開啟
+Suggestions	建議
+Recent	最近
+Pinned	已釘選
+Running	執行中
+Show in Finder	在 Finder 中顯示
+Copy	複製
+Paste	貼上
+Back	返回
+Continue	繼續
+Skip for Now	暫時略過
+Skip	略過
+Done	完成
+Delete	刪除
+Cancel	取消
+Quit	結束
+Edit	編輯
+Change	變更
+Pin	釘選
+Unpin	取消釘選
+Remove	移除
+Save	儲存
+Close	關閉
+Start	開始
+Stop	停止
+Create	建立
+Reset	重設
+Try Again	再試一次
+Loading…	載入中…
+All	全部
+Add	新增
+Select	選取
+Show	顯示
+Hide	隱藏
+On	開啟
+Off	關閉
+System	系統
+Light	淺色
+Dark	深色
+Automatic	自動
+Enabled	已啟用
+Disabled	已停用
+Allow	允許
+Granted	已授權
+Denied	已拒絕
+Limited	有限
+Restricted	受限
+Unavailable	無法使用
+Required	必要
+Small	小
+Default	預設
+Large	大
+None	無
+Always	總是
+Never	永不
+Copy Only	僅複製
+Paste to App	貼到 App
+Server default	伺服器預設
+Filter settings…	篩選設定…
+No matching settings	沒有符合的設定
+Try another word, like Clipboard or Accent	試試其他字詞，例如剪貼簿或強調色
+No matching actions	沒有符合的動作
+Filter actions…	篩選動作…
+Search actions…	搜尋動作…
+Step {n} of {total}	第 {n} 步，共 {total} 步
+All set	準備就緒
+No instant answer	沒有即時解答
+Try math, a date, a unit, or a feeling	試試數學、日期、單位或心情
+A fast, native launcher built in Blood.	以 Blood 打造的快速原生啟動器。
+Summon	叫出
+Bind this command to a shortcut	將此命令綁定至快速鍵
+in your compositor settings:	在您的合成器設定中：
+Summon with	叫出方式為
+Space	空白鍵
+Replace Spotlight	取代 Spotlight
+Alongside Spotlight	與 Spotlight 並存
+Alternative launcher shortcut	替代啟動器快速鍵
+Default on Windows	Windows 預設
+Turns off Spotlight’s shortcut	關閉 Spotlight 的快速鍵
+The classic launcher chord	經典啟動器快捷鍵
+Nothing else changes	其他都不變
+Change it anytime in Settings.	隨時可在設定中變更。
+Instant answers, zero wait.	即時解答，無須等待。
+Math, dates, units and emoji, as you type.	輸入時即時計算數學、日期、單位與表情符號。
+Type anything…	輸入任何內容…
+Paste & expand anywhere.	隨處貼上並展開。
+Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	「輔助使用」可讓 Switchblade 在其他 App 中貼上剪貼簿項目並自動展開片段。
+Not granted yet	尚未授權
+Open Accessibility Settings	開啟「輔助使用」設定
+Switchblade can paste and expand snippets now.	Switchblade 現在可以貼上並展開片段。
+Optional. You can grant it later in Settings.	選用。您稍後可在設定中授權。
+Set your feel.	打造您的風格。
+Every change applies right away.	每項變更會立即套用。
+Accent	強調色
+Size	大小
+Panel	面板
+Expanded	展開
+Compact	精簡
+App Icon	App 圖示
+Import from Raycast or Alfred…	從 Raycast 或 Alfred 匯入…
+Try It	試試看
+Import from Raycast or Alfred	從 Raycast 或 Alfred 匯入
+Appearance	外觀
+General	一般
+Hotkeys	快速鍵
+Clipboard	剪貼簿
+Extensions	擴充功能
+OpenCode	OpenCode
+Permissions	權限
+Updates	更新
+Labs	實驗室
+Interface Size	介面大小
+Default Panel	預設面板
+Glass	玻璃
+Glass Knobs	玻璃旋鈕
+Widgets	小工具
+Launch at Login	登入時啟動
+Show Dock Icon	顯示 Dock 圖示
+Show Menu Bar Icon	顯示選單列圖示
+Meeting Reminders	會議提醒
+Auto-Expand Snippets	自動展開片段
+Hide from Screen Share	在螢幕分享中隱藏
+Replace ⌘Tab Switcher	取代 ⌘Tab 切換器
+Hyperkey	Hyperkey
+Window Gaps	視窗間距
+Aliases	別名
+Fallback Commands	備用命令
+Summon Hotkey	叫出快速鍵
+Clipboard History	剪貼簿歷史記錄
+Retention	保留期限
+History Size	歷史記錄大小
+Storage Limit	儲存空間上限
+Return Key	Return 鍵
+Ignored Apps	忽略的 App
+Ignored Patterns	忽略的樣式
+Ignore API Keys & Secrets	忽略 API 金鑰與機密資訊
+Link Previews	連結預覽
+Show Clipboard Items in Search	在搜尋中顯示剪貼簿項目
+Show Files in Search	在搜尋中顯示檔案
+Default Currency	預設貨幣
+Extensions Folder	擴充功能資料夾
+Server URL	伺服器 URL
+Server Password	伺服器密碼
+Configure via CLI	透過 CLI 設定
+Default AI Command Model	預設 AI 命令模型
+Accessibility	輔助使用
+Camera	相機
+Calendar	行事曆
+Contacts	聯絡人
+Automatic Updates	自動更新
+Check for Updates	檢查更新
+Send Feedback	傳送意見回饋
+Expand Motion	展開動態效果
+Hide Row Types	隱藏列類型
+Inline Autocomplete	行內自動完成
+GIF Mode	GIF 模式
+Search copied text & images	搜尋複製的文字與圖片
+Emoji	表情符號
+Search and copy emoji	搜尋並複製表情符號
+Preview and snap a photo	預覽並拍攝照片
+Processes	程序
+Inspect processes & listening ports	檢查程序與監聽中的連接埠
+Weather	天氣
+Current conditions & 7-day forecast	目前狀況與 7 日預報
+Schedule	行程
+Upcoming calendar events & meetings	即將到來的行事曆事件與會議
+Search Files	搜尋檔案
+Browse and fuzzy-search all indexed files	瀏覽並模糊搜尋所有已建立索引的檔案
+Ask AI	詢問 AI
+Quick read-only answer via OpenCode	透過 OpenCode 快速取得唯讀回答
+Dictionary & Thesaurus	字典與同義詞詞典
+Definitions, synonyms & word origins	定義、同義詞與詞源
+Timers & Countdowns	計時器與倒數計時
+Start countdowns & Pomodoro timers	啟動倒數計時與番茄鐘
+Browser Tabs	瀏覽器分頁
+Search & switch open browser tabs	搜尋並切換已開啟的瀏覽器分頁
+Switch Window	切換視窗
+Search & switch open application windows	搜尋並切換已開啟的應用程式視窗
+Storage	儲存空間
+Explore disk usage by folder and file	依資料夾與檔案檢視磁碟使用量
+Play / Pause Media	播放／暫停媒體
+Toggle playback on Music, Spotify or browser	切換 Music、Spotify 或瀏覽器的播放狀態
+Toggle playback on Spotify, browser or media player	切換 Spotify、瀏覽器或媒體播放器的播放狀態
+Next Track	下一首
+Skip to next track	跳至下一首曲目
+Previous Track	上一首
+Go back to previous track	返回上一首曲目
+Copy Now Playing	複製正在播放的資訊
+Copy current track title & artist	複製目前曲目的標題與演出者
+Pick Color	選取顏色
+Sample a color from anywhere on screen	從螢幕上任何位置擷取顏色
+Glass Settings	玻璃設定
+Tune glass opacity, backdrop, rim, and frost	調整玻璃的不透明度、背景、邊緣與霧面效果
+Customize Root widgets and follow a stock or crypto price	自訂 Root 小工具並追蹤股票或加密貨幣價格
+Sleep Displays	讓顯示器休眠
+Turn off monitors	關閉顯示器
+Lock Screen	鎖定螢幕
+Lock your Mac	鎖定您的 Mac
+Lock your session	鎖定您的作業階段
+Start Screen Saver	啟動螢幕保護程式
+Launch macOS screen saver	啟動 macOS 螢幕保護程式
+Toggle Dark Mode	切換深色模式
+Switch macOS appearance	切換 macOS 外觀
+Empty Trash	清空垃圾桶
+Permanently empty Finder Trash	永久清空 Finder 垃圾桶
+Reindex Apps & Files	重新索引 App 與檔案
+Rescan applications and rebuild file index	重新掃描應用程式並重建檔案索引
+Reload Applications	重新載入應用程式
+Rescan macOS application bundles	重新掃描 macOS 應用程式套件
+Rescan desktop application entries	重新掃描桌面應用程式項目
+Reset All Ranking	重設所有排序
+Clear all learned frecency & query history	清除所有學習到的使用頻率與查詢歷史記錄
+Unhide Hidden Items	顯示隱藏項目
+Restore all hidden apps and excluded files	還原所有隱藏的 App 與排除的檔案
+Audio & Volume	音訊與音量
+Switch input/output devices & control volume	切換輸入／輸出裝置並控制音量
+Bluetooth	藍牙
+Connect & disconnect paired Bluetooth devices	連線及中斷連線已配對的藍牙裝置
+Toggle Mute	切換靜音
+Mute or unmute system audio	將系統音訊靜音或取消靜音
+Volume Up	調高音量
+Increase system volume by 10%	將系統音量調高 10%
+Volume Down	調低音量
+Decrease system volume by 10%	將系統音量調低 10%
+Next Output Device	下一個輸出裝置
+Switch to the next audio output	切換至下一個音訊輸出裝置
+Next Input Device	下一個輸入裝置
+Switch to the next audio input	切換至下一個音訊輸入裝置
+Screen OCR	螢幕 OCR
+Select screen region and copy text	選取螢幕區域並複製文字
+Snippets	片段
+Search and paste reusable text templates	搜尋並貼上可重複使用的文字範本
+Create Snippet	建立片段
+Save a reusable text template	儲存可重複使用的文字範本
+Paste Deck	貼上堆疊
+Peel & paste queued clips in FIFO order	依先進先出順序貼上佇列中的剪輯
+Preview snippets and Quicklinks	預覽片段與快速連結
+Quicklinks	快速連結
+Browse, add, and edit quicklinks in Switchblade	在 Switchblade 中瀏覽、新增及編輯快速連結
+Save Current Page as Quicklink	將目前頁面儲存為快速連結
+Save the active browser tab as a quicklink	將使用中的瀏覽器分頁儲存為快速連結
+Open Scripts Folder	開啟指令碼資料夾
+Open ~/.config/switchblade/scripts in Finder	在 Finder 中開啟 ~/.config/switchblade/scripts
+Open ~/.config/switchblade/scripts	開啟 ~/.config/switchblade/scripts
+Reload Scripts	重新載入指令碼
+Rescan ~/.config/switchblade/scripts	重新掃描 ~/.config/switchblade/scripts
+Switch Summon Hotkey	切換叫出快速鍵
+Toggle between ⌘Space and ⌥Space	在 ⌘Space 與 ⌥Space 之間切換
+Restore Spotlight ⌘Space	還原 Spotlight ⌘Space
+Re-enable macOS Spotlight on ⌘Space and switch Switchblade to ⌥Space	在 ⌘Space 重新啟用 macOS Spotlight，並將 Switchblade 切換至 ⌥Space
+Toggle Dock Icon	切換 Dock 圖示
+Show or hide Switchblade in the macOS Dock	在 macOS Dock 中顯示或隱藏 Switchblade
+Toggle Menu Bar Icon	切換選單列圖示
+Show or hide Switchblade in the macOS menu bar	在 macOS 選單列中顯示或隱藏 Switchblade
+Choose the Vamp or Velvet app icon	選擇 Vamp 或 Velvet App 圖示
+Copy Latest Download	複製最新下載項目
+Copy the newest file from ~/Downloads	從 ~/Downloads 複製最新的檔案
+Open Latest Download	開啟最新下載項目
+Open the newest file in ~/Downloads	開啟 ~/Downloads 中最新的檔案
+Switchblade Settings	Switchblade 設定
+Accent, glass, privacy and permissions	強調色、玻璃、隱私與權限
+Accent, clipboard, updates and labs	強調色、剪貼簿、更新與實驗室
+Welcome Tour	歡迎導覽
+Replay the interactive first-run walkthrough	重新播放首次使用的互動導覽
+Confetti	彩紙特效
+Flood the screen with blood from the top, then let it drain	讓鮮血從螢幕頂端湧入，再讓它流下
+Open the GitHub issue form with version details	開啟包含版本詳細資訊的 GitHub 問題回報表單
+Quit Switchblade	結束 Switchblade
+Exit Switchblade	離開 Switchblade
+Restart	重新啟動
+Restart your Mac	重新啟動您的 Mac
+Restart your computer	重新啟動您的電腦
+Shut Down	關機
+Shut down your Mac	關閉您的 Mac
+Power off your computer	關閉您的電腦
+Log Out	登出
+Log out of your current user account	登出目前的磁碟使用者帳號
+End your current desktop session	結束目前的桌面工作階段
+Sleep	休眠
+Put your Mac to sleep	讓您的 Mac 進入休眠
+Suspend your computer	將電腦置於暫停狀態
+Eject All Disks	退出所有磁碟
+Unmount and eject external drives & disk images	卸載並退出外接磁碟機與磁碟映像檔
+Toggle Microphone Mute	切換麥克風靜音
+Mute or unmute default microphone	將預設麥克風靜音或取消靜音
+Keep Awake	保持喚醒
+Toggle Hidden Files	切換隱藏檔案
+Show or hide hidden files in Finder	在 Finder 中顯示或隱藏隱藏檔案
+Show Desktop	顯示桌面
+Reveal desktop via Mission Control	透過 Mission Control 顯示桌面
+Hide All Apps Except Frontmost	隱藏目前 App 以外的所有 App
+Hide every open app except the current one	隱藏目前 App 以外的所有已開啟 App
+Unhide All Apps	取消隱藏所有 App
+Show windows for all hidden applications	顯示所有隱藏應用程式的視窗
+Restart Frontmost App	重新啟動目前 App
+Quit and relaunch the active application	結束並重新啟動使用中的應用程式
+Dismiss Notifications	關閉通知
+Clear active Notification Center banners	清除使用中的通知中心橫幅
+Open Trash	開啟垃圾桶
+Open Trash in Finder	在 Finder 中開啟垃圾桶
+Open Trash folder	開啟垃圾桶資料夾
+Search Menu Items	搜尋選單項目
+Search & press menu bar items of the frontmost app	搜尋並按下目前 App 的選單列項目
+Join Next Meeting	加入下一場會議
+Open the next calendar video call in Meet, Zoom, Teams or FaceTime	在 Meet、Zoom、Teams 或 FaceTime 中開啟下一個行事曆視訊通話
+Create Event	建立事件
+Add a calendar event with natural language	使用自然語言新增行事曆事件
+Calculator History	計算機歷史記錄
+Browse, copy and paste recent calculations & conversions	瀏覽、複製並貼上最近的計算與換算
+Left Half	左半邊
+Tile frontmost window to left half (cycles ½ → ⅔ → ⅓)	將目前視窗並排至左半邊（循環 ½ → ⅔ → ⅓）
+Right Half	右半邊
+Tile frontmost window to right half (cycles ½ → ⅔ → ⅓)	將目前視窗並排至右半邊（循環 ½ → ⅔ → ⅓）
+Top Half	上半邊
+Tile frontmost window to top half (cycles ½ → ⅔ → ⅓)	將目前視窗並排至上半邊（循環 ½ → ⅔ → ⅓）
+Bottom Half	下半邊
+Tile frontmost window to bottom half (cycles ½ → ⅔ → ⅓)	將目前視窗並排至下半邊（循環 ½ → ⅔ → ⅓）
+First Third	左三分之一
+Tile frontmost window to leftmost third	將目前視窗並排至最左側三分之一
+Center Third	中三分之一
+Tile frontmost window to middle third	將目前視窗並排至中間三分之一
+Last Third	右三分之一
+Tile frontmost window to rightmost third	將目前視窗並排至最右側三分之一
+First Two Thirds	左三分之二
+Tile frontmost window across left two thirds	將目前視窗並排至左側三分之二
+Last Two Thirds	右三分之二
+Tile frontmost window across right two thirds	將目前視窗並排至右側三分之二
+Top-Left Quarter	左上四分之一
+Tile frontmost window to top-left corner	將目前視窗並排至左上角
+Top-Right Quarter	右上四分之一
+Tile frontmost window to top-right corner	將目前視窗並排至右上角
+Bottom-Left Quarter	左下四分之一
+Tile frontmost window to bottom-left corner	將目前視窗並排至左下角
+Bottom-Right Quarter	右下四分之一
+Tile frontmost window to bottom-right corner	將目前視窗並排至右下角
+Maximize	最大化
+Fill usable display area with frontmost window	讓目前視窗填滿可用的顯示區域
+Almost Maximize	近乎最大化
+Resize frontmost window to 90% centered	將目前視窗調整為置中的 90% 大小
+Maximize Width	最大化寬度
+Stretch frontmost window horizontally across display	將目前視窗水平延伸至整個顯示器
+Maximize Height	最大化高度
+Stretch frontmost window vertically across display	將目前視窗垂直延伸至整個顯示器
+Center	置中
+Center frontmost window on its display without resizing	將目前視窗置中於其顯示器，不調整大小
+Reasonable Size	適當大小
+Resize and center frontmost window to comfortable dimensions	將目前視窗調整為舒適大小並置中
+Restore	還原
+Restore frontmost window to its previous frame	將目前視窗還原至先前的位置與大小
+Next Display	下一個顯示器
+Move frontmost window to next display	將目前視窗移至下一個顯示器
+Previous Display	上一個顯示器
+Move frontmost window to previous display	將目前視窗移至上一個顯示器
+Make Larger	放大
+Grow frontmost window symmetrically	對稱放大目前視窗
+Make Smaller	縮小
+Shrink frontmost window symmetrically	對稱縮小目前視窗
+Move Up	上移
+Nudge frontmost window upward	將目前視窗向上微調
+Move Down	下移
+Nudge frontmost window downward	將目前視窗向下微調
+Move Left	左移
+Nudge frontmost window left	將目前視窗向左微調
+Move Right	右移
+Nudge frontmost window right	將目前視窗向右微調
+Toggle Fullscreen	切換全螢幕
+Enter or exit native fullscreen on frontmost window	將目前視窗進入或退出原生全螢幕
+Enter or exit fullscreen on frontmost window	將目前視窗進入或退出全螢幕
+Search contacts, birthdays & quick actions	搜尋聯絡人、生日與快速動作
+System Monitor	系統監視器
+CPU, memory, disk, battery & network	CPU、記憶體、磁碟、電池與網路
+Translate	翻譯
+Translate text side by side	並排翻譯文字
+Set Default AI Command Model	設定預設 AI 命令模型
+Edit or reset the default in OpenCode settings	在 OpenCode 設定中編輯或重設預設值
+GIF	GIF
+Search your GIFs or turn a link into one	搜尋您的 GIF 或將連結轉換為 GIF
+Search Screenshots	搜尋截圖
+Find screenshots on disk by name or text	依名稱或文字在磁碟上尋找截圖
+Quit All Apps	結束所有 App
+Gracefully quit all open applications	正常結束所有已開啟的應用程式
+Quit All Apps Except Frontmost	結束目前 App 以外的所有 App
+Gracefully quit every app except the current one	正常結束目前 App 以外的所有 App
+Start with Windows	隨 Windows 啟動
+Show Tray Icon	顯示系統匣圖示
+Replace Alt+Tab Switcher	取代 Alt+Tab 切換器
+Enter Key	Enter 鍵
+Backdrop	背景
+Search for a city…	搜尋城市…
+Search City	搜尋城市
+Select City	選取城市
+Fetching forecast…	取得預報中…
+Weather unavailable	無法取得天氣
+Checking current conditions and hourly outlook	正在檢查目前狀況與每小時展望
+Current Location	目前位置
+Feels like	體感溫度
+Precipitation	降水量
+Humidity	濕度
+Wind	風
+Sunny	晴朗
+Clear	清除
+Mostly Sunny	晴時多雲
+Mostly Clear	大部晴朗
+Partly Cloudy	局部多雲
+Overcast	陰天
+Fog	霧
+Drizzle	毛毛雨
+Freezing Rain	凍雨
+Rain	雨
+Snow	雪
+Showers	陣雨
+Thunderstorm	雷雨
+Today	今天
+Tomorrow	明天
+Yesterday	昨天
+Now	現在
+Mon	週一
+Tue	週二
+Wed	週三
+Thu	週四
+Fri	週五
+Sat	週六
+Sun	週日
+Color	顏色
+Quicklink	快速連結
+Search Web	搜尋網路
+Process	程序
+Calculator	計算機
+Convert	換算
+Currency	貨幣
+Date	日期
+Time	時間
+Timestamp	時間戳記
+Duration	持續時間
+Time Zone	時區
+World Clock	世界時鐘
+Timer	計時器
+New Event	新增事件
+App Setting	App 設定
+Setting	設定
+Snippet	片段
+Script	指令碼
+Extension	擴充功能
+Transform	轉換
+Font	字型
+Screenshot	截圖
+Text match	文字相符
+Password	密碼
+Folder	資料夾
+File	檔案
+Text	文字
+Log	記錄檔
+Executable	可執行檔
+Installer	安裝程式
+Shortcut	捷徑
+Library	函式庫
+Archive	壓縮檔
+Registry	登錄檔
+Config	設定檔
+Undo	復原
+Change Hotkey	變更快速鍵
+Choose	選擇
+Choose App	選擇 App
+Complete	完成
+Confirm	確認
+Connect	連線
+Continue in Chat	在聊天中繼續
+Copy All	全部複製
+Copy Def	複製定義
+Copy Email	複製電子郵件
+Copy Field	複製欄位
+Copy GIF	複製 GIF
+Copy Origin	複製詞源
+Copy Phone	複製電話
+Copy URL	複製 URL
+Deck	堆疊
+Define	查定義
+Delete Alias	刪除別名
+Delete Hotkey	刪除快速鍵
+Dictionary	字典
+Disconnect	中斷連線
+Dismiss	關閉
+Drop	捨棄
+Edit Alias	編輯別名
+Enter Password	輸入密碼
+Etymology	詞源
+Explore	探索
+Finish	完成
+Focus	聚焦
+Follow	追蹤
+Force Quit	強制結束
+Get OpenCode	取得 OpenCode
+Inspect	檢查
+Join	加入
+List	列出
+Look Up	查詢
+Make a Combo…	建立組合…
+Mark	標記
+Minimize	最小化
+Move	移動
+Move to Trash	移至垃圾桶
+Move to Recycle Bin	移至資源回收筒
+New Line	換行
+Next	下一個
+Next Field	下一個欄位
+Open Settings	開啟設定
+Open OpenCode	開啟 OpenCode
+Open in OpenCode	在 OpenCode 中開啟
+Paste Next	貼上下一個
+Play	播放
+Play / Pause	播放／暫停
+Presets	預設集
+Press	按下
+Preview	預覽
+Quick Look	快速查看
+Queue 1 Match	加入 1 個相符結果
+Quit & Deep Clean	結束並深度清理
+Quit & Move to Trash	結束並移至垃圾桶
+Quit & Move to Recycle Bin	結束並移至資源回收筒
+Quit & Uninstall Cask	結束並解除安裝 Cask
+Release to Switch	放開以切換
+Reload	重新載入
+Remove Last	移除最後一個
+Reorder	重新排序
+Resume	繼續
+Retry	重試
+Reveal	顯示
+Review Event	檢閱事件
+Run	執行
+Run Again	再次執行
+Run Test	執行測試
+Save…	儲存…
+Save Combo	儲存組合
+Save Event	儲存事件
+Scan Again	再次掃描
+Send	傳送
+Sink	移至底部
+Sort by CPU	依 CPU 排序
+Sort by Memory	依記憶體排序
+Stack	堆疊
+Start OpenCode	啟動 OpenCode
+Start Preset	啟動預設集
+Start Timer	啟動計時器
+Steer	引導
+Swap	交換
+Switch	切換
+Tab	分頁
+Thesaurus	同義詞詞典
+Thread	討論串
+Toggle	切換
+Turn Off	關閉
+Turn On	開啟
+Uninstall	解除安裝
+Uninstall Cask	解除安裝 Cask
+Uninstall & Deep Clean	解除安裝並深度清理
+Unmark	取消標記
+Audio	音訊
+Emoji Combo	表情符號組合
+Open With	開啟方式
+Network	網路
+Tabs	分頁
+Root Widgets	Root 小工具
+Window Layout	視窗版面
+Search audio devices…	搜尋音訊裝置…
+Search calculator history…	搜尋計算機歷史記錄…
+Ask anything…	詢問任何問題…
+Ask a follow-up…	提出後續問題…
+Working…	處理中…
+Search contacts…	搜尋聯絡人…
+Look up a word…	查詢單字…
+Search GIFs or paste a link…	搜尋 GIF 或貼上連結…
+Search screenshots…	搜尋截圖…
+Search menu items…	搜尋選單項目…
+Search…	搜尋…
+Search applications…	搜尋應用程式…
+Search quicklinks…	搜尋快速連結…
+Search currencies…	搜尋貨幣…
+Search snippets…	搜尋片段…
+Filter files and folders…	篩選檔案與資料夾…
+Search Bluetooth devices…	搜尋藍牙裝置…
+Search open browser tabs…	搜尋已開啟的瀏覽器分頁…
+Translating…	翻譯中…
+Filter apps…	篩選 App…
+Checking for updates…	檢查更新中…
+Filter processes or :port…	篩選程序或 :port…
+Search emoji…	搜尋表情符號…
+Filter upcoming events…	篩選即將到來的事件…
+Search open windows…	搜尋已開啟的視窗…
+Search clipboard…	搜尋剪貼簿…
+No results	沒有結果
+No items	沒有項目
+No matching clips	沒有符合的剪輯
+No matching contacts	沒有符合的聯絡人
+No matching applications	沒有符合的應用程式
+No matching quicklinks	沒有符合的快速連結
+No matching snippets	沒有符合的片段
+No matching tabs	沒有符合的分頁
+No matching emoji	沒有符合的表情符號
+No matching events	沒有符合的事件
+No matching windows	沒有符合的視窗
+No active timers	沒有使用中的計時器
+No matching calculations	沒有符合的計算
+No calculations yet	尚無計算記錄
+No matching processes	沒有符合的程序
+No matching devices	沒有符合的裝置
+No upcoming events	沒有即將到來的事件
+No entry found	找不到項目
+No custom hotkeys	沒有自訂快速鍵
+No clipboard text available	沒有可用的剪貼簿文字
+No screenshots found	找不到截圖
+Results	結果
+Answer	答案
+Answers	答案
+Clear sky	晴朗
+Search {name} for "{q}"	在 {name} 搜尋「{q}」
+@weather	*的天氣|*天氣|天氣 *
+@to	換算成|轉換為|轉|等於
+@convert	換算
+@decimal	.
+@m	公尺|米
+@km	公里|千米
+@mi	英里
+@ft	英尺
+@in	英吋
+@lb	磅
+@hr	小時
+@min	分鐘
+@s	秒
