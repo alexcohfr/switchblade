@@ -11,31 +11,31 @@ pub struct LanguagePack {
 }
 
 priv const LANGUAGE_MAX_BYTES: u64 = 131_072
-priv const LANGUAGE_PACK_ROOT: str = "https://raw.githubusercontent.com/alexcohfr/switchblade/b23451282c6e8bd4e9ee4f33a471e740d01b9ae2/assets/languages"
+priv const LANGUAGE_PACK_ROOT: str = "https://raw.githubusercontent.com/alexcohfr/switchblade/193c62750956a2c54c5af2d51288675e630e5ccb/assets/languages"
 
 /// Pin both the immutable source revision and each pack's SHA-256, including for cached reads.
 priv fn language_digest(tag: str) -> str {
     match tag {
-        "cs" => "f04725bc389f9404cd157571ed3f51532af9bbfbebdf7b9b6c60740d5c076583"
-        "da" => "52610edf2db7b00e5455ef0422e5d91588d6f32eb7817aa20411e8f102bc973e"
-        "de" => "d65e5f2954576b48a43f31ac9d8ed47c3a38f55dffbc838cb738027b188e7503"
-        "es" => "7fa0ef9cbeea156b2c92030edcb47b5eb261b087b3dd7ae1b300651d92ea75ea"
-        "fi" => "68e40eb946208155d6fa41fa102dcb5672502c9113fe3642f78c5b4930a61365"
-        "fr" => "98348408996fbdb5637855bde689327e7411b6b2b6725613051c9b4ed9a17447"
-        "id" => "271ab92915939aff0405ebf0ee63c3963da0258117509d9e897cb4e40149c0b8"
-        "it" => "0588740ce2da7473319d039b47431362944e014677915725d32763d8624d73db"
-        "ja" => "417996a3235ce3545c40990409811ef737381bc1bd545c2173e784355a93f39c"
-        "ko" => "07765b91b254bccfd3166541348731873fafe3d5be516985110c2bd52706661f"
-        "nb" => "6bbd6c5c101b9967a24ec46dc9417fe4a6de2c00db7c1a6edc1517a158130a1d"
-        "nl" => "1526785264746d4ab742de7ce397de23267b44097a8e46e113b88f58dccd16cc"
-        "pl" => "439e47f4e1fdda9aacfc465f6233ba56572f9b601c8c14487f27cac43c2e2f90"
-        "pt" => "921dd15ee4b296addafb8ea2dbc608bf5bb8fec9bfd5049d6718c300f6310737"
-        "ru" => "c3ade78bda8cf09cdc770865aa41c4122174f1986f33cd1b0e369ef22f02d949"
-        "sv" => "bcdf1635ecb439baf7886b8fe8e36cb8d68b82d2eedb5743b9784826dd1d0f25"
-        "tr" => "38487f49809dc216d2e63fe66a1aa622ba252fa9f7350dfa54ee24f9f2248bbc"
-        "uk" => "cb778ac97180ac9333dc36753544ebc4c1c54ec5d96e3764e96d12955129c199"
-        "zh-Hans" => "6589c46200b33c760e4eac51ef009258f7d4ed54ea3e76de4cacddfb23906024"
-        "zh-Hant" => "34978f37f331c5ef754659f10126ec44b2ba9c8ca33a4957f1b4873d55e6b467"
+        "cs" => "316496a7c0eb63636f135fce453a8f00d2936323cf06b75ad835a81b28ff2972"
+        "da" => "f6765ce11a51c91df43743af4493e2a622da624351b6edbda480fb1273183b0a"
+        "de" => "d6e0136eb286d4da5a8ab2ec21db8e8d550af5a55d94d03e09ca4502cb387c7f"
+        "es" => "f090987ed261fa3d5748e331ff8e4a3d9f1c651374967036dd3224d91fbe7650"
+        "fi" => "4408882ec821b86e2f2c357da5e21c5430881404aba5801c3ac674a20e3502a7"
+        "fr" => "5213dfced934fde98eee971ef8a70cd2d0789a8469f39d65c8cc6ff176abf4ca"
+        "id" => "5011746c7b4dcdf33d77b78b1f54d6b184b443e3b6b796ef7429b232efe8d82d"
+        "it" => "8f78406adf7287d85eed5b8caa29a07814c3d2703fba5e58eaa89d75bf70b11d"
+        "ja" => "df3fc278c5d258740f8b7d2b5cf0fad1089d420f0ed38fcbee3964b0e5857c59"
+        "ko" => "b95298b5a86385a0e67c9f4885d36dbfd5962bed7f5b28a6fa095a431960b3f5"
+        "nb" => "24e54d20c174889c5595ab10b5e28372c6db0d5d3388667f02abdc248079d5e2"
+        "nl" => "65dfe3f3a1b8f74897044eac7a0ac857339f1c50ba7ee664833174d19d8cfe52"
+        "pl" => "a676827e8952fe7411ed2ba5c726e5253f0448157b5adde7cb6389c8fc3dabe3"
+        "pt" => "bd2c04e170edca951060783c1de6639b6bbd44b172c92015036e8adf3e76c395"
+        "ru" => "285be0399fa0a7dc20b207e30a4a6785305e4c7f3cb23ab2080c41da3c8e53fe"
+        "sv" => "c8eaa2b956812f9ed6bb972f42ca9bf7b0a968b15316c4a80e5c225ef4618bcc"
+        "tr" => "0a0125ea047f2acc42a8379e3005fd755b9fa72181057229c7ac5da945d13166"
+        "uk" => "6388fe522af048d460fec11a3f1431adda49efdb0e104ffa36c6161c3962c598"
+        "zh-Hans" => "f2186ecb6ea284a0f2ebeee92d307cd6b34a9433a32aaf7dd0adbfd84309d6c3"
+        "zh-Hant" => "ffab96e797a27e555b06c76ff2fbd2692d16c6d82a4f1f6f5bd5246a1a6b0f98"
         _ => ""
     }
 }

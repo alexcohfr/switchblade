@@ -94,7 +94,7 @@ priv fn app_storage_receipt(mut st: LauncherState, mut vs: LauncherViewState, ho
     if moved > 0 {
         vs.storage = StorageMotion {}
         if st.storage.page.path.len() == 0 {
-            st.storage.page = StoragePage { path: storage_home(st), title: storage_root_title(false, st.french) }
+            st.storage.page = StoragePage { path: storage_home(st), title: storage_root_title(false, st.french, st.pack) }
             app_set_query_plain(mut st, "")
             st.input.query_w = 0.0
         }

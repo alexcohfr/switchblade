@@ -198,9 +198,9 @@ priv fn widget_display_row(st: LauncherState, i: u64) -> WidgetRow {
         return WidgetRow { kind: WidgetKind.Price, title, desc, enabled: true }
     }
     let slot = st.live.widgets_cfg.slots[i]
-    let price_word = tr(fr, "Price", "Cours")
-    let title = if slot.kind is WidgetKind.Price { "${price_word} · ${st.live.widgets_cfg.price_symbol}" } else { widget_kind_title(slot.kind, fr) }
-    WidgetRow { kind: slot.kind, title, desc: widget_kind_desc(slot.kind, fr), enabled: slot.enabled }
+    let name = st.pack.label(widget_kind_title(slot.kind, fr))
+    let title = if slot.kind is WidgetKind.Price { "$name · ${st.live.widgets_cfg.price_symbol}" } else { name }
+    WidgetRow { kind: slot.kind, title, desc: st.pack.label(widget_kind_desc(slot.kind, fr)), enabled: slot.enabled }
 }
 
 priv fn price_focused(st: LauncherState) -> bool {

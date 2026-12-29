@@ -94,25 +94,25 @@ priv fn widget_kind_title(k: WidgetKind, french: bool = false) -> str {
     match k {
         WidgetKind.Schedule => tr(french, "Next Meeting", "Prochain rendez-vous")
         WidgetKind.Weather => tr(french, "Live Weather", "Météo en direct")
-        WidgetKind.Clipboard => tr(french, "Latest Clip", "Dernier presse-papiers")
+        WidgetKind.Clipboard => tr(french, "Latest Clip", "Dernier élément copié")
         WidgetKind.OpenCode => tr(french, "Ask OpenCode", "Demander à OpenCode")
         WidgetKind.Timer => tr(french, "Live Timer", "Minuteur en direct")
         WidgetKind.NowPlaying => tr(french, "Now Playing", "Lecture en cours")
         WidgetKind.Price => tr(french, "Price", "Cours")
-        WidgetKind.Plugin => "Plugin"
+        WidgetKind.Plugin => tr(french, "Plugin", "Extension")
     }
 }
 
 priv fn widget_kind_desc(k: WidgetKind, french: bool = false) -> str {
     match k {
-        WidgetKind.Schedule => tr(french, "Your next event in the coming 30 minutes, with Join", "Votre prochain événement dans les 30 prochaines minutes, avec Rejoindre")
+        WidgetKind.Schedule => tr(french, "Your next event in the coming 30 minutes, with Join", "Rejoignez votre prochain rendez-vous dans les 30 minutes à venir")
         WidgetKind.Weather => tr(french, "Open Weather to set a location · Updates every 15 minutes on Root", "Choisissez un lieu dans Météo · Actualisation toutes les 15 min sur l’accueil")
         WidgetKind.Clipboard => tr(french, "The last thing you copied", "Le dernier élément copié")
         WidgetKind.OpenCode => tr(french, "Your latest OpenCode chat", "Votre dernière discussion OpenCode")
         WidgetKind.Timer => tr(french, "Active countdown with one-click Pause", "Compte à rebours actif avec pause en un clic")
         WidgetKind.NowPlaying => tr(french, "Current track with Play / Pause", "Piste en cours avec Lecture / Pause")
         WidgetKind.Price => tr(french, "Type a stock or crypto symbol above to change it", "Saisissez un symbole boursier ou crypto ci-dessus pour le changer")
-        WidgetKind.Plugin => tr(french, "Live card from an installed plugin", "Carte en direct d’un plugin installé")
+        WidgetKind.Plugin => tr(french, "Live card from an installed plugin", "Carte en direct d’une extension installée")
     }
 }
 

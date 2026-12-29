@@ -67,6 +67,13 @@ test "the active pack localizes commands, weather, settings and quicklinks witho
         assert sky == "Klar" && st.pack.label("Clear") == "Löschen"
         let forecast = WeatherState.demo_in(WeatherUnits.Metric)
         assert forecast.summary_text(st.pack).contains(st.pack.label("Humidity"))
+        assert weather_hour_label_view(forecast.hourly[1], 1, false, st.pack) == "13:00"
+        assert storage_root_title(false, false, st.pack) == "Persönlicher Ordner"
+        st.live.widgets_cfg = WidgetConfig.default_config()
+        let widget = widget_display_row(st, 1)
+        assert widget.title == "Aktuelles Wetter" && widget.desc.contains("15 Minuten")
+        app_toggle_widget(mut st, 1, 2000)
+        assert st.overlay.toast == "Aktuelles Wetter · Aktiviert"
         assert st.live.http.wx.language == "de"
         assert wx_spec_geo_nominatim("Köln", false, st.live.http.wx.language).url.contains("&accept-language=de")
         assert settings_visible_rows_locale(st.pack.label("Appearance"), st.platform, false, st.pack).len() > 0
@@ -109,6 +116,10 @@ test "localized camera controls share their measured divider with pointer hits" 
 }
 
 test "pack queries recognize city suffixes and localized units without spaces" {
+    provide { TextMeasure.Fixed } {
+        let lines = onb_wrap("天気予報を表示", TYPE_LABEL, 0, view_text_w("天気", TYPE_LABEL, 0))
+        assert lines.len() > 1 && std.text.join(lines, "") == "天気予報を表示"
+    }
     provide { std.sys.Host } {
         let ja = language_decode("ja", std.sys.Fs.read_text("assets/languages/ja.tsv")?) ?? LanguagePack {}
         let zh = language_decode("zh-Hans", std.sys.Fs.read_text("assets/languages/zh-Hans.tsv")?) ?? LanguagePack {}
