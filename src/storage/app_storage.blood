@@ -115,7 +115,7 @@ priv fn app_storage_enter_at(mut st: LauncherState, host: HostHandle, now_s: i64
         StoragePage { path: st.storage.last_path.clone(), title: st.storage.last_title.clone() }
     } else {
         st.storage.parents.clear()
-        StoragePage { path: storage_home(st), title: storage_root_title(false, st.french) }
+        StoragePage { path: storage_home(st), title: storage_root_title(false, st.french, st.pack) }
     }
     app_storage_open_at(mut st, host, target, now_s)
 }
@@ -190,7 +190,7 @@ priv fn app_storage_switch_root(mut st: LauncherState, mut vs: LauncherViewState
     LauncherViewState.clear_pointer(mut vs)
     st.selected = 0
     st.scroll_y = 0.0
-    app_storage_open_at(mut st, host, StoragePage { path, title: storage_root_title(disk, st.french) }, now_s)
+    app_storage_open_at(mut st, host, StoragePage { path, title: storage_root_title(disk, st.french, st.pack) }, now_s)
 }
 
 priv fn storage_actions(st: LauncherState) -> Vec<RowAction> {
@@ -248,7 +248,7 @@ priv fn app_storage_action(mut st: LauncherState, mut vs: LauncherViewState, hos
     } else if action is RowActionKind.StorageHome | RowActionKind.StorageDisk {
         let disk = action is RowActionKind.StorageDisk
         let path = if disk { STORAGE_DISK } else { storage_home(st) }
-        app_storage_folder(mut st, mut vs, host, StoragePage { path, title: storage_root_title(disk, st.french) })
+        app_storage_folder(mut st, mut vs, host, StoragePage { path, title: storage_root_title(disk, st.french, st.pack) })
     } else if storage_selected(st.storage.page, st.selected) is .Some(t) {
         app_storage_activate(mut st, mut vs, host, t, action, now_ns)
     }

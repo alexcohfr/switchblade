@@ -89,8 +89,8 @@ priv fn storage_count(n: u64, french: bool) -> str {
 }
 
 /// Only name the two built-in roots. A folder actually named "Home" keeps its name.
-priv fn storage_root_title(disk: bool, french: bool) -> str {
-    if disk { tr(french, "Data volume", "Volume de données") } else { tr(french, "Home", "Accueil") }
+priv fn storage_root_title(disk: bool, french: bool, pack: LanguagePack) -> str {
+    if disk { pack.ui(french, "Data volume", "Volume de données") } else { pack.ui(french, "Home", "Accueil") }
 }
 
 /// Drop cached scans and remembered location when switching between demo and live.

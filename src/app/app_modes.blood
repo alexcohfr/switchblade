@@ -554,8 +554,12 @@ priv fn app_toggle_widget(mut st: LauncherState, idx: u64, now_ns: u64) needs { 
             }
         }
         app_sync_live_widgets(mut st, now_epoch_s())
-        let name = widget_kind_title(st.live.widgets_cfg.slots[idx].kind, st.french)
-        app_set_toast(mut st, if now_on { tr(st.french, "Enabled $name widget", "Widget $name activé") } else { tr(st.french, "Hidden $name widget", "Widget $name masqué") }, now_ns)
+        let name = st.pack.label(widget_kind_title(st.live.widgets_cfg.slots[idx].kind, st.french))
+        let msg = if !st.french && st.pack.words.len() > 0 {
+            let status = st.pack.label(if now_on { "Enabled" } else { "Hidden" })
+            "$name · $status"
+        } else if now_on { tr(st.french, "Enabled $name widget", "Widget « $name » activé") } else { tr(st.french, "Hidden $name widget", "Widget « $name » masqué") }
+        app_set_toast(mut st, msg, now_ns)
     }
 }
 
@@ -565,8 +569,9 @@ priv fn app_move_widget(mut st: LauncherState, idx: u64, up: bool, now_ns: u64) 
         st.selected = next
         save_widget_config(st.home, st.live.widgets_cfg)
         app_sync_live_widgets(mut st, now_epoch_s())
-        let name = widget_kind_title(st.live.widgets_cfg.slots[next].kind, st.french)
-        app_set_toast(mut st, tr(st.french, "Moved $name", "$name déplacé"), now_ns)
+        let name = st.pack.label(widget_kind_title(st.live.widgets_cfg.slots[next].kind, st.french))
+        let msg = if !st.french && st.pack.words.len() > 0 { "$name · ${next + 1}/${st.live.widgets_cfg.slots.len()}" } else { tr(st.french, "Moved $name", "Widget « $name » déplacé") }
+        app_set_toast(mut st, msg, now_ns)
     }
 }
 

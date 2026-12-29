@@ -247,11 +247,25 @@ priv fn onb_wrap(txt: str, size: f32, weight: u64, max_w: f32) -> Vec<str> needs
     let cur = ""
     for word in std.text.split(txt, " ") {
         let next = if cur.len() == 0 { word.clone() } else { "$cur $word" }
-        if cur.len() > 0 && view_text_w(next, size, weight) > max_w {
-            lines.push(cur)
-            cur = word.clone()
-        } else {
+        if view_text_w(next, size, weight) <= max_w {
             cur = next
+            continue
+        }
+        if cur.len() > 0 { lines.push(cur) }
+        cur = word.clone()
+        // Japanese and Chinese sentences can fill a whole column without a space.
+        if view_text_w(cur, size, weight) > max_w {
+            let start: u64 = 0
+            let end: u64 = 0
+            while end < cur.len() {
+                let after = ti_next_char(cur, end)
+                if end > start && view_text_w(cur[start..after], size, weight) > max_w {
+                    lines.push(cur[start..end].clone())
+                    start = end
+                }
+                end = after
+            }
+            cur = cur[start..cur.len()].clone()
         }
     }
     if cur.len() > 0 { lines.push(cur) }
@@ -273,12 +287,18 @@ priv fn onb_fit_segments(txt: str, size: f32, max_w: f32) -> str needs { TextMea
 }
 
 /// A page's headline and its one quiet line (or wrapped sentence) under it; returns the last baseline.
-priv fn onb_emit_heading(mut vs: LauncherViewState, title: str, size: f32, sub: str, clip: ui.Rect) -> f32 needs { TextMeasure } {
-    dict_text(mut vs, ONB_COL_X, ONB_HEAD_BASE, ONB_COL_W, clip, title, size: size, weight: 3, ink: Ink.Title, state: State.Selected)
-    let base: f32 = ONB_SUB_BASE
+priv fn onb_emit_heading(mut vs: LauncherViewState, title: str, size: f32, sub: str, clip: ui.Rect, last_sub: f32 = ONB_SUB_BASE) -> f32 needs { TextMeasure } {
+    let headings = onb_wrap(title, size, 3, ONB_COL_W)
     let lines = onb_wrap(sub, TYPE_LABEL, 0, ONB_COL_W)
+    // Let long translations grow upwards, away from the first input or button.
+    let shift = std.num.max(0.0, ONB_SUB_BASE + (lines.len().to_f32() - 1.0) * 19.0 - last_sub)
+    for i: u64 in 0..headings.len() {
+        let y = ONB_HEAD_BASE - shift - (headings.len() - i - 1).to_f32() * (size + 3.0)
+        dict_text(mut vs, ONB_COL_X, y, ONB_COL_W, clip, headings[i], size: size, weight: 3, ink: Ink.Title, state: State.Selected)
+    }
+    let base: f32 = ONB_SUB_BASE
     for i: u64 in 0..lines.len() {
-        base = ONB_SUB_BASE + i.to_f32() * 19.0
+        base = ONB_SUB_BASE - shift + i.to_f32() * 19.0
         dict_text(mut vs, ONB_COL_X, base, ONB_COL_W, clip, lines[i], size: TYPE_LABEL, ink: Ink.Quiet)
     }
     base
@@ -408,7 +428,7 @@ priv fn onb_emit_try(mut vs: LauncherViewState, onb: OnboardingState, clip: ui.R
 
 /// Page three (macOS): why Accessibility, whether it is on, the button that opens it, and a quiet re-check link.
 priv fn onb_emit_permissions(mut vs: LauncherViewState, ax_trusted: bool, ax_requested: bool, clip: ui.Rect) needs { TextMeasure } {
-    let last = onb_emit_heading(mut vs, vs.pack.ui(vs.french, "Paste & expand anywhere.", "Collez et développez partout."), ONB_HEAD_SIZE, vs.pack.ui(vs.french, "Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.", "L’accessibilité permet à Switchblade de coller des éléments du presse-papiers et de développer des extraits dans d’autres apps."), clip)
+    let last = onb_emit_heading(mut vs, vs.pack.ui(vs.french, "Paste & expand anywhere.", "Collez et développez partout."), ONB_HEAD_SIZE, vs.pack.ui(vs.french, "Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.", "L’accessibilité permet à Switchblade de coller des éléments du presse-papiers et de développer des extraits dans d’autres apps."), clip, ONB_AX_BTN_Y - 45.0)
     let sy = last + 36.0
     let dot_r = ui.Rect { x: ONB_COL_X, y: sy - 8.5, w: 8.0, h: 8.0 }
     if ax_trusted {
@@ -416,7 +436,7 @@ priv fn onb_emit_permissions(mut vs: LauncherViewState, ax_trusted: bool, ax_req
     } else {
         onb_round(mut vs, dot_r, clip, 1.5, ui.Color.clear(), vs.th.ink_color(Ink.Faint, State.Rest, 0.9))
     }
-    dict_text(mut vs, ONB_COL_X + 16.0, sy, ONB_COL_W - 16.0, clip, if ax_trusted { vs.pack.ui(vs.french, "Granted", "Accordé") } else { vs.pack.ui(vs.french, "Not granted yet", "Pas encore accordé") }, size: TYPE_LABEL, weight: 1, ink: Ink.Title, state: State.Selected)
+    dict_text(mut vs, ONB_COL_X + 16.0, sy, ONB_COL_W - 16.0, clip, if ax_trusted { vs.pack.ui(vs.french, "Granted", "Accès autorisé") } else { vs.pack.ui(vs.french, "Not granted yet", "Accès non autorisé") }, size: TYPE_LABEL, weight: 1, ink: Ink.Title, state: State.Selected)
     if !ax_trusted {
         let br = onb_ax_btn_rect()
         let w = ControlWeight.Solid
@@ -434,9 +454,13 @@ priv fn onb_emit_permissions(mut vs: LauncherViewState, ax_trusted: bool, ax_req
     } else if ax_requested {
         vs.pack.ui(vs.french, "Checking automatically while you enable it.", "Vérification automatique pendant l’activation.")
     } else {
-        vs.pack.ui(vs.french, "Optional. You can grant it later in Settings.", "Facultatif. Vous pourrez l’accorder plus tard dans les réglages.")
+        vs.pack.ui(vs.french, "Optional. You can grant it later in Settings.", "Vous pouvez autoriser l’accès plus tard dans Réglages.")
     }
-    dict_text(mut vs, ONB_COL_X, if ax_trusted { sy + 30.0 } else { ONB_AX_CHECK_Y + ONB_AX_CHECK_H + 22.0 }, ONB_COL_W, clip, note, size: TYPE_UI, ink: Ink.Faint)
+    let y = if ax_trusted { sy + 30.0 } else { ONB_AX_CHECK_Y + ONB_AX_CHECK_H + 22.0 }
+    let notes = onb_wrap(note, TYPE_UI, 0, ONB_COL_W)
+    for i in 0..notes.len() {
+        dict_text(mut vs, ONB_COL_X, y + i.to_f32() * 17.0, ONB_COL_W, clip, notes[i], size: TYPE_UI, ink: Ink.Faint)
+    }
 }
 
 /// One `Set your feel` row's label on the spine, centred on the control beside it.
