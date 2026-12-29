@@ -317,8 +317,8 @@ priv fn app_enter_mode_with_arg(mut st: LauncherState, mut vs: LauncherViewState
             st.calc_history = CalcHistory.demo(now_epoch_s(), st.french)
         }
         ViewMode.Dictionary => if !st.is_live() && st.dict.query.len() == 0 {
-            st.dict = DictState.demo()
-            app_set_query_plain(mut st, "ephemeral")
+            st.dict = DictState.demo(st.french)
+            app_set_query_plain(mut st, st.dict.query.clone())
             st.input.query_anchor = 0
             st.input.query_sel_all = true
         }

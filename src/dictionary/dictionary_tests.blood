@@ -659,6 +659,26 @@ priv layer LookupStaleTest: Lookup {
     fn screenshots_read(host: HostHandle) -> str { let _ = host; "" }
 }
 
+test "French Wiktionnaire requests wait for confirmation in Root and Dictionary" {
+    provide { std.sys.Host } {
+        provide { LookupStaleTest } {
+            let host = HostHandle { raw: 0 }
+            for platform in [Platform.Linux, Platform.Windows] {
+                let st = test_launcher(ViewMode.Root, false)
+                st.french = true
+                st.platform = platform
+                app_set_query_plain(mut st, "définir na")
+                app_dict_prepare_root(mut st, host)
+                assert !st.dict.root_loading && st.dict.root_entry.status is DictStatus.Idle
+                app_dict_lookup(mut st, host, "na", search: false)
+                assert st.dict.entry.status is DictStatus.Idle
+                app_dict_lookup(mut st, host, "na", search: true)
+                assert st.dict.entry.status is DictStatus.Loading
+            }
+        }
+    }
+}
+
 test "refused Root and Dictionary lookups become Miss and ignore stale replies" {
     provide { std.sys.Host, AppTest } {
         provide { LookupStaleTest } {
@@ -693,6 +713,12 @@ test "refused Root and Dictionary lookups become Miss and ignore stale replies" 
 }
 
 test "French dictionary labels, actions and views switch with the language flag" {
+    let demo = DictState.demo(true)
+    assert demo.query == "éphémère" && dict_primary_def(demo.entry) == "Qui ne dure qu’un temps très court."
+    assert dict_demo_lookup("EPHEMERE", true).headword == demo.query
+    assert dict_demo_lookup("ephemeral", true).headword == "ephemeral"
+    let hello = dict_demo_lookup("bonjour", true)
+    assert dict_syn_total(hello) == 2 && hello.etym_text.len() > 0
     assert dict_tab_label(DictTab.Definitions, true) == "Définitions"
     assert dict_tab_label(DictTab.Thesaurus, true) == "Synonymes"
     assert dict_tab_label(DictTab.Etymology, true) == "Étymologie"
@@ -701,7 +727,7 @@ test "French dictionary labels, actions and views switch with the language flag"
     assert dict_open_url_for("été", Platform.Windows, true) == "https://fr.wiktionary.org/wiki/%C3%A9t%C3%A9"
     let fr_acts = build_dict_actions(DictState.demo(), true)
     assert fr_acts.any(|a: RowAction| -> bool { a.title == "Copier la définition" })
-    let enter = if std.os.windows() { "Enter" } else { "↵" }
+    let enter = if std.os.windows() { "Entrée" } else { "↵" }
     let row = dict_build_root_row(DictTrigger { tab: DictTab.Definitions, word: "ephemeral" }, DictEntry { status: DictStatus.Idle, headword: "ephemeral" }, false, true)
     assert row.title == "Appuyez sur $enter pour rechercher « ephemeral »"
     let vs = LauncherViewState.new()

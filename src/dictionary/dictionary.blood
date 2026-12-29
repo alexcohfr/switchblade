@@ -463,7 +463,7 @@ priv fn dict_build_root_row(trig: DictTrigger, e: DictEntry, loading: bool, fren
         DictTab.Thesaurus => "$hw · syn",
         DictTab.Etymology => if e.etym_era.len() > 0 { "$hw · ${e.etym_era}" } else { tr(french, "$hw · origin", "$hw · origine") },
     }
-    let enter = if std.os.windows() { "Enter" } else { "↵" }
+    let enter = if std.os.windows() { tr(french, "Enter", "Entrée") } else { "↵" }
     let ans = if loading {
         tr(french, "Looking up $hw…", "Recherche de $hw…")
     } else if e.status is DictStatus.Idle {

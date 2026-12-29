@@ -87,6 +87,10 @@ static void test_words(void) {
     q = "two words";
     CHECK(dict_clean_word((const uint8_t *)q, strlen(q), word, sizeof(word), slug, sizeof(slug)));
     CHECK(strcmp(word, "two words") == 0 && strcmp(slug, "two_words") == 0);
+    q = "ÉTÉ ŒUF";
+    CHECK(dict_clean_word((const uint8_t *)q, strlen(q), word, sizeof(word), slug, sizeof(slug)));
+    CHECK(!strcmp(word, "été œuf") && !strcmp(slug, "été_œuf"));
+    CHECK(!dict_clean_word((const uint8_t *)"\xc3/", 2, word, sizeof(word), slug, sizeof(slug)));
 }
 
 static void test_json(void) {
@@ -141,6 +145,14 @@ static void test_tsv(void) {
     char body[128];
     CHECK(dict_find_etymology(etym, body, sizeof(body)));
     CHECK(strcmp(body, "From Latin.") == 0);
+
+    char fr[] = "== Français ==\n=== Étymologie ===\nDu latin.\n=== Nom commun ===\nété \\e.te\\ masculin\n"
+                "Saison chaude.\n==== Synonymes ====\nbelle saison\n== Autre ==\n==== Synonymes ====\nother\n";
+    CHECK(dict_fr_tsv("été", fr, tsv, sizeof(tsv)) > 0);
+    CHECK(strstr(tsv, "POS\tNom commun\t\nDEF\t1\t0\t\tSaison chaude.") != NULL);
+    CHECK(strstr(tsv, "SYN\t0\t1\t\tbelle saison\n") && !strstr(tsv, "other"));
+    char foreign[] = "== Anglais ==\n=== Nom commun ===\nword \\x\\\nA word.\n";
+    CHECK(dict_fr_tsv("word", foreign, tsv, sizeof(tsv)) == 0);
 }
 
 static void dict_test_clear_mem(void) {
