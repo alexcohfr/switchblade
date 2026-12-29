@@ -74,6 +74,8 @@ test "the Audio list sections Output and Input at rest and goes flat while a que
     assert hit_test_list_row(lv, 100.0, lv.top + 4.0, 0.0) is .None
     assert hit_test_list_row(lv, 100.0, lv.row_y(0.0, 4) + 10.0, 0.0) == Option<u64>.Some(4)
     assert audio_viewport(AudioState.demo(), "air").sections.len() == 0
+    let fr = AudioState.sections(AudioState.demo(), "", true)
+    assert fr[0].title == "Sortie" && fr[1].title == "Entrée"
 }
 
 test "filtering keeps outputs before inputs and prefers substring matches" {
@@ -120,6 +122,7 @@ test "the Root preview names the default output and its volume or mute" {
     assert AudioState.root_preview(a) == "Studio Display · 65%"
     a.muted = true
     assert AudioState.root_preview(a) == "Studio Display · Muted"
+    assert AudioState.root_preview(a, true) == "Studio Display · Muet"
     a.muted = false
     a.has_volume = false
     assert AudioState.root_preview(a) == "Studio Display"

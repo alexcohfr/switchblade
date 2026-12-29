@@ -273,12 +273,12 @@ test "static quicklinks without query placeholder match bare keyword for direct 
 
 test "quicklinks upsert, rename, delete, and encode_tsv round-trip cleanly over builtins" {
     let links = builtin_quicklinks()
-    let (added, err1) = quicklinks_upsert(links, "", QuicklinkInput { keyword: "lin", name: "Linear", url: "linear.app/anomaly", symbol: "bolt", app: "" })
+    let (added, err1) = quicklinks_upsert(links, "", QuicklinkInput { keyword: "lin", name: "Linear", url: "linear.app/anomaly", symbol: "bolt", app: "" }, false)
     assert err1 == ""
     assert added.len() == links.len() + 1
-    let (bad, err2) = quicklinks_upsert(added, "", QuicklinkInput { keyword: "bad kw", name: "Nope", url: "https://example.com", symbol: "globe", app: "" })
+    let (bad, err2) = quicklinks_upsert(added, "", QuicklinkInput { keyword: "bad kw", name: "Nope", url: "https://example.com", symbol: "globe", app: "" }, false)
     assert err2.len() > 0 && bad.len() == added.len()
-    let (renamed, err3) = quicklinks_upsert(added, "lin", QuicklinkInput { keyword: "ln", name: "Linear App", url: "https://linear.app/anomaly", symbol: "bolt", app: "" })
+    let (renamed, err3) = quicklinks_upsert(added, "lin", QuicklinkInput { keyword: "ln", name: "Linear App", url: "https://linear.app/anomaly", symbol: "bolt", app: "" }, false)
     assert err3 == ""
     assert renamed.len() == added.len()
     let after_del = quicklinks_delete(renamed, "yt")
@@ -303,7 +303,7 @@ test "quicklink_suggest_from_page cleans browser title suffixes and avoids keywo
     assert nm1 == "anomalyco/switchblade: Fast launcher"
     assert url1 == "https://github.com/anomalyco/switchblade"
 
-    let (with_sb, _) = quicklinks_upsert(base, "", QuicklinkInput { keyword: "switchblade", name: "Switchblade", url: "https://github.com/anomalyco/switchblade", symbol: "globe", app: "" })
+    let (with_sb, _) = quicklinks_upsert(base, "", QuicklinkInput { keyword: "switchblade", name: "Switchblade", url: "https://github.com/anomalyco/switchblade", symbol: "globe", app: "" }, false)
     let (kw2, _, _, _) = quicklink_suggest_from_page("https://github.com/anomalyco/switchblade", "Switchblade — Safari", with_sb)
     assert kw2 == "switchblade2"
 
@@ -336,13 +336,13 @@ test "QuicklinkEditorState handles inline field cycling, typing, backspace, and 
 test "quicklinks_upsert rejects renaming or creating a colliding keyword without clobbering" {
     let links = builtin_quicklinks()
     let before_n = links.len()
-    let (after_new, err_new) = quicklinks_upsert(links, "", QuicklinkInput { keyword: "gh", name: "Fake GH", url: "https://evil.test/{query}", symbol: "globe", app: "" })
+    let (after_new, err_new) = quicklinks_upsert(links, "", QuicklinkInput { keyword: "gh", name: "Fake GH", url: "https://evil.test/{query}", symbol: "globe", app: "" }, false)
     assert err_new.len() > 0
     assert after_new.len() == before_n
-    let (after_ren, err_ren) = quicklinks_upsert(links, "yt", QuicklinkInput { keyword: "gh", name: "Renamed YT", url: "https://yt.test/{query}", symbol: "globe", app: "" })
+    let (after_ren, err_ren) = quicklinks_upsert(links, "yt", QuicklinkInput { keyword: "gh", name: "Renamed YT", url: "https://yt.test/{query}", symbol: "globe", app: "" }, false)
     assert err_ren.len() > 0
     assert after_ren.len() == before_n
-    let (after_ok, err_ok) = quicklinks_upsert(links, "gh", QuicklinkInput { keyword: "gh", name: "GitHub Custom", url: "https://github.com/search?q={query}", symbol: "star", app: "" })
+    let (after_ok, err_ok) = quicklinks_upsert(links, "gh", QuicklinkInput { keyword: "gh", name: "GitHub Custom", url: "https://github.com/search?q={query}", symbol: "star", app: "" }, false)
     assert err_ok.len() == 0
     assert after_ok.len() == before_n
 }
@@ -360,11 +360,11 @@ test "quicklink_is_builtin matches every built-in keyword and rejects unknowns" 
 
 test "saved colon quicklink keyword ranks first without a trailing space while unassigned shortcodes stay emoji" {
     let links = builtin_quicklinks()
-    let (links1, err1) = quicklinks_upsert(links, "", QuicklinkInput { keyword: ":zxqv", name: "Handbook", url: "https://example.test/guide", symbol: "globe", app: "" })
+    let (links1, err1) = quicklinks_upsert(links, "", QuicklinkInput { keyword: ":zxqv", name: "Handbook", url: "https://example.test/guide", symbol: "globe", app: "" }, false)
     assert err1 == ""
-    let (links2, err2) = quicklinks_upsert(links1, "", QuicklinkInput { keyword: "zxqv", name: "Control", url: "https://example.test/control", symbol: "globe", app: "" })
+    let (links2, err2) = quicklinks_upsert(links1, "", QuicklinkInput { keyword: "zxqv", name: "Control", url: "https://example.test/control", symbol: "globe", app: "" }, false)
     assert err2 == ""
-    let (links3, err3) = quicklinks_upsert(links2, "", QuicklinkInput { keyword: ":zq", name: "Docs", url: "https://example.test/search?q={query}", symbol: "globe", app: "" })
+    let (links3, err3) = quicklinks_upsert(links2, "", QuicklinkInput { keyword: ":zq", name: "Docs", url: "https://example.test/search?q={query}", symbol: "globe", app: "" }, false)
     assert err3 == ""
     let emojis = builtin_emojis()
     let ctx = RootQueryContext { now_s: 1795608000, tz_offset_s: 0, limit: 12 }
@@ -390,7 +390,7 @@ test "saved colon quicklink keyword ranks first without a trailing space while u
 test "quicklinks_normalize_url does not wrap non-http URI schemes in https://" {
     for bad in ["mailto:a@example.com", "MAILTO:a@example.com", "javascript:void(0.0)", "data:text/plain,a.b", "tel:+1.555.0100", "tel:123.456", "file:/tmp/a.txt"] {
         assert quicklinks_normalize_url(bad) == bad
-        let err = quicklink_validate(QuicklinkInput { keyword: "mail1", name: "Mail", url: bad.clone(), symbol: "link", app: "" })
+        let err = quicklink_validate(QuicklinkInput { keyword: "mail1", name: "Mail", url: bad.clone(), symbol: "link", app: "" }, false)
         assert err == "URL must start with https:// or http://"
     }
     assert quicklinks_normalize_url("example.com/docs") == "https://example.com/docs"

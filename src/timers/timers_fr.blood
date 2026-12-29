@@ -1,0 +1,78 @@
+/// French display helpers for timers: labels, wall-clock format, presets and Enter/toast copy.
+namespace switchblade
+
+/// A timer's name as shown in French, keeping user names intact and localizing the default label.
+priv fn timer_display_label(label: str, french: bool) -> str {
+    if label.len() == 0 || (french && label == "Timer") {
+        tr(french, "Timer", "Minuteur")
+    } else {
+        label.clone()
+    }
+}
+
+/// French uses a 24-hour wall clock ("16:43"); English keeps "4:43 PM".
+priv fn timer_format_wall_clock_lang(epoch_s: i64, tz_offset_s: i64, french: bool) -> str {
+    if french {
+        dt_hm24(dt_floor_mod(epoch_s + tz_offset_s, DT_DAY_S))
+    } else {
+        timer_format_wall_clock(epoch_s, tz_offset_s)
+    }
+}
+
+/// Preset labels are stored on the created timer, so localize them once at creation.
+priv fn timer_preset_label_lang(label: str, french: bool) -> str {
+    if !french { return label.clone() }
+    match label {
+        "Quick" => "Rapide",
+        "Break" => "Pause",
+        "Tea" => "Thé",
+        "Focus" => "Concentration",
+        "Hour" => "Heure",
+        _ => label.clone(),
+    }
+}
+
+/// The Root inline answer for `spec`, localized in its subtitle; copy_text stays a parseable command.
+priv fn timer_build_root_row_lang(spec: TimerSpec, french: bool) -> TimerRootPreview {
+    let dur = timer_format_duration(spec.secs)
+    let label = std.text.trim(spec.label)
+    let copy_text: str = if label.len() > 0 { "timer $dur $label" } else { "timer $dur" }
+    let title: str = if label.len() > 0 { "$dur · $label" } else { dur.clone() }
+    TimerRootPreview { title, subtitle: tr(french, "Chimes and notifies when done", "Sonne et prévient à la fin"), copy_text }
+}
+
+/// Enter in the Timers view, with French toasts and preset names; parses both English and French.
+priv fn timers_handle_enter_lang(mut timers: TimersState, query: str, now_s: i64, french: bool) -> (bool, str) {
+    let prefixed = timer_parse_query(query)
+    let parsed: Option<TimerSpec> = if prefixed is .None { timer_parse_bare_spec(query) } else { prefixed }
+    if parsed is .Some(spec) {
+        let name_in = std.text.trim(spec.label)
+        let stored = if name_in.len() > 0 { name_in.clone() } else { tr(french, "", "Minuteur") }
+        let _ = TimersState.start(mut timers, spec.secs, stored, now_s)
+        let dur = timer_format_duration(spec.secs)
+        return (true, if name_in.len() > 0 { tr(french, "Started $dur · $name_in", "Lancé $dur · $name_in") } else { tr(french, "Started $dur", "Lancé $dur") })
+    }
+    if timers.selected < timers.items.len() {
+        let idx: u64 = timers.selected
+        let id: u32 = timers.items[idx].id
+        let name = timer_display_label(timers.items[idx].label, french)
+        let run: TimerRun = timers.items[idx].run
+        if run == TimerRun.Done {
+            TimersState.reset(mut timers, id, now_s)
+            return (true, tr(french, "Restarted $name", "$name redémarré"))
+        }
+        TimersState.pause_toggle(mut timers, id, now_s)
+        return (true, if run == TimerRun.Running { tr(french, "Paused $name", "$name en pause") } else { tr(french, "Resumed $name", "$name repris") })
+    }
+    let presets = timer_presets()
+    if presets.len() > 0 {
+        let off = timers.selected - timers.items.len()
+        let pi = if off < presets.len() { off } else { 0 }
+        let spec = presets[pi]
+        let label = timer_preset_label_lang(spec.label, french)
+        let _ = TimersState.start(mut timers, spec.secs, label, now_s)
+        let dur = timer_format_duration(spec.secs)
+        return (true, tr(french, "Started $dur · $label", "Lancé $dur · $label"))
+    }
+    (false, "")
+}

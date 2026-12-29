@@ -679,3 +679,13 @@ test "model picker rows and Chat picker chrome keep single-line text vertically 
         } else { assert false }
     } }
 }
+
+test "French OpenCode labels, errors and model rows follow the UI language" {
+    assert oc_conn_label(OcConnState.Connected, true) == "Connecté" && oc_conn_label(OcConnState.Connected) == "Connected"
+    assert std.text.contains(oc_conn_error_msg(OcConnState.OfflineMissing, "", true), "n’est pas installé")
+    let status = OcServerStatus { default_model: "acme/alpha-1", models: [OcModelInfo { provider_id: "acme", id: "alpha-1", name: "Alpha One", free: true }] }
+    let fr = oc_build_model_choices(status, "gratuit", true)
+    assert fr.len() == 1 && fr[0].title == "Alpha One"
+    let by_def = oc_build_model_choices(status, "defaut", true)
+    assert by_def.len() == 1 && by_def[0].title == "Défaut du serveur"
+}

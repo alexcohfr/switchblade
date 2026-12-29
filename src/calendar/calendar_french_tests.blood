@@ -1,0 +1,143 @@
+/// French calendar drafting, localized agenda copy and capability gating; English stays intact.
+namespace switchblade
+
+/// Monday 2027-03-15 10:00 UTC.
+priv fn cal_fr_now() -> i64 {
+    days_from_civil(2027, 3, 15) * 86400 + 10 * 3600
+}
+
+/// The draft a French phrase parses to at `now`, or a loud sentinel when it does not parse.
+priv fn cal_fr_draft(q: str, now: i64) -> CalendarDraft {
+    match parse_calendar_root_query(q, now, 0) {
+        .Some(d) => d,
+        .None => CalendarDraft { title: "<unparsed>", year: 0, month: 0, day: 0, hour: 99, minute: 99, duration_min: 0 },
+    }
+}
+
+priv fn cal_fr_ev(start_s: i64, end_s: i64, all_day: bool) -> ScheduleEvent {
+    ScheduleEvent {
+        start_s, end_s, all_day, cal_name: "", title: "Sync", location: "", url: "", notes: "",
+        video_provider: VideoProvider.None, video_url: "",
+    }
+}
+
+test "calendar: French rendez-vous, agenda and event triggers parse dates, clocks and durations" {
+    let now = cal_fr_now()
+    let d = cal_fr_draft("rendez-vous dentiste demain à 14h30 pour 1h", now)
+    assert d.title == "dentiste" && d.year == 2027 && d.month == 3 && d.day == 16
+    assert d.hour == 14 && d.minute == 30 && d.duration_min == 60 && !d.all_day
+    assert CalendarDraft.summary(d, days_from_civil(2027, 3, 15), true) == "Demain · 14:30 – 15:30 (1 h)"
+
+    let r = cal_fr_draft("rendez-vous réunion le 31 décembre à 13h pendant 1h30", now)
+    assert r.title == "réunion" && r.month == 12 && r.day == 31 && r.hour == 13 && r.minute == 0
+    assert r.duration_min == 90
+    let rsum = CalendarDraft.summary(r, days_from_civil(2027, 3, 15), true)
+    assert std.text.contains(rsum, "13:00 – 14:30 (1 h 30 min)")
+
+    let n = cal_fr_draft("rendez-vous déjeuner avec Ana 1er janvier 2028 à midi", now)
+    assert n.title == "déjeuner avec Ana" && n.year == 2028 && n.month == 1 && n.day == 1
+    assert n.hour == 12 && n.minute == 0
+
+    let c = cal_fr_draft("créer un événement réunion d’équipe demain 9h-10h30", now)
+    assert c.title == "réunion d’équipe" && c.hour == 9 && c.minute == 0 && c.duration_min == 90
+
+    let a = cal_fr_draft("agenda sport tous les lundis et jeudis à 18h30", now)
+    assert a.title == "sport" && a.recurrence is CalendarRecurrence.Weekly && a.weekday_mask == 0x12
+    assert a.hour == 18 && a.minute == 30 && a.month == 3 && a.day == 15
+    assert CalendarDraft.summary(a, days_from_civil(2027, 3, 15), true) == "Tous les lun., jeu. · 18:30 – 19:30 (1 h)"
+
+    let day = cal_fr_draft("ajouter un événement séminaire demain toute la journée", now)
+    assert day.title == "séminaire" && day.all_day && day.day == 16
+    assert CalendarDraft.summary(day, days_from_civil(2027, 3, 15), true) == "Demain · Toute la journée"
+
+    let med = cal_fr_draft("planifier méditation tous les jours à 8h", now)
+    assert med.title == "méditation" && med.recurrence is CalendarRecurrence.Daily
+    assert med.hour == 8 && med.day == 16
+
+    let wk = cal_fr_draft("rendez-vous médecin du lundi au vendredi 10h30", now)
+    assert wk.title == "médecin" && wk.recurrence is CalendarRecurrence.Weekly && wk.weekday_mask == 0x3e
+    assert wk.hour == 10 && wk.minute == 30
+
+    let range = cal_fr_draft("cal révision demain de 14h à 15h30", now)
+    assert range.title == "révision" && range.hour == 14 && range.duration_min == 90
+
+    let next = cal_fr_draft("nouveau rendez-vous coiffeur vendredi prochain 16h", now)
+    assert next.title == "coiffeur" && next.day == 19 && next.hour == 16
+
+    // English drafts and summaries remain exactly as before.
+    let en = cal_fr_draft("create event lunch tomorrow 1pm for 1h", now)
+    assert CalendarDraft.summary(en, days_from_civil(2027, 3, 15)) == "Tomorrow · 1:00 PM – 2:00 PM (1h)"
+    assert CalendarDraft.repeat_label_lang(a, true) == "Tous les lun., jeu."
+    assert CalendarDraft.repeat_label_lang(a, false) == "Every Mon, Thu"
+}
+
+test "calendar: French triggers need real dates and times and stay off on unsupported platforms" {
+    let now = cal_fr_now()
+    assert parse_calendar_root_query("rendez-vous fête 30 février 9h", now, 0) is .None
+    assert parse_calendar_root_query("rendez-vous réunion 15h à 14h", now, 0) is .None
+    assert parse_calendar_root_query("rendez-vous dentiste", now, 0) is .None
+    assert cal_strip_trigger("rendez-vous") == "" && cal_strip_trigger("agenda") == ""
+    assert cal_strip_trigger("Rendez-vous dentiste") == "dentiste"
+    assert cal_trigger_len("créer un événement fête 9h") > 0
+    assert parse_calendar_root_query_for_platform("rendez-vous dentiste demain 14h", now, 0, Platform.MacOS) is .Some
+    assert parse_calendar_root_query_for_platform("rendez-vous dentiste demain 14h", now, 0, Platform.Windows) is .Some
+    assert parse_calendar_root_query_for_platform("rendez-vous dentiste demain 14h", now, 0, Platform.Linux) is .None
+    assert calendar_create_capable(Platform.MacOS) && calendar_create_capable(Platform.Windows)
+    assert !calendar_create_capable(Platform.Linux)
+}
+
+test "calendar: French agenda days, clocks, badges, drafts and planning copy" {
+    assert sched_day_header_lang(0, 0, true) == "Aujourd’hui"
+    assert sched_day_header_lang(1, 0, true) == "Demain"
+    assert sched_day_header_lang(2, 0, true) == "sam. 3 janv."
+    assert sched_day_header_lang(731, 0, true) == "dim. 2 janv. 1972"
+    assert sched_day_header_lang(2, 0, false) == "Sat, Jan 3"
+    assert sched_day_header_lang(0, 0, false) == "Today"
+
+    let now = cal_fr_now()
+    assert sched_relative_badge_lang(cal_fr_ev(now - 60, now + 120 * 60, false), now, true) == "En cours · reste 2 h"
+    assert sched_relative_badge_lang(cal_fr_ev(now + 45 * 60, now + 3600, false), now, true) == "Dans 45 min"
+    assert sched_relative_badge_lang(cal_fr_ev(now + 95 * 60, now + 3600, false), now, true) == "Dans 1 h 35 min"
+    assert sched_relative_badge_lang(cal_fr_ev(now + 120 * 60, now + 3600, false), now, false) == "In 2h"
+
+    let t = cal_fr_ev(14 * 3600, 15 * 3600, false)
+    assert sched_time_range_lang(t, 0, true) == "14:00 – 15:00"
+    assert sched_time_range_lang(t, 0, false) == "2:00 PM – 3:00 PM"
+    assert sched_time_range_lang(cal_fr_ev(0, 86400, true), 0, true) == "Toute la journée"
+    assert schedule_late_message_lang(t, 0, true) == "Je suis un peu en retard pour notre réunion de 14:00. Commencez sans moi, je vous rejoins dès que possible."
+    assert video_provider_join_label_lang(VideoProvider.Zoom, true) == "Rejoindre Zoom"
+    assert video_provider_join_label(VideoProvider.Zoom) == "Join Zoom"
+    let (whead, wsub) = sched_unavailable_copy_lang(Platform.Windows, true)
+    assert whead == "Calendrier indisponible" && std.text.contains(wsub, "Outlook classique")
+    assert sched_unavailable_toast(Platform.MacOS) == "Calendar unavailable"
+    assert sched_unavailable_toast_lang(Platform.MacOS, true) == "Calendrier indisponible"
+
+    let es = calendar_empty(CalendarPreview { invalid_date: true }, true)
+    assert es.headline == "Vérifiez la date"
+    let es_en = calendar_empty(CalendarPreview { invalid_time: true }, false)
+    assert es_en.headline == "Check the time"
+
+    // A fresh schedule stores French day headers and previews when its language is French.
+    let sc = ScheduleState.demo(now, 0, true)
+    assert sc.french && sc.days.len() >= 1 && sc.days[0].title == "Aujourd’hui"
+    let prev = ScheduleState.root_preview(sc, now, 0)
+    assert std.text.contains(prev, "En cours") || std.text.contains(prev, "Dans")
+    assert ScheduleState.root_preview(ScheduleState.demo(now, 0), now, 0) != prev
+}
+
+test "calendar: French meeting line and notices keep actionable English-compatible structure" {
+    let now: i64 = 13 * 3600
+    let start_s: i64 = 14 * 3600
+    let end_s: i64 = 15 * 3600
+    let raw = "STATUS\tok\nEV\t$start_s\t$end_s\t0\t96\t165\t250\tTravail\tPoint équipe\thttps://meet.google.com/aaa-bbbb-ccc\t\t\n"
+    let sc = ScheduleState.new()
+    ScheduleState.parse_tsv(mut sc, raw, now)
+    assert ScheduleState.menu_bar_meeting_line(sc, now, 0) == "Point équipe · 2:00 PM"
+    let en = ScheduleState.plan_meeting_notices(sc, now, 0)
+    assert en.len() == 1 && std.text.contains(en[0].body, "Join Meet · Starts at 2:00 PM")
+    sc.french = true
+    assert ScheduleState.menu_bar_meeting_line(sc, now, 0) == "Point équipe · 14:00"
+    let notices = ScheduleState.plan_meeting_notices(sc, now, 0)
+    assert notices.len() == 1 && std.text.contains(notices[0].body, "Rejoindre Meet · Début à 14:00")
+    assert notices[0].key == en[0].key && notices[0].url == en[0].url
+}

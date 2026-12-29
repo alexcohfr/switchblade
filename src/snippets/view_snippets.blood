@@ -19,9 +19,10 @@ priv fn view_emit_snip_create(mut vs: LauncherViewState, clip: ui.Rect) needs { 
     let r = snip_empty_create_rect()
     let hover = view_track_hover(mut vs, r)
     if hover { view_fill(mut vs, r, clip, RADIUS_HEADER, view_glass_themed(vs.th, GlassTone.ControlLit)) }
-    let w = view_text_w("Create Snippet", TYPE_UI, 1)
+    let create_lbl = tr(vs.french, "Create Snippet", "Créer un extrait")
+    let w = view_text_w(create_lbl, TYPE_UI, 1)
     let x = snap_half_pt((PANEL_W - w - 7.0 - mini_keycaps_w_for("⌘N", vs.linux_keys)) * 0.5)
-    view_text(mut vs, ui.Rect { x, y: r.y + 4.0, w: w + 4.0, h: 20.0 }, clip, "Create Snippet", size: TYPE_UI, weight: 1, ink: if hover { Ink.Title } else { Ink.Text })
+    view_text(mut vs, ui.Rect { x, y: r.y + 4.0, w: w + 4.0, h: 20.0 }, clip, create_lbl, size: TYPE_UI, weight: 1, ink: if hover { Ink.Title } else { Ink.Text })
     let _ = view_emit_mini_keycaps(mut vs, PANEL_W - x, r.y + 5.0, "⌘N", clip, LAYER_BASE, false)
 }
 
@@ -46,10 +47,10 @@ priv const SNIP_TOKENS_SHOWN: u64 = 4
 
 /// How the Tokens row reads: the placeholders a snippet uses, or `Plain text`. More than four
 /// collapse to `a, b, c, d +2` so the value never overflows the preview's meta column.
-priv fn snip_tokens_label(content: str) -> str {
+priv fn snip_tokens_label(content: str, french: bool) -> str {
     let toks = snippet_tokens(content)
     if toks.len() == 0 {
-        "Plain text"
+        tr(french, "Plain text", "Texte brut")
     } else {
         let out: str = ""
         let shown: u64 = if toks.len() > SNIP_TOKENS_SHOWN { SNIP_TOKENS_SHOWN } else { toks.len() }
@@ -84,9 +85,9 @@ priv fn view_emit_snip_preview(mut vs: LauncherViewState, s: Snippet, ctx: Snipp
     view_emit_split_more_lines(mut vs, card, text, lines.len(), SNIP_PREVIEW_LINES, SNIP_PREVIEW_COLS)
     let meta_y = card.y + card.h + 14.0
     let chars = std.text.char_count(text)
-    vm_emit_clip_meta_row(mut vs, meta_y, "Keyword", if s.keyword.len() > 0 { s.keyword } else { "None" }, full_clip)
-    vm_emit_clip_meta_row(mut vs, meta_y + 20.0, "Tokens", snip_tokens_label(s.content), full_clip)
-    vm_emit_clip_meta_row(mut vs, meta_y + 40.0, "Length", if chars == 1 { "1 char" } else { "$chars chars" }, full_clip)
+    vm_emit_clip_meta_row(mut vs, meta_y, tr(vs.french, "Keyword", "Mot-clé"), if s.keyword.len() > 0 { s.keyword } else { tr(vs.french, "None", "Aucun") }, full_clip)
+    vm_emit_clip_meta_row(mut vs, meta_y + 20.0, tr(vs.french, "Tokens", "Variables"), snip_tokens_label(s.content, vs.french), full_clip)
+    vm_emit_clip_meta_row(mut vs, meta_y + 40.0, tr(vs.french, "Length", "Longueur"), if chars == 1 { tr(vs.french, "1 char", "1 caractère") } else { tr(vs.french, "$chars chars", "$chars caractères") }, full_clip)
 }
 
 /// Render the Snippets view: search header, the list, the live preview, and the footer.
@@ -105,13 +106,13 @@ priv fn render_snippets_view(
     toast: str,
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
-    view_emit_mode_header(mut vs, query, query_w_pt, "Search snippets…", 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
+    view_emit_mode_header(mut vs, query, query_w_pt, tr(vs.french, "Search snippets…", "Rechercher des extraits…"), 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
     let cnt = indices.len()
     if cnt == 0 {
         let es = if query.len() > 0 {
-            EmptyState { symbol: "text.quote", headline: "No matching snippets", message: "Try another keyword or phrase" }
+            EmptyState { symbol: "text.quote", headline: tr(vs.french, "No matching snippets", "Aucun extrait correspondant"), message: tr(vs.french, "Try another keyword or phrase", "Essayez un autre mot-clé ou une autre phrase") }
         } else {
-            EmptyState { symbol: "text.quote", headline: "No snippets yet", message: "Save reusable text with {date}, {time}, or {clipboard} placeholders", top_y: SNIP_EMPTY_TOP }
+            EmptyState { symbol: "text.quote", headline: tr(vs.french, "No snippets yet", "Aucun extrait pour l’instant"), message: tr(vs.french, "Save reusable text with {date}, {time}, or {clipboard} placeholders", "Enregistrez du texte réutilisable avec les variables {date}, {time} ou {clipboard}"), top_y: SNIP_EMPTY_TOP }
         }
         view_emit_empty_state(mut vs, es, full_clip)
         if query.len() == 0 { view_emit_snip_create(mut vs, full_clip) }
@@ -133,7 +134,7 @@ priv fn render_snippets_view(
     }
     view_emit_footer(
         mut vs,
-        FooterLeft { symbol: "text.quote", label: "Snippets" },
+        FooterLeft { symbol: "text.quote", label: tr(vs.french, "Snippets", "Extraits") },
         toast,
         hints,
         full_clip,

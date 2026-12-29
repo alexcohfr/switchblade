@@ -536,22 +536,23 @@ priv fn script_first_line(output: str) -> str {
 /// What a run of the script titled `title` reports: a failure names its first output line (or exit
 /// code); otherwise Silent stays quiet, Compact toasts its first line, FullOutput copies all of it,
 /// and Paste (or per-run `paste_back`) pastes trimmed stdout back into the frontmost app.
-priv fn script_outcome(res: ScriptRunResult, title: str) -> ScriptOutcome {
+priv fn script_outcome(res: ScriptRunResult, title: str, french: bool = false) -> ScriptOutcome {
     let first = script_first_line(res.output)
+    let ran = tr(french, "Ran $title", "$title exécuté")
     if res.exit_code != 0 {
-        ScriptOutcome.Failed { msg: if first.len() > 0 { "Script error: $first" } else { "Script error: $title exited ${res.exit_code}" } }
+        ScriptOutcome.Failed { msg: if first.len() > 0 { tr(french, "Script error: $first", "Erreur du script : $first") } else { tr(french, "Script error: $title exited ${res.exit_code}", "Erreur du script : $title a quitté avec le code ${res.exit_code}") } }
     } else if res.paste_back || (res.mode is ScriptMode.Paste) {
         let text = std.text.trim(res.output)
-        if text.len() == 0 { ScriptOutcome.Toast { msg: "Ran $title" } } else { ScriptOutcome.PasteOutput { text, label: title.clone() } }
+        if text.len() == 0 { ScriptOutcome.Toast { msg: ran } } else { ScriptOutcome.PasteOutput { text, label: title.clone() } }
     } else {
         match res.mode {
             ScriptMode.Silent => ScriptOutcome.StayHidden
-            ScriptMode.Compact => ScriptOutcome.Toast { msg: if first.len() > 0 { first } else { "Ran $title" } }
+            ScriptMode.Compact => ScriptOutcome.Toast { msg: if first.len() > 0 { first } else { ran } }
             ScriptMode.FullOutput => {
                 let text = std.text.trim_end(res.output)
-                if text.len() == 0 { ScriptOutcome.Toast { msg: "Ran $title" } } else { ScriptOutcome.CopyOutput { msg: "Copied output (${std.text.char_count(text)} chars)", text } }
+                if text.len() == 0 { ScriptOutcome.Toast { msg: ran } } else { ScriptOutcome.CopyOutput { msg: tr(french, "Copied output (${std.text.char_count(text)} chars)", "Sortie copiée (${std.text.char_count(text)} caractères)"), text } }
             }
-            ScriptMode.Paste => ScriptOutcome.Toast { msg: "Ran $title" }
+            ScriptMode.Paste => ScriptOutcome.Toast { msg: ran }
         }
     }
 }

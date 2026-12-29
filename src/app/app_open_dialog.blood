@@ -19,7 +19,7 @@ priv fn app_open_dialog_augment(
         return OpenDialogTarget {}
     }
     let target = host_open_dialog_target(host)
-    if open_dialog_action_for(target.kind) is .Some(item) {
+    if open_dialog_action_for(target.kind, st.french) is .Some(item) {
         let next = open_dialog_insert_action(out, item)
         out.clear()
         for a in next { out.push(a.clone()) }
@@ -46,7 +46,7 @@ priv fn app_exec_open_dialog_action(
     let path = root_entry_path(st.idx, st.rows[row_idx])
     let valid = open_dialog_path_valid(path)
     if !st.platform.is_macos() {
-        app_set_toast(mut st, open_dialog_toast(OpenDialogOutcome.Unavailable), now_ns)
+        app_set_toast(mut st, open_dialog_toast(OpenDialogOutcome.Unavailable, st.french), now_ns)
         return ()
     }
     if !st.is_live() {
@@ -55,11 +55,11 @@ priv fn app_exec_open_dialog_action(
         } else {
             OpenDialogOutcome.Unavailable
         }
-        app_set_toast(mut st, open_dialog_toast(out), now_ns)
+        app_set_toast(mut st, open_dialog_toast(out, st.french), now_ns)
         return ()
     }
     if !valid || !(std.sys.Fs.exists(path) ?? false) {
-        app_set_toast(mut st, open_dialog_toast(OpenDialogOutcome.MissingFile), now_ns)
+        app_set_toast(mut st, open_dialog_toast(OpenDialogOutcome.MissingFile, st.french), now_ns)
         return ()
     }
     if action is RowActionKind.UseInOpenDialog {
@@ -67,16 +67,16 @@ priv fn app_exec_open_dialog_action(
             st.panel.reset_to_root_on_show = true
             app_hide(mut st, host)
         } else {
-            app_set_toast(mut st, open_dialog_toast(OpenDialogOutcome.Unavailable), now_ns)
+            app_set_toast(mut st, open_dialog_toast(OpenDialogOutcome.Unavailable, st.french), now_ns)
         }
     } else if action is RowActionKind.CopyForOpenDialog {
         if host_write_clipboard_as(host, path, ClipboardWriteKind.Standard) {
             host_haptic(host, HapticKind.Alignment)
             st.panel.reset_to_root_on_show = true
             app_hide(mut st, host)
-            host_ai_toast(host, open_dialog_toast(OpenDialogOutcome.Copied), 2600)
+            host_ai_toast(host, open_dialog_toast(OpenDialogOutcome.Copied, st.french), 2600)
         } else {
-            app_set_toast(mut st, open_dialog_toast(OpenDialogOutcome.CopyFailed), now_ns)
+            app_set_toast(mut st, open_dialog_toast(OpenDialogOutcome.CopyFailed, st.french), now_ns)
         }
     }
 }

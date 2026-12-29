@@ -46,20 +46,20 @@ priv fn app_sysmon_tick(mut st: LauncherState, host: HostHandle, now_ns: u64) ne
     }
 }
 
-priv fn build_sysmon_actions(ready: bool) -> Vec<RowAction> {
-    let out: Vec<RowAction> = [act_make(RowActionKind.SysMonOpenProcesses, "Open Processes", "list.bullet", "⌘O")]
-    if ready { out.push(act_make(RowActionKind.SysMonCopySummary, "Copy Summary", "doc.on.doc", "⌘C")) }
-    act_push_refresh(mut out, RowActionKind.SysMonRefresh, "Refresh")
+priv fn build_sysmon_actions(ready: bool, french: bool = false) -> Vec<RowAction> {
+    let out: Vec<RowAction> = [act_make(RowActionKind.SysMonOpenProcesses, tr(french, "Open Processes", "Ouvrir les processus"), "list.bullet", "⌘O")]
+    if ready { out.push(act_make(RowActionKind.SysMonCopySummary, tr(french, "Copy Summary", "Copier le résumé"), "doc.on.doc", "⌘C")) }
+    act_push_refresh(mut out, RowActionKind.SysMonRefresh, tr(french, "Refresh", "Actualiser"))
     out
 }
 
 priv fn app_exec_sysmon_action(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, act_kind: RowActionKind, now_ns: u64) needs { AppServices, std.sys.Clock } {
     match act_kind {
         RowActionKind.SysMonOpenProcesses => app_enter_mode(mut st, mut vs, host, ViewMode.Processes)
-        RowActionKind.SysMonCopySummary => app_copy_to_clipboard(mut st, host, sysmon_summary(st.live.sysmon), "Copied system summary", now_ns)
+        RowActionKind.SysMonCopySummary => app_copy_to_clipboard(mut st, host, sysmon_summary(st.live.sysmon, st.french), tr(st.french, "Copied system summary", "Résumé système copié"), now_ns)
         RowActionKind.SysMonRefresh => {
             app_sysmon_refresh(mut st, host, now_ns)
-            app_set_toast(mut st, "Refreshed", now_ns)
+            app_set_toast(mut st, tr(st.french, "Refreshed", "Actualisé"), now_ns)
         }
         _ => ()
     }

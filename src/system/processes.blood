@@ -304,17 +304,17 @@ priv fn process_view_indices(procs: Vec<ProcessEntry>, query: str, by_memory: bo
     indices
 }
 
-priv fn process_sort_label(by_memory: bool) -> str {
-    if by_memory { "Sort by CPU" } else { "Sort by Memory" }
+priv fn process_sort_label(by_memory: bool, french: bool = false) -> str {
+    if by_memory { tr(french, "Sort by CPU", "Trier par CPU") } else { tr(french, "Sort by Memory", "Trier par mémoire") }
 }
 
 /// The port already appears in the title in Processes; always show CPU alongside memory.
-priv fn process_view_meta(p: ProcessEntry) -> str {
-    "PID ${p.pid} · ${sysmon_fmt_pct(p.cpu_x10)} · ${p.mem_mb} MB"
+priv fn process_view_meta(p: ProcessEntry, french: bool = false) -> str {
+    "PID ${p.pid} · ${sysmon_fmt_pct(p.cpu_x10, french)} · ${p.mem_mb} ${tr(french, "MB", "Mo")}"
 }
 
 /// Compact metadata for a process row: PID, then a port or CPU, then memory.
-priv fn format_proc_meta(p: ProcessEntry) -> str {
+priv fn format_proc_meta(p: ProcessEntry, french: bool = false) -> str {
     let mid: str = if p.port > 0 {
         ":${p.port}"
     } else if p.cpu_x10 >= 10 {
@@ -322,10 +322,11 @@ priv fn format_proc_meta(p: ProcessEntry) -> str {
     } else {
         ""
     }
+    let unit = tr(french, "MB", "Mo")
     if mid.len() == 0 {
-        "PID ${p.pid} · ${p.mem_mb} MB"
+        "PID ${p.pid} · ${p.mem_mb} $unit"
     } else {
-        "PID ${p.pid} · ${mid} · ${p.mem_mb} MB"
+        "PID ${p.pid} · ${mid} · ${p.mem_mb} $unit"
     }
 }
 
@@ -347,10 +348,10 @@ priv fn proc_is_protected(p: ProcessEntry) -> bool {
 }
 
 /// Toast explaining why `p` was not signaled by `SIGTERM` / `SIGKILL`.
-priv fn proc_protected_toast(p: ProcessEntry) -> str {
+priv fn proc_protected_toast(p: ProcessEntry, french: bool = false) -> str {
     if proc_is_opencode_server(p) {
-        "Protected process (OpenCode server)"
+        tr(french, "Protected process (OpenCode server)", "Processus protégé (serveur OpenCode)")
     } else {
-        "Protected system process"
+        tr(french, "Protected system process", "Processus système protégé")
     }
 }

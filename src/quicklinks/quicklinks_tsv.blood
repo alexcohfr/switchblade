@@ -131,37 +131,37 @@ priv fn quicklinks_normalize_url(raw: str) -> str {
 }
 
 /// Validate a quicklink's keyword, name, and URL; returns "" when valid or a concise error message.
-priv fn quicklink_validate(input: QuicklinkInput) -> str {
+priv fn quicklink_validate(input: QuicklinkInput, french: bool) -> str {
     let kw = quicklink_tsv_clean(input.keyword)
     let nm = quicklink_tsv_clean(input.name)
     let url = quicklinks_normalize_url(input.url)
     if kw.len() == 0 {
-        "Enter a keyword (e.g. docs)"
+        tr(french, "Enter a keyword (e.g. docs)", "Saisissez un mot-clé (p. ex. docs)")
     } else if std.text.contains(kw, " ") {
-        "Keyword cannot contain spaces"
+        tr(french, "Keyword cannot contain spaces", "Le mot-clé ne peut pas contenir d’espaces")
     } else if kw.byte(0) == '-' || kw.byte(0) == '#' {
-        "Keyword cannot start with - or #"
+        tr(french, "Keyword cannot start with - or #", "Le mot-clé ne peut pas commencer par - ou #")
     } else if nm.len() == 0 {
-        "Enter a name"
+        tr(french, "Enter a name", "Saisissez un nom")
     } else if !quicklink_url_allowed(url) {
-        "URL must start with https:// or http://"
+        tr(french, "URL must start with https:// or http://", "L’URL doit commencer par https:// ou http://")
     } else if !quicklink_app_allowed(quicklink_tsv_clean(input.app)) {
-        "App name cannot start with -"
+        tr(french, "App name cannot start with -", "Le nom de l’application ne peut pas commencer par -")
     } else {
         ""
     }
 }
 
 /// Insert or update a quicklink (replacing `orig_keyword` when renamed); returns updated list or error.
-priv fn quicklinks_upsert(links: Vec<Quicklink>, orig_keyword: str, input: QuicklinkInput) -> (Vec<Quicklink>, str) {
-    let err = quicklink_validate(input)
+priv fn quicklinks_upsert(links: Vec<Quicklink>, orig_keyword: str, input: QuicklinkInput, french: bool) -> (Vec<Quicklink>, str) {
+    let err = quicklink_validate(input, french)
     if err.len() > 0 { return (links.clone(), err) }
     let kw = quicklink_tsv_clean(input.keyword)
     let kw_low = std.text.lower(kw)
     let orig_low = std.text.lower(quicklink_tsv_clean(orig_keyword))
     if kw_low != orig_low {
         if quicklink_find_idx(links, kw_low) is .Some(idx) {
-            return (links.clone(), "Keyword \"$kw\" is already used by \"${links[idx].name}\"")
+            return (links.clone(), tr(french, "Keyword \"$kw\" is already used by \"${links[idx].name}\"", "Le mot-clé « $kw » est déjà utilisé par « ${links[idx].name} »"))
         }
     }
     let nm = quicklink_tsv_clean(input.name)

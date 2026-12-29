@@ -90,3 +90,38 @@ test "Windows settings panes cover 45+ unique ms-settings routes with symbols an
         assert r.title != "Full Disk Access"
     }
 }
+
+test "French System Settings panes translate titles, keep slugs and URLs, and match French, accentless and English queries" {
+    let en_mac = settings_panes_for(Platform.MacOS)
+    let fr_mac = settings_panes_for(Platform.MacOS, true)
+    assert fr_mac.len() == en_mac.len() && fr_mac.len() > 0
+    for i: u64 in 0..fr_mac.len() {
+        assert fr_mac[i].slug == en_mac[i].slug && fr_mac[i].url == en_mac[i].url && fr_mac[i].symbol == en_mac[i].symbol
+        assert fr_mac[i].title.len() > 0 && fr_mac[i].keywords_lower.len() > 0
+    }
+    let wifi = for p in fr_mac { if p.slug == "pane:wifi" { break p.clone() } } else { en_mac[0].clone() }
+    assert wifi.title == "Réglages Wi-Fi" && wifi.url == "x-apple.systempreferences:com.apple.wifi-settings-extension"
+    let win_en = settings_panes_for(Platform.Windows)
+    let win_fr = settings_panes_for(Platform.Windows, true)
+    assert win_fr.len() == win_en.len() && win_fr.len() > 0
+    let bt = for p in win_fr { if p.slug == "pane:bluetooth" { break p.clone() } } else { win_en[0].clone() }
+    assert bt.title == "Bluetooth et appareils" && bt.url == "ms-settings:bluetooth"
+    // Root search in French: French word, accentless fold, and English word all find the pane.
+    let cat = CatalogIndex.new()
+    let idx = SearchIndex.from_entries([])
+    let cmds = builtin_commands()
+    let ctx = RootQueryContext { platform: Platform.MacOS, french: true, now_s: 1795608000, tz_offset_s: 0, limit: 12, panes: fr_mac }
+    for pair in [
+        ("ecrans", "x-apple.systempreferences:com.apple.Displays-Settings.extension"),
+        ("reseau", "x-apple.systempreferences:com.apple.Network-Settings.extension"),
+        ("network", "x-apple.systempreferences:com.apple.Network-Settings.extension"),
+        ("sauvegarde", "x-apple.systempreferences:com.apple.Time-Machine-Settings.extension"),
+    ] {
+        let rows = build_root_rows(cat, idx, cmds, [], [], [], [], [], UsageStore.new(), OverrideStore.new(), pair.0, SearchScope.Root, ctx)
+        let found = for r in rows { if r.kind is DisplayRowKind.Pane && r.url == pair.1 { break true } } else { false }
+        assert found
+    }
+    let rows_ecrans = build_root_rows(cat, idx, cmds, [], [], [], [], [], UsageStore.new(), OverrideStore.new(), "ecrans", SearchScope.Root, ctx)
+    let title_ok = for r in rows_ecrans { if r.kind is DisplayRowKind.Pane && r.title == "Réglages Écrans" { break true } } else { false }
+    assert title_ok
+}

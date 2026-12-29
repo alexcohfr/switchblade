@@ -35,8 +35,14 @@ priv fn screen_ocr_parse(raw: str) -> ScreenOcrResult {
 }
 
 /// The toast after copying `text`: `Copied 42 chars from screen`.
-priv fn screen_ocr_toast(text: str) -> str {
+priv fn screen_ocr_toast(text: str, french: bool = false) -> str {
     let n: u64 = std.text.char_count(text)
-    let unit = if n == 1 { "char" } else { "chars" }
-    "Copied ${format_u64_commas(n)} $unit from screen"
+    let count = format_u64_commas(n)
+    if n == 1 {
+        tr(french, "Copied 1 char from screen", "1 caractère copié depuis l’écran")
+    } else if french {
+        "$count caractères copiés depuis l’écran"
+    } else {
+        "Copied $count chars from screen"
+    }
 }

@@ -26,7 +26,7 @@ priv fn app_settings_step_backdrop(mut st: LauncherState, host: HostHandle, forw
     save_glass_config(st.home, st.panel.glass)
     host_sync_glass(host, st.panel.glass, st.panel.glass_slots)
     host_haptic(host, HapticKind.Alignment)
-    app_set_toast(mut st, "Backdrop · ${glass_backdrop_name(st.panel.glass.backdrop)}", now_ns)
+    app_set_toast(mut st, tr(st.french, "Backdrop · ${glass_backdrop_name(st.panel.glass.backdrop)}", "Arrière-plan · ${settings_backdrop_label(st.panel.glass.backdrop, true)}"), now_ns)
     st.dirty = true
 }
 
@@ -134,13 +134,13 @@ priv fn app_ignored_page_commit(mut st: LauncherState) needs { Store } {
     let d = settings_ignored_draft(st) ?? return ()
     let apps = st.panel.settings.page is SettingsPage.IgnoredApps { .. }
     if d.len() == 0 {
-        app_ignored_page_set(mut st, "", if apps { "Type a bundle ID or app name" } else { "Type a pattern to ignore" })
+        app_ignored_page_set(mut st, "", if apps { tr(st.french, "Type a bundle ID or app name", "Saisissez un ID de bundle ou un nom d’app") } else { tr(st.french, "Type a pattern to ignore", "Saisissez un motif à ignorer") })
     } else if (apps && OverrideStore.ignore_clip_source(mut st.overrides, d)) || (!apps && OverrideStore.ignore_clip_pattern(mut st.overrides, d)) {
         app_save_ignored(st)
         app_ignored_page_set(mut st, "", "")
         app_ignored_page_show_newest(mut st)
     } else {
-        app_ignored_page_set(mut st, d, if apps { "Already ignored, or not a valid ID" } else { "Already ignored, or empty pattern" })
+        app_ignored_page_set(mut st, d, if apps { tr(st.french, "Already ignored, or not a valid ID", "Déjà ignoré, ou ID invalide") } else { tr(st.french, "Already ignored, or empty pattern", "Déjà ignoré, ou motif vide") })
     }
 }
 
@@ -205,12 +205,12 @@ priv fn app_oc_password_commit(mut st: LauncherState, host: HostHandle, pw: str,
     let clearing = pw.len() == 0
     let ok = if st.is_live() { app_oc_set_password(mut st, host, pw, now_ns) } else { true }
     if !ok {
-        app_oc_password_set_draft(mut st, "", if clearing { "Couldn't clear the password" } else { "Couldn't save that password" })
+        app_oc_password_set_draft(mut st, "", if clearing { tr(st.french, "Couldn't clear the password", "Impossible d’effacer le mot de passe") } else { tr(st.french, "Couldn't save that password", "Impossible d’enregistrer ce mot de passe") })
         return ()
     }
     st.panel.oc_password_set = !clearing
     st.panel.settings.page = SettingsPage.None
-    app_set_toast(mut st, if clearing { "OpenCode password cleared" } else { "OpenCode password saved" }, now_ns)
+    app_set_toast(mut st, if clearing { tr(st.french, "OpenCode password cleared", "Mot de passe OpenCode effacé") } else { tr(st.french, "OpenCode password saved", "Mot de passe OpenCode enregistré") }, now_ns)
     st.dirty = true
 }
 
@@ -224,7 +224,7 @@ priv fn app_oc_password_key(mut st: LauncherState, host: HostHandle, key: u32, c
             if d.len() > 0 {
                 app_oc_password_commit(mut st, host, d, now_ns)
             } else {
-                app_oc_password_set_draft(mut st, "", if has_existing { "Press ${st.platform.mod_symbol()}⌫ to clear it, or Esc to keep it" } else { "Type a password first" })
+                app_oc_password_set_draft(mut st, "", if has_existing { tr(st.french, "Press ${st.platform.mod_symbol()}⌫ to clear it, or Esc to keep it", "Appuyez sur ${st.platform.mod_symbol()}⌫ pour l’effacer, ou Échap pour le conserver") } else { tr(st.french, "Type a password first", "Saisissez d’abord un mot de passe") })
             }
         } else if key == KEY_BACKSPACE && cmd {
             if has_existing { app_oc_password_commit(mut st, host, "", now_ns) } else { app_oc_password_set_draft(mut st, "", "") }

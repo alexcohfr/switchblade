@@ -152,14 +152,14 @@ priv fn plan_quit_all_apps(apps: Vec<AppRecord>, scope: QuitAppsScope, front_bun
 }
 
 /// Crisp status toast after running `Quit All Apps` or `Quit All Apps Except Frontmost`.
-priv fn quit_all_toast(scope: QuitAppsScope, count: u64, missing_frontmost: bool) -> str {
+priv fn quit_all_toast(scope: QuitAppsScope, count: u64, missing_frontmost: bool, french: bool = false) -> str {
     if missing_frontmost {
-        "No frontmost app detected"
+        tr(french, "No frontmost app detected", "Aucune application au premier plan")
     } else if count == 0 {
-        if scope is QuitAppsScope.ExceptFrontmost { "No other apps to quit" } else { "No open apps to quit" }
+        if scope is QuitAppsScope.ExceptFrontmost { tr(french, "No other apps to quit", "Aucune autre application à quitter") } else { tr(french, "No open apps to quit", "Aucune application ouverte à quitter") }
     } else if count == 1 {
-        if scope is QuitAppsScope.ExceptFrontmost { "Quit 1 other app" } else { "Quit 1 app" }
+        if scope is QuitAppsScope.ExceptFrontmost { tr(french, "Quit 1 other app", "1 autre application quittée") } else { tr(french, "Quit 1 app", "1 application quittée") }
     } else {
-        if scope is QuitAppsScope.ExceptFrontmost { "Quit $count other apps" } else { "Quit $count apps" }
+        if scope is QuitAppsScope.ExceptFrontmost { tr(french, "Quit $count other apps", "$count autres applications quittées") } else { tr(french, "Quit $count apps", "$count applications quittées") }
     }
 }

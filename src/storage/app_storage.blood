@@ -115,7 +115,7 @@ priv fn app_storage_enter_at(mut st: LauncherState, host: HostHandle, now_s: i64
         StoragePage { path: st.storage.last_path.clone(), title: st.storage.last_title.clone() }
     } else {
         st.storage.parents.clear()
-        StoragePage { path: storage_home(st), title: "Home" }
+        StoragePage { path: storage_home(st), title: storage_root_title(false, st.french) }
     }
     app_storage_open_at(mut st, host, target, now_s)
 }
@@ -190,25 +190,25 @@ priv fn app_storage_switch_root(mut st: LauncherState, mut vs: LauncherViewState
     LauncherViewState.clear_pointer(mut vs)
     st.selected = 0
     st.scroll_y = 0.0
-    app_storage_open_at(mut st, host, StoragePage { path, title: if disk { "Data volume" } else { "Home" } }, now_s)
+    app_storage_open_at(mut st, host, StoragePage { path, title: storage_root_title(disk, st.french) }, now_s)
 }
 
 priv fn storage_actions(st: LauncherState) -> Vec<RowAction> {
     let out: Vec<RowAction> = []
     if storage_selected(st.storage.page, st.selected) is .Some(t) {
         let folder = st.storage.page.rows[t.row].item.folder
-        if folder { out.push(act_make(.Open, "Explore Folder", "folder", "↵")) }
-        out.push(act_make(.RevealInFinder, "Reveal in Finder", "magnifyingglass", if folder { "⌘↵" } else { "↵" }))
+        if folder { out.push(act_make(.Open, tr(st.french, "Explore Folder", "Explorer le dossier"), "folder", "↵")) }
+        out.push(act_make(.RevealInFinder, tr(st.french, "Reveal in Finder", "Afficher dans le Finder"), "magnifyingglass", if folder { "⌘↵" } else { "↵" }))
         let marked = storage_is_marked(st.storage, st.storage.page.rows[t.row].item)
         if marked || (st.storage.page.status == StorageStatus.Ready && (!st.is_live() || st.storage.page.rows[t.row].item.inode != 0)) {
-            out.push(act_make(.StorageMark, if marked { "Unmark" } else { "Mark for Trash" }, "checkmark.circle", "⌘D"))
+            out.push(act_make(.StorageMark, if marked { tr(st.french, "Unmark", "Démarquer") } else { tr(st.french, "Mark for Trash", "Marquer pour la corbeille") }, "checkmark.circle", "⌘D"))
         }
-        out.push(act_make(.CopyPath, "Copy Path", "doc.on.doc", "⌘⇧C"))
+        out.push(act_make(.CopyPath, tr(st.french, "Copy Path", "Copier le chemin"), "doc.on.doc", "⌘⇧C"))
     }
-    if st.storage.cleanup.marks.len() > 0 { out.push(act_make(.StorageReview, "Review Marked Items", "trash", "⌘L")) }
-    out.push(act_make(.StorageRefresh, "Rescan", "arrow.clockwise", "⌘R"))
-    out.push(act_make(.StorageHome, "Scan Home Folder", "house", ""))
-    out.push(act_make(.StorageDisk, "Scan Data Volume", "internaldrive", ""))
+    if st.storage.cleanup.marks.len() > 0 { out.push(act_make(.StorageReview, tr(st.french, "Review Marked Items", "Vérifier les éléments marqués"), "trash", "⌘L")) }
+    out.push(act_make(.StorageRefresh, tr(st.french, "Rescan", "Relancer l’analyse"), "arrow.clockwise", "⌘R"))
+    out.push(act_make(.StorageHome, tr(st.french, "Scan Home Folder", "Analyser le dossier personnel"), "house", ""))
+    out.push(act_make(.StorageDisk, tr(st.french, "Scan Data Volume", "Analyser le volume de données"), "internaldrive", ""))
     out
 }
 
@@ -224,13 +224,13 @@ priv fn app_storage_activate(mut st: LauncherState, mut vs: LauncherViewState, h
     let path = storage_target_path(st.storage.page, target)
     if action is RowActionKind.CopyPath {
         host_write_clipboard(host, path)
-        app_set_toast(mut st, "Path copied", now_ns)
+        app_set_toast(mut st, tr(st.french, "Path copied", "Chemin copié"), now_ns)
     } else if !st.is_live() {
-        app_set_toast(mut st, "Reveal in Finder", now_ns)
+        app_set_toast(mut st, tr(st.french, "Reveal in Finder", "Afficher dans le Finder"), now_ns)
     } else if open_path_ok(path, true) {
         app_hide(mut st, host)
     } else {
-        app_set_toast(mut st, "Item no longer available", now_ns)
+        app_set_toast(mut st, tr(st.french, "Item no longer available", "Élément introuvable"), now_ns)
     }
 }
 
@@ -248,7 +248,7 @@ priv fn app_storage_action(mut st: LauncherState, mut vs: LauncherViewState, hos
     } else if action is RowActionKind.StorageHome | RowActionKind.StorageDisk {
         let disk = action is RowActionKind.StorageDisk
         let path = if disk { STORAGE_DISK } else { storage_home(st) }
-        app_storage_folder(mut st, mut vs, host, StoragePage { path, title: if disk { "Data volume" } else { "Home" } })
+        app_storage_folder(mut st, mut vs, host, StoragePage { path, title: storage_root_title(disk, st.french) })
     } else if storage_selected(st.storage.page, st.selected) is .Some(t) {
         app_storage_activate(mut st, mut vs, host, t, action, now_ns)
     }

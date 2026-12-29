@@ -203,13 +203,13 @@ pub fn AudioState.rebuild_filtered(mut a: AudioState, query: str) {
 
 /// The Audio list's sections at rest: `Output` and `Input` over each direction the list holds.
 /// A query flattens the list (none), as on Root.
-pub fn AudioState.sections(a: AudioState, query: str) -> Vec<ListSection> {
+pub fn AudioState.sections(a: AudioState, query: str, french: bool = false) -> Vec<ListSection> {
     let out: Vec<ListSection> = []
     if std.text.trim(query).len() == 0 {
         for row: u64 in 0..a.filtered.len() {
             let dir = a.devices[a.filtered[row]].direction
             if row == 0 || a.devices[a.filtered[row - 1]].direction != dir {
-                out.push(ListSection { start_row: row, title: if dir is AudioDirection.Input { "Input" } else { "Output" } })
+                out.push(ListSection { start_row: row, title: if dir is AudioDirection.Input { tr(french, "Input", "Entrée") } else { tr(french, "Output", "Sortie") } })
             }
         }
     }
@@ -253,17 +253,17 @@ priv fn audio_short_name(name: str) -> str {
 }
 
 /// The volume as a toast or label: `Muted` or `65%`.
-pub fn AudioState.volume_label(a: AudioState) -> str {
-    if a.muted { "Muted" } else { "${a.volume_pct}%" }
+pub fn AudioState.volume_label(a: AudioState, french: bool = false) -> str {
+    if a.muted { tr(french, "Muted", "Muet") } else { "${a.volume_pct}%" }
 }
 
 /// The live subtitle on Root's Audio & Volume row: `Studio Display · 65%` or `… · Muted`; empty
 /// before CoreAudio has been read.
-pub fn AudioState.root_preview(a: AudioState) -> str {
+pub fn AudioState.root_preview(a: AudioState, french: bool = false) -> str {
     match AudioState.default_index(a, AudioDirection.Output) {
         .Some(i) => {
             let name = audio_short_name(a.devices[i].name)
-            if a.muted || a.has_volume { "$name · ${AudioState.volume_label(a)}" } else { name }
+            if a.muted || a.has_volume { "$name · ${AudioState.volume_label(a, french)}" } else { name }
         }
         .None => ""
     }

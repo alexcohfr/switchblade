@@ -603,51 +603,69 @@ priv fn wl_push_part(mut buf: std.bytes.Bytes, first: bool, text: str) -> bool {
 }
 
 /// Concise toast describing an applied layout's moved/unchanged/skipped counts.
-priv fn win_layout_applied_toast(name: str, moved: u64, unchanged: u64, missing: u64, fixed: u64, failed: u64) -> str {
+priv fn win_layout_applied_toast(name: str, moved: u64, unchanged: u64, missing: u64, fixed: u64, failed: u64, french: bool = false) -> str {
     let skipped = fixed + failed
     if moved == 0 && unchanged > 0 && missing == 0 && skipped == 0 {
-        return "\"$name\" already in place"
+        return tr(french, "\"$name\" already in place", "« $name » est déjà en place")
     }
     if moved == 0 && unchanged == 0 {
-        if failed > 0 { return "Couldn't move windows for \"$name\"" }
-        return win_layout_nothing_toast(name, missing, fixed)
+        if failed > 0 { return tr(french, "Couldn't move windows for \"$name\"", "Impossible de déplacer les fenêtres pour « $name »") }
+        return win_layout_nothing_toast(name, missing, fixed, french)
     }
     let buf = std.bytes.Bytes.with_capacity(96)
-    buf.push_str("Applied \"$name\" (")
+    if french {
+        buf.push_str("Disposition « $name » appliquée (")
+    } else {
+        buf.push_str("Applied \"$name\" (")
+    }
     let first = true
-    if moved > 0 { first = wl_push_part(mut buf, first, "$moved moved") }
-    if unchanged > 0 { first = wl_push_part(mut buf, first, "$unchanged set") }
-    if missing > 0 { first = wl_push_part(mut buf, first, "$missing missing") }
-    if skipped > 0 { first = wl_push_part(mut buf, first, "$skipped skipped") }
+    if moved > 0 { first = wl_push_part(mut buf, first, if french { "$moved déplacées" } else { "$moved moved" }) }
+    if unchanged > 0 { first = wl_push_part(mut buf, first, if french { "$unchanged déjà en place" } else { "$unchanged set" }) }
+    if missing > 0 { first = wl_push_part(mut buf, first, if french { "$missing manquantes" } else { "$missing missing" }) }
+    if skipped > 0 { first = wl_push_part(mut buf, first, if french { "$skipped ignorées" } else { "$skipped skipped" }) }
     buf.push_byte(')')
     bytes_into_str(buf)
 }
 
-priv fn win_layout_nothing_toast(name: str, missing: u64, fixed: u64) -> str {
+priv fn win_layout_nothing_toast(name: str, missing: u64, fixed: u64, french: bool = false) -> str {
     if fixed > 0 && missing > 0 {
-        "\"$name\": $fixed fixed, $missing missing"
+        tr(french, "\"$name\": $fixed fixed, $missing missing", "« $name » : $fixed non redimensionnables, $missing manquantes")
     } else if fixed > 0 {
-        "\"$name\": no resizable matching windows"
+        tr(french, "\"$name\": no resizable matching windows", "« $name » : aucune fenêtre redimensionnable correspondante")
     } else {
-        "\"$name\": no matching open windows"
+        tr(french, "\"$name\": no matching open windows", "« $name » : aucune fenêtre ouverte correspondante")
     }
 }
 
 /// Concise status line for the save-layout editor header.
-priv fn win_layout_editor_status(ed: WinLayoutEditorState) -> str {
-    let base = wl_plural(ed.slots.len(), "window", "windows")
+priv fn win_layout_editor_status(ed: WinLayoutEditorState, french: bool = false) -> str {
+    let nwin = ed.slots.len()
+    let base = if french {
+        if nwin <= 1 { "$nwin fenêtre" } else { "$nwin fenêtres" }
+    } else {
+        wl_plural(nwin, "window", "windows")
+    }
     let skip = ed.skipped_fixed + ed.skipped_ambiguous
     if ed.truncated > 0 {
         "$base (max $WIN_LAYOUT_MAX_WINDOWS)"
     } else if skip > 0 {
-        "$base · $skip skipped"
+        if french {
+            if skip <= 1 { "$base · $skip ignorée" } else { "$base · $skip ignorées" }
+        } else {
+            "$base · $skip skipped"
+        }
     } else {
         base
     }
 }
 
 /// Concise tip line under the editor's name field.
-priv fn win_layout_editor_tip(ed: WinLayoutEditorState) -> str {
-    let disp = wl_plural(ed.display_count, "display", "displays")
+priv fn win_layout_editor_tip(ed: WinLayoutEditorState, french: bool = false) -> str {
+    let ndisp = ed.display_count
+    let disp = if french {
+        if ndisp <= 1 { "$ndisp écran" } else { "$ndisp écrans" }
+    } else {
+        wl_plural(ndisp, "display", "displays")
+    }
     if ed.summary.len() > 0 { "${ed.summary} · $disp" } else { disp }
 }

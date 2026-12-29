@@ -12,6 +12,16 @@ pub struct TrLine {
 
 priv const TR_EMPTY_COUNTS: str = "0 characters · 0 words"
 
+/// Localized "0 characters · 0 words" for a pane that has not been laid out yet.
+priv fn tr_empty_counts(french: bool) -> str {
+    tr(french, TR_EMPTY_COUNTS, "0 caractère · 0 mot")
+}
+
+/// Thousands separator in French counts: a space instead of a comma.
+priv fn tr_fr_number(n: u64) -> str {
+    std.text.replace(format_u64_commas(n), ",", " ")
+}
+
 pub struct TrPane {
     pub lines: Vec<TrLine> = [TrLine {}]
     pub scroll: f32 = 0.0
@@ -23,8 +33,8 @@ pub struct TrPane {
 
 /// Count the original buffer once per layout. Soft wraps add nothing, and a combining
 /// sequence or joined emoji is one character. Words are runs between Unicode spaces.
-priv fn tr_counts(text: str) -> str {
-    if text.len() == 0 { return TR_EMPTY_COUNTS }
+priv fn tr_counts(text: str, french: bool = false) -> str {
+    if text.len() == 0 { return tr_empty_counts(french) }
     let words: u64 = 0
     let in_word = false
     let ascii = true
@@ -35,9 +45,15 @@ priv fn tr_counts(text: str) -> str {
         in_word = !space
     }
     let chars = if ascii { text.len() } else { text.grapheme_count() }
-    let a = if chars == 1 { "1 character" } else { "${format_u64_commas(chars)} characters" }
-    let b = if words == 1 { "1 word" } else { "${format_u64_commas(words)} words" }
-    "$a · $b"
+    if french {
+        let ca = if chars == 1 { "1 caractère" } else { "${tr_fr_number(chars)} caractères" }
+        let cb = if words == 1 { "1 mot" } else { "${tr_fr_number(words)} mots" }
+        "$ca · $cb"
+    } else {
+        let a = if chars == 1 { "1 character" } else { "${format_u64_commas(chars)} characters" }
+        let b = if words == 1 { "1 word" } else { "${format_u64_commas(words)} words" }
+        "$a · $b"
+    }
 }
 
 pub fn TrLine.width_to(line: TrLine, text: str, pos: u64) -> f32 needs { TextMeasure } {
@@ -113,9 +129,9 @@ priv fn tr_wrap(text: str, width: f32) -> Vec<TrLine> needs { TextMeasure } {
     lines
 }
 
-priv fn tr_layout(text: str) -> TrPane needs { TextMeasure } {
+priv fn tr_layout(text: str, french: bool = false) -> TrPane needs { TextMeasure } {
     let width = tr_text_rect(false).w - 2.0
-    TrPane { lines: tr_wrap(text, width), counts: tr_counts(text), key_text: text.clone(), key_width: width }
+    TrPane { lines: tr_wrap(text, width), counts: tr_counts(text, french), key_text: text.clone(), key_width: width }
 }
 
 /// True when this pane already holds the layout for `text` at the current wrap width.

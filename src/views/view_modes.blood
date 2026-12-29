@@ -27,8 +27,21 @@ priv fn emoji_list_viewport(count: u64) -> ListViewport {
 }
 
 /// The label in the Camera view's bottom-left pill: the toast while one shows, else the active camera.
+priv fn cam_device_label_lang(cam: CameraState, toast: str, french: bool) -> str {
+    if toast.len() > 0 { return toast.clone() }
+    if cam.device_name.len() == 0 { return tr(french, "Camera", "Caméra") }
+    if !french { return cam.device_name.clone() }
+    match cam.device_name {
+        "Built-in Camera (Preview)" => "Caméra intégrée (aperçu)"
+        "Continuity Camera (Preview)" => "Caméra Continuité (aperçu)"
+        "USB Camera (Preview)" => "Caméra USB (aperçu)"
+        _ => cam.device_name.clone()
+    }
+}
+
+/// English camera label, kept for callers and tests that do not know the UI language.
 priv fn cam_device_label(cam: CameraState, toast: str) -> str {
-    if toast.len() > 0 { toast.clone() } else if cam.device_name.len() > 0 { cam.device_name.clone() } else { "Camera" }
+    cam_device_label_lang(cam, toast, false)
 }
 
 /// The Camera view's bottom-left camera switcher pill, sized in three steps to a label of
@@ -109,11 +122,11 @@ priv fn render_processes_view(
     toast: str,
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
-    view_emit_mode_header(mut vs, query, query_w_pt, "Filter processes or :port…", 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
+    view_emit_mode_header(mut vs, query, query_w_pt, tr(vs.french, "Filter processes or :port…", "Filtrer les processus ou :port…"), 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
 
     let cnt = proc_indices.len()
     if cnt == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: "cpu", headline: "No matching processes", message: "Try a different app name or PID" }, full_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "cpu", headline: tr(vs.french, "No matching processes", "Aucun processus correspondant"), message: tr(vs.french, "Try a different app name or PID", "Essayez un autre nom d’application ou PID") }, full_clip)
     } else {
         let lv = root_list_viewport(cnt)
         let list_clip = lv.clip(scroll_y, 0.0, PANEL_W)
@@ -147,7 +160,7 @@ priv fn render_processes_view(
     if query.len() == 0 && cnt > 1 { hints.push(FooterHint { label: process_sort_label(by_memory), keys: ["⇥"] }) }
     if cnt > 0 { hints.push(FooterHint { label: "Quit", keys: ["↵"], primary: true }) }
     hints.push(footer_actions_hint())
-    view_emit_footer(mut vs, FooterLeft { symbol: "cpu", label: "Processes" }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "cpu", label: tr(vs.french, "Processes", "Processus") }, toast, hints, full_clip)
 }
 
 /// Render the Emoji grid with an optional active combo-building draft strip above the tiles.
@@ -169,38 +182,39 @@ priv fn render_emoji_view(
 ) needs { TextMeasure } {
     let cnt = hits.len()
     let drafting = draft.active
-    view_emit_mode_header(mut vs, query, query_w_pt, if drafting { "Add emoji…" } else { "Search emoji…" }, 0.0, SearchInputOptions { sel_all: query_sel_all, hide_caret: actions.open }, full_clip)
+    let header_ph = if drafting { tr(vs.french, "Add emoji…", "Ajouter un émoji…") } else { tr(vs.french, "Search emoji…", "Rechercher un émoji…") }
+    view_emit_mode_header(mut vs, query, query_w_pt, header_ph, 0.0, SearchInputOptions { sel_all: query_sel_all, hide_caret: actions.open }, full_clip)
     if drafting { view_emit_emoji_draft_bar(mut vs, draft, full_clip) }
     let run_len = if cnt == 0 { emoji_only_cluster_count(query) } else { 0 }
     let run_cap = if drafting { EmojiDraftState.remaining(draft) } else { EMOJI_COMBO_MAX_GLYPHS }
     let combo_run_fits = run_len > 0 && run_len <= run_cap
     if drafting && run_len > 0 {
         let es = if combo_run_fits {
-            EmptyState { symbol: "plus.square.on.square", headline: "Add these emoji to your combo", message: "Press ↵ to append them to the draft above" }
+            EmptyState { symbol: "plus.square.on.square", headline: tr(vs.french, "Add these emoji to your combo", "Ajoutez ces émojis à votre combo"), message: tr(vs.french, "Press ↵ to append them to the draft above", "Appuyez sur ↵ pour les ajouter au brouillon ci-dessus") }
         } else {
             let rem = EmojiDraftState.remaining(draft)
             let save_key = if vs.linux_keys { "Ctrl+↵" } else { "⌘↵" }
             let msg = if rem == 0 {
-                "Press $save_key to save it, or remove an emoji first"
+                tr(vs.french, "Press $save_key to save it, or remove an emoji first", "Appuyez sur $save_key pour enregistrer, ou retirez d’abord un émoji")
             } else if draft.items.len() == 0 {
-                "Paste up to ${EMOJI_COMBO_MAX_GLYPHS} emoji to add them"
+                tr(vs.french, "Paste up to ${EMOJI_COMBO_MAX_GLYPHS} emoji to add them", "Collez jusqu’à ${EMOJI_COMBO_MAX_GLYPHS} émojis pour les ajouter")
             } else if rem == 1 {
-                "Only 1 slot left — trim the search or press $save_key to save"
+                tr(vs.french, "Only 1 slot left — trim the search or press $save_key to save", "Plus qu’1 emplacement — affinez la recherche ou appuyez sur $save_key pour enregistrer")
             } else {
-                "Only $rem slots left — trim the search or press $save_key to save"
+                tr(vs.french, "Only $rem slots left — trim the search or press $save_key to save", "Plus que $rem emplacements — affinez la recherche ou appuyez sur $save_key pour enregistrer")
             }
-            EmptyState { symbol: if rem == 0 { "checkmark.circle" } else { "plus.square.on.square" }, headline: "Combo holds up to ${EMOJI_COMBO_MAX_GLYPHS} emoji", message: msg }
+            EmptyState { symbol: if rem == 0 { "checkmark.circle" } else { "plus.square.on.square" }, headline: tr(vs.french, "Combo holds up to ${EMOJI_COMBO_MAX_GLYPHS} emoji", "Une combo contient jusqu’à ${EMOJI_COMBO_MAX_GLYPHS} émojis"), message: msg }
         }
         view_emit_empty_state(mut vs, es, full_clip)
     } else if !drafting && combo_run_fits {
-        let es = EmptyState { symbol: "plus.square.on.square", headline: "Save these emoji as a combo", message: "Press ↵ to name it, then search the name to paste it whole" }
+        let es = EmptyState { symbol: "plus.square.on.square", headline: tr(vs.french, "Save these emoji as a combo", "Enregistrer ces émojis en combo"), message: tr(vs.french, "Press ↵ to name it, then search the name to paste it whole", "Appuyez sur ↵ pour la nommer, puis recherchez ce nom pour la coller d’un bloc") }
         view_emit_empty_state(mut vs, es, full_clip)
     } else if cnt == 0 {
-        let es = EmptyState { symbol: "face.smiling", headline: "No matching emoji", message: "Try another keyword or clear your filter" }
+        let es = EmptyState { symbol: "face.smiling", headline: tr(vs.french, "No matching emoji", "Aucun émoji correspondant"), message: tr(vs.french, "Try another keyword or clear your filter", "Essayez un autre mot-clé ou effacez votre filtre") }
         view_emit_empty_state(mut vs, es, full_clip)
     } else {
         let fav = std.num.min(fav_count, cnt)
-        let lv = emoji_list_viewport_sectioned(cnt, drafting, fav)
+        let lv = emoji_list_viewport_sectioned(cnt, drafting, fav, vs.french)
         let grid_clip = lv.clip(scroll_y, 0.0, PANEL_W)
         view_emit_list_sections(mut vs, lv, scroll_y, grid_clip)
         for row: u64 in lv.first_row(scroll_y)..lv.end_row(scroll_y) {
@@ -242,7 +256,7 @@ priv fn render_emoji_view(
     if toast.len() == 0 && selected < cnt {
         let hints_l = view_emit_footer_hints(mut vs, hints, full_clip)
         let cur = catalog[hits[selected].emoji_idx]
-        let cat = emoji_category_name(cur.category)
+        let cat = emoji_category_name(cur.category, vs.french)
         let glyphs_w: f32 = if cur.category == EmojiCategory.Combos { emoji_clusters(cur.glyph).len().to_f32() * 17.0 } else { 18.0 }
         if cur.category == EmojiCategory.Combos {
             view_emit_emoji_run(mut vs, ui.Rect { x: SPINE_X, y: FOOTER_CAP_Y + 1.0, w: glyphs_w, h: 18.0 }, full_clip, cur.glyph, 15.0, ICON_EMOJI | RUN_OV)
@@ -266,7 +280,7 @@ priv fn render_emoji_view(
             view_ink_text(mut vs, cat_r, cat_r, "·  $cat", TYPE_UI, 0, RUN_OV, Ink.Faint, State.Selected)
         }
     } else {
-        view_emit_footer(mut vs, FooterLeft { symbol: "face.smiling", label: "Emoji" }, toast, hints, full_clip)
+        view_emit_footer(mut vs, FooterLeft { symbol: "face.smiling", label: tr(vs.french, "Emoji", "Émoji") }, toast, hints, full_clip)
     }
 }
 
@@ -351,7 +365,7 @@ priv fn render_camera_view(
         encode_icon_run(mut vs.icons, feed_rect, full_clip, 0, 0, ICON_CAMERA_FEED, if cam.mirrored { 1 } else { 0 }, corner_r, 0, 0, 0, 255)
     } else if camera_shows_primer(cam.status) {
         view_fill(mut vs, feed_rect, full_clip, corner_r, vs.th.surface_row(Surface.Sunken, State.Rest).with_alpha(0.78))
-        let (head, sub, btn) = camera_perm_copy(cam.status is CameraStatus.Denied, platform)
+        let (head, sub, btn) = camera_perm_copy(cam.status is CameraStatus.Denied, platform, vs.french)
         view_emit_permission_primer(mut vs, PermissionPrimer { symbol: if cam.status is CameraStatus.Denied { "video.slash.fill" } else { "camera.fill" }, headline: head, detail: sub, button: btn }, full_clip)
     } else {
         view_fill(mut vs, feed_rect, full_clip, corner_r, vs.th.surface_row(Surface.Sunken, State.Rest).with_alpha(0.78))
@@ -377,7 +391,7 @@ priv fn render_camera_view(
             vm_emit_cam_scan_pill(mut vs, cam, full_clip, platform)
         }
     }
-    let left_txt = cam_device_label(cam, toast)
+    let left_txt = cam_device_label_lang(cam, toast, vs.french)
     let dev_r = cam_device_pill_rect(left_txt.len())
     vm_emit_cam_pill(mut vs, dev_r, 15.0, full_clip)
     view_emit_icon(mut vs, dev_r.offset(11.0, 8.0).with_w(14.0).with_h(14.0), full_clip, if toast.len() > 0 { "checkmark.circle.fill" } else { "video.fill" }, ICON_SF_SYMBOL | RUN_OV, 1, 12.0, IconTint.Role { ink: if toast.len() > 0 { Ink.AccentSoft } else { Ink.Title }, state: State.Selected })
@@ -392,13 +406,13 @@ priv fn render_camera_view(
         if is_live {
             vm_emit_cam_pill(mut vs, snap_r.with_w(snap_r.w + act_r.w), 15.0, full_clip)
             if win {
-                let snap_lbl = if has_scan { "Space" } else { "Enter" }
-                let snap_kw: f32 = if has_scan { 38.0 } else { 36.0 }
+                let snap_lbl = if has_scan { tr(vs.french, "Space", "Espace") } else { tr(vs.french, "Enter", "Entrée") }
+                let snap_kw: f32 = if vs.french { 42.0 } else if has_scan { 38.0 } else { 36.0 }
                 let snap_kx = right_x + snap_r.w - 10.0 - snap_kw
-                view_ink_text(mut vs, ui.Rect { x: right_x + 8.0, y: pill_y + 5.0, w: snap_kx - 6.0 - (right_x + 8.0), h: 20.0 }, full_clip, "Snap", TYPE_UI, 1, 2 | RUN_OV, Ink.Title, State.Selected)
+                view_ink_text(mut vs, ui.Rect { x: right_x + 8.0, y: pill_y + 5.0, w: snap_kx - 6.0 - (right_x + 8.0), h: 20.0 }, full_clip, tr(vs.french, "Snap", "Photo"), TYPE_UI, 1, 2 | RUN_OV, Ink.Title, State.Selected)
                 vm_emit_cam_keycap(mut vs, snap_kx, pill_y + 5.5, snap_kw, snap_lbl, full_clip)
             } else {
-                view_ink_text(mut vs, snap_r.offset(12.0, 5.0).with_w(46.0).with_h(20.0), full_clip, "Snap", TYPE_UI, 1, 2 | RUN_OV, Ink.Title, State.Selected)
+                view_ink_text(mut vs, snap_r.offset(12.0, 5.0).with_w(46.0).with_h(20.0), full_clip, tr(vs.french, "Snap", "Photo"), TYPE_UI, 1, 2 | RUN_OV, Ink.Title, State.Selected)
                 vm_emit_cam_keycap(mut vs, right_x + 64.0, pill_y + 5.5, 20.0, if has_scan { "␣" } else { "↵" }, full_clip)
             }
             view_layer_box(mut vs, act_r.offset(0.0, 8.0).with_w(1.0).with_h(14.0), full_clip, LAYER_OV, 0.0, 0.0, vs.th.border(Border.Strong, State.Rest), ui.Color.clear())
@@ -471,25 +485,25 @@ priv fn render_widgets_view(
     let glass = st.panel.glass
     let actions = st.overlay.actions
     let draft = st.query.len() > 0
-    view_emit_mode_header(mut vs, st.query, st.input.query_w, "Follow a stock or crypto symbol, like AAPL or BTC", WIDGET_HEADER_RESERVED,
+    view_emit_mode_header(mut vs, st.query, st.input.query_w, tr(vs.french, "Follow a stock or crypto symbol, like AAPL or BTC", "Suivez un symbole boursier ou crypto, comme AAPL ou BTC"), WIDGET_HEADER_RESERVED,
         SearchInputOptions { sel_all: st.input.query_sel_all, hide_caret: actions.open }, full_clip)
     view_text(mut vs, ui.Rect.new(PANEL_W - SPINE_X - WIDGET_HEADER_RESERVED, 19.0, WIDGET_HEADER_RESERVED, 18.0), full_clip,
-        "Up to 3 on Root", size: TYPE_CHIP, align: 2, ink: Ink.Faint)
+        tr(vs.french, "Up to 3 on Root", "3 sur l’accueil"), size: TYPE_CHIP, align: 2, ink: Ink.Faint)
 
-    view_ink_text(mut vs, ui.Rect { x: SPINE_X, y: WIDGET_PREVIEW_Y - 20.0, w: 160.0, h: 16.0 }, full_clip, "Preview", TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
+    view_ink_text(mut vs, ui.Rect { x: SPINE_X, y: WIDGET_PREVIEW_Y - 20.0, w: 160.0, h: 16.0 }, full_clip, tr(vs.french, "Preview", "Aperçu"), TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
     if preview_widgets.len() > 0 {
         view_emit_widget_strip(mut vs, preview_widgets, Option<u64>.None, glass, WidgetStripOptions { y_override: WIDGET_PREVIEW_Y, interactive_hover: false, actions_open: actions.open }, now_s, full_clip)
     } else {
         let empty_r = ui.Rect { x: ROW_PILL_X, y: WIDGET_PREVIEW_Y, w: ROW_PILL_W, h: ROOT_BANNER_H }
         view_box(mut vs, empty_r, full_clip, RADIUS_PILL, RULE_W, view_glass_themed(vs.th, GlassTone.Tile), view_glass_themed(vs.th, GlassTone.Hairline))
-        view_ink_text(mut vs, empty_r.offset(0.0, 8.0).with_h(20.0), full_clip, "No widgets on Root", TYPE_LABEL, 0, 1, Ink.Faint, State.Rest)
+        view_ink_text(mut vs, empty_r.offset(0.0, 8.0).with_h(20.0), full_clip, tr(vs.french, "No widgets on Root", "Aucun widget sur l’accueil"), TYPE_LABEL, 0, 1, Ink.Faint, State.Rest)
     }
 
     let count = widget_row_count(st)
     let lv = widgets_list_viewport(count)
     let list_clip = lv.clip(0.0, 0.0, PANEL_W)
     if count == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: PRICE_ICON, headline: "Enter a ticker symbol", message: "Try AAPL for Apple or BTC for Bitcoin." }, list_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: PRICE_ICON, headline: tr(vs.french, "Enter a ticker symbol", "Saisissez un symbole boursier"), message: tr(vs.french, "Try AAPL for Apple or BTC for Bitcoin.", "Essayez AAPL pour Apple ou BTC pour Bitcoin.") }, list_clip)
     }
     for i: u64 in 0..count {
         let slot = widget_display_row(st, i)
@@ -519,5 +533,5 @@ priv fn render_widgets_view(
         [FooterHint { label: "Toggle", keys: ["↵"], primary: true },
             FooterHint { label: "Reorder", keys: ["⌥", "↑", "↓"] }, footer_actions_hint()]
     }
-    view_emit_footer(mut vs, FooterLeft { symbol: "square.grid.2x2", label: "Root Widgets" }, st.overlay.toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "square.grid.2x2", label: tr(vs.french, "Root Widgets", "Widgets de l’accueil") }, st.overlay.toast, hints, full_clip)
 }

@@ -59,19 +59,20 @@ priv fn view_emit_win_layout_preview(mut vs: LauncherViewState, ed: WinLayoutEdi
 }
 
 priv fn render_win_layout_editor_view(mut vs: LauncherViewState, ed: WinLayoutEditorState, toast: str, clip: ui.Rect) needs { TextMeasure } {
-    view_emit_settings_page_header(mut vs, "Save Window Layout", win_layout_editor_status(ed), clip)
+    let fr = vs.french
+    view_emit_settings_page_header(mut vs, tr(fr, "Save Window Layout", "Enregistrer la disposition de fenêtres"), win_layout_editor_status(ed, fr), clip)
     let anchor: u64 = if ed.sel_all { 0 } else { ed.draft.len() }
-    view_emit_settings_edit(mut vs, win_layout_input_rect(), ed.draft, "Name, e.g. Coding", ed.draft.len(), anchor, clip)
-    view_emit_settings_note(mut vs, ed.note, win_layout_editor_tip(ed), clip)
+    view_emit_settings_edit(mut vs, win_layout_input_rect(), ed.draft, tr(fr, "Name, e.g. Coding", "Nom, ex. Programmation"), ed.draft.len(), anchor, clip)
+    view_emit_settings_note(mut vs, ed.note, win_layout_editor_tip(ed, fr), clip)
     view_emit_win_layout_preview(mut vs, ed, win_layout_preview_rect())
     let hints: Vec<FooterHint> = [
         FooterHint { label: "Cancel", keys: ["⎋"] },
         FooterHint { label: "Save", keys: ["↵"], primary: true },
     ]
-    view_emit_footer(mut vs, FooterLeft { symbol: "rectangle.3.group", label: "Window Layout" }, toast, hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "rectangle.3.group", label: tr(fr, "Window Layout", "Disposition de fenêtres") }, toast, hints, clip)
 }
 
-priv fn ui_emit_win_layout_editor(ed: WinLayoutEditorState, mut els: Vec<UiElement>) {
-    els.push(UiElement { ref_id: "winlayout:input", role: UiRole.SearchBox, label: "Layout name", subtitle: ed.note.clone(), value: ed.draft.clone(), rect: win_layout_input_rect() })
-    els.push(UiElement { ref_id: "winlayout:preview", role: UiRole.Row, label: ed.summary.clone(), value: win_layout_editor_status(ed), rect: win_layout_preview_rect(), interactive_override: Option<bool>.Some(false) })
+priv fn ui_emit_win_layout_editor(ed: WinLayoutEditorState, mut els: Vec<UiElement>, french: bool = false) {
+    els.push(UiElement { ref_id: "winlayout:input", role: UiRole.SearchBox, label: tr(french, "Layout name", "Nom de la disposition"), subtitle: ed.note.clone(), value: ed.draft.clone(), rect: win_layout_input_rect() })
+    els.push(UiElement { ref_id: "winlayout:preview", role: UiRole.Row, label: ed.summary.clone(), value: win_layout_editor_status(ed, french), rect: win_layout_preview_rect(), interactive_override: Option<bool>.Some(false) })
 }

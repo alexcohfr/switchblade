@@ -6,7 +6,7 @@ namespace switchblade
 priv const WX_SUGGEST_CACHE_MAX: u64 = 48
 
 /// Built-in city row count (kept in lockstep with `WX_BUILTIN_CITIES`).
-priv const WX_BUILTIN_CITY_COUNT: u64 = 152
+priv const WX_BUILTIN_CITY_COUNT: u64 = 214
 
 /// One cached Open-Meteo `/v1/search` autocomplete response, keyed by lowercased trimmed query.
 pub struct WeatherSuggestCacheEntry {
@@ -16,7 +16,7 @@ pub struct WeatherSuggestCacheEntry {
 
 /// Compact TSV rows: `Name\tAdmin1\tCountry\tCC\tlat\tlon`.
 /// Ordered with the 16 demo cities and larger homonyms first (e.g. Portland, OR before Portland, ME).
-priv const WX_BUILTIN_CITIES: [str; 152] = [
+priv const WX_BUILTIN_CITIES: [str; 214] = [
     "San Francisco\tCalifornia\tUnited States\tUS\t37.7749\t-122.4194",
     "Portland\tOregon\tUnited States\tUS\t45.5152\t-122.6784",
     "Seattle\tWashington\tUnited States\tUS\t47.6062\t-122.3321",
@@ -169,6 +169,68 @@ priv const WX_BUILTIN_CITIES: [str; 152] = [
     "Perth\tWestern Australia\tAustralia\tAU\t-31.9505\t115.8605",
     "Auckland\tAuckland\tNew Zealand\tNZ\t-36.8485\t174.7633",
     "Wellington\tWellington\tNew Zealand\tNZ\t-41.2865\t174.7762",
+    "Marseille\tProvence-Alpes-Côte d’Azur\tFrance\tFR\t43.2965\t5.3698",
+    "Lyon\tAuvergne-Rhône-Alpes\tFrance\tFR\t45.7640\t4.8357",
+    "Toulouse\tOccitanie\tFrance\tFR\t43.6047\t1.4442",
+    "Nice\tProvence-Alpes-Côte d’Azur\tFrance\tFR\t43.7102\t7.2620",
+    "Nantes\tPays de la Loire\tFrance\tFR\t47.2184\t-1.5536",
+    "Montpellier\tOccitanie\tFrance\tFR\t43.6108\t3.8767",
+    "Strasbourg\tGrand Est\tFrance\tFR\t48.5734\t7.7521",
+    "Bordeaux\tNouvelle-Aquitaine\tFrance\tFR\t44.8378\t-0.5792",
+    "Lille\tHauts-de-France\tFrance\tFR\t50.6292\t3.0573",
+    "Rennes\tBretagne\tFrance\tFR\t48.1173\t-1.6778",
+    "Reims\tGrand Est\tFrance\tFR\t49.2583\t4.0317",
+    "Saint-Étienne\tAuvergne-Rhône-Alpes\tFrance\tFR\t45.4397\t4.3872",
+    "Toulon\tProvence-Alpes-Côte d’Azur\tFrance\tFR\t43.1242\t5.9280",
+    "Le Havre\tNormandie\tFrance\tFR\t49.4944\t0.1079",
+    "Grenoble\tAuvergne-Rhône-Alpes\tFrance\tFR\t45.1885\t5.7245",
+    "Dijon\tBourgogne-Franche-Comté\tFrance\tFR\t47.3220\t5.0415",
+    "Angers\tPays de la Loire\tFrance\tFR\t47.4784\t-0.5632",
+    "Nîmes\tOccitanie\tFrance\tFR\t43.8367\t4.3601",
+    "Aix-en-Provence\tProvence-Alpes-Côte d’Azur\tFrance\tFR\t43.5297\t5.4474",
+    "Brest\tBretagne\tFrance\tFR\t48.3904\t-4.4861",
+    "Tours\tCentre-Val de Loire\tFrance\tFR\t47.3941\t0.6848",
+    "Amiens\tHauts-de-France\tFrance\tFR\t49.8941\t2.2958",
+    "Limoges\tNouvelle-Aquitaine\tFrance\tFR\t45.8336\t1.2611",
+    "Annecy\tAuvergne-Rhône-Alpes\tFrance\tFR\t45.8992\t6.1294",
+    "Perpignan\tOccitanie\tFrance\tFR\t42.6887\t2.8948",
+    "Metz\tGrand Est\tFrance\tFR\t49.1193\t6.1757",
+    "Besançon\tBourgogne-Franche-Comté\tFrance\tFR\t47.2378\t6.0241",
+    "Orléans\tCentre-Val de Loire\tFrance\tFR\t47.9029\t1.9093",
+    "Rouen\tNormandie\tFrance\tFR\t49.4432\t1.0999",
+    "Caen\tNormandie\tFrance\tFR\t49.1829\t-0.3707",
+    "Nancy\tGrand Est\tFrance\tFR\t48.6921\t6.1844",
+    "Avignon\tProvence-Alpes-Côte d’Azur\tFrance\tFR\t43.9493\t4.8055",
+    "Poitiers\tNouvelle-Aquitaine\tFrance\tFR\t46.5802\t0.3404",
+    "La Rochelle\tNouvelle-Aquitaine\tFrance\tFR\t46.1603\t-1.1511",
+    "Bayonne\tNouvelle-Aquitaine\tFrance\tFR\t43.4929\t-1.4748",
+    "Biarritz\tNouvelle-Aquitaine\tFrance\tFR\t43.4832\t-1.5586",
+    "Ajaccio\tCorse\tFrance\tFR\t41.9192\t8.7386",
+    "Bastia\tCorse\tFrance\tFR\t42.6976\t9.4509",
+    "Pau\tNouvelle-Aquitaine\tFrance\tFR\t43.2951\t-0.3708",
+    "Carcassonne\tOccitanie\tFrance\tFR\t43.2130\t2.3496",
+    "Cannes\tProvence-Alpes-Côte d’Azur\tFrance\tFR\t43.5528\t7.0174",
+    "Antibes\tProvence-Alpes-Côte d’Azur\tFrance\tFR\t43.5808\t7.1251",
+    "Colmar\tGrand Est\tFrance\tFR\t48.0794\t7.3585",
+    "Chamonix-Mont-Blanc\tAuvergne-Rhône-Alpes\tFrance\tFR\t45.9237\t6.8694",
+    "Clermont-Ferrand\tAuvergne-Rhône-Alpes\tFrance\tFR\t45.7772\t3.0870",
+    "Le Mans\tPays de la Loire\tFrance\tFR\t48.0061\t0.1996",
+    "Saint-Malo\tBretagne\tFrance\tFR\t48.6493\t-2.0257",
+    "Deauville\tNormandie\tFrance\tFR\t49.3600\t0.0750",
+    "Saint-Tropez\tProvence-Alpes-Côte d’Azur\tFrance\tFR\t43.2727\t6.6407",
+    "Fort-de-France\tMartinique\tFrance\tFR\t14.6161\t-61.0588",
+    "Pointe-à-Pitre\tGuadeloupe\tFrance\tFR\t16.2411\t-61.5331",
+    "Cayenne\tGuyane\tFrance\tFR\t4.9224\t-52.3135",
+    "Saint-Denis\tLa Réunion\tFrance\tFR\t-20.8789\t55.4481",
+    "Mamoudzou\tMayotte\tFrance\tFR\t-12.7806\t45.2278",
+    "Nouméa\tNouvelle-Calédonie\tFrance\tFR\t-22.2758\t166.4580",
+    "Papeete\tPolynésie française\tFrance\tFR\t-17.5516\t-149.5585",
+    "Québec\tQuébec\tCanada\tCA\t46.8139\t-71.2080",
+    "Luxembourg\tLuxembourg\tLuxembourg\tLU\t49.6116\t6.1319",
+    "Monaco\tMonaco\tMonaco\tMC\t43.7384\t7.4246",
+    "Lausanne\tVaud\tSwitzerland\tCH\t46.5197\t6.6323",
+    "Liège\tLiège\tBelgium\tBE\t50.6326\t5.5797",
+    "Les Sables-d’Olonne\tPays de la Loire\tFrance\tFR\t46.4963\t-1.7833",
 ]
 
 /// Lowercase US postal abbreviation to lowercase full state name (plus DC) for `"City, ST"` queries.
@@ -196,25 +258,15 @@ priv fn wx_us_state_name(abbr_lower: str) -> str {
     ""
 }
 
-/// Lowercase, trim, and fold the common Latin diacritics used in city/region names so ASCII queries
-/// like `"sao paulo"` or `"bogota"` match `"São Paulo"` and `"Bogotá"`.
+/// Lowercase and fold French/Portuguese/Spanish diacritics so ASCII queries like
+/// `"sao paulo"`, `"bogota"` or `"geneve"` match `"São Paulo"`, `"Bogotá"` and `"Genève"`.
+priv fn wx_fold_text(s: str) -> str {
+    let folded = french_fold(s)
+    if folded.contains("’") { std.text.replace(folded, "’", "'") } else { folded }
+}
+
 priv fn wx_norm(s: str) -> str {
-    let low = std.text.lower(std.text.trim(s))
-    let non_ascii = for i in 0..low.len() {
-        if low.byte(i) >= 0x80 { break true }
-    } else { false }
-    if !non_ascii { return low }
-    let out = std.text.replace(low, "ã", "a")
-    out = std.text.replace(out, "á", "a")
-    out = std.text.replace(out, "é", "e")
-    out = std.text.replace(out, "í", "i")
-    out = std.text.replace(out, "ó", "o")
-    out = std.text.replace(out, "ú", "u")
-    out = std.text.replace(out, "ü", "u")
-    out = std.text.replace(out, "î", "i")
-    out = std.text.replace(out, "Î", "i")
-    out = std.text.replace(out, "ñ", "n")
-    out
+    wx_fold_text(std.text.trim(s))
 }
 
 priv fn wx_clone_places(items: Vec<WxPlace>) -> Vec<WxPlace> {
@@ -382,39 +434,41 @@ priv fn weather_suggest_cache_put(mut sg: WeatherSuggestState, query: str, items
 /// (exact `label()` / `"City, ST"` before first/largest exact `name`), and finally an unambiguous
 /// exact `name` inside any cached live response.
 priv fn weather_exact_known_place(sg: WeatherSuggestState, query: str) -> Option<WxPlace> {
-    let q = wx_norm(query)
+    let q = wx_norm(weather_search_city(query))
     if q.len() == 0 { return .None }
     if weather_suggest_cache_get(sg, query) is .Some(cached) {
         if cached.len() > 0 {
             for p in cached {
-                if wx_norm(p.label()) == q || wx_norm(p.name) == q { return .Some(p.clone()) }
+                if wx_norm(p.label()) == q || wx_norm(p.label_lang(true)) == q
+                    || wx_norm(p.name) == q || wx_norm(p.name_lang(true)) == q { return .Some(p.clone()) }
             }
             return .Some(cached[0].clone())
         }
     }
     for entry in sg.cache {
         for p in entry.items {
-            if wx_norm(p.label()) == q { return .Some(p.clone()) }
+            if wx_norm(p.label()) == q || wx_norm(p.label_lang(true)) == q { return .Some(p.clone()) }
         }
     }
     let (q_city, q_region) = wx_split_city_region(q)
     let builtins = weather_builtin_places()
     for p in builtins {
-        if wx_norm(p.label()) == q { return .Some(p.clone()) }
-        if q_city.len() > 0 && wx_norm(p.name) == q_city && wx_region_matches(p, q_region, true) {
+        if wx_norm(p.label()) == q || wx_norm(p.label_lang(true)) == q { return .Some(p.clone()) }
+        if q_city.len() > 0 && (wx_norm(p.name) == q_city || wx_norm(p.name_lang(true)) == q_city)
+            && wx_region_matches_lang(p, q_region, true) {
             return .Some(p.clone())
         }
     }
     if q_city.len() == 0 {
         for p in builtins {
-            if wx_norm(p.name) == q { return .Some(p.clone()) }
+            if wx_norm(p.name) == q || wx_norm(p.name_lang(true)) == q { return .Some(p.clone()) }
         }
         let has_found = false
         let found = WxPlace {}
         let ambiguous = false
         for entry in sg.cache {
             for p in entry.items {
-                if wx_norm(p.name) == q {
+                if wx_norm(p.name) == q || wx_norm(p.name_lang(true)) == q {
                     if has_found {
                         if !wx_same_place(found, p) { ambiguous = true }
                     } else {

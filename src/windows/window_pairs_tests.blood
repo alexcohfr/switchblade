@@ -94,7 +94,7 @@ test "win_pair_plan splits origin left and selected right on origin display, inc
     assert p0.moves[0].after.x == 720.0 && p0.moves[0].after.y == 25.0 && p0.moves[0].after.w == 720.0 && p0.moves[0].after.h == 805.0
     assert p0.moves[1].id == WinId { pid: 2001, wid: 101 }
     assert p0.moves[1].after.x == 0.0 && p0.moves[1].after.y == 25.0 && p0.moves[1].after.w == 720.0 && p0.moves[1].after.h == 805.0
-    assert win_pair_success_toast(p0.origin_app, p0.selected_app) == "Paired Terminal and Safari"
+    assert win_pair_success_toast(p0.origin_app, p0.selected_app, false) == "Paired Terminal and Safari"
 
     let p12 = wp_expect_ready(geom, wins, safari, 12.0)
     assert p12.moves[1].after.x == 12.0 && p12.moves[1].after.w == 702.0
@@ -104,7 +104,7 @@ test "win_pair_plan splits origin left and selected right on origin display, inc
     let term2 = wp_row(2001, 104, "Terminal", true, false, false)
     let ps = wp_expect_ready(geom, wins, term2, 0.0)
     assert (ps.moves[0].id == WinId { pid: 2001, wid: 104 }) && ps.moves[0].after.x == 720.0
-    assert win_pair_success_toast(ps.origin_app, ps.selected_app) == "Paired two Terminal windows"
+    assert win_pair_success_toast(ps.origin_app, ps.selected_app, false) == "Paired two Terminal windows"
 }
 
 test "win_pair_plan rejects invalid identities, same window, missing displays, cross-space, fullscreen, and missing AX caps" {
@@ -243,9 +243,9 @@ test "grouped Restore unwinds pair from either window if unchanged, preserves pr
     let lo = WindowLayoutState {}
     win_group_commit(mut lo, [WinGroupMember { id: b, before: b0, applied: b1 }, WinGroupMember { id: a, before: a0, applied: a1 }], 100)
     assert win_group_plan_restore(mut lo, a, geom.displays, [wp_ready_snap(a.pid, a.wid, a1), wp_ready_snap(b.pid, b.wid, b1)]) is WinGroupRestorePlan.Unwind { .. }
-    assert win_batch_error_toast(WinBatchPhase.RolledBack, false).contains("restored")
-    assert win_batch_error_toast(WinBatchPhase.PartialRollback, false).contains("stayed moved")
-    assert win_batch_error_toast(WinBatchPhase.RolledBack, true).contains("restore")
+    assert win_batch_error_toast(WinBatchPhase.RolledBack, false, false).contains("restored")
+    assert win_batch_error_toast(WinBatchPhase.PartialRollback, false, false).contains("stayed moved")
+    assert win_batch_error_toast(WinBatchPhase.RolledBack, true, false).contains("restore")
 
     // Manual drag of B invalidates group so Restore falls back to single-window Restore for A only.
     let l2 = WindowLayoutState {}
@@ -279,14 +279,14 @@ test "grouped Restore unwinds pair from either window if unchanged, preserves pr
 test "Switch Window ⌘K offers Pair with Current only on macOS and demo mode pairs, refuses invalid rows, and restores" {
     let w = WindowsState.demo()
     let has_pair_mac = false
-    for a in build_windows_view_actions(w, Platform.MacOS) {
+    for a in build_windows_view_actions(w, Platform.MacOS, false) {
         if a.kind is RowActionKind.WinPairCurrent && a.title == "Pair with Current" && a.shortcut == "⌘J" {
             has_pair_mac = true
         }
     }
     assert has_pair_mac
-    for a in build_windows_view_actions(w, Platform.Linux) { assert !(a.kind is RowActionKind.WinPairCurrent) }
-    for a in build_windows_view_actions(w, Platform.Windows) { assert !(a.kind is RowActionKind.WinPairCurrent) }
+    for a in build_windows_view_actions(w, Platform.Linux, false) { assert !(a.kind is RowActionKind.WinPairCurrent) }
+    for a in build_windows_view_actions(w, Platform.Windows, false) { assert !(a.kind is RowActionKind.WinPairCurrent) }
 
     provide { std.sys.Host } {
         provide { AppTest } {
@@ -297,12 +297,12 @@ test "Switch Window ⌘K offers Pair with Current only on macOS and demo mode pa
 
             // Row 0 is Terminal (current): rejected as SameWindow.
             app_exec_window_action(mut st, host, RowActionKind.WinPairCurrent, 100)
-            assert st.overlay.toast == WinRejectReason.SameWindow.message()
+            assert st.overlay.toast == WinRejectReason.SameWindow.message(false)
 
             // Row 4 is Music (minimized): rejected as Minimized.
             st.live.windows.selected = 4
             app_exec_window_action(mut st, host, RowActionKind.WinPairCurrent, 200)
-            assert st.overlay.toast == WinRejectReason.Minimized.message()
+            assert st.overlay.toast == WinRejectReason.Minimized.message(false)
 
             // Row 1 is Safari: pairs cleanly via ⌘J (and ⌘⇧J does not pair), then Restore unwinds the group.
             st.live.windows.selected = 1
@@ -317,7 +317,7 @@ test "Switch Window ⌘K offers Pair with Current only on macOS and demo mode pa
             // Non-macOS refuses honestly even if invoked directly.
             st.platform = Platform.Linux
             app_exec_window_action(mut st, host, RowActionKind.WinPairCurrent, 500)
-            assert st.overlay.toast == WinRejectReason.UnsupportedPlatform.message()
+            assert st.overlay.toast == WinRejectReason.UnsupportedPlatform.message(false)
         }
     }
 }
@@ -336,4 +336,12 @@ test "windows_mac.m enforces exact identity, AX writability, on-screen check, an
         }
         assert !m.contains("NSLog") && !m.contains("printf") && !m.contains("CGWindowListCreateImage")
     }
+}
+
+test "French window pairing messages and command titles localize while English defaults stay intact" {
+    assert WinRejectReason.SameWindow.message(true) == "Sélectionnez une autre fenêtre à associer"
+    assert win_pair_success_toast("Terminal", "Safari", true) == "Terminal et Safari associées"
+    assert win_batch_error_toast(WinBatchPhase.RolledBack, false, true) == "Impossible d’associer les fenêtres — positions précédentes restaurées"
+    assert WinCommand.title(WinCommand.LeftHalf, true) == "Moitié gauche"
+    assert WinCommand.title(WinCommand.LeftHalf) == "Left Half" && WinCommand.title(WinCommand.LeftHalf, false) == "Left Half"
 }

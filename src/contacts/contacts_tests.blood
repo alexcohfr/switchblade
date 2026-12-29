@@ -31,6 +31,8 @@ test "Contacts TSV parses statuses, C/E/P/A rows, escapes, and yearless birthday
     assert contact_display_name(a) == "Ada Example"
     assert contact_company_line(a) == "Principal Engineer · Analytical Engines"
     assert contact_birthday_label(a.birthday) == "June 3, 1992"
+    assert contact_birthday_label(a.birthday, true) == "3 juin 1992"
+    assert contact_display_name(cs.items[1], true) == "(Sans nom)"
     assert a.emails.len() == 2 && a.phones.len() == 1 && a.addresses.len() == 1
     assert a.addresses[0].value == "100 Difference Way\nSan Francisco, CA 94107"
     assert contact_birthday_label(cs.items[1].birthday) == "December 5"

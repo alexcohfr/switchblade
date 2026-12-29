@@ -36,6 +36,7 @@
 #include <string.h>
 #include <unistd.h>
 #include "ui_abi.h"
+#include "sb_language.h"
 #include "shortcut_mac.h"
 #include "../ui_ime.h"
 
@@ -1810,13 +1811,15 @@ static void build_native_menus(UiAppDelegate *del, NSString *title) {
     NSMenuItem *appItem = [[NSMenuItem alloc] init];
     [menubar addItem:appItem];
     NSMenu *appMenu = [[NSMenu alloc] initWithTitle:title];
-    [appMenu addItemWithTitle:[@"Quit " stringByAppendingString:title] action:@selector(cmdQuit:) keyEquivalent:@"q"].target = del;
+    bool fr = sb_language_is_french();
+    NSString *quitTitle = fr ? [@"Quitter " stringByAppendingString:title] : [@"Quit " stringByAppendingString:title];
+    [appMenu addItemWithTitle:quitTitle action:@selector(cmdQuit:) keyEquivalent:@"q"].target = del;
     [appItem setSubmenu:appMenu];
 
     NSMenuItem *viewItem = [[NSMenuItem alloc] init];
     [menubar addItem:viewItem];
-    NSMenu *viewMenu = [[NSMenu alloc] initWithTitle:@"View"];
-    NSMenuItem *full = [viewMenu addItemWithTitle:@"Enter Full Screen" action:@selector(toggleFullScreen:) keyEquivalent:@"f"];
+    NSMenu *viewMenu = [[NSMenu alloc] initWithTitle:(fr ? @"Présentation" : @"View")];
+    NSMenuItem *full = [viewMenu addItemWithTitle:(fr ? @"Activer le mode plein écran" : @"Enter Full Screen") action:@selector(toggleFullScreen:) keyEquivalent:@"f"];
     full.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagControl;
     [viewItem setSubmenu:viewMenu];
 }

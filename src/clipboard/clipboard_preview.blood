@@ -87,22 +87,27 @@ priv fn clip_make_preview(text: str) -> str {
     }
 }
 
-priv fn clip_relative_time(copied_at_s: i64, now_s: i64) -> str {
+priv fn clip_relative_time_lang(copied_at_s: i64, now_s: i64, french: bool) -> str {
     let diff: i64 = if now_s > copied_at_s { now_s - copied_at_s } else { 0 }
     if diff < CLIP_JUST_NOW_S {
-        "just now"
+        tr(french, "just now", "à l’instant")
     } else if diff < CLIP_MINUTE_S {
-        "${diff}s ago"
+        tr(french, "${diff}s ago", "il y a ${diff} s")
     } else if diff < CLIP_HOUR_S {
         let mins: i64 = diff / CLIP_MINUTE_S
-        "${mins}m ago"
+        tr(french, "${mins}m ago", "il y a ${mins} min")
     } else if diff < CLIP_DAY_S {
         let hours: i64 = diff / CLIP_HOUR_S
-        "${hours}h ago"
+        tr(french, "${hours}h ago", "il y a ${hours} h")
     } else {
         let days: i64 = diff / CLIP_DAY_S
-        "${days}d ago"
+        tr(french, "${days}d ago", "il y a ${days} j")
     }
+}
+
+/// English relative copy time, kept for callers that do not know the UI language.
+priv fn clip_relative_time(copied_at_s: i64, now_s: i64) -> str {
+    clip_relative_time_lang(copied_at_s, now_s, false)
 }
 
 /// Drops carriage returns and expands tabs in O(N) into one Bytes buffer so UTF-8 is never split.

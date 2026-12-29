@@ -73,24 +73,24 @@ priv fn ext_off_encode(mut buf: std.bytes.Bytes, keys: Vec<str>) {
 
 /// Where a pack came from, as Settings › Extensions names it; demo packs are the bundled ones.
 @budget(max_heap_allocs: 0)
-priv fn ext_source_title(s: ExtSourceKind) -> str {
+priv fn ext_source_title(s: ExtSourceKind, french: bool = false) -> str {
     match s {
-        ExtSourceKind.UserExt => "User"
-        ExtSourceKind.ProvidersD => "Provider"
-        ExtSourceKind.AppBundle => "App"
-        ExtSourceKind.Bundled | ExtSourceKind.Demo => "Bundled"
+        ExtSourceKind.UserExt => tr(french, "User", "Utilisateur")
+        ExtSourceKind.ProvidersD => tr(french, "Provider", "Fournisseur")
+        ExtSourceKind.AppBundle => tr(french, "App", "Application")
+        ExtSourceKind.Bundled | ExtSourceKind.Demo => tr(french, "Bundled", "Intégré")
     }
 }
 
 /// A pack row's detail: its source, then Off, its command count, or how many of its commands are on.
-priv fn ext_pack_detail(source: ExtSourceKind, on: bool, on_n: u64, n: u64) -> str {
-    let src = ext_source_title(source)
+priv fn ext_pack_detail(source: ExtSourceKind, on: bool, on_n: u64, n: u64, french: bool = false) -> str {
+    let src = ext_source_title(source, french)
     if !on {
-        "$src · Off"
+        "$src · ${tr(french, "Off", "Désactivé")}"
     } else if on_n == n {
-        if n == 1 { "$src · 1 command" } else { "$src · $n commands" }
+        if n == 1 { "$src · ${tr(french, "1 command", "1 commande")}" } else { "$src · $n ${tr(french, "commands", "commandes")}" }
     } else {
-        "$src · $on_n of $n on"
+        "$src · ${tr(french, "$on_n of $n on", "$on_n sur $n actives")}"
     }
 }
 
@@ -110,7 +110,7 @@ priv fn ext_ai_heading(reg: ExtRegistry) -> Option<u64> {
 
 /// Only the projection changes. The heading's switch is scoped to the named owner;
 /// other packs keep their own gates, including when the built-ins are off.
-priv fn ext_toggle_rows(reg: ExtRegistry, o: OverrideStore) -> Vec<ExtToggleRow> {
+priv fn ext_toggle_rows(reg: ExtRegistry, o: OverrideStore, french: bool = false) -> Vec<ExtToggleRow> {
     let heading = ext_ai_heading(reg)
     let head: Vec<ExtToggleRow> = []
     let personal: Vec<ExtToggleRow> = []
@@ -132,7 +132,7 @@ priv fn ext_toggle_rows(reg: ExtRegistry, o: OverrideStore) -> Vec<ExtToggleRow>
             let personal_prompt = grouped && c.ai_group
             let row = ExtToggleRow {
                 key: c.uri_key.clone(), title: c.title.clone(),
-                detail: if personal_prompt { "Personal · ${p.title}" } else { c.subtitle.clone() },
+                detail: if personal_prompt { "${tr(french, "Personal", "Personnel")} · ${p.title}" } else { c.subtitle.clone() },
                 ai_group: c.ai_group, personal: personal_prompt, owner: p.title.clone(),
                 depth: if nested && p.cmd_count > 1 { 2 } else { 1 },
                 app_path: c.app_path.clone(), symbol: c.symbol.clone(), tint: c.tint, on,
@@ -140,13 +140,13 @@ priv fn ext_toggle_rows(reg: ExtRegistry, o: OverrideStore) -> Vec<ExtToggleRow>
             if personal_prompt && !nested { personal.push(row) } else { cmds.push(row) }
         }
         let detail = if primary {
-            let scope = if p.source is ExtSourceKind.UserExt { "Pack · ${p.title}" } else { "Built-in commands" }
-            if pack_on { scope } else { "$scope · Off" }
-        } else { ext_pack_detail(p.source, pack_on, on_n, p.cmd_count.to_u64()) }
+            let scope = if p.source is ExtSourceKind.UserExt { "${tr(french, "Pack", "Paquet")} · ${p.title}" } else { tr(french, "Built-in commands", "Commandes intégrées") }
+            if pack_on { scope } else { "$scope · ${tr(french, "Off", "Désactivé")}" }
+        } else { ext_pack_detail(p.source, pack_on, on_n, p.cmd_count.to_u64(), french) }
         let pack = ExtToggleRow {
-            key: pkey, title: if primary { AI_COMMANDS_TITLE } else { p.title.clone() },
+            key: pkey, title: if primary { tr(french, AI_COMMANDS_TITLE, "Commandes IA") } else { p.title.clone() },
             detail, pack: true, on: pack_on, depth: if nested { 1 } else { 0 }, ai_group: p.ai_count > 0,
-            owner: if primary && !(p.source is ExtSourceKind.UserExt) { "Built-in AI commands" } else { p.title.clone() },
+            owner: if primary && !(p.source is ExtSourceKind.UserExt) { tr(french, "Built-in AI commands", "Commandes IA intégrées") } else { p.title.clone() },
             app_path: p.app_path.clone(), symbol: p.symbol.clone(), tint: p.tint,
         }
         if primary {

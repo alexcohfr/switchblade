@@ -73,14 +73,24 @@ pub fn storage_fresh(scanned_at_s: i64, now_s: i64) -> bool {
     scanned_at_s > 0 && now_s >= scanned_at_s && now_s - scanned_at_s < STORAGE_CACHE_TTL_S
 }
 
-pub fn storage_age_label(scanned_at_s: i64, now_s: i64) -> str {
+pub fn storage_age_label(scanned_at_s: i64, now_s: i64, french: bool = false) -> str {
     if scanned_at_s <= 0 || now_s < scanned_at_s { return "" }
     let age = now_s - scanned_at_s
-    if age < 60 { return "Scanned just now" }
+    if age < 60 { return tr(french, "Scanned just now", "Analysé à l’instant") }
     let mins = age / 60
-    if mins < 60 { return "Scanned ${mins}m ago" }
+    if mins < 60 { return tr(french, "Scanned ${mins}m ago", "Analysé il y a ${mins} min") }
     let hrs = mins / 60
-    "Scanned ${hrs}h ago"
+    tr(french, "Scanned ${hrs}h ago", "Analysé il y a ${hrs} h")
+}
+
+/// Counts use space-grouped thousands in French and commas in English.
+priv fn storage_count(n: u64, french: bool) -> str {
+    if french { std.text.replace(format_u64_commas(n), ",", " ") } else { format_u64_commas(n) }
+}
+
+/// Only name the two built-in roots. A folder actually named "Home" keeps its name.
+priv fn storage_root_title(disk: bool, french: bool) -> str {
+    if disk { tr(french, "Data volume", "Volume de données") } else { tr(french, "Home", "Accueil") }
 }
 
 /// Drop cached scans and remembered location when switching between demo and live.
@@ -158,10 +168,10 @@ pub fn StoragePage.filter(mut p: StoragePage, query: str) {
     }
 }
 
-priv fn storage_size(bytes: u64) -> str {
-    if bytes < 1_000_000_000_000 { return uninstall_format_bytes(bytes) }
+priv fn storage_size(bytes: u64, french: bool = false) -> str {
+    if bytes < 1_000_000_000_000 { return uninstall_format_bytes(bytes, french) }
     let tenths = (bytes + 50_000_000_000) / 100_000_000_000
-    "${tenths / 10}.${tenths % 10} TB"
+    tr(french, "${tenths / 10}.${tenths % 10} TB", "${tenths / 10},${tenths % 10} To")
 }
 
 priv fn storage_component(raw: str) -> bool {
@@ -246,39 +256,61 @@ priv fn storage_skip_counts(fields: Vec<str>) -> (u64, u64, u64) {
     (std.num.parse_u64(parts[0]) ?? 0, std.num.parse_u64(parts[1]) ?? 0, std.num.parse_u64(parts[2]) ?? 0)
 }
 
-priv fn storage_skip_detail(skipped: u64, denied: u64, unreadable: u64, deep: u64) -> str {
+priv fn storage_skip_detail(skipped: u64, denied: u64, unreadable: u64, deep: u64, french: bool = false) -> str {
     if skipped == 0 { return "" }
     let parts: Vec<str> = []
-    if denied > 0 { parts.push(if denied == 1 { "1 needs permission" } else { "$denied need permission" }) }
-    if unreadable > 0 { parts.push("$unreadable unreadable") }
-    if deep > 0 { parts.push("$deep nested too deeply") }
+    if denied > 0 {
+        let en = if denied == 1 { "1 needs permission" } else { "$denied need permission" }
+        let fr = if denied == 1 { "1 autorisation requise" } else { "$denied autorisations requises" }
+        parts.push(tr(french, en, fr))
+    }
+    if unreadable > 0 {
+        let en = if unreadable == 1 { "1 unreadable" } else { "$unreadable unreadable" }
+        let fr = if unreadable == 1 { "1 illisible" } else { "$unreadable illisibles" }
+        parts.push(tr(french, en, fr))
+    }
+    if deep > 0 {
+        let en = "$deep nested too deeply"
+        let fr = if deep == 1 { "1 trop imbriqué" } else { "$deep trop imbriqués" }
+        parts.push(tr(french, en, fr))
+    }
     let known = denied + unreadable + deep
     if known < skipped {
         let rest = skipped - known
-        parts.push(if rest == 1 { "1 reason unknown" } else { "$rest reasons unknown" })
+        let en = if rest == 1 { "1 reason unknown" } else { "$rest reasons unknown" }
+        let fr = if rest == 1 { "1 raison inconnue" } else { "$rest raisons inconnues" }
+        parts.push(tr(french, en, fr))
     }
-    if parts.len() == 0 { return "${format_u64_commas(skipped)} skipped" }
-    "${format_u64_commas(skipped)} skipped: ${std.text.join(parts, ", ")}"
+    let count_en = format_u64_commas(skipped)
+    let count_fr = storage_count(skipped, true)
+    if parts.len() == 0 {
+        let fr = if skipped == 1 { "1 ignoré" } else { "$count_fr ignorés" }
+        return tr(french, "$count_en skipped", fr)
+    }
+    let joined = std.text.join(parts, ", ")
+    let en = "$count_en skipped: $joined"
+    let fr = if skipped == 1 { "1 ignoré : $joined" } else { "$count_fr ignorés : $joined" }
+    tr(french, en, fr)
 }
 
-pub fn StoragePage.skip_detail(p: StoragePage) -> str {
-    storage_skip_detail(p.skipped, p.skip_denied, p.skip_unreadable, p.skip_deep)
+pub fn StoragePage.skip_detail(p: StoragePage, french: bool = false) -> str {
+    storage_skip_detail(p.skipped, p.skip_denied, p.skip_unreadable, p.skip_deep, french)
 }
 
-pub fn StoragePage.empty_note(p: StoragePage, q: str) -> str {
+pub fn StoragePage.empty_note(p: StoragePage, q: str, french: bool = false) -> str {
     if p.status == StorageStatus.Scanning { return "" }
     if p.status == StorageStatus.Failed {
-        if p.skipped > 0 && p.skip_denied == p.skipped { return "No permission to read this folder" }
-        return "Can’t read this folder"
+        if p.skipped > 0 && p.skip_denied == p.skipped { return tr(french, "No permission to read this folder", "Autorisation requise pour lire ce dossier") }
+        return tr(french, "Can’t read this folder", "Impossible de lire ce dossier")
     }
-    if q.len() > 0 { return "No matching items" }
+    if q.len() > 0 { return tr(french, "No matching items", "Aucun élément correspondant") }
     if p.skipped > 0 {
-        if p.skip_denied == p.skipped { return "No permission to read items here" }
-        if p.skip_deep == p.skipped { return "Items are nested too deeply" }
-        if p.skip_unreadable == p.skipped { return "Items couldn’t be read" }
-        return "Some items weren’t scanned"
+        if p.skip_denied == p.skipped { return tr(french, "No permission to read items here", "Autorisation requise pour lire ces éléments") }
+        if p.skip_deep == p.skipped { return tr(french, "Items are nested too deeply", "Éléments imbriqués trop profondément") }
+        if p.skip_unreadable == p.skipped { return tr(french, "Items couldn’t be read", "Impossible de lire certains éléments") }
+        return tr(french, "Some items weren’t scanned", "Certains éléments n’ont pas été analysés")
     }
-    "Empty folder"
+    tr(french, "Empty folder", "Dossier vide")
 }
 
 /// Requests are superseded by a refresh, folder change, or leaving Storage.

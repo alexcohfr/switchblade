@@ -29,6 +29,29 @@ pub fn HotkeyListRow.detail(row: HotkeyListRow) -> str {
     if row.missing { "Not installed" } else if row.off { "${row.kind} · Off" } else { row.kind.clone() }
 }
 
+/// A hotkey row's item kind in the active language (`kind` itself stays the English sort key).
+priv fn hotkey_kind_locale(kind: str, french: bool) -> str {
+    if !french { return kind.clone() }
+    if kind == AI_COMMANDS_TITLE { return "Commandes IA" }
+    match kind {
+        "App" => "App"
+        "Snippet" => "Extrait"
+        "Script" => "Script"
+        "Extension" => "Extension"
+        "Audio" => "Audio"
+        "Bluetooth" => "Bluetooth"
+        "Quicklink" => "Lien rapide"
+        _ => "Commande"
+    }
+}
+
+pub fn HotkeyListRow.detail_for(row: HotkeyListRow, french: bool) -> str {
+    if !french { return row.detail() }
+    if row.missing { return "Non installé" }
+    let kind = hotkey_kind_locale(row.kind, true)
+    if row.off { "$kind · Désactivé" } else { kind }
+}
+
 /// The chord the active Summon Hotkey holds, for conflict checks against custom hotkeys.
 priv fn summon_user_hotkey(hk: SummonHotkey) -> UserHotkey {
     let (kc, mods) = summon_hotkey_chord(hk)
@@ -109,4 +132,8 @@ priv fn hotkey_conflict_count(rows: Vec<HotkeyListRow>) -> u64 {
 /// The line a conflicting row shows next to its chord.
 priv fn hotkey_conflict_note(conflict: str) -> str {
     "Same keys as $conflict"
+}
+
+priv fn hotkey_conflict_note_for(conflict: str, french: bool) -> str {
+    tr(french, "Same keys as $conflict", "Mêmes touches que $conflict")
 }

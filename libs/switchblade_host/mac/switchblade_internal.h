@@ -5,6 +5,7 @@
 #import <Cocoa/Cocoa.h>
 #include "switchblade_abi.h"
 #include "../../ui/mac/ui_abi.h"
+#include "../../ui/mac/sb_language.h"
 
 // Confetti blood burst overlay (confetti_mac.m): tears down a live burst and any armed headless proof pass.
 void switchblade_confetti_shutdown(uint64_t host);

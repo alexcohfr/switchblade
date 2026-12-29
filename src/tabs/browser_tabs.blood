@@ -203,7 +203,7 @@ priv fn tabs_parse_root_trigger(query: str) -> Option<str> {
         let head = std.text.lower(trimmed[0..si])
         let rest = std.text.trim(trimmed[(si + 1)..trimmed.len()].clone())
         if rest.len() == 0 || rest.len() > 96 { return Option<str>.None }
-        if head == "tab" || head == "tabs" || head == "browser" {
+        if head == "tab" || head == "tabs" || head == "browser" || head == "onglet" || head == "onglets" || head == "navigateur" {
             Option<str>.Some(rest.clone())
         } else {
             Option<str>.None

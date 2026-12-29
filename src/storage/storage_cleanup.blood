@@ -30,19 +30,19 @@ pub fn StorageCleanup.total(c: StorageCleanup) -> u64 {
     bytes
 }
 
-pub fn StorageCleanup.label(c: StorageCleanup) -> str {
+pub fn StorageCleanup.label(c: StorageCleanup, french: bool = false) -> str {
     let n = c.marks.len()
-    if n == 1 { "1 item" } else { "$n items" }
+    if n == 1 { tr(french, "1 item", "1 élément") } else { tr(french, "$n items", "$n éléments") }
 }
 
-pub fn StorageCleanup.toggle(mut c: StorageCleanup, path: str, item: StoragePart) -> str {
+pub fn StorageCleanup.toggle(mut c: StorageCleanup, path: str, item: StoragePart, french: bool = false) -> str {
     if c.moving { return "" }
     if c.index(path) is .Some(i) {
         let _ = (try c.marks.remove(i)).ok()
         return ""
     }
     for m in c.marks {
-        if path.starts_with("${m.path}/") { return "Already in a marked folder" }
+        if path.starts_with("${m.path}/") { return tr(french, "Already in a marked folder", "Déjà dans un dossier marqué") }
     }
     // A folder replaces the individual marks it contains, never its siblings.
     let prefix = "$path/"
@@ -51,7 +51,7 @@ pub fn StorageCleanup.toggle(mut c: StorageCleanup, path: str, item: StoragePart
         i -= 1
         if c.marks[i].path.starts_with(prefix) { let _ = (try c.marks.remove(i)).ok() }
     }
-    if c.marks.len() >= STORAGE_LIMIT { return "Review the first $STORAGE_LIMIT items" }
+    if c.marks.len() >= STORAGE_LIMIT { return tr(french, "Review the first $STORAGE_LIMIT items", "Vérifiez d’abord les $STORAGE_LIMIT premiers éléments") }
     c.marks.push(StorageMark { path: path.clone(), item: item.clone() })
     ""
 }

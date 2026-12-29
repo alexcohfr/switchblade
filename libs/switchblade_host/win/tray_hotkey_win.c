@@ -34,6 +34,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
+#include "language_win.h"
 
 // libs/ui/win shell_win.c posts into the same UI inbox on any thread (it takes the inbox lock).
 extern uint64_t blood_ui_post_event(uint64_t host, uint64_t kind, uint64_t mods, int64_t a, int64_t b);
@@ -167,11 +168,12 @@ static void tray_context_menu(HWND hwnd, POINT anchor, bool has_anchor) {
     tray_apply_menu_theme();
     HMENU menu = CreatePopupMenu();
     if (!menu) return;
-    (void)AppendMenuW(menu, MF_STRING, 1u, L"Open Switchblade");
-    (void)AppendMenuW(menu, MF_STRING, 2u, L"Settings");
-    (void)AppendMenuW(menu, MF_STRING, 3u, L"Hide Tray Icon");
+    bool fr = sb_win_french();
+    (void)AppendMenuW(menu, MF_STRING, 1u, fr ? L"Ouvrir Switchblade" : L"Open Switchblade");
+    (void)AppendMenuW(menu, MF_STRING, 2u, fr ? L"Paramètres" : L"Settings");
+    (void)AppendMenuW(menu, MF_STRING, 3u, fr ? L"Masquer l’icône de notification" : L"Hide Tray Icon");
     (void)AppendMenuW(menu, MF_SEPARATOR, 0u, NULL);
-    (void)AppendMenuW(menu, MF_STRING, 4u, L"Quit Switchblade");
+    (void)AppendMenuW(menu, MF_STRING, 4u, fr ? L"Quitter Switchblade" : L"Quit Switchblade");
     (void)SetForegroundWindow(hwnd);
     int cmd = (int)TrackPopupMenu(menu, TPM_RETURNCMD | TPM_RIGHTBUTTON, pt.x, pt.y, 0, hwnd, NULL);
     (void)DestroyMenu(menu);

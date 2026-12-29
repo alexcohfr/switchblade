@@ -9,8 +9,11 @@ pub enum OnbStep { Deploy, TryIt, Permissions, Personalize }
 
 priv const ONB_SAMPLE_COUNT: u64 = 4
 
-/// The try-it chips: a date span, a percentage, a feeling, and a base conversion.
+/// The try-it chips: a date span, a percentage, a feeling, and a conversion.
 priv const ONB_SAMPLES: [str; 4] = ["today - nov 2024", "15% of 240", "awkward silence", "255 in hex"]
+
+/// The French chips, each one answered by the same engines (French date, `% de`, emoji synonym, units).
+priv const ONB_SAMPLES_FR: [str; 4] = ["aujourd'hui + 14 jours", "15 % de 240", "rire", "72 °F en °C"]
 
 /// Most emoji the try-it answer shows in its row.
 priv const ONB_EMOJI_MAX: u64 = 6
@@ -22,6 +25,34 @@ priv const ONB_QUERY_MAX: u64 = 64
 @budget(max_heap_allocs: 0)
 priv fn onb_sample(i: u64) -> str {
     ONB_SAMPLES[if i < ONB_SAMPLE_COUNT { i } else { 0 }]
+}
+
+/// Try-it chip `i` in the active language.
+@budget(max_heap_allocs: 0)
+priv fn onb_sample_for(i: u64, french: bool) -> str {
+    if !french { return onb_sample(i) }
+    ONB_SAMPLES_FR[if i < ONB_SAMPLE_COUNT { i } else { 0 }]
+}
+
+/// Answer category in the active language (`Date`, `Timestamp`, `Convert`, `Base64`, …).
+priv fn onb_category_label(category: str, french: bool) -> str {
+    if !french { return category.clone() }
+    match category {
+        "Date" => "Date"
+        "Timestamp" => "Horodatage"
+        "Time" => "Heure"
+        "Duration" => "Durée"
+        "Time Zone" => "Fuseau horaire"
+        "World Clock" => "Horloge mondiale"
+        "Convert" => "Conversion"
+        "Currency" => "Devise"
+        "Crypto" => "Crypto"
+        "Calculator" => "Calculatrice"
+        "Color" => "Couleur"
+        "Emoji" => "Émoji"
+        "Password" => "Mot de passe"
+        _ => category.clone()
+    }
 }
 
 /// One live answer under the try-it field: its kind (`Calculator`, `Date`, `Emoji`, ...), the answer,
@@ -78,6 +109,10 @@ pub fn LauncherState.onb_step(st: LauncherState) -> OnbStep {
 /// The footer's left label: `Step 2 of 4`.
 priv fn onb_step_label(ix: u64, linux: bool) -> str {
     "Step ${ix + 1} of ${onb_step_count(linux)}"
+}
+
+priv fn onb_step_label_for(ix: u64, linux: bool, french: bool) -> str {
+    tr(french, "Step ${ix + 1} of ${onb_step_count(linux)}", "Étape ${ix + 1} sur ${onb_step_count(linux)}")
 }
 
 @derive(Eq, Copy)
@@ -138,27 +173,27 @@ priv fn onb_parse_mode_step(raw: str) -> Option<u64> {
 
 /// Evaluate a try-it query with the same engines Root uses: color, date, math, units and developer
 /// conversions first, then emoji by name, keyword or vibe.
-priv fn onb_eval_memo(query: str, emojis: Vec<EmojiEntry>, usage: UsageStore, now_s: i64, tz_offset_s: i64, memo: DevToolMemo) -> OnbAnswer {
+priv fn onb_eval_memo(query: str, emojis: Vec<EmojiEntry>, usage: UsageStore, now_s: i64, tz_offset_s: i64, memo: DevToolMemo, french: bool) -> OnbAnswer {
     let q = std.text.trim(query)
     if q.len() == 0 { return OnbAnswer {} }
     match eval_color(q) {
-        .Some(c) => return OnbAnswer { kind: "Color", title: c.hex, detail: c.oklch_str },
+        .Some(c) => return OnbAnswer { kind: tr(french, "Color", "Couleur"), title: c.hex, detail: c.oklch_str },
         .None => ()
     }
-    match eval_datetime(q, now_s, tz_offset_s) {
-        .Some(dt) => return OnbAnswer { kind: dt.category, title: dt.title, detail: dt.subtitle },
+    match eval_datetime_with_target(q, now_s, tz_offset_s, .None, french) {
+        .Some(dt) => return OnbAnswer { kind: onb_category_label(dt.category, french), title: dt.title, detail: dt.subtitle },
         .None => ()
     }
-    match eval_calc(q) {
-        .Some(a) => return OnbAnswer { kind: "Calculator", title: a.formatted, detail: a.expr },
+    match eval_calc(q, french) {
+        .Some(a) => return OnbAnswer { kind: tr(french, "Calculator", "Calculatrice"), title: a.formatted, detail: a.expr },
         .None => ()
     }
-    match eval_convert(q) {
-        .Some(cv) => return OnbAnswer { kind: cv.category, title: cv.title, detail: cv.subtitle },
+    match eval_convert(q, french) {
+        .Some(cv) => return OnbAnswer { kind: onb_category_label(cv.category, french), title: cv.title, detail: cv.subtitle },
         .None => ()
     }
-    match eval_devtools_memo(q, now_s, memo) {
-        .Some(dv) => return OnbAnswer { kind: dv.category, title: dv.title, detail: dv.subtitle },
+    match eval_devtools_memo(q, now_s, memo, french) {
+        .Some(dv) => return OnbAnswer { kind: onb_category_label(dv.category, french), title: dv.title, detail: dv.subtitle },
         .None => ()
     }
     let hits = search_emojis(emojis, q, usage, now_s, ONB_EMOJI_MAX)
@@ -170,13 +205,13 @@ priv fn onb_eval_memo(query: str, emojis: Vec<EmojiEntry>, usage: UsageStore, no
             names.push(emojis[h.emoji_idx].name.clone())
         }
         let top = names[0].clone()
-        return OnbAnswer { kind: "Emoji", title: top, detail: std.text.join(names, " · "), emoji: glyphs }
+        return OnbAnswer { kind: tr(french, "Emoji", "Émoji"), title: top, detail: std.text.join(names, " · "), emoji: glyphs }
     }
-    OnbAnswer { kind: "", title: "No instant answer", detail: "Try math, a date, a unit, or a feeling" }
+    OnbAnswer { kind: "", title: tr(french, "No instant answer", "Aucune réponse instantanée"), detail: tr(french, "Try math, a date, a unit, or a feeling", "Essayez un calcul, une date, une unité ou une émotion") }
 }
 
 priv fn onb_eval(query: str, emojis: Vec<EmojiEntry>, usage: UsageStore, now_s: i64, tz_offset_s: i64) -> OnbAnswer {
-    onb_eval_memo(query, emojis, usage, now_s, tz_offset_s, DevToolMemo {})
+    onb_eval_memo(query, emojis, usage, now_s, tz_offset_s, DevToolMemo {}, false)
 }
 
 /// The latency readout beside an answer: `< 1 ms` under a millisecond, else whole milliseconds.
@@ -192,11 +227,11 @@ priv fn app_onboarding_enter(mut st: LauncherState) {
 /// Put `q` in the try-it field and answer it, timing the evaluation for the latency readout.
 priv fn app_onboarding_set_query(mut st: LauncherState, move q: str, sample: Option<u64>) needs { std.sys.Clock, std.sys.Random } {
     let t0 = std.sys.Clock.now()
-    dt_sync_memo(mut st.onboarding.dt_memo, q)
+    dt_sync_memo(mut st.onboarding.dt_memo, q, st.french)
     let ans = if st.onboarding.dt_memo.value.len() > 0 {
-        onb_eval_memo(q, st.catalog.emojis, st.catalog.usage, now_epoch_s(), st.rt.tz_offset_s, st.onboarding.dt_memo)
+        onb_eval_memo(q, st.catalog.emojis, st.catalog.usage, now_epoch_s(), st.rt.tz_offset_s, st.onboarding.dt_memo, st.french)
     } else {
-        onb_eval(q, st.catalog.emojis, st.catalog.usage, now_epoch_s(), st.rt.tz_offset_s)
+        onb_eval_memo(q, st.catalog.emojis, st.catalog.usage, now_epoch_s(), st.rt.tz_offset_s, DevToolMemo {}, st.french)
     }
     st.onboarding.eval_ns = std.sys.Clock.now() - t0
     st.onboarding.query = q
@@ -210,7 +245,7 @@ priv fn app_onboarding_go(mut st: LauncherState, ix: u64) needs { std.sys.Clock,
     let n = onb_step_count(!st.platform.is_macos())
     st.onboarding.ix = std.num.min(ix, n - 1)
     if st.onb_step() is OnbStep.TryIt && st.onboarding.query.len() == 0 {
-        app_onboarding_set_query(mut st, onb_sample(0), .Some(0))
+        app_onboarding_set_query(mut st, onb_sample_for(0, st.french), .Some(0))
     }
     st.dirty = true
 }
@@ -226,9 +261,9 @@ priv fn app_onboarding_finish(mut st: LauncherState, mut vs: LauncherViewState, 
     }
     if completed {
         let msg = if st.platform.is_linux() || !st.panel.active_hotkey_registered {
-            "All set"
+            tr(st.french, "All set", "Tout est prêt")
         } else {
-            "All set — ${summon_hotkey_display_label(st.platform, st.panel.active_summon_hotkey)} opens Switchblade"
+            tr(st.french, "All set — ${summon_hotkey_display_label(st.platform, st.panel.active_summon_hotkey)} opens Switchblade", "Tout est prêt — ${summon_hotkey_display_label(st.platform, st.panel.active_summon_hotkey)} ouvre Switchblade")
         }
         app_set_toast(mut st, msg, now_ns)
     }
@@ -279,7 +314,7 @@ priv fn onb_on_ax_granted(mut st: LauncherState, now_ns: u64) {
     if st.mode is ViewMode.Onboarding && st.onb_step() is OnbStep.Permissions {
         st.onboarding.haptic_pending = true
         st.onboarding.ix = st.onboarding.ix + 1
-        app_set_toast(mut st, "Accessibility enabled", now_ns)
+        app_set_toast(mut st, tr(st.french, "Accessibility enabled", "Accessibilité activée"), now_ns)
     }
 }
 
@@ -369,8 +404,8 @@ priv fn app_onboarding_click(mut st: LauncherState, mut vs: LauncherViewState, h
         } else {
             false
         }
-        OnbStep.TryIt => if hit_test_onb_chip(px, py) is .Some(ci) {
-            app_onboarding_set_query(mut st, onb_sample(ci), .Some(ci))
+        OnbStep.TryIt => if hit_test_onb_chip_locale(px, py, st.french) is .Some(ci) {
+            app_onboarding_set_query(mut st, onb_sample_for(ci, st.french), .Some(ci))
             true
         } else {
             hit_test_rect(onb_field_rect(), 0.0, px, py)
@@ -390,7 +425,7 @@ priv fn app_onboarding_click(mut st: LauncherState, mut vs: LauncherViewState, h
 priv fn app_onboarding_personalize_click(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, px: f32, py: f32, now_ns: u64) -> bool needs { AppServices, std.sys.Fs, std.sys.Clock } {
     if st.platform.is_macos() && hit_test_onb_import(px, py) {
         if !st.is_live() {
-            app_set_toast(mut st, "Import disabled in demo", now_ns)
+            app_set_toast(mut st, tr(st.french, "Import disabled in demo", "Import désactivé en mode démo"), now_ns)
         } else {
             app_import(mut st, mut vs, host, false, now_ns)
             if st.mode is ViewMode.Onboarding { app_sync_window_level(st, host) }

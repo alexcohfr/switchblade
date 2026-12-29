@@ -3,11 +3,11 @@
 namespace switchblade
 
 /// The combo editor's name well, its `Remove` pill while the combo is saved, and the run it names.
-priv fn ui_emit_emoji_combo_editor(ed: EmojiComboEditorState, mod_p: str, mut els: Vec<UiElement>) {
+priv fn ui_emit_emoji_combo_editor(ed: EmojiComboEditorState, mod_p: str, french: bool, mut els: Vec<UiElement>) {
     let saved = ed.current.len() > 0
-    els.push(UiElement { ref_id: "combo:input", role: UiRole.SearchBox, label: "Combo name", subtitle: ed.note.clone(), value: ed.draft.clone(), rect: emoji_combo_input_rect(saved) })
+    els.push(UiElement { ref_id: "combo:input", role: UiRole.SearchBox, label: tr(french, "Combo name", "Nom de la combinaison"), subtitle: ed.note.clone(), value: ed.draft.clone(), rect: emoji_combo_input_rect(saved) })
     if saved {
-        els.push(UiElement { ref_id: "combo:remove", role: UiRole.Button, label: "Remove", shortcut: "${mod_p}⌫", rect: emoji_combo_remove_rect() })
+        els.push(UiElement { ref_id: "combo:remove", role: UiRole.Button, label: tr(french, "Remove", "Retirer"), shortcut: "${mod_p}⌫", rect: emoji_combo_remove_rect() })
     }
     els.push(UiElement { ref_id: "combo:preview", role: UiRole.Row, label: ed.glyphs.clone(), value: std.text.trim(ed.draft), rect: emoji_combo_preview_rect(), interactive_override: Option<bool>.Some(false) })
 }
@@ -41,7 +41,7 @@ priv fn ui_emit_emoji(
         els.push(UiElement {
             ref_id: "emoji:draft",
             role: UiRole.Row,
-            label: "Combo draft",
+            label: tr(st.french, "Combo draft", "Combinaison en cours"),
             subtitle: "$n/${EMOJI_COMBO_MAX_GLYPHS}",
             value: EmojiDraftState.glyphs(st.overlay.combo_draft),
             rect: emoji_draft_bar_rect(),
@@ -49,12 +49,12 @@ priv fn ui_emit_emoji(
         })
         if n > 0 {
             let sr = emoji_draft_save_rect()
-            els.push(UiElement { ref_id: "emoji:draft_save", role: UiRole.Button, label: "Save…", shortcut: "${mod_p}↵", rect: sr, hovered: view_hovered(vs, sr) })
+            els.push(UiElement { ref_id: "emoji:draft_save", role: UiRole.Button, label: tr(st.french, "Save…", "Enregistrer…"), shortcut: "${mod_p}↵", rect: sr, hovered: view_hovered(vs, sr) })
         }
     }
     let total = st.catalog.emoji_hits.len()
     let fav = emoji_fav_section_count(st)
-    let lv = emoji_list_viewport_sectioned(total, drafting, fav)
+    let lv = emoji_list_viewport_sectioned(total, drafting, fav, st.french)
     let (start_idx, _) = emoji_row_bounds(lv.first_row(st.scroll_y), total, fav)
     let end_idx = std.num.min(total, start_idx + 64)
     let hover_row: Option<u64> = if fav > 0 && vs.ptr_in && !st.overlay.actions.open {
@@ -73,13 +73,13 @@ priv fn ui_emit_emoji(
     if !st.overlay.actions.open {
         for h in vs.footer_hits {
             if h.label == "Make a Combo…" {
-                els.push(UiElement { ref_id: "emoji:make_combo", role: UiRole.Button, label: h.label.clone(), rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "emoji:make_combo", role: UiRole.Button, label: footer_caption(st.french, h.label), rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if h.label == "Save…" {
-                els.push(UiElement { ref_id: "emoji:footer_save", role: UiRole.Button, label: h.label.clone(), shortcut: "${mod_p}Return", rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "emoji:footer_save", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: "${mod_p}Return", rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if h.label == "Cancel" {
-                els.push(UiElement { ref_id: "emoji:footer_cancel", role: UiRole.Button, label: h.label.clone(), shortcut: "Escape", rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "emoji:footer_cancel", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: "Escape", rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if h.label == "Add" {
-                els.push(UiElement { ref_id: "emoji:footer_add", role: UiRole.Button, label: h.label.clone(), shortcut: "Return", rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "emoji:footer_add", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: "Return", rect: h.rect, hovered: view_hovered(vs, h.rect) })
             }
         }
     }

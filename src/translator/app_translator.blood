@@ -21,7 +21,7 @@ priv fn app_tr_sync(mut st: LauncherState, host: HostHandle, now_ns: u64) needs 
     st.live.translator.awaiting_context = false
     let scroll = st.live.translator.left.scroll
     if !st.live.translator.left.matches(st.query) {
-        st.live.translator.left = tr_layout(st.query)
+        st.live.translator.left = tr_layout(st.query, st.french)
     }
     st.live.translator.left.scroll = std.num.min(scroll, st.live.translator.left.max_scroll())
     tr_reveal(mut st.live.translator, st.input.query_cursor, false)
@@ -67,7 +67,7 @@ priv fn app_tr_show_source(mut st: LauncherState, text: str) needs { TextMeasure
     if st.live.translator.left.matches(st.query) {
         st.live.translator.left.scroll = 0.0
     } else {
-        st.live.translator.left = tr_layout(st.query)
+        st.live.translator.left = tr_layout(st.query, st.french)
     }
     // A long selection opens at the top, with its active end (the caret) in view.
     if st.live.translator.left.max_scroll() > 0.0 {
@@ -84,13 +84,19 @@ priv fn app_tr_show_source(mut st: LauncherState, text: str) needs { TextMeasure
 /// Missing files keep the defaults; unreadable, non-UTF-8, or invalid files fail closed to
 /// OpenCode-only and keep `prefs_unreadable` set so saves will not overwrite them.
 priv fn app_tr_load_prefs(mut st: LauncherState) needs { std.sys.Fs } {
-    if st.home.len() == 0 { return () }
+    if st.home.len() == 0 {
+        st.live.translator.dst_lang = tr_default_target(st.french)
+        return ()
+    }
     st.live.translator.prefs_unreadable = false
     try {
         let raw = std.sys.Fs.read_text(host_data_path(st.home, TR_PREFS_FILE))?
         tr_prefs_decode(mut st.live.translator, raw)
     } catch {
-        std.sys.IoError { kind, .. } => st.live.translator.prefs_unreadable = !(kind is std.sys.IoKind.NotFound)
+        std.sys.IoError { kind, .. } => {
+            st.live.translator.prefs_unreadable = !(kind is std.sys.IoKind.NotFound)
+            if kind is std.sys.IoKind.NotFound { st.live.translator.dst_lang = tr_default_target(st.french) }
+        }
         std.Malformed { .. } => st.live.translator.prefs_unreadable = true
     }
     if st.live.translator.prefs_unreadable { st.live.translator.opencode_only = true }
@@ -122,9 +128,11 @@ priv fn app_tr_stage_source(mut st: LauncherState, host: HostHandle, src: str, n
     }
     st.live.translator.awaiting_submit = text.len() > 0 && !same_ready
     if st.live.translator.prefs_unreadable && st.live.translator.opencode_only {
-        app_set_toast(mut st, "Translate prefs unreadable · OpenCode only", now_ns)
+        app_set_toast(mut st, tr(st.french, "Translate prefs unreadable · OpenCode only", "Préférences de traduction illisibles · OpenCode uniquement"), now_ns)
     } else if st.live.translator.awaiting_submit {
-        let msg = if st.live.translator.opencode_only { "Press Return to translate · OpenCode only" } else { "Press Return to translate · ${st.platform.mod_symbol()}K for OpenCode only" }
+        let mod = st.platform.mod_symbol()
+        let msg = if st.live.translator.opencode_only { tr(st.french, "Press Return to translate · OpenCode only", "Entrée pour traduire · OpenCode uniquement") }
+            else { tr(st.french, "Press Return to translate · ${mod}K for OpenCode only", "Entrée pour traduire · ${mod}K pour OpenCode seul") }
         app_set_toast(mut st, msg, now_ns)
     } else {
         app_clear_toast(mut st)
@@ -182,6 +190,28 @@ priv fn app_tr_on_pending_open(mut st: LauncherState, mut vs: LauncherViewState,
     app_clear_root_back(mut st)
     // The explicit pre-show capture already settled; ignore the post-show passive read.
     st.live.translator.awaiting_context = false
+}
+
+/// Stage "traduire … en anglais" directly, without reading the clipboard or changing saved preferences.
+priv fn app_tr_stage_draft(mut st: LauncherState, host: HostHandle, draft: str, now_ns: u64) needs { AppServices } {
+    st.live.translator.pending_open_seq = 0
+    st.live.translator.awaiting_context = false
+    let lower = fr_cmd_lower(draft)
+    let source = draft.clone()
+    let at = 0
+    while find_sub_from(lower, " en ", at) is .Some(pos) { at = pos + 4 }
+    if at > 4 {
+        let name = french_fold(std.text.trim(draft[at..draft.len()]))
+        for i: u64 in 1..TR_LANG_COUNT {
+            if name == french_fold(TR_LANGS[i].fr) || name == std.text.lower(TR_LANGS[i].name) {
+                source = std.text.trim(draft[0..at - 4])
+                st.live.translator.src_lang = TR_LANG_DETECT
+                st.live.translator.dst_lang = i
+                break ()
+            }
+        }
+    }
+    app_tr_stage_source(mut st, host, source, now_ns)
 }
 
 /// Entering Translate: load the selection, else the clipboard, as the source (demo runs use a
@@ -245,12 +275,12 @@ priv fn app_tr_translate(mut st: LauncherState, host: HostHandle, now_ns: u64, a
     st.dirty = true
     if !st.is_live() {
         st.live.translator.detected = if req.src == TR_LANG_DETECT && text == tr_demo_source() { "en" } else { "" }
-        st.live.translator.result = tr_demo_translate(text, req.dst)
+        st.live.translator.result = tr_demo_translate(text, req.dst, st.french)
         st.live.translator.result_key = req.key()
         if st.live.translator.right.matches(st.live.translator.result) {
             st.live.translator.right.scroll = 0.0
         } else {
-            st.live.translator.right = tr_layout(st.live.translator.result)
+            st.live.translator.right = tr_layout(st.live.translator.result, st.french)
         }
         st.live.translator.status = TrStatus.Ready
         return ()
@@ -277,10 +307,13 @@ priv fn app_tr_translate(mut st: LauncherState, host: HostHandle, now_ns: u64, a
 priv fn app_tr_google(mut st: LauncherState, host: HostHandle) needs { AppServices } {
     if st.live.translator.opencode_only {
         st.live.translator.status = TrStatus.Failed
+        let mod = st.platform.mod_symbol()
         st.live.translator.error = if st.live.translator.prefs_unreadable {
-            "OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry."
+            tr(st.french, "OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.",
+                "OpenCode n’a pas pu traduire ce texte. Les préférences sont illisibles ; Google Traduction est désactivé. Appuyez sur Entrée pour réessayer.")
         } else {
-            "OpenCode couldn’t translate this. Press Return to retry, or press ${st.platform.mod_symbol()}K to allow Google Translate fallback."
+            tr(st.french, "OpenCode couldn’t translate this. Press Return to retry, or press ${mod}K to allow Google Translate fallback.",
+                "OpenCode n’a pas pu traduire ce texte. Appuyez sur Entrée pour réessayer ou sur ${mod}K pour autoriser Google Traduction en cas d’échec.")
         }
         st.dirty = true
         return ()
@@ -296,10 +329,10 @@ priv fn app_tr_google(mut st: LauncherState, host: HostHandle) needs { AppServic
     } else {
         st.live.translator.status = TrStatus.Failed
         if !st.live.translator.automatic && st.is_live() {
-            st.live.translator.error = "OpenCode isn't reachable, so Google Translate opened in the browser"
+            st.live.translator.error = tr(st.french, "OpenCode isn't reachable, so Google Translate opened in the browser", "OpenCode est injoignable ; Google Traduction s’est ouvert dans le navigateur")
             open_url(tr_google_url(req.src, req.dst, req.text))
         } else {
-            st.live.translator.error = "Translation unavailable. Press Return to retry."
+            st.live.translator.error = tr(st.french, "Translation unavailable. Press Return to retry.", "Traduction indisponible. Appuyez sur Entrée pour réessayer.")
         }
     }
     st.dirty = true
@@ -347,7 +380,7 @@ priv fn app_tr_apply_wire(mut st: LauncherState, host: HostHandle, evs: Vec<OcEv
         } else {
             st.live.translator.result = txt
             st.live.translator.result_key = st.live.translator.pending.key()
-            st.live.translator.right = tr_layout(st.live.translator.result)
+            st.live.translator.right = tr_layout(st.live.translator.result, st.french)
             st.live.translator.status = TrStatus.Ready
         }
         st.dirty = true
@@ -360,9 +393,9 @@ priv fn app_tr_apply_wire(mut st: LauncherState, host: HostHandle, evs: Vec<OcEv
 
 /// Apply the Google Translate reply delivered via `HttpRouter`.
 priv fn app_tr_apply_google(mut st: LauncherState, raw: str) needs { TextMeasure } {
-    if raw.len() > 0 && TranslatorState.apply_google(mut st.live.translator, raw) {
+    if raw.len() > 0 && TranslatorState.apply_google(mut st.live.translator, raw, st.french) {
         app_tr_refresh_actions(mut st)
-        st.live.translator.right = tr_layout(st.live.translator.result)
+        st.live.translator.right = tr_layout(st.live.translator.result, st.french)
         st.dirty = true
     }
 }
@@ -373,7 +406,7 @@ priv fn app_tr_swap(mut st: LauncherState, host: HostHandle, now_ns: u64) needs 
     app_tr_cancel(mut st, host)
     if TranslatorState.is_stale(st.live.translator, st.query) { st.live.translator.status = TrStatus.Idle }
     if st.live.translator.status != TrStatus.Ready { st.live.translator.source = st.query.clone() }
-    let next = TranslatorState.swap(mut st.live.translator)
+    let next = TranslatorState.swap(mut st.live.translator, st.french)
     app_tr_show_source(mut st, next)
     let _ = app_tr_save_prefs(st)
     if st.live.translator.awaiting_submit {
@@ -400,20 +433,20 @@ priv fn app_tr_set_lang(mut st: LauncherState, host: HostHandle, target: bool, i
 }
 
 /// The language list for the ⌘K popover: every target language, or Detect Language and every source.
-priv fn build_tr_lang_actions(tr: TranslatorState, target: bool) -> Vec<RowAction> {
+priv fn build_tr_lang_actions(tr: TranslatorState, target: bool, french: bool = false) -> Vec<RowAction> {
     let cur = if target { tr.dst_lang } else { tr.src_lang }
     let kind = if target { RowActionKind.TranslateSetTarget } else { RowActionKind.TranslateSetSource }
     let first: u64 = if target { 1 } else { 0 }
     let out: Vec<RowAction> = []
     for i: u64 in first..TR_LANG_COUNT {
-        out.push(RowAction { payload_idx: i, keywords: std.text.lower(tr_lang_code(i)), ..act_make(kind, tr_lang_name(i), if i == cur { "checkmark" } else { "globe" }, "") })
+        out.push(RowAction { payload_idx: i, keywords: tr_lang_keywords(i), ..act_make(kind, tr_lang_name(i, french), if i == cur { "checkmark" } else { "globe" }, "") })
     }
     out
 }
 
 /// Open the language picker in the ⌘K popover with the current language selected.
 priv fn app_tr_open_lang_picker(mut st: LauncherState, target: bool) {
-    let items = build_tr_lang_actions(st.live.translator, target)
+    let items = build_tr_lang_actions(st.live.translator, target, st.french)
     let cur = if target { st.live.translator.dst_lang - 1 } else { st.live.translator.src_lang }
     ActionsMenuState.open_with(mut st.overlay.actions, items)
     st.overlay.actions.selected = cur
@@ -426,7 +459,7 @@ priv fn app_tr_refresh_actions(mut st: LauncherState) {
     if !st.overlay.actions.open || st.overlay.actions.all_items.len() == 0 { return () }
     if st.overlay.actions.all_items[0].kind is RowActionKind.TranslateSetSource | RowActionKind.TranslateSetTarget { return () }
     let selected = ActionsMenuState.selected_action(st.overlay.actions)
-    st.overlay.actions.all_items = build_translator_actions(st.live.translator, st.query)
+    st.overlay.actions.all_items = build_translator_actions(st.live.translator, st.query, st.french)
     let query = st.overlay.actions.query.clone()
     ActionsMenuState.set_query(mut st.overlay.actions, query)
     if selected is .Some(act) {
@@ -436,22 +469,22 @@ priv fn app_tr_refresh_actions(mut st: LauncherState) {
     }
 }
 
-priv fn build_translator_actions(tr: TranslatorState, query: str) -> Vec<RowAction> {
+priv fn build_translator_actions(t: TranslatorState, query: str, french: bool = false) -> Vec<RowAction> {
     let has_src = tr_request_text(query).len() > 0
     let out: Vec<RowAction> = []
-    if has_src && !tr_return_copies(tr, query) && tr.status != TrStatus.Translating && tr.marked.len() == 0 {
-        let label = if tr.status == TrStatus.Failed { "Retry Translation" } else { "Translate Now" }
+    if has_src && !tr_return_copies(t, query) && t.status != TrStatus.Translating && t.marked.len() == 0 {
+        let label = if t.status == TrStatus.Failed { tr(french, "Retry Translation", "Réessayer la traduction") } else { tr(french, "Translate Now", "Traduire maintenant") }
         out.push(act_make(RowActionKind.TranslateRun, label, "character.bubble", "↵"))
     }
-    if tr_return_copies(tr, query) {
-        out.push(act_make(RowActionKind.TranslateCopy, "Copy Translation", "doc.on.doc", "↵"))
-        out.push(act_make(RowActionKind.TranslatePaste, "Paste Translation", "doc.on.clipboard", "⌘↵"))
+    if tr_return_copies(t, query) {
+        out.push(act_make(RowActionKind.TranslateCopy, tr(french, "Copy Translation", "Copier la traduction"), "doc.on.doc", "↵"))
+        out.push(act_make(RowActionKind.TranslatePaste, tr(french, "Paste Translation", "Coller la traduction"), "doc.on.clipboard", "⌘↵"))
     }
-    out.push(act_make(RowActionKind.TranslateSwap, "Swap Languages", "arrow.left.arrow.right", "⌘S"))
-    out.push(act_make(RowActionKind.TranslatePickTarget, "Change Target Language", "globe", "⌘L"))
-    out.push(act_make(RowActionKind.TranslatePickSource, "Change Source Language", "globe", "⌘⇧L"))
-    let fallback = if tr.opencode_only { "Allow Google Translate Fallback" } else { "Use OpenCode Only" }
-    out.push(RowAction { keywords: "privacy provider google opencode fallback", ..act_make(RowActionKind.TranslateToggleFallback, fallback, "checkmark.shield", "") })
+    out.push(act_make(RowActionKind.TranslateSwap, tr(french, "Swap Languages", "Inverser les langues"), "arrow.left.arrow.right", "⌘S"))
+    out.push(act_make(RowActionKind.TranslatePickTarget, tr(french, "Change Target Language", "Changer la langue cible"), "globe", "⌘L"))
+    out.push(act_make(RowActionKind.TranslatePickSource, tr(french, "Change Source Language", "Changer la langue source"), "globe", "⌘⇧L"))
+    let fallback = if t.opencode_only { tr(french, "Allow Google Translate Fallback", "Autoriser Google Traduction en cas d’échec") } else { tr(french, "Use OpenCode Only", "Utiliser OpenCode uniquement") }
+    out.push(RowAction { keywords: "privacy provider google opencode fallback confidentialite fournisseur repli", ..act_make(RowActionKind.TranslateToggleFallback, fallback, "checkmark.shield", "") })
     out
 }
 
@@ -474,24 +507,25 @@ priv fn app_exec_translator_action(mut st: LauncherState, host: HostHandle, act:
                 st.live.translator.status = TrStatus.Idle
             }
             if !app_tr_save_prefs(st) {
-                app_set_toast(mut st, "Couldn’t save · Applies until you quit", now_ns)
+                app_set_toast(mut st, tr(st.french, "Couldn’t save · Applies until you quit", "Enregistrement impossible · actif jusqu’à la fermeture"), now_ns)
             } else {
-                app_set_toast(mut st, if st.live.translator.opencode_only { "OpenCode only" } else { "Google Translate fallback enabled" }, now_ns)
+                let msg = if st.live.translator.opencode_only { tr(st.french, "OpenCode only", "OpenCode uniquement") } else { tr(st.french, "Google Translate fallback enabled", "Google Traduction autorisé en cas d’échec") }
+                app_set_toast(mut st, msg, now_ns)
             }
             st.dirty = true
         }
         RowActionKind.TranslateRun => app_tr_translate(mut st, host, now_ns, false)
         RowActionKind.TranslateCopy => if ready {
             let txt = st.live.translator.result.clone()
-            app_copy_to_clipboard(mut st, host, txt, "Copied translation", now_ns)
+            app_copy_to_clipboard(mut st, host, txt, tr(st.french, "Copied translation", "Traduction copiée"), now_ns)
         } else {
-            app_set_toast(mut st, "Nothing to copy yet", now_ns)
+            app_set_toast(mut st, tr(st.french, "Nothing to copy yet", "Rien à copier pour l’instant"), now_ns)
         }
         RowActionKind.TranslatePaste => if ready {
             let txt = st.live.translator.result.clone()
             app_paste_back_text(mut st, host, txt, "translation", false, now_ns)
         } else {
-            app_set_toast(mut st, "Nothing to paste yet", now_ns)
+            app_set_toast(mut st, tr(st.french, "Nothing to paste yet", "Rien à coller pour l’instant"), now_ns)
         }
         RowActionKind.TranslateSwap => app_tr_swap(mut st, host, now_ns)
         RowActionKind.TranslatePickTarget => app_tr_open_lang_picker(mut st, true)
@@ -520,7 +554,7 @@ priv fn app_tr_handle_key(mut st: LauncherState, host: HostHandle, key: u32, mod
 }
 
 priv fn app_tr_handle_click(mut st: LauncherState, host: HostHandle, px: f32, py: f32, mods: u32, now_ns: u64) needs { AppServices, std.sys.Clock } {
-    let hit = hit_test_tr_control(st.live.translator, px, py)
+    let hit = hit_test_tr_control(st.live.translator, px, py, st.french)
     let act = match hit {
         .Some(TrControl.Source) => RowActionKind.TranslatePickSource
         .Some(TrControl.Target) => RowActionKind.TranslatePickTarget
@@ -560,13 +594,13 @@ priv fn app_tr_proof(mut st: LauncherState, mut vs: LauncherViewState, host: Hos
         app_tr_sync(mut st, host, std.sys.Clock.now())
         st.live.translator.due_ns = 0
         st.live.translator.result = result.clone()
-        st.live.translator.right = tr_layout(result)
+        st.live.translator.right = tr_layout(result, st.french)
         st.live.translator.result_key = tr_request_key(st.live.translator.src_lang, st.live.translator.dst_lang, text)
         st.live.translator.status = TrStatus.Ready
     } else if card == "translate-fallback" {
         st.live.translator.status = TrStatus.Failed
         st.live.translator.engine = TrEngine.Google
         st.live.translator.result = ""
-        st.live.translator.error = "OpenCode isn't reachable, so Google Translate opened in the browser"
+        st.live.translator.error = tr(st.french, "OpenCode isn't reachable, so Google Translate opened in the browser", "OpenCode est injoignable ; Google Traduction s’est ouvert dans le navigateur")
     }
 }

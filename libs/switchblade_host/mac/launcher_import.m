@@ -7,6 +7,7 @@
 #error "libs/switchblade_host/mac requires -fobjc-arc"
 #endif
 #include "launcher_import.h"
+#include "../../ui/mac/sb_language.h"
 #import <Cocoa/Cocoa.h>
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #include <errno.h>
@@ -121,8 +122,9 @@ int64_t launcher_import_pick_modal(uint8_t *buf, uint64_t cap) {
     if (!buf || cap <= (uint64_t)LAUNCHER_IMPORT_PREFIX_BYTES) return -1;
     @autoreleasepool {
         NSOpenPanel *panel = [NSOpenPanel openPanel];
-        panel.title = @"Import";
-        panel.prompt = @"Import";
+        bool fr = sb_language_is_french();
+        panel.title = fr ? @"Importer" : @"Import";
+        panel.prompt = fr ? @"Importer" : @"Import";
         panel.canChooseFiles = YES;
         panel.canChooseDirectories = NO;
         panel.allowsMultipleSelection = NO;

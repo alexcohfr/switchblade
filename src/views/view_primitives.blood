@@ -15,6 +15,7 @@ priv const LAYER_OV_FROST: u32 = 21
 priv const RUN_OV: u8 = 128
 
 pub struct LauncherViewState {
+    pub french: bool = false
     pub buffers: ui.FrameBuffers
     /// Pre-reserved scratch frame buffers for declarative `ui.slab` views (`src/slab_bridge.blood`).
     pub slab_fb: ui.FrameBuffers

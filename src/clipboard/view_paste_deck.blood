@@ -52,7 +52,7 @@ priv fn deck_emit_progress_ring(
         deck_emit_arc_stroke(mut vs, DECK_RING_CX, DECK_RING_CY, DECK_RING_R, 1.25, level, fill_col)
     }
     let eff_tot = std.num.max(total, rem)
-    let count_lbl = if rem > 0 { "$rem of $eff_tot" } else { "0 queued" }
+    let count_lbl = if rem > 0 { tr(vs.french, "$rem of $eff_tot", "$rem sur $eff_tot") } else { tr(vs.french, "0 queued", "0 en attente") }
     view_ink_text(
         mut vs,
         ui.Rect { x: DECK_RING_CX + 16.0, y: DECK_RING_CY - 9.0, w: 108.0, h: 18.0 },
@@ -109,7 +109,7 @@ priv fn deck_emit_card_body(
         let meta_line = "${col.rgb_str} · ${col.oklch_str}"
         view_ink_text(mut vs, ui.Rect { x: body_x, y: ty + 22.0, w: body_w, h: 18.0 }, card_clip, view_fit_text(meta_line, body_w, TYPE_MICRO, 0), TYPE_MICRO, 4, ov, Ink.Quiet, State.Rest)
     } else if clip_entry.kind is ClipKind.Link && clip_entry.link_meta.title.len() > 0 {
-        let host_str = if clip_entry.link_meta.domain.len() > 0 { clip_entry.link_meta.domain.clone() } else { "Link" }
+        let host_str = if clip_entry.link_meta.domain.len() > 0 { clip_entry.link_meta.domain.clone() } else { tr(vs.french, "Link", "Lien") }
         view_ink_text(mut vs, ui.Rect { x: body_x, y: body_y, w: body_w, h: 17.0 }, card_clip, view_fit_text(host_str, body_w, TYPE_MICRO, 2), TYPE_MICRO, 2, ov, Ink.AccentSoft, State.Rest)
         let lines = clip_preview_lines(clip_entry.link_meta.title, 2, 42)
         let ly = body_y + 20.0
@@ -152,7 +152,7 @@ priv fn deck_emit_card_body(
         }
         let hidden = clip_preview_hidden_lines(clip_entry.text, 4, cols)
         if hidden > 0 && ly + 16.0 <= card_r.bottom() - 6.0 {
-            let more = if hidden == 1 { "+1 more line" } else { "+$hidden more lines" }
+            let more = if hidden == 1 { tr(vs.french, "+1 more line", "+1 ligne de plus") } else { tr(vs.french, "+$hidden more lines", "+$hidden lignes de plus") }
             view_ink_text(mut vs, ui.Rect { x: body_x, y: card_r.bottom() - 24.0, w: body_w, h: 16.0 }, card_clip, more, TYPE_MICRO, 1, ov, Ink.Faint, State.Rest)
         }
     }
@@ -244,8 +244,8 @@ priv fn deck_emit_card(
             view_layer_box(mut vs, pill_r, card_clip, layer, 9.0, RULE_W, pill_fill, pill_rim)
             view_ink_text(mut vs, pill_r.offset(0.0, 1.0), card_clip, badge_txt, TYPE_MICRO, 2, 1 | ov, if slot_1 == 1 { Ink.AccentSoft } else { Ink.Quiet }, State.Rest)
 
-            let src_lbl = if clip_entry.src_name.len() > 0 { clip_entry.src_name.clone() } else { clip_kind_label(clip_entry.kind) }
-            let age_lbl = clip_relative_time(clip_entry.copied_at_s, now_s)
+            let src_lbl = if clip_entry.src_name.len() > 0 { clip_entry.src_name.clone() } else { clip_kind_label(clip_entry.kind, vs.french) }
+            let age_lbl = clip_relative_time_lang(clip_entry.copied_at_s, now_s, vs.french)
             let meta_txt = "$src_lbl · $age_lbl"
             let meta_x = icon_r.right() + 7.0
             let meta_w = std.num.max(pill_r.x - 8.0 - meta_x, 24.0)
@@ -291,7 +291,7 @@ priv fn deck_emit_drag_badge(
     if alpha <= 0.02 { return () }
     let prev = vs.fade
     vs.fade = prev * alpha
-    let label = if is_paste { "Paste" } else { "Drop" }
+    let label = if is_paste { tr(vs.french, "Paste", "Coller") } else { tr(vs.french, "Drop", "Retirer") }
     let sym = if is_paste { "arrow.up.doc.on.clipboard" } else { "trash" }
     let sig = if is_paste { Signal.Ok } else { Signal.Danger }
     let ink = if is_paste { Ink.Ok } else { Ink.Danger }
@@ -341,8 +341,8 @@ priv fn deck_emit_empty_state(mut vs: LauncherViewState, filtered: bool, avail: 
     let badge = ui.Rect { x: box_r.x + (box_r.w - 34.0) * 0.5, y: box_r.y + 16.0, w: 34.0, h: 34.0 }
     view_layer_box(mut vs, badge, full_clip, LAYER_OV, 17.0, RULE_W, view_glass_themed(vs.th, GlassTone.AccentSubtle), view_glass_themed(vs.th, GlassTone.AccentRim))
     view_emit_icon(mut vs, badge.inset(8.0), full_clip, "square.stack.3d.up.fill", ICON_SF_SYMBOL | RUN_OV, 1, 15.0, IconTint.Role { ink: Ink.AccentSoft, state: State.Rest })
-    view_ink_text(mut vs, box_r.inset_xy(18.0, 0.0).offset(0.0, 58.0).with_h(22.0), full_clip, "Paste Deck is empty", TYPE_HEADLINE, 2, 1 | RUN_OV, Ink.Title, State.Rest)
-    let sub = view_fit_text(paste_deck_empty_subtitle(filtered, avail, if vs.linux_keys { Platform.Linux } else { Platform.MacOS }), box_r.w - 28.0, TYPE_UI, 0)
+    view_ink_text(mut vs, box_r.inset_xy(18.0, 0.0).offset(0.0, 58.0).with_h(22.0), full_clip, tr(vs.french, "Paste Deck is empty", "La pile de collage est vide"), TYPE_HEADLINE, 2, 1 | RUN_OV, Ink.Title, State.Rest)
+    let sub = view_fit_text(paste_deck_empty_subtitle(filtered, avail, if vs.linux_keys { Platform.Linux } else { Platform.MacOS }, vs.french), box_r.w - 28.0, TYPE_UI, 0)
     view_ink_text(mut vs, box_r.inset_xy(14.0, 0.0).offset(0.0, 84.0).with_h(20.0), full_clip, sub, TYPE_UI, 0, 1 | RUN_OV, Ink.Quiet, State.Rest)
 
     if avail > 0 {
@@ -350,8 +350,8 @@ priv fn deck_emit_empty_state(mut vs: LauncherViewState, filtered: bool, avail: 
         let hov = view_track_hover(mut vs, btn)
         let weight = if hov { ControlWeight.Solid } else { ControlWeight.Tint }
         view_control_pill(mut vs, btn, full_clip, 10.0, LAYER_OV, weight)
-        let cap_w = mini_keycaps_w_for("↵", vs.linux_keys)
-        let lbl = view_fit_text(paste_deck_queue_btn_label(filtered, avail), btn.w - cap_w - 24.0, TYPE_BODY, 2)
+        let cap_w = mini_keycaps_w_for("↵", vs.linux_keys, vs.french)
+        let lbl = view_fit_text(paste_deck_queue_btn_label(filtered, avail, vs.french), btn.w - cap_w - 24.0, TYPE_BODY, 2)
         let lw = view_text_w(lbl, TYPE_BODY, 2)
         let lx = snap_half_pt(btn.x + (btn.w - (lw + 8.0 + cap_w)) * 0.5)
         view_ink_text(mut vs, ui.Rect { x: lx, y: btn.y + 6.0, w: lw + 6.0, h: 20.0 }, full_clip, lbl, TYPE_BODY, 2, RUN_OV, weight.ink(), State.Rest)
@@ -391,14 +391,14 @@ priv fn deck_emit_paste_together(
         GlassStyle { sheen: 0.80, corner: 0.26, gradient: 0.03 },
     )
     let card_clip = deck_intersect_rect(card.inset(2.0), full_clip)
-    view_ink_text(mut vs, ui.Rect { x: 145.0, y: 108.0, w: 180.0, h: 22.0 }, card_clip, "Paste Together", TYPE_HEADLINE, 2, RUN_OV, Ink.Title, State.Selected)
-    let meta = view_fit_text(paste_together_header_meta(stack_n), 236.0, TYPE_MICRO, 1)
+    view_ink_text(mut vs, ui.Rect { x: 145.0, y: 108.0, w: 180.0, h: 22.0 }, card_clip, tr(vs.french, "Paste Together", "Coller ensemble"), TYPE_HEADLINE, 2, RUN_OV, Ink.Title, State.Selected)
+    let meta = view_fit_text(paste_together_header_meta(stack_n, vs.french), 236.0, TYPE_MICRO, 1)
     view_ink_text(mut vs, ui.Rect { x: 365.0, y: 111.0, w: 240.0, h: 17.0 }, card_clip, meta, TYPE_MICRO, 1, 2 | RUN_OV, Ink.Quiet, State.Rest)
 
     let fmt = deck.together_format
-    deck_emit_fmt_pill(mut vs, pt_fmt_newline_rect(), "Newlines", fmt is PasteTogetherFormat.Newline, card_clip)
-    deck_emit_fmt_pill(mut vs, pt_fmt_md_rect(), "Markdown list", fmt is PasteTogetherFormat.MarkdownList, card_clip)
-    view_ink_text(mut vs, ui.Rect { x: 399.0, y: 143.0, w: 110.0, h: 16.0 }, card_clip, "Tab to switch", TYPE_MICRO, 0, RUN_OV, Ink.Faint, State.Rest)
+    deck_emit_fmt_pill(mut vs, pt_fmt_newline_rect(), tr(vs.french, "Newlines", "Retours à la ligne"), fmt is PasteTogetherFormat.Newline, card_clip)
+    deck_emit_fmt_pill(mut vs, pt_fmt_md_rect(), tr(vs.french, "Markdown list", "Liste Markdown"), fmt is PasteTogetherFormat.MarkdownList, card_clip)
+    view_ink_text(mut vs, ui.Rect { x: 399.0, y: 143.0, w: 110.0, h: 16.0 }, card_clip, tr(vs.french, "Tab to switch", "Tab pour basculer"), TYPE_MICRO, 0, RUN_OV, Ink.Faint, State.Rest)
     view_layer_box(mut vs, ui.Rect { x: 145.0, y: 172.0, w: 460.0, h: RULE_W }, card_clip, LAYER_OV, 0.0, 0.0, view_glass_themed(vs.th, GlassTone.Hairline), ui.Color.clear())
 
     let body = pt_preview_rect()
@@ -418,32 +418,33 @@ priv fn deck_emit_paste_together(
             }
             let hidden = clip_preview_hidden_lines(text, 5, 62)
             let foot = if hidden > 0 {
-                if hidden == 1 { "+1 more line" } else { "+$hidden more lines" }
+                if hidden == 1 { tr(vs.french, "+1 more line", "+1 ligne de plus") } else { tr(vs.french, "+$hidden more lines", "+$hidden lignes de plus") }
             } else {
-                paste_together_size_meta(line_count, char_count)
+                paste_together_size_meta(line_count, char_count, vs.french)
             }
             view_ink_text(mut vs, ui.Rect { x: body.x + 12.0, y: body.bottom() - 21.0, w: body.w - 24.0, h: 15.0 }, body_clip, foot, TYPE_MICRO, 1, RUN_OV, Ink.Faint, State.Rest)
-            (true, "Paste $count")
+            (true, tr(vs.french, "Paste $count", "Coller $count"))
         }
         PasteTogetherPrep.Blocked { image_count, missing_count } => {
-            let headline = view_fit_text(paste_together_blocked_msg(image_count, missing_count), body.w - 32.0, TYPE_BODY, 2)
+            let headline = view_fit_text(paste_together_blocked_msg(image_count, missing_count, vs.french), body.w - 32.0, TYPE_BODY, 2)
             view_ink_text(mut vs, body.inset_xy(16.0, 0.0).offset(0.0, 44.0).with_h(20.0), body_clip, headline, TYPE_BODY, 2, 1 | RUN_OV, Ink.Warn, State.Rest)
-            let sub = view_fit_text("Drop non-text clips to combine. Queue stays unchanged.", body.w - 32.0, TYPE_UI, 0)
+            let sub = view_fit_text(tr(vs.french, "Drop non-text clips to combine. Queue stays unchanged.", "Retirez les extraits non textuels pour combiner. La file reste inchangée."), body.w - 32.0, TYPE_UI, 0)
             view_ink_text(mut vs, body.inset_xy(16.0, 0.0).offset(0.0, 68.0).with_h(18.0), body_clip, sub, TYPE_UI, 0, 1 | RUN_OV, Ink.Quiet, State.Rest)
-            (false, "Paste")
+            (false, tr(vs.french, "Paste", "Coller"))
         }
-        PasteTogetherPrep.Empty => (false, "Paste")
+        PasteTogetherPrep.Empty => (false, tr(vs.french, "Paste", "Coller"))
     }
 
-    view_ink_text(mut vs, ui.Rect { x: 145.0, y: 336.0, w: 206.0, h: 16.0 }, card_clip, "Queue stays kept if paste fails", TYPE_MICRO, 0, RUN_OV, Ink.Faint, State.Rest)
+    view_ink_text(mut vs, ui.Rect { x: 145.0, y: 336.0, w: 206.0, h: 16.0 }, card_clip, tr(vs.french, "Queue stays kept if paste fails", "La file est conservée si le collage échoue"), TYPE_MICRO, 0, RUN_OV, Ink.Faint, State.Rest)
 
     let cbtn = pt_cancel_btn_rect()
     let chov = view_track_hover(mut vs, cbtn)
     view_layer_box(mut vs, cbtn, card_clip, LAYER_OV, 10.0, RULE_W, view_glass_themed(vs.th, if chov { GlassTone.ControlLit } else { GlassTone.Control }), view_glass_themed(vs.th, GlassTone.ControlRim))
-    let cw = view_text_w("Cancel", TYPE_BODY, 1)
-    let ccap = mini_keycaps_w_for("⎋", vs.linux_keys)
+    let cancel_lbl = tr(vs.french, "Cancel", "Annuler")
+    let cw = view_text_w(cancel_lbl, TYPE_BODY, 1)
+    let ccap = mini_keycaps_w_for("⎋", vs.linux_keys, vs.french)
     let cx = snap_half_pt(cbtn.x + (cbtn.w - (cw + 6.0 + ccap)) * 0.5)
-    view_ink_text(mut vs, ui.Rect { x: cx, y: cbtn.y + 6.0, w: cw + 4.0, h: 20.0 }, card_clip, "Cancel", TYPE_BODY, 1, RUN_OV, if chov { Ink.Title } else { Ink.Quiet }, State.Rest)
+    view_ink_text(mut vs, ui.Rect { x: cx, y: cbtn.y + 6.0, w: cw + 4.0, h: 20.0 }, card_clip, cancel_lbl, TYPE_BODY, 1, RUN_OV, if chov { Ink.Title } else { Ink.Quiet }, State.Rest)
     let _ = view_emit_mini_keycaps(mut vs, cx + cw + 6.0 + ccap, cbtn.y + 7.0, "⎋", card_clip, LAYER_OV, chov)
 
     let pbtn = pt_paste_btn_rect()
@@ -456,7 +457,7 @@ priv fn deck_emit_paste_together(
         view_layer_box(mut vs, pbtn, card_clip, LAYER_OV, 10.0, RULE_W, view_glass_themed(vs.th, GlassTone.Control), view_glass_themed(vs.th, GlassTone.ControlRim))
         Ink.Faint
     }
-    let pcap = mini_keycaps_w_for("↵", vs.linux_keys)
+    let pcap = mini_keycaps_w_for("↵", vs.linux_keys, vs.french)
     let plbl = view_fit_text(paste_lbl, pbtn.w - pcap - 22.0, TYPE_BODY, 2)
     let pw = view_text_w(plbl, TYPE_BODY, 2)
     let px = snap_half_pt(pbtn.x + (pbtn.w - (pw + 6.0 + pcap)) * 0.5)
@@ -485,7 +486,7 @@ priv fn render_paste_deck_view(
         mut vs,
         ui.Rect { x: MODE_SEARCH_X, y: 15.0, w: 220.0, h: 26.0 },
         full_clip,
-        "Paste Deck",
+        tr(vs.french, "Paste Deck", "Pile de collage"),
         TYPE_HERO,
         2,
         0,
@@ -496,7 +497,7 @@ priv fn render_paste_deck_view(
         mut vs,
         clip_stack_pill_rect(),
         HeaderPill {
-            label: "Clipboard",
+            label: tr(vs.french, "Clipboard", "Presse-papiers"),
             lead: PillLead.Symbol { name: "list.bullet" },
             fill: GlassTone.Control,
             ink: Ink.Quiet,
@@ -517,7 +518,7 @@ priv fn render_paste_deck_view(
         } else {
             [footer_actions_hint()]
         }
-        view_emit_footer(mut vs, FooterLeft { symbol: "square.stack.3d.up.fill", label: "Paste Deck", accent: true }, toast, pt_hints, full_clip)
+        view_emit_footer(mut vs, FooterLeft { symbol: "square.stack.3d.up.fill", label: tr(vs.french, "Paste Deck", "Pile de collage"), accent: true }, toast, pt_hints, full_clip)
         return false
     }
 
@@ -593,6 +594,6 @@ priv fn render_paste_deck_view(
     } else {
         [FooterHint { label: "List", keys: ["⌘", "D"] }]
     }
-    view_emit_footer(mut vs, FooterLeft { symbol: "square.stack.3d.up.fill", label: "Paste Deck", accent: stack_n > 0 }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "square.stack.3d.up.fill", label: tr(vs.french, "Paste Deck", "Pile de collage"), accent: stack_n > 0 }, toast, hints, full_clip)
     pose.moving
 }

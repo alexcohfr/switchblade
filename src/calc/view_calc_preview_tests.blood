@@ -52,6 +52,25 @@ test "the calculator is one selectable surface through the results header, scrol
     assert st.selected == 0 && st.scroll_y == 0.0
 }
 
+test "French preview localizes decimal separators without changing row data" {
+    let row = DisplayRow { kind: DisplayRowKind.Convert, title: "22.2222 °C", subtitle: "", kind_label: "Convert", copy_text: "22.2222", answer_from: "72 °F" }
+    let vs = LauncherViewState.new()
+    LauncherViewState.settle_motion(mut vs)
+    vs.french = true
+    provide { TextMeasure.Fixed } {
+        view_emit_calc_preview(mut vs, row, LIST_TOP, true, 0, vt_full())
+    }
+    assert vt_find_run(vs, "22,2222 °C") is .Some(_)
+    assert vt_find_run(vs, "72 °F") is .Some(_)
+    assert row.title == "22.2222 °C" && row.copy_text == "22.2222"
+    let en = LauncherViewState.new()
+    LauncherViewState.settle_motion(mut en)
+    provide { TextMeasure.Fixed } {
+        view_emit_calc_preview(mut en, row, LIST_TOP, true, 0, vt_full())
+    }
+    assert vt_find_run(en, "22.2222 °C") is .Some(_)
+}
+
 test "Root fits both operands, keeps exact units and collapses the preview when typing stops matching" {
     provide { std.sys.Host } {
         provide { AppTest } {

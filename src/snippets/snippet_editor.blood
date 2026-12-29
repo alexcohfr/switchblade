@@ -52,9 +52,9 @@ priv fn snippet_name_from_text(text: str) -> str {
 }
 
 /// Sample preview line for `text` when `issue` is empty and at least one placeholder is present.
-priv fn snippet_editor_compute_preview(text: str, issue: str) -> str {
+priv fn snippet_editor_compute_preview(text: str, issue: str, french: bool) -> str {
     if issue.len() == 0 && (tpl_has_args(text) || snippet_present_tokens(text).len() > 0) {
-        snippet_editor_preview_line(text)
+        snippet_editor_preview_line(text, french)
     } else {
         ""
     }
@@ -62,8 +62,8 @@ priv fn snippet_editor_compute_preview(text: str, issue: str) -> str {
 
 /// Recompute the cached placeholder issue and sample preview for `ed.content.text`.
 priv fn SnippetEditorState.refresh_preview(mut ed: SnippetEditorState) {
-    let issue = snippet_editor_placeholder_issue(ed.content.text)
-    let preview = snippet_editor_compute_preview(ed.content.text, issue)
+    let issue = snippet_editor_placeholder_issue(ed.content.text, false)
+    let preview = snippet_editor_compute_preview(ed.content.text, issue, false)
     ed.preview_issue = issue
     ed.preview_line = preview
     ed.preview_valid = true
@@ -241,19 +241,19 @@ priv fn snip_line_of(text: str, pos: u64) -> (u64, u64) {
 }
 
 /// ↵: save with a name and some text; the keyword is optional but must be one word no other snippet uses.
-priv fn snippet_edit_verdict(store: SnippetStore, ed: SnippetEditorState) -> SnippetEditVerdict {
+priv fn snippet_edit_verdict(store: SnippetStore, ed: SnippetEditorState, french: bool) -> SnippetEditVerdict {
     // Match macOS snip_parse_tsv and ctl snippets add, which trim Unicode whitespace (including U+00A0).
     let name = mig_trim_ws(ed.name.text)
     let kw = mig_trim_ws(ed.keyword.text)
     let kw_low = std.text.lower(kw)
     if name.len() == 0 {
-        SnippetEditVerdict.Refused { field: SnippetField.Name, note: "Give the snippet a name" }
+        SnippetEditVerdict.Refused { field: SnippetField.Name, note: tr(french, "Give the snippet a name", "Donnez un nom à l’extrait") }
     } else if kw.starts_with("#") || (kw.len() == 0 && name.starts_with("#")) {
-        SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: "A snippet row cannot start with #. Use a keyword like ;note" }
+        SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: tr(french, "A snippet row cannot start with #. Use a keyword like ;note", "Une ligne d’extrait ne peut pas commencer par #. Utilisez un mot-clé comme ;note") }
     } else if clip_is_blank(ed.content.text) {
-        SnippetEditVerdict.Refused { field: SnippetField.Content, note: "The snippet has no text" }
+        SnippetEditVerdict.Refused { field: SnippetField.Content, note: tr(french, "The snippet has no text", "L’extrait n’a pas de texte") }
     } else if std.text.contains(kw, " ") || std.text.contains(kw, "\t") {
-        SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: "A keyword is one word, without spaces" }
+        SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: tr(french, "A keyword is one word, without spaces", "Un mot-clé s’écrit en un seul mot, sans espace") }
     } else {
         let self_id = match ed.editing {
             .Some(original) => original.id
@@ -263,7 +263,7 @@ priv fn snippet_edit_verdict(store: SnippetStore, ed: SnippetEditorState) -> Sni
             if kw_low.len() > 0 && s.id != self_id && std.text.lower(mig_trim_ws(s.keyword)) == kw_low { break Option<str>.Some(s.name.clone()) }
         } else { Option<str>.None }
         if owner is .Some(other) {
-            SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: "\"$kw\" already expands $other" }
+            SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: tr(french, "\"$kw\" already expands $other", "« $kw » développe déjà $other") }
         } else {
             SnippetEditVerdict.Save { keyword: kw, name, symbol: ed.symbol.text.clone(), content: ed.content.text.clone() }
         }

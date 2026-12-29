@@ -45,6 +45,7 @@
 #include <wctype.h>
 
 #include "switchblade_abi.h"
+#include "language_win.h"
 
 // libs/ui/win/shell_win.c exports the event queue; kept as a plain extern so this slice stays
 // linkable in a standalone harness. A weak host->HWND hook lets us refuse work in headless mode
@@ -3009,6 +3010,8 @@ static uint64_t wb_login_item_set(bool enable) {
 
 uint64_t switchblade_mac_system_command(uint64_t op) {
     switch (op) {
+        case SWITCHBLADE_SYS_OP_FRENCH_UI:
+            return sb_win_french();
         case SWITCHBLADE_SYS_OP_KEEP_AWAKE_STATUS:
             return wb_keep_awake_status();
         case SWITCHBLADE_SYS_OP_KEEP_AWAKE_TOGGLE:

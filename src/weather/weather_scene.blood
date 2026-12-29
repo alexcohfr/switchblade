@@ -353,21 +353,24 @@ priv fn weather_suggest_tick(mut st: LauncherState, host: HostHandle, now_ns: u6
         if weather_suggest_has_state(st) { weather_suggest_reset(mut st, host) }
         return
     }
-    let q = std.text.trim(st.query)
-    if q != st.suggest.query {
+    st.weather.french = st.french
+    st.live.http.wx.french = st.french
+    let raw_q = std.text.trim(st.query)
+    let q = weather_search_city(raw_q)
+    if raw_q != st.suggest.query {
         let prev = std.mem.replace(mut st.suggest.items, [])
         st.suggest.selected = 0
         st.suggest.status = WeatherSuggestStatus.Idle
         st.suggest.due_ns = 0
-        st.suggest.query = q.clone()
+        st.suggest.query = raw_q.clone()
         if st.is_live() {
             if weather_suggest_eligible(q) {
-                if weather_suggest_cache_get(st.suggest, q) is .Some(cached) {
-                    st.suggest.items = if cached.len() > 0 { cached } else { weather_local_suggestions(q) }
+                if weather_suggest_cache_get(st.suggest, raw_q) is .Some(cached) {
+                    st.suggest.items = if cached.len() > 0 { cached } else { weather_local_suggestions_lang(q, st.french) }
                     st.suggest.status = WeatherSuggestStatus.Ready
                 } else {
-                    let local = weather_local_suggestions(q)
-                    st.suggest.items = if local.len() > 0 { local } else { weather_filter_places(prev, q) }
+                    let local = weather_local_suggestions_lang(q, st.french)
+                    st.suggest.items = if local.len() > 0 { local } else { weather_filter_places_lang(prev, q, st.french) }
                     st.suggest.due_ns = now_ns + WX_SUGGEST_DEBOUNCE_NS
                     st.suggest.status = WeatherSuggestStatus.Pending
                 }
@@ -377,7 +380,7 @@ priv fn weather_suggest_tick(mut st: LauncherState, host: HostHandle, now_ns: u6
                 weather_suggest_net_cancel(mut st.live.http, host)
             }
         } else if weather_suggest_eligible(q) {
-            st.suggest.items = weather_demo_suggestions(q)
+            st.suggest.items = weather_demo_suggestions_lang(q, st.french)
             st.suggest.status = WeatherSuggestStatus.Ready
         }
         st.dirty = true
@@ -397,7 +400,10 @@ priv fn weather_suggest_tick(mut st: LauncherState, host: HostHandle, now_ns: u6
 
 /// Pick an autocomplete candidate and fetch its forecast directly by lat/lon (no second geocode hop).
 priv fn app_weather_select_place(mut st: LauncherState, host: HostHandle, place: WxPlace) needs { AppServices, std.sys.Clock } {
-    let city = place.label()
+    st.previous_weather = .None
+    st.weather.french = st.french
+    st.live.http.wx.french = st.french
+    let city = place.label_lang(st.french)
     let lat = place.lat
     let lon = place.lon
     weather_suggest_reset(mut st, host)

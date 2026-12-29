@@ -35,8 +35,8 @@ priv fn fallback_row_detail(it: FallbackItem, i: u64) -> str {
 }
 
 /// The header's status: how many of the offered fallbacks are on.
-priv fn fallback_page_status(on_n: u64, n: u64) -> str {
-    if on_n == 0 { "None on · $n offered" } else { "$on_n of $n on" }
+priv fn fallback_page_status(on_n: u64, n: u64, french: bool = false) -> str {
+    if on_n == 0 { tr(french, "None on · $n offered", "Aucune activée · $n proposées") } else { tr(french, "$on_n of $n on", "$on_n sur $n activées") }
 }
 
 priv fn view_emit_fallback_move(mut vs: LauncherViewState, r: ui.Rect, symbol: str, is_sel: bool, clip: ui.Rect) {
@@ -69,7 +69,7 @@ priv fn view_emit_fallback_row(mut vs: LauncherViewState, glass: GlassConfig, it
 priv fn render_settings_fallbacks_page(mut vs: LauncherViewState, glass: GlassConfig, items: Vec<FallbackItem>, sel: u64, scroll: f32, toast: str, clip: ui.Rect) needs { TextMeasure } {
     let n = items.len()
     let on_n = fallback_on_count(items)
-    view_emit_settings_page_header(mut vs, "Fallback Commands", fallback_page_status(on_n, n), clip)
+    view_emit_settings_page_header(mut vs, tr(vs.french, "Fallback Commands", "Commandes de secours"), fallback_page_status(on_n, n, vs.french), clip)
     let lv = fallbacks_page_viewport(n)
     let list_clip = lv.clip(scroll, 0.0, PANEL_W)
     for i: u64 in lv.first_row(scroll)..lv.end_row(scroll) {
@@ -81,5 +81,5 @@ priv fn render_settings_fallbacks_page(mut vs: LauncherViewState, glass: GlassCo
     if sel_on && on_n > 1 { hints.push(FooterHint { label: "Move", keys: ["⌥", "↑", "↓"] }) }
     hints.push(FooterHint { label: "Done", keys: ["⎋"] })
     if sel < n { hints.push(FooterHint { label: if sel_on { "Turn Off" } else { "Turn On" }, keys: ["↵"], primary: true }) }
-    view_emit_footer(mut vs, FooterLeft { symbol: FALLBACK_SETTINGS_SYMBOL, label: "Fallback Commands" }, toast, hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: FALLBACK_SETTINGS_SYMBOL, label: tr(vs.french, "Fallback Commands", "Commandes de secours") }, toast, hints, clip)
 }

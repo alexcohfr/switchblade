@@ -56,11 +56,11 @@ pub fn Platform.supports_bluetooth_control(p: Platform) -> bool {
     p is Platform.MacOS
 }
 
-pub fn Platform.unavailable(p: Platform) -> str {
+pub fn Platform.unavailable(p: Platform, french: bool = false) -> str {
     match p {
-        Platform.MacOS => "Unavailable on macOS"
-        Platform.Linux => "Unavailable on Linux"
-        Platform.Windows => "Unavailable on Windows"
+        Platform.MacOS => tr(french, "Unavailable on macOS", "Indisponible sous macOS")
+        Platform.Linux => tr(french, "Unavailable on Linux", "Indisponible sous Linux")
+        Platform.Windows => tr(french, "Unavailable on Windows", "Indisponible sous Windows")
     }
 }
 

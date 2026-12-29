@@ -40,96 +40,97 @@ priv fn cmd_confirm_hotkey_query(action: SystemAction, platform: Platform) -> st
 }
 
 /// The second-press toast for a destructive command.
-priv fn cmd_confirm_toast(action: SystemAction, platform: Platform) -> str {
+priv fn cmd_confirm_toast(action: SystemAction, platform: Platform, french: bool = false) -> str {
     match action {
-        SystemAction.Restart => "Press ↵ again to restart"
-        SystemAction.ShutDown => "Press ↵ again to shut down"
-        SystemAction.LogOut => if platform.is_windows() { "Press ↵ again to sign out" } else { "Press ↵ again to log out" }
-        SystemAction.EmptyTrash => if platform.is_windows() { "Press ↵ again to empty Recycle Bin" } else { "Press ↵ again to empty trash" }
-        _ => "Press ↵ again to confirm"
+        SystemAction.Restart => tr(french, "Press ↵ again to restart", "Appuyez à nouveau sur ↵ pour redémarrer")
+        SystemAction.ShutDown => tr(french, "Press ↵ again to shut down", "Appuyez à nouveau sur ↵ pour éteindre")
+        SystemAction.LogOut => if platform.is_windows() { tr(french, "Press ↵ again to sign out", "Appuyez à nouveau sur ↵ pour vous déconnecter") } else { tr(french, "Press ↵ again to log out", "Appuyez à nouveau sur ↵ pour vous déconnecter") }
+        SystemAction.EmptyTrash => if platform.is_windows() { tr(french, "Press ↵ again to empty Recycle Bin", "Appuyez à nouveau sur ↵ pour vider la corbeille") } else { tr(french, "Press ↵ again to empty trash", "Appuyez à nouveau sur ↵ pour vider la corbeille") }
+        _ => tr(french, "Press ↵ again to confirm", "Appuyez à nouveau sur ↵ pour confirmer")
     }
 }
 
 priv const KEEP_AWAKE_MAC_IDLE: str = "Your Mac can sleep when idle"
 priv const KEEP_AWAKE_PC_IDLE: str = "Your PC can sleep when idle"
 
-priv fn keep_awake_action(active: bool) -> str {
-    if active { "Allow Sleep" } else { "Prevent Sleep" }
+priv fn keep_awake_action(active: bool, french: bool = false) -> str {
+    if active { tr(french, "Allow Sleep", "Autoriser la veille") } else { tr(french, "Prevent Sleep", "Empêcher la veille") }
 }
 
-priv fn keep_awake_subtitle(platform: Platform, active: bool) -> str {
+priv fn keep_awake_subtitle(platform: Platform, active: bool, french: bool = false) -> str {
     if platform.is_windows() {
-        if active { "Your PC stays awake when idle" } else { KEEP_AWAKE_PC_IDLE }
+        if active { tr(french, "Your PC stays awake when idle", "Votre PC reste éveillé en cas d’inactivité") } else { tr(french, KEEP_AWAKE_PC_IDLE, "Votre PC peut se mettre en veille en cas d’inactivité") }
     } else {
-        if active { "Your Mac stays awake when idle" } else { KEEP_AWAKE_MAC_IDLE }
+        if active { tr(french, "Your Mac stays awake when idle", "Votre Mac reste éveillé en cas d’inactivité") } else { tr(french, KEEP_AWAKE_MAC_IDLE, "Votre Mac peut se mettre en veille en cas d’inactivité") }
     }
 }
 
-priv fn keep_awake_toast(platform: Platform, active: bool) -> str {
+priv fn keep_awake_toast(platform: Platform, active: bool, french: bool = false) -> str {
     let device = if platform.is_windows() { "PC" } else { "Mac" }
-    if active { "Your $device will stay awake" } else { "Your $device can sleep again" }
+    if active { tr(french, "Your $device will stay awake", "Votre $device restera éveillé") } else { tr(french, "Your $device can sleep again", "Votre $device peut de nouveau se mettre en veille") }
 }
 
-priv fn hidden_files_subtitle(showing: bool) -> str {
-    if showing { "Showing hidden files in Finder" } else { "Show or hide hidden files in Finder" }
+priv fn hidden_files_subtitle(showing: bool, french: bool = false) -> str {
+    if showing { tr(french, "Showing hidden files in Finder", "Fichiers cachés affichés dans le Finder") } else { tr(french, "Show or hide hidden files in Finder", "Afficher ou masquer les fichiers cachés dans le Finder") }
 }
 
-priv fn windows_hidden_files_subtitle(showing: bool) -> str {
-    if showing { "Showing hidden files in Explorer" } else { "Show or hide hidden files in Explorer" }
+priv fn windows_hidden_files_subtitle(showing: bool, french: bool = false) -> str {
+    if showing { tr(french, "Showing hidden files in Explorer", "Fichiers cachés affichés dans l’Explorateur") } else { tr(french, "Show or hide hidden files in Explorer", "Afficher ou masquer les fichiers cachés dans l’Explorateur") }
 }
 
-priv fn mic_mute_subtitle(state: SystemCmdsState) -> str {
+priv fn mic_mute_subtitle(state: SystemCmdsState, french: bool = false) -> str {
     if !state.mic_known {
-        "Mute or unmute default microphone"
+        tr(french, "Mute or unmute default microphone", "Couper ou réactiver le microphone par défaut")
     } else if state.mic_muted {
-        "Muted · Default microphone is muted"
+        tr(french, "Muted · Default microphone is muted", "Coupé · Microphone par défaut coupé")
     } else {
-        "Unmuted · Mute or unmute default microphone"
+        tr(french, "Unmuted · Mute or unmute default microphone", "Rétabli · Couper ou réactiver le microphone par défaut")
     }
 }
 
-priv fn hide_other_apps_toast(count: u64, missing_frontmost: bool) -> str {
+priv fn hide_other_apps_toast(count: u64, missing_frontmost: bool, french: bool = false) -> str {
     if missing_frontmost {
-        "No frontmost app detected"
+        tr(french, "No frontmost app detected", "Aucune application au premier plan")
     } else if count == 0 {
-        "No other apps to hide"
+        tr(french, "No other apps to hide", "Aucune autre application à masquer")
     } else if count == 1 {
-        "Hid 1 other app"
+        tr(french, "Hid 1 other app", "1 autre application masquée")
     } else {
-        "Hid $count other apps"
+        tr(french, "Hid $count other apps", "$count autres applications masquées")
     }
 }
 
-priv fn unhide_all_apps_toast(count: u64) -> str {
+priv fn unhide_all_apps_toast(count: u64, french: bool = false) -> str {
     if count == 0 {
-        "No open apps to unhide"
+        tr(french, "No open apps to unhide", "Aucune application ouverte à afficher")
     } else if count == 1 {
-        "Unhid 1 app"
+        tr(french, "Unhid 1 app", "1 application affichée")
     } else {
-        "Unhid $count apps"
+        tr(french, "Unhid $count apps", "$count applications affichées")
     }
 }
 
-priv fn eject_disks_toast(count: u64) -> str {
+priv fn eject_disks_toast(count: u64, french: bool = false) -> str {
     if count == 0 {
-        "No ejectable disks"
+        tr(french, "No ejectable disks", "Aucun disque éjectable")
     } else if count == 1 {
-        "Ejecting 1 disk…"
+        tr(french, "Ejecting 1 disk…", "Éjection de 1 disque…")
     } else {
-        "Ejecting $count disks…"
+        tr(french, "Ejecting $count disks…", "Éjection de $count disques…")
     }
 }
 
-priv fn dismiss_notifications_toast(out: DismissNotifOutcome, platform: Platform) -> str {
+priv fn dismiss_notifications_toast(out: DismissNotifOutcome, platform: Platform, french: bool = false) -> str {
+    let unsupported = platform.unavailable(french)
     match out {
-        DismissNotifOutcome.NeedsAx => "Grant Accessibility to dismiss notifications"
+        DismissNotifOutcome.NeedsAx => tr(french, "Grant Accessibility to dismiss notifications", "Autorisez l’accès Accessibilité pour fermer les notifications")
         DismissNotifOutcome.Dismissed { count } => if count == 0 {
-            "No notifications to dismiss"
+            tr(french, "No notifications to dismiss", "Aucune notification à fermer")
         } else if count == 1 {
-            "Dismissed 1 notification"
+            tr(french, "Dismissed 1 notification", "1 notification fermée")
         } else {
-            "Dismissed $count notifications"
+            tr(french, "Dismissed $count notifications", "$count notifications fermées")
         }
-        DismissNotifOutcome.Unsupported => platform.unavailable()
+        DismissNotifOutcome.Unsupported => unsupported
     }
 }

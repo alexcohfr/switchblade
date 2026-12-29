@@ -283,9 +283,12 @@ priv fn StorageRoll.link_clock(mut r: StorageRoll, places: u64, now: f64) {
 
 pub fn StorageRoll.fixed(n: u64) -> StorageRoll { StorageRoll { from: n, to: n, start: 0.0 } }
 
-priv fn storage_digits(n: u64, kind: StorageReadout) -> str {
+priv fn storage_digits(n: u64, kind: StorageReadout, french: bool = false) -> str {
     if kind is StorageReadout.Reading { return "$n" }
-    if kind is StorageReadout.Count { "${format_u64_commas(n)} items" } else { storage_size(n) }
+    if kind is StorageReadout.Count {
+        return tr(french, "${format_u64_commas(n)} items", "${storage_count(n, true)} éléments")
+    }
+    storage_size(n, french)
 }
 
 pub fn StorageRoll.update(mut r: StorageRoll, n: u64, now: f64, snap: bool, kind: StorageReadout) {
@@ -295,6 +298,7 @@ pub fn StorageRoll.update(mut r: StorageRoll, n: u64, now: f64, snap: bool, kind
     }
     if now - r.start >= 0.22 { r.from = r.to }
     if n == r.to { return }
+    // Both locales have identical digit positions; only the renderer needs localized separators.
     let a = storage_digits(r.to, kind)
     let b = storage_digits(n, kind)
     let up = n > r.to
@@ -350,14 +354,16 @@ priv fn storage_ease(t: f32) -> f32 {
 
 /// Keep a single fixed advance per numeral in every frame. Reserve the
 /// suffix as a separate run so units, commas and decimal points never spin.
+/// The cut is the last space, so French thousands groups stay on the reels
+/// while the unit caption is drawn stationary.
 priv fn storage_prefix(s: str) -> u64 {
-    let i: u64 = 0
-    while i < s.len() && s.byte(i) != ' ' { i += 1 }
-    i
+    let i = s.len()
+    while i > 0 && s.byte(i - 1) != ' ' { i -= 1 }
+    if i > 0 { i - 1 } else { s.len() }
 }
 
-priv fn storage_digit_width(c: u8, digit: f32, point: f32, comma: f32) -> f32 {
-    if c == '.' { point } else if c == ',' { comma } else { digit }
+priv fn storage_digit_width(c: u8, digit: f32, point: f32, comma: f32, space: f32) -> f32 {
+    if c == '.' { point } else if c == ',' { comma } else if c == ' ' { space } else { digit }
 }
 
 @budget(max_heap_allocs: 0)
@@ -406,6 +412,7 @@ pub struct StorageDigitMetrics {
     pub digit: f32
     pub point: f32
     pub comma: f32
+    pub space: f32
 }
 
 priv fn storage_digit_metrics(size: f32, face: u64) -> StorageDigitMetrics needs { TextMeasure } {
@@ -413,33 +420,35 @@ priv fn storage_digit_metrics(size: f32, face: u64) -> StorageDigitMetrics needs
         digit: view_text_w("0", size, face),
         point: view_text_w(".", size, face),
         comma: view_text_w(",", size, face),
+        space: view_text_w(" ", size, face),
     }
 }
 
 priv fn storage_number(mut vs: LauncherViewState, box: ui.Rect, clip: ui.Rect, roll: StorageRoll, kind: StorageReadout, options: TextOptions) needs { TextMeasure } {
     let now = vs.storage.time
-    rolling_number(mut vs, box, clip, roll, kind, now, "", "", options)
+    rolling_number(mut vs, box, clip, roll, kind, now, "", "", options, vs.french)
 }
 
 priv fn storage_number_measured(mut vs: LauncherViewState, box: ui.Rect, clip: ui.Rect, roll: StorageRoll, kind: StorageReadout, metrics: StorageDigitMetrics, options: TextOptions) needs { TextMeasure } {
     let now = vs.storage.time
-    rolling_number_measured(mut vs, box, clip, roll, kind, now, "", "", metrics, options)
+    rolling_number_measured(mut vs, box, clip, roll, kind, now, "", "", metrics, options, vs.french)
 }
 
-priv fn rolling_number(mut vs: LauncherViewState, box: ui.Rect, clip: ui.Rect, roll: StorageRoll, kind: StorageReadout, now: f64, sign: str, suffix: str, options: TextOptions) needs { TextMeasure } {
+priv fn rolling_number(mut vs: LauncherViewState, box: ui.Rect, clip: ui.Rect, roll: StorageRoll, kind: StorageReadout, now: f64, sign: str, suffix: str, options: TextOptions, french: bool = false) needs { TextMeasure } {
     let metrics = storage_digit_metrics(options.size, options.weight.to_u64())
-    rolling_number_measured(mut vs, box, clip, roll, kind, now, sign, suffix, metrics, options)
+    rolling_number_measured(mut vs, box, clip, roll, kind, now, sign, suffix, metrics, options, french)
 }
 
-priv fn rolling_number_measured(mut vs: LauncherViewState, box: ui.Rect, clip: ui.Rect, roll: StorageRoll, kind: StorageReadout, now: f64, sign: str, suffix: str, metrics: StorageDigitMetrics, opts: TextOptions) needs { TextMeasure } {
-    let end = storage_digits(roll.to, kind)
+priv fn rolling_number_measured(mut vs: LauncherViewState, box: ui.Rect, clip: ui.Rect, roll: StorageRoll, kind: StorageReadout, now: f64, sign: str, suffix: str, metrics: StorageDigitMetrics, opts: TextOptions, french: bool = false) needs { TextMeasure } {
+    let end = storage_digits(roll.to, kind, french)
     let dt = (now - roll.start).to_f32()
     let cut = storage_prefix(end)
     let b = end[0..cut]
     let unit = if kind is StorageReadout.Reading { suffix } else { end[cut..end.len()] }
+    let dec = if french { "," } else { "." }
     let fade = vs.fade
     if roll.from != roll.to && dt < 0.22 {
-        let begin = storage_digits(roll.from, kind)
+        let begin = storage_digits(roll.from, kind, french)
         if begin != end {
             let f = storage_ease(dt / 0.22)
             if f < 1.0 { vs.any_active = true }
@@ -447,7 +456,7 @@ priv fn rolling_number_measured(mut vs: LauncherViewState, box: ui.Rect, clip: u
             let a = begin[0..old_cut]
             let prev_unit = begin[old_cut..begin.len()]
             // Unit or precision changes replace the scale, not one decimal place.
-            if f < 1.0 && !(kind is StorageReadout.Reading) && (prev_unit != unit || a.contains(".") != b.contains(".")) {
+            if f < 1.0 && !(kind is StorageReadout.Reading) && (prev_unit != unit || a.contains(dec) != b.contains(dec)) {
                 // Never superimpose two different units or precisions.
                 vs.fade = fade * (1.0 - 2.0 * f).abs()
                 if f < 0.5 { view_text(mut vs, box, clip, begin, opts) }
@@ -462,6 +471,7 @@ priv fn rolling_number_measured(mut vs: LauncherViewState, box: ui.Rect, clip: u
     let digit = metrics.digit
     let point = metrics.point
     let comma = metrics.comma
+    let space = metrics.space
     let unit_w = if unit.len() == 0 { 0.0 } else { view_text_w(unit, size, face) }
     let length = std.num.max(cut, roll.reach)
     let sign_w = if sign.len() == 0 { 0.0 } else { view_text_w(sign, size, face) }
@@ -471,7 +481,7 @@ priv fn rolling_number_measured(mut vs: LauncherViewState, box: ui.Rect, clip: u
         let symbol = if i < cut { b.byte(cut - 1 - i) } else { col.last }
         let amount = col.amount(now)
         if (now - col.visibility.start).to_f32() < col.visibility.duration { vs.any_active = true }
-        width += storage_digit_width(symbol, digit, point, comma) * amount.x
+        width += storage_digit_width(symbol, digit, point, comma, space) * amount.x
     }
     let right = if opts.align == 2 { box.right() } else if opts.align == 0 { box.x + width } else { box.x + (box.w + width) * 0.5 }
     if sign_w > 0.0 {
@@ -484,7 +494,7 @@ priv fn rolling_number_measured(mut vs: LauncherViewState, box: ui.Rect, clip: u
         let col = roll.columns[i]
         let amount = col.amount(now)
         let c = if i < cut { b.byte(cut - i - 1) } else { col.last }
-        let cw = storage_digit_width(c, digit, point, comma)
+        let cw = storage_digit_width(c, digit, point, comma, space)
         // Keep a full cell of clearance from the digit beside it. Only
         // the group's center moves with the incoming/outgoing advance.
         x -= cw
@@ -507,7 +517,8 @@ priv fn rolling_number_measured(mut vs: LauncherViewState, box: ui.Rect, clip: u
                 view_ink_text(mut vs, slot, clip, storage_digit_face((c - '0').to_u64()), size, opts.weight, 0, opts.ink, opts.state)
             }
         } else {
-            view_ink_text(mut vs, slot, clip, if c == '.' { "." } else { "," }, size, opts.weight, 0, opts.ink, opts.state)
+            let glyph = if c == '.' { "." } else if c == ',' { "," } else if c == ' ' { " " } else { "," }
+            view_ink_text(mut vs, slot, clip, glyph, size, opts.weight, 0, opts.ink, opts.state)
         }
         vs.fade = fade
     }

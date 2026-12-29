@@ -11,7 +11,7 @@ priv fn app_audio_notify(mut st: LauncherState, host: HostHandle, msg: str, now_
 /// Sync macOS per-device audio commands into `st.catalog.cmds`, keeping `InstallUpdate` last and
 /// skipping mutations when only volume or mute changed.
 priv fn app_sync_audio_cmds(mut st: LauncherState) {
-    let desired: Vec<SystemCmd> = if st.platform.is_macos() { audio_device_commands(st.live.audio) } else { [] }
+    let desired: Vec<SystemCmd> = if st.platform.is_macos() { audio_device_commands(st.live.audio, st.french) } else { [] }
     if audio_device_cmds_match(st.catalog.cmds, desired) { return () }
     st.catalog.cmds.retain(|c: SystemCmd| -> bool { !audio_is_cmd_slug(c.slug) })
     for c in desired { st.catalog.cmds.push(c.clone()) }
@@ -48,7 +48,7 @@ priv fn app_audio_apply_target(
     let id = st.live.audio.devices[idx].id
     let dir = st.live.audio.devices[idx].direction
     let was_default = st.live.audio.devices[idx].is_default
-    let label = audio_device_display_label(st.live.audio.devices, idx)
+    let label = audio_device_display_label(st.live.audio.devices, idx, st.french)
     if !st.is_live() {
         if was_default { return (AudioSwitchOutcome.AlreadyDefault, label) }
         AudioState.set_default_local(mut st.live.audio, idx)
@@ -67,10 +67,10 @@ priv fn app_audio_apply_target(
     // Cached CoreAudio object ID may be stale; reload once and retry only if the ID changed.
     app_audio_reload(mut st)
     match audio_target_resolve(st.live.audio.devices, target) {
-        .None => (AudioSwitchOutcome.Unavailable, audio_target_label(st.live.audio.devices, target))
+        .None => (AudioSwitchOutcome.Unavailable, audio_target_label(st.live.audio.devices, target, st.french))
         .Some(idx2) => {
             let id2 = st.live.audio.devices[idx2].id
-            let label2 = audio_device_display_label(st.live.audio.devices, idx2)
+            let label2 = audio_device_display_label(st.live.audio.devices, idx2, st.french)
             if st.live.audio.devices[idx2].is_default {
                 (AudioSwitchOutcome.AlreadyDefault, label2)
             } else if id2 != id && host_audio_set_default(id2, dir) {
@@ -85,7 +85,7 @@ priv fn app_audio_apply_target(
 
 priv fn app_audio_switch_target(mut st: LauncherState, host: HostHandle, target: AudioDeviceTarget, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !st.platform.is_macos() {
-        app_audio_notify(mut st, host, st.platform.unavailable(), now_ns)
+        app_audio_notify(mut st, host, st.platform.unavailable(st.french), now_ns)
         return ()
     }
     let reloaded = false
@@ -106,10 +106,10 @@ priv fn app_audio_switch_target(mut st: LauncherState, host: HostHandle, target:
     }
     let (outcome, label) = match resolved {
         .Some(idx) => app_audio_apply_target(mut st, host, idx, target, reloaded)
-        .None => (AudioSwitchOutcome.Unavailable, audio_target_label(st.live.audio.devices, target))
+        .None => (AudioSwitchOutcome.Unavailable, audio_target_label(st.live.audio.devices, target, st.french))
     }
     app_audio_after_switch_views(mut st, host)
-    app_audio_notify(mut st, host, audio_switch_toast(outcome, target.direction, label), now_ns)
+    app_audio_notify(mut st, host, audio_switch_toast(outcome, target.direction, label, st.french), now_ns)
 }
 
 /// Run a Root per-device audio command target (search result or `ctl run`).
@@ -120,7 +120,7 @@ priv fn app_run_audio_device_cmd(mut st: LauncherState, host: HostHandle, target
 /// Run a custom hotkey bound to a per-device `audio:` slug (UID-hashed or legacy) without summoning.
 priv fn app_run_audio_device_hotkey(mut st: LauncherState, host: HostHandle, key: str, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !st.platform.is_macos() {
-        app_audio_notify(mut st, host, st.platform.unavailable(), now_ns)
+        app_audio_notify(mut st, host, st.platform.unavailable(st.french), now_ns)
         return ()
     }
     match audio_parse_cmd_slug(key) {
@@ -129,35 +129,35 @@ priv fn app_run_audio_device_hotkey(mut st: LauncherState, host: HostHandle, key
             save_usage_store(st.home, st.catalog.usage)
             app_audio_switch_target(mut st, host, target, now_ns)
         }
-        .None => app_audio_notify(mut st, host, "Audio device unavailable", now_ns)
+        .None => app_audio_notify(mut st, host, tr(st.french, "Audio device unavailable", "Périphérique audio indisponible"), now_ns)
     }
 }
 
 /// Cycle to the next output or input device (respecting pinned favorites when present).
 priv fn app_audio_cycle(mut st: LauncherState, host: HostHandle, dir: AudioDirection, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !st.platform.is_macos() && !st.platform.is_linux() {
-        app_audio_notify(mut st, host, st.platform.unavailable(), now_ns)
+        app_audio_notify(mut st, host, st.platform.unavailable(st.french), now_ns)
         return ()
     }
     app_audio_reload(mut st)
     let next_idx = match audio_next_device_index(st.live.audio.devices, dir, st.overrides.pins) {
         .Some(i) => i
         .None => {
-            app_audio_notify(mut st, host, if dir is AudioDirection.Input { "No input devices" } else { "No output devices" }, now_ns)
+            app_audio_notify(mut st, host, if dir is AudioDirection.Input { tr(st.french, "No input devices", "Aucune entrée audio") } else { tr(st.french, "No output devices", "Aucune sortie audio") }, now_ns)
             return ()
         }
     }
     let target = audio_device_target_at(st.live.audio.devices, next_idx)
     let (outcome, label) = app_audio_apply_target(mut st, host, next_idx, target, true)
     app_audio_after_switch_views(mut st, host)
-    app_audio_notify(mut st, host, audio_switch_toast(outcome, dir, label), now_ns)
+    app_audio_notify(mut st, host, audio_switch_toast(outcome, dir, label, st.french), now_ns)
 }
 
 /// Switch both output and input to `target` and its opposite-direction counterpart (falling back to
 /// single-direction switching if no counterpart is connected).
 priv fn app_audio_switch_both_target(mut st: LauncherState, host: HostHandle, target: AudioDeviceTarget, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !st.platform.is_macos() && !st.platform.is_linux() {
-        app_audio_notify(mut st, host, st.platform.unavailable(), now_ns)
+        app_audio_notify(mut st, host, st.platform.unavailable(st.french), now_ns)
         return ()
     }
     let reloaded = false
@@ -169,7 +169,7 @@ priv fn app_audio_switch_both_target(mut st: LauncherState, host: HostHandle, ta
         .Some(i) => i
         .None => {
             app_audio_after_switch_views(mut st, host)
-            app_audio_notify(mut st, host, audio_switch_toast(AudioSwitchOutcome.Unavailable, target.direction, audio_target_label(st.live.audio.devices, target)), now_ns)
+            app_audio_notify(mut st, host, audio_switch_toast(AudioSwitchOutcome.Unavailable, target.direction, audio_target_label(st.live.audio.devices, target, st.french), st.french), now_ns)
             return ()
         }
     }
@@ -178,7 +178,7 @@ priv fn app_audio_switch_both_target(mut st: LauncherState, host: HostHandle, ta
         .None => {
             let (outcome, label) = app_audio_apply_target(mut st, host, idx, target, reloaded)
             app_audio_after_switch_views(mut st, host)
-            app_audio_notify(mut st, host, audio_switch_toast(outcome, target.direction, label), now_ns)
+            app_audio_notify(mut st, host, audio_switch_toast(outcome, target.direction, label, st.french), now_ns)
             return ()
         }
     }
@@ -186,12 +186,12 @@ priv fn app_audio_switch_both_target(mut st: LauncherState, host: HostHandle, ta
     let (first_o, first_label) = app_audio_apply_target(mut st, host, idx, target, reloaded)
     let (second_o, second_label) = match audio_target_resolve(st.live.audio.devices, peer_target) {
         .Some(pidx) => app_audio_apply_target(mut st, host, pidx, peer_target, reloaded)
-        .None => (AudioSwitchOutcome.Unavailable, audio_target_label(st.live.audio.devices, peer_target))
+        .None => (AudioSwitchOutcome.Unavailable, audio_target_label(st.live.audio.devices, peer_target, st.french))
     }
     let is_out = target.direction is AudioDirection.Output
     let out_o = if is_out { first_o } else { second_o }
     let in_o = if is_out { second_o } else { first_o }
     let label = if first_label == second_label { first_label } else if is_out { "$first_label / $second_label" } else { "$second_label / $first_label" }
     app_audio_after_switch_views(mut st, host)
-    app_audio_notify(mut st, host, audio_switch_both_toast(out_o, in_o, label), now_ns)
+    app_audio_notify(mut st, host, audio_switch_both_toast(out_o, in_o, label, st.french), now_ns)
 }

@@ -5,7 +5,7 @@ namespace switchblade
 
 /// Settings › Fallback Commands' rows as the overrides hold them now.
 priv fn app_fallback_items(st: LauncherState) -> Vec<FallbackItem> {
-    fallback_items(st.catalog.quicklinks, OverrideStore.fallback_keys(st.overrides))
+    fallback_items(st.catalog.quicklinks, OverrideStore.fallback_keys(st.overrides), st.french)
 }
 
 /// Show Settings › Fallback Commands with row `sel` selected and scrolled into view.
@@ -46,7 +46,7 @@ priv fn app_fallbacks_toggle(mut st: LauncherState, i: u64, now_ns: u64) needs {
     if i >= items.len() { return () }
     let it = items[i].clone()
     app_fallbacks_apply(mut st, fallback_toggle(items, i), it.key)
-    app_set_toast(mut st, if it.on { "${it.title} removed from fallbacks" } else { "${it.title} added to fallbacks" }, now_ns)
+    app_set_toast(mut st, if it.on { tr(st.french, "${it.title} removed from fallbacks", "${it.title} retiré des commandes de secours") } else { tr(st.french, "${it.title} added to fallbacks", "${it.title} ajouté aux commandes de secours") }, now_ns)
 }
 
 /// Move chosen row `i` one place up or down; a row that is off says to turn it on first.
@@ -55,7 +55,7 @@ priv fn app_fallbacks_move(mut st: LauncherState, i: u64, up: bool, now_ns: u64)
     if i >= items.len() { return () }
     let it = items[i].clone()
     if !it.on {
-        app_set_toast(mut st, "Turn ${it.title} on to order it", now_ns)
+        app_set_toast(mut st, tr(st.french, "Turn ${it.title} on to order it", "Activez ${it.title} pour changer son ordre"), now_ns)
         return ()
     }
     app_fallbacks_apply(mut st, fallback_move(items, i, up), it.key)

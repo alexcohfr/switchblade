@@ -362,7 +362,7 @@ priv fn app_apply_schedule_ready(mut st: LauncherState, mut vs: LauncherViewStat
         st.live.schedule.extending = false
         st.live.schedule.preserve_pos = false
         ScheduleState.parse_tsv(mut st.live.schedule, raw, now_s)
-        ScheduleState.rebuild_rows(mut st.live.schedule, if st.mode is ViewMode.Schedule { st.query } else { "" }, now_s, st.rt.tz_offset_s)
+        ScheduleState.rebuild_rows_lang(mut st.live.schedule, if st.mode is ViewMode.Schedule { st.query } else { "" }, now_s, st.rt.tz_offset_s, st.french)
         app_sync_menu_bar_meeting(mut st, host, now_s)
         app_sync_meeting_notices(mut st, host, now_s)
         app_merge_contacts_birthdays(mut st, now_s)
@@ -555,7 +555,7 @@ priv fn app_apply_opencode_ready(mut st: LauncherState, host: HostHandle, evs: V
                 status_changed = true
             }
             OcEvent.GraduateFailed { msg, .. } => {
-                app_set_toast(mut st, "Couldn't open in OpenCode: $msg", now_ns)
+                app_set_toast(mut st, tr(st.french, "Couldn't open in OpenCode: $msg", "Impossible d’ouvrir dans OpenCode : $msg"), now_ns)
                 status_changed = true
             }
             _ => ()
@@ -571,7 +571,7 @@ priv fn app_apply_opencode_ready(mut st: LauncherState, host: HostHandle, evs: V
         return ()
     }
     let keep = if st.mode is ViewMode.Root { app_capture_root_action_target(st) } else { RootActionTarget.Inactive }
-    let chat_changed = ChatState.apply_batch(mut st.chat, evs, now_ns)
+    let chat_changed = ChatState.apply_batch(mut st.chat, evs, now_ns, st.french)
     let sess_changed = oc_sessions_apply_batch(mut st.live.oc_sessions, evs)
     if ChatState.is_adopted(st.chat) && !ChatState.is_live(st.chat) {
         if oc_sessions_status_for(st.live.oc_sessions, st.chat.adopted_sid) is .Some(sst) {

@@ -44,12 +44,13 @@ priv fn weather_suggest_row_rect(box: ui.Rect, i: u64) -> ui.Rect {
     )
 }
 
-/// Primer copy for the two permission states: (headline, subline, button, footer hint).
-priv fn sched_perm_copy(denied: bool) -> (str, str, str, str) {
+/// Primer copy for the two permission states: (headline, subline, button, footer hint). The hint
+/// stays an English footer action identifier; the visible copy follows `french`.
+priv fn sched_perm_copy(denied: bool, french: bool) -> (str, str, str, str) {
     if denied {
-        ("Calendar Access Denied", "Enable Switchblade in System Settings → Privacy & Security → Calendars", "Open Calendar Settings  ↵", "Settings")
+        (tr(french, "Calendar Access Denied", "Accès au calendrier refusé"), tr(french, "Enable Switchblade in System Settings → Privacy & Security → Calendars", "Activez Switchblade dans Réglages Système → Confidentialité et sécurité → Calendriers"), tr(french, "Open Calendar Settings  ↵", "Ouvrir les réglages Calendrier  ↵"), "Settings")
     } else {
-        ("Calendar Access Needed", "macOS is about to ask for Calendar permission so Switchblade can show upcoming events and join links locally.", "Continue  ↵", "Continue")
+        (tr(french, "Calendar Access Needed", "Accès au calendrier requis"), tr(french, "macOS is about to ask for Calendar permission so Switchblade can show upcoming events and join links locally.", "macOS va demander l’autorisation d’accéder au calendrier pour afficher localement les événements à venir et les liens de réunion."), tr(french, "Continue  ↵", "Continuer  ↵"), "Continue")
     }
 }
 
@@ -71,7 +72,7 @@ priv const WX_TEMP_PT: f32 = 60.0
 priv const WX_FACTS_W: f32 = 180.0
 priv const WX_RULE_1_Y: f32 = 148.0
 priv const WX_HOURLY_Y: f32 = 160.0
-priv const WX_HOUR_PILL_W: f32 = 60.0
+priv const WX_HOUR_PILL_W: f32 = 76.0
 priv const WX_HOUR_PILL_H: f32 = 74.0
 priv const WX_HOUR_PILL_R: f32 = 11.0
 priv const WX_HOURS: u64 = 8
@@ -131,8 +132,9 @@ priv fn view_emit_weather_hourly(mut vs: LauncherViewState, w: WeatherState, ful
             )
         }
         let st_role = if now { State.Selected } else { State.Rest }
-        view_ink_text(mut vs, ui.Rect.new(pill.x, WX_HOURLY_Y + 8.0, pill.w, 16.0), full_clip, h.label, TYPE_UI, if now { 2 } else { 0 }, 1, if now { Ink.Title } else { Ink.Quiet }, st_role)
-        let (_, hsym, h_ink) = weather_cond_info(h.code, h.is_day)
+        let hlbl = weather_hour_label_view(h, i, vs.french)
+        view_ink_text(mut vs, ui.Rect.new(pill.x, WX_HOURLY_Y + 8.0, pill.w, 16.0), full_clip, hlbl, TYPE_UI, if now { 2 } else { 0 }, 1, if now { Ink.Title } else { Ink.Quiet }, st_role)
+        let (_, hsym, h_ink) = weather_cond_info_lang(h.code, h.is_day, vs.french)
         let tint = if vs.th.mode is Theme.Dark { IconTint.Native } else { IconTint.Role { ink: h_ink, state: st_role } }
         view_emit_icon(mut vs, ui.Rect.new(pill.x + (pill.w - 18.0) * 0.5, WX_HOURLY_Y + 29.0, 18.0, 18.0), full_clip, hsym, ICON_SF_SYMBOL, 1, 14.5, tint)
         view_ink_text(mut vs, ui.Rect.new(pill.x, WX_HOURLY_Y + 51.0, pill.w, 18.0), full_clip, weather_fmt_deg(weather_round_x10(h.temp_x10)), 14.0, if now { WEIGHT_TABULAR_MEDIUM } else { WEIGHT_TABULAR }, 1, if now { Ink.Title } else { Ink.Text }, st_role)
@@ -162,6 +164,7 @@ priv fn view_emit_weather_daily(mut vs: LauncherViewState, w: WeatherState, full
     let right = PANEL_W - SPINE_X
     let bar_w = WX_BAR_W
     let bar_x = right - hi_w - WX_BAR_GAP - bar_w
+    let day_w = if vs.french { 80.0 } else { 56.0 }
     for i: u64 in 0..dn {
         let d = w.daily[i]
         let today = i == 0
@@ -169,14 +172,17 @@ priv fn view_emit_weather_daily(mut vs: LauncherViewState, w: WeatherState, full
         let ty = ry + (WX_DAILY_ROW_H - 18.0) * 0.5
         if ty >= full_clip.bottom() { break () }
         let st_role = if today { State.Selected } else { State.Rest }
-        view_ink_text(mut vs, ui.Rect { x: SPINE_X, y: ty, w: 56.0, h: 18.0 }, full_clip, d.day_label, TYPE_LABEL, if today { 2 } else { 1 }, 0, if today { Ink.Title } else { Ink.Text }, st_role)
-        let (ddesc, dsym, d_ink) = weather_cond_info(d.code, true)
+        let dlbl = weather_day_label_lang(d.iso_date, i, vs.french)
+        let dlbl_txt = view_fit_text(dlbl, day_w, TYPE_LABEL, if today { 2 } else { 1 })
+        view_ink_text(mut vs, ui.Rect { x: SPINE_X, y: ty, w: day_w, h: 18.0 }, full_clip, dlbl_txt, TYPE_LABEL, if today { 2 } else { 1 }, 0, if today { Ink.Title } else { Ink.Text }, st_role)
+        let (ddesc, dsym, d_ink) = weather_cond_info_lang(d.code, true, vs.french)
         let tint = if vs.th.mode is Theme.Dark { IconTint.Native } else { IconTint.Role { ink: d_ink, state: State.Rest } }
-        view_emit_icon(mut vs, ui.Rect { x: SPINE_X + 66.0, y: ty + 1.0, w: 16.0, h: 16.0 }, full_clip, dsym, ICON_SF_SYMBOL, 1, 13.0, tint)
+        view_emit_icon(mut vs, ui.Rect { x: SPINE_X + day_w + 10.0, y: ty + 1.0, w: 16.0, h: 16.0 }, full_clip, dsym, ICON_SF_SYMBOL, 1, 13.0, tint)
         let cond_txt = view_fit_text(ddesc, 190.0, TYPE_UI, 0)
-        view_ink_text(mut vs, ui.Rect { x: SPINE_X + 92.0, y: ty, w: 190.0, h: 18.0 }, full_clip, cond_txt, TYPE_UI, 0, 0, Ink.Quiet, State.Rest)
+        view_ink_text(mut vs, ui.Rect { x: SPINE_X + day_w + 36.0, y: ty, w: 190.0, h: 18.0 }, full_clip, cond_txt, TYPE_UI, 0, 0, Ink.Quiet, State.Rest)
         if d.precip_pct >= 20 {
-            view_ink_text(mut vs, ui.Rect { x: bar_x - WX_BAR_GAP - 40.0 - WX_BAR_GAP - 38.0, y: ty, w: 38.0, h: 18.0 }, full_clip, "${d.precip_pct}%", TYPE_UI, WEIGHT_TABULAR, 2, Ink.AccentSoft, State.Rest)
+            let pct = if vs.french { "${d.precip_pct} %" } else { "${d.precip_pct}%" }
+            view_ink_text(mut vs, ui.Rect { x: bar_x - WX_BAR_GAP - 40.0 - WX_BAR_GAP - 38.0, y: ty, w: 38.0, h: 18.0 }, full_clip, pct, TYPE_UI, WEIGHT_TABULAR, 2, Ink.AccentSoft, State.Rest)
         }
         view_ink_text(mut vs, ui.Rect { x: bar_x - WX_BAR_GAP - 40.0, y: ty, w: 40.0, h: 18.0 }, full_clip, weather_fmt_deg(weather_round_x10(d.lo_x10)), TYPE_LABEL, WEIGHT_TABULAR, 2, Ink.Quiet, State.Rest)
         let bar = ui.Rect { x: bar_x, y: ry + (WX_DAILY_ROW_H - WX_BAR_H) * 0.5, w: bar_w, h: WX_BAR_H }
@@ -225,16 +231,17 @@ priv fn view_emit_weather_suggestions(mut vs: LauncherViewState, sg: WeatherSugg
         let text_r = row.right() - 12.0
         let avail = std.num.max(text_r - text_x, 0.0)
         let ty = row.y + (row.h - 18.0) * 0.5
-        let detail = item.detail()
+        let name = item.name_lang(vs.french)
+        let detail = item.detail_lang(vs.french)
         if detail.len() > 0 {
-            let raw_name_w = view_text_w(item.name, TYPE_LABEL, 1)
+            let raw_name_w = view_text_w(name, TYPE_LABEL, 1)
             let raw_det_w = view_text_w(detail, TYPE_UI, 0)
             let name_max = if raw_name_w + gap + raw_det_w + 4.0 <= avail {
                 raw_name_w + 2.0
             } else {
                 std.num.max(avail * 0.52, avail - gap - raw_det_w)
             }
-            let name_txt = view_fit_text(item.name, name_max, TYPE_LABEL, 1)
+            let name_txt = view_fit_text(name, name_max, TYPE_LABEL, 1)
             let name_w = std.num.min(name_max, view_text_w(name_txt, TYPE_LABEL, 1) + 2.0)
             view_text(mut vs, ui.Rect.new(text_x, ty, name_w, 18.0), box, name_txt, size: TYPE_LABEL, weight: 1, align: RUN_OV, ink: if sel { Ink.Title } else { Ink.Text }, state: st_role)
             let det_max = std.num.max(avail - name_w - gap, 0.0)
@@ -243,7 +250,7 @@ priv fn view_emit_weather_suggestions(mut vs: LauncherViewState, sg: WeatherSugg
                 view_text(mut vs, ui.Rect.new(text_r - det_max, ty, det_max, 18.0), box, det_txt, size: TYPE_UI, weight: 0, align: 2 | RUN_OV, ink: if sel { Ink.Text } else { Ink.Quiet }, state: st_role)
             }
         } else {
-            let name_txt = view_fit_text(item.name, avail, TYPE_LABEL, 1)
+            let name_txt = view_fit_text(name, avail, TYPE_LABEL, 1)
             view_text(mut vs, ui.Rect.new(text_x, ty, avail, 18.0), box, name_txt, size: TYPE_LABEL, weight: 1, align: RUN_OV, ink: if sel { Ink.Title } else { Ink.Text }, state: st_role)
         }
     }
@@ -270,14 +277,19 @@ priv fn render_weather_view(
         view_landscape(mut vs, w, scene, full_clip, now, query, query_w_pt, input)
     } else {
         let unit_r = weather_unit_pill_rect()
-        view_emit_mode_header(mut vs, query, query_w_pt, "Search for a city…", unit_r.w, input, full_clip)
+        let ph = tr(vs.french, "Search for a city…", "Rechercher une ville…")
+        view_emit_mode_header(mut vs, query, query_w_pt, ph, unit_r.w, input, full_clip)
         view_emit_weather_unit_pill(mut vs, w.units, full_clip, false)
         if w.status is WeatherStatus.Loading {
-            view_emit_empty_state(mut vs, EmptyState { symbol: "cloud.sun", headline: "Fetching forecast…", message: "Checking current conditions and hourly outlook" }, full_clip)
+            let head = tr(vs.french, "Fetching forecast…", "Chargement des prévisions…")
+            let msg = tr(vs.french, "Checking current conditions and hourly outlook", "Consultation des conditions actuelles et des prévisions horaires")
+            view_emit_empty_state(mut vs, EmptyState { symbol: "cloud.sun", headline: head, message: msg }, full_clip)
         } else {
-            let msg = if w.error_msg.len() > 0 { w.error_msg.clone() } else { "Weather unavailable" }
+            let fallback = tr(vs.french, "Weather unavailable", "Météo indisponible")
+            let msg = if w.error_msg.len() > 0 { weather_localize_error(vs.french, w.error_msg) } else { fallback }
             view_ink_text(mut vs, ui.Rect { x: 40.0, y: 196.0, w: PANEL_W - 80.0, h: 24.0 }, full_clip, msg, TYPE_ROW, 1, 1, Ink.Danger, State.Rest)
-            view_ink_text(mut vs, ui.Rect { x: 40.0, y: 224.0, w: PANEL_W - 80.0, h: 20.0 }, full_clip, "Type a city and ${if options.platform.is_windows() { "Enter" } else { "↵" }}, or ${options.platform.mod_symbol()}R to retry", TYPE_UI, 0, 1, Ink.Faint, State.Rest)
+            let retry = tr(vs.french, "Type a city and ${if options.platform.is_windows() { "Enter" } else { "↵" }}, or ${options.platform.mod_symbol()}R to retry", "Saisissez une ville puis ${if options.platform.is_windows() { "Entrée" } else { "↵" }}, ou ${options.platform.mod_symbol()}R pour réessayer")
+            view_ink_text(mut vs, ui.Rect { x: 40.0, y: 224.0, w: PANEL_W - 80.0, h: 20.0 }, full_clip, retry, TYPE_UI, 0, 1, Ink.Faint, State.Rest)
         }
     }
     let hints: Vec<FooterHint> = if std.text.trim(query).len() == 0 {
@@ -287,7 +299,7 @@ priv fn render_weather_view(
     } else {
         [FooterHint { label: "Search City", keys: ["↵"], primary: true }, footer_actions_hint()]
     }
-    view_emit_footer(mut vs, FooterLeft { symbol: "cloud.sun", label: "Weather" }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "cloud.sun", label: tr(vs.french, "Weather", "Météo") }, toast, hints, full_clip)
     view_emit_weather_suggestions(mut vs, sg, w, query, ready, full_clip)
 }
 
@@ -365,7 +377,7 @@ priv fn sched_swatch_mix(c: f32, lift: bool, t: f32) -> u8 {
 /// own color beside the calendar name, or a quiet `·` before it when EventKit gave no color.
 priv fn view_emit_sched_subtitle(mut vs: LauncherViewState, ev: ScheduleEvent, r: ui.Rect, clip: ui.Rect, is_sel: bool, tz_offset_s: i64) needs { TextMeasure } {
     let ink = if is_sel { Ink.Quiet } else { Ink.Faint }
-    let tr = schedule_time_range(ev, tz_offset_s)
+    let tr = sched_time_range_lang(ev, tz_offset_s, vs.french)
     if ev.cal_name.len() == 0 || !ev.has_cal_color {
         let sub_s = if ev.cal_name.len() > 0 { "$tr · ${ev.cal_name}" } else { tr }
         view_ink_text(mut vs, r, clip, sub_s, TYPE_CHIP, WEIGHT_TABULAR, 0, ink, State.Rest)
@@ -404,25 +416,26 @@ priv fn render_schedule_view(
     tz_offset_s: i64,
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
-    view_emit_mode_header(mut vs, query, query_w_pt, "Filter upcoming events…", 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
+    view_emit_mode_header(mut vs, query, query_w_pt, tr(vs.french, "Filter upcoming events…", "Filtrer les événements à venir…"), 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
 
+    // Footer hint labels are action identifiers locally translated by footer_caption: keep them English.
     let prim_lbl = "Open"
     if sc.status is ScheduleStatus.Loading {
-        view_emit_empty_state(mut vs, EmptyState { symbol: "calendar", headline: "Loading Calendar events…", message: "Reading upcoming meetings from Calendar" }, full_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "calendar", headline: tr(vs.french, "Loading Calendar events…", "Chargement des événements du calendrier…"), message: tr(vs.french, "Reading upcoming meetings from Calendar", "Lecture des réunions à venir dans Calendrier") }, full_clip)
     } else if sc.status is ScheduleStatus.Unavailable {
-        let (head, sub) = sched_unavailable_copy(platform)
+        let (head, sub) = sched_unavailable_copy_lang(platform, vs.french)
         view_emit_empty_state(mut vs, EmptyState { symbol: "calendar", headline: head, message: sub }, full_clip)
     } else if sc.status is ScheduleStatus.NeedsPermission || sc.status is ScheduleStatus.Denied {
-        let (head, sub, btn, hint) = sched_perm_copy(sc.status is ScheduleStatus.Denied)
+        let (head, sub, btn, hint) = sched_perm_copy(sc.status is ScheduleStatus.Denied, vs.french)
         prim_lbl = hint
         view_emit_permission_primer(mut vs, PermissionPrimer { symbol: "calendar", headline: head, detail: sub, button: btn }, full_clip)
     } else if sc.rows.len() == 0 {
         let es = if query.len() > 0 {
-            EmptyState { symbol: "calendar", headline: "No matching events", message: "Try another title or calendar name" }
+            EmptyState { symbol: "calendar", headline: tr(vs.french, "No matching events", "Aucun événement correspondant"), message: tr(vs.french, "Try another title or calendar name", "Essayez un autre titre ou nom de calendrier") }
         } else if sc.extending {
-            EmptyState { symbol: "calendar", headline: "Looking further ahead…", message: "Scanning upcoming calendar events" }
+            EmptyState { symbol: "calendar", headline: tr(vs.french, "Looking further ahead…", "Recherche plus loin…"), message: tr(vs.french, "Scanning upcoming calendar events", "Analyse des événements à venir") }
         } else {
-            EmptyState { symbol: "calendar", headline: "Clear schedule", message: "No upcoming events in the next ${sc.horizon_days} days" }
+            EmptyState { symbol: "calendar", headline: tr(vs.french, "Clear schedule", "Agenda vide"), message: tr(vs.french, "No upcoming events in the next ${sc.horizon_days} days", "Aucun événement à venir dans les ${sc.horizon_days} prochains jours") }
         }
         view_emit_empty_state(mut vs, es, full_clip)
     } else {
@@ -439,7 +452,7 @@ priv fn render_schedule_view(
             let ry = lv.row_y(scroll_y, row_idx)
             let is_sel = row_idx == selected
             view_emit_row_frame(mut vs, glass, ry, list_clip, row: row_idx, selected: is_sel, actions_open: actions.open, dy: 1.0, h: SCHED_ROW_H - 2.0)
-            let rel = schedule_relative_badge(ev, now_s)
+            let rel = sched_relative_badge_lang(ev, now_s, vs.french)
             let rel_ink = if now_s >= ev.start_s && now_s < ev.end_s { Ink.Text } else { Ink.Quiet }
             let has_badge = rel.len() > 0 || !(ev.video_provider is VideoProvider.None)
             let text_w: f32 = (if has_badge { SCHED_BADGE_TEXT_R } else { PANEL_W - SPINE_X }) - SPINE_X
@@ -448,7 +461,7 @@ priv fn render_schedule_view(
 
             let right = PANEL_W - SPINE_X
             if !(ev.video_provider is VideoProvider.None) {
-                let jlbl = video_provider_join_label(ev.video_provider)
+                let jlbl = video_provider_join_label_lang(ev.video_provider, vs.french)
                 let japp = video_provider_app_path(ev.video_provider, cat)
                 let jsym = video_provider_symbol(ev.video_provider)
                 let join_x = right - 110.0
@@ -469,5 +482,5 @@ priv fn render_schedule_view(
         hints.push(FooterHint { label: "Create Event", keys: ["⌘", "N"], primary: hide_open })
     }
     hints.push(footer_actions_hint_for(platform))
-    view_emit_footer(mut vs, FooterLeft { symbol: "calendar", label: "Schedule" }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "calendar", label: tr(vs.french, "Schedule", "Agenda") }, toast, hints, full_clip)
 }

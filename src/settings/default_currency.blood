@@ -7,25 +7,46 @@ namespace switchblade
 priv const DEFAULT_CURRENCY: str = "USD"
 priv const CURRENCY_CODE_W: f32 = 48.0
 
+/// French currency names, in `RATES_FIAT_CODES` index order (same length as the English table).
+priv const CURRENCY_NAMES_FR: [str; 16] = [
+    "Dollar américain", "Euro", "Livre sterling", "Yen japonais",
+    "Dollar canadien", "Dollar australien", "Franc suisse", "Yuan chinois",
+    "Won sud-coréen", "Roupie indienne", "Peso mexicain", "Couronne suédoise",
+    "Dollar de Singapour", "Dollar de Hong Kong", "Roupie indonésienne", "Forint hongrois",
+]
+
+/// The currency name at `idx` in the active language; unknown indices fall back to USD's name.
+priv fn currency_name(idx: u64, french: bool) -> str {
+    let i = if idx < RATES_FIAT_CODES.len() { idx } else { 0 }
+    if french { CURRENCY_NAMES_FR[i].clone() } else { RATES_FIAT_NAMES[i].clone() }
+}
+
 /// A valid 3-letter ASCII fiat code `raw` spells (uppercased), or `DEFAULT_CURRENCY` for anything else.
 priv fn currency_from_code(raw: str) -> str {
     rates_normalize_fiat_code(raw) ?? DEFAULT_CURRENCY
 }
 
-/// The currencies whose code or name holds every word of `query`, those starting with it first.
+/// The currencies whose code or name (English or French, accents optional) holds every word of `query`,
+/// those starting with it first. Order stays the catalog's within each tier, so every caller sees the
+/// same list.
 priv fn currency_matches(query: str) -> Vec<u64> {
-    let q = std.text.lower(std.text.trim(query))
+    let q = french_fold(std.text.trim(query))
     let terms = split_query_terms(q)
     let out: Vec<u64> = []
     let inner: Vec<u64> = []
     for i: u64 in 0..RATES_FIAT_CODES.len() {
         let code = std.text.lower(RATES_FIAT_CODES[i])
-        let name = std.text.lower(RATES_FIAT_NAMES[i])
+        let name_en = std.text.lower(RATES_FIAT_NAMES[i])
+        let name_fr = french_fold(CURRENCY_NAMES_FR[i])
         let keep = for t in terms {
-            if !code.contains(t) && !name.contains(t) { break false }
+            if !code.contains(t) && !name_en.contains(t) && !name_fr.contains(t) { break false }
         } else { true }
         if !keep { continue }
-        if code.starts_with(q) || name.starts_with(q) { out.push(i) } else { inner.push(i) }
+        if code.starts_with(q) || name_en.starts_with(q) || name_fr.starts_with(q) {
+            out.push(i)
+        } else {
+            inner.push(i)
+        }
     }
     out.append_move(move inner)
     out
@@ -58,7 +79,8 @@ priv fn app_currency_page_choose(mut st: LauncherState, query: str, row: u64, no
     st.overrides.default_currency = rates_fiat_code(found[row])
     save_override_store(st.home, st.overrides)
     app_close_settings_page(mut st)
-    app_set_toast(mut st, "Default currency: ${RATES_FIAT_NAMES[found[row]]}", now_ns)
+    let name = currency_name(found[row], st.french)
+    app_set_toast(mut st, tr(st.french, "Default currency: $name", "Devise par défaut : $name"), now_ns)
 }
 
 /// Keys in the picker: arrows and paging move, ↵ chooses, ⌫ and ⌘⌫ edit the search, ⌘V pastes, Esc cancels.
@@ -84,7 +106,7 @@ priv fn view_emit_currency_row(mut vs: LauncherViewState, idx: u64, ry: f32, is_
     let line = ui.Rect { x: SPINE_X, y: ry + (ROW_H - 21.0) * 0.5, w: PANEL_W - SPINE_X * 2.0, h: 21.0 }
     let state = if is_sel { State.Selected } else { State.Rest }
     view_text(mut vs, line.with_w(CURRENCY_CODE_W), clip, RATES_FIAT_CODES[idx], size: TYPE_LABEL, ink: Ink.Quiet, state: state)
-    view_text(mut vs, line.offset(CURRENCY_CODE_W, 0.0).with_w(320.0), clip, RATES_FIAT_NAMES[idx], size: TYPE_ROW, ink: if is_sel { Ink.Title } else { Ink.Text }, state: state)
+    view_text(mut vs, line.offset(CURRENCY_CODE_W, 0.0).with_w(320.0), clip, currency_name(idx, vs.french), size: TYPE_ROW, ink: if is_sel { Ink.Title } else { Ink.Text }, state: state)
     if is_saved {
         let check = ui.Rect { x: PANEL_W - SPINE_X - 15.0, y: ry + (ROW_H - 15.0) * 0.5, w: 15.0, h: 15.0 }
         view_emit_icon(mut vs, check, clip, "checkmark", ICON_SF_SYMBOL, 2, 13.0, IconTint.Role { ink: Ink.Accent, state: State.Selected })
@@ -93,11 +115,11 @@ priv fn view_emit_currency_row(mut vs: LauncherViewState, idx: u64, ry: f32, is_
 
 /// The picker: a search field in the header, then every match with its code, name and the saved one checked.
 priv fn render_settings_currency_page(mut vs: LauncherViewState, glass: GlassConfig, query: str, sel: u64, scroll: f32, saved: str, toast: str, clip: ui.Rect) needs { TextMeasure } {
-    view_emit_settings_search_header(mut vs, query, "Search currencies…", 0.0, clip)
+    view_emit_settings_search_header(mut vs, query, tr(vs.french, "Search currencies…", "Rechercher des devises…"), 0.0, clip)
     let found = currency_matches(query)
     let hints: Vec<FooterHint> = [FooterHint { label: "Cancel", keys: ["⎋"] }]
     if found.len() == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: "magnifyingglass", headline: "No matching currencies", message: "Try a code or a name, like IDR or Rupiah" }, clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "magnifyingglass", headline: tr(vs.french, "No matching currencies", "Aucune devise correspondante"), message: tr(vs.french, "Try a code or a name, like IDR or Rupiah", "Essayez un code ou un nom, comme EUR ou Euro") }, clip)
     } else {
         let lv = currency_page_viewport(found.len())
         let list_clip = lv.clip(scroll, 0.0, PANEL_W)
@@ -109,15 +131,15 @@ priv fn render_settings_currency_page(mut vs: LauncherViewState, glass: GlassCon
         view_emit_list_scrollbar(mut vs, lv, mode_scrollbar_x(ViewMode.Settings), scroll, vs.sb_alpha, clip)
         hints.push(FooterHint { label: "Choose", keys: ["↵"], primary: true })
     }
-    view_emit_footer(mut vs, FooterLeft { symbol: SettingRow.DefaultCurrency.symbol(), label: SettingRow.DefaultCurrency.title() }, toast, hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: SettingRow.DefaultCurrency.symbol(), label: tr(vs.french, SettingRow.DefaultCurrency.title(), "Devise par défaut") }, toast, hints, clip)
 }
 
 /// The picker's visible currencies for `build_ui_snapshot`; its search field is the header's `chrome:search`.
-priv fn ui_emit_currency_page(query: str, sel: u64, scroll: f32, saved: str, hover: Option<u64>, mut els: Vec<UiElement>) {
+priv fn ui_emit_currency_page(query: str, sel: u64, scroll: f32, saved: str, hover: Option<u64>, french: bool, mut els: Vec<UiElement>) {
     let found = currency_matches(query)
     let lv = currency_page_viewport(found.len())
     for i: u64 in lv.first_row(scroll)..lv.end_row(scroll) {
         let code = RATES_FIAT_CODES[found[i]]
-        els.push(UiElement { ref_id: "settings:currency:${std.text.lower(code)}", role: UiRole.Row, label: RATES_FIAT_NAMES[found[i]], value: code.clone(), checked: Option<bool>.Some(code == saved), rect: ui.Rect { x: ROW_PILL_X, y: lv.row_y(scroll, i), w: ROW_PILL_W, h: lv.row_h }, selected: i == sel, hovered: hover == Option<u64>.Some(i) })
+        els.push(UiElement { ref_id: "settings:currency:${std.text.lower(code)}", role: UiRole.Row, label: currency_name(found[i], french), value: code.clone(), checked: Option<bool>.Some(code == saved), rect: ui.Rect { x: ROW_PILL_X, y: lv.row_y(scroll, i), w: ROW_PILL_W, h: lv.row_h }, selected: i == sel, hovered: hover == Option<u64>.Some(i) })
     }
 }

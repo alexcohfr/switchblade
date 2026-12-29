@@ -58,37 +58,71 @@ pub enum WinCommand {
 }
 
 @budget(max_heap_allocs: 0)
-pub fn WinCommand.title(cmd: WinCommand) -> str {
-    match cmd {
-        WinCommand.LeftHalf => "Left Half"
-        WinCommand.RightHalf => "Right Half"
-        WinCommand.TopHalf => "Top Half"
-        WinCommand.BottomHalf => "Bottom Half"
-        WinCommand.FirstThird => "First Third"
-        WinCommand.CenterThird => "Center Third"
-        WinCommand.LastThird => "Last Third"
-        WinCommand.FirstTwoThirds => "First Two Thirds"
-        WinCommand.LastTwoThirds => "Last Two Thirds"
-        WinCommand.TopLeftQuarter => "Top-Left Quarter"
-        WinCommand.TopRightQuarter => "Top-Right Quarter"
-        WinCommand.BottomLeftQuarter => "Bottom-Left Quarter"
-        WinCommand.BottomRightQuarter => "Bottom-Right Quarter"
-        WinCommand.Maximize => "Maximize"
-        WinCommand.AlmostMaximize => "Almost Maximize"
-        WinCommand.MaximizeWidth => "Maximize Width"
-        WinCommand.MaximizeHeight => "Maximize Height"
-        WinCommand.Center => "Center"
-        WinCommand.ReasonableSize => "Reasonable Size"
-        WinCommand.Restore => "Restore"
-        WinCommand.NextDisplay => "Next Display"
-        WinCommand.PreviousDisplay => "Previous Display"
-        WinCommand.MakeLarger => "Make Larger"
-        WinCommand.MakeSmaller => "Make Smaller"
-        WinCommand.MoveUp => "Move Up"
-        WinCommand.MoveDown => "Move Down"
-        WinCommand.MoveLeft => "Move Left"
-        WinCommand.MoveRight => "Move Right"
-        WinCommand.ToggleFullscreen => "Toggle Fullscreen"
+pub fn WinCommand.title(cmd: WinCommand, french: bool = false) -> str {
+    if french {
+        match cmd {
+            WinCommand.LeftHalf => "Moitié gauche"
+            WinCommand.RightHalf => "Moitié droite"
+            WinCommand.TopHalf => "Moitié supérieure"
+            WinCommand.BottomHalf => "Moitié inférieure"
+            WinCommand.FirstThird => "Premier tiers"
+            WinCommand.CenterThird => "Tiers central"
+            WinCommand.LastThird => "Dernier tiers"
+            WinCommand.FirstTwoThirds => "Deux premiers tiers"
+            WinCommand.LastTwoThirds => "Deux derniers tiers"
+            WinCommand.TopLeftQuarter => "Quart supérieur gauche"
+            WinCommand.TopRightQuarter => "Quart supérieur droit"
+            WinCommand.BottomLeftQuarter => "Quart inférieur gauche"
+            WinCommand.BottomRightQuarter => "Quart inférieur droit"
+            WinCommand.Maximize => "Agrandir"
+            WinCommand.AlmostMaximize => "Presque agrandir"
+            WinCommand.MaximizeWidth => "Agrandir en largeur"
+            WinCommand.MaximizeHeight => "Agrandir en hauteur"
+            WinCommand.Center => "Centrer"
+            WinCommand.ReasonableSize => "Taille raisonnable"
+            WinCommand.Restore => "Restaurer"
+            WinCommand.NextDisplay => "Écran suivant"
+            WinCommand.PreviousDisplay => "Écran précédent"
+            WinCommand.MakeLarger => "Agrandir la fenêtre"
+            WinCommand.MakeSmaller => "Réduire la fenêtre"
+            WinCommand.MoveUp => "Déplacer vers le haut"
+            WinCommand.MoveDown => "Déplacer vers le bas"
+            WinCommand.MoveLeft => "Déplacer vers la gauche"
+            WinCommand.MoveRight => "Déplacer vers la droite"
+            WinCommand.ToggleFullscreen => "Basculer en plein écran"
+        }
+    } else {
+        match cmd {
+            WinCommand.LeftHalf => "Left Half"
+            WinCommand.RightHalf => "Right Half"
+            WinCommand.TopHalf => "Top Half"
+            WinCommand.BottomHalf => "Bottom Half"
+            WinCommand.FirstThird => "First Third"
+            WinCommand.CenterThird => "Center Third"
+            WinCommand.LastThird => "Last Third"
+            WinCommand.FirstTwoThirds => "First Two Thirds"
+            WinCommand.LastTwoThirds => "Last Two Thirds"
+            WinCommand.TopLeftQuarter => "Top-Left Quarter"
+            WinCommand.TopRightQuarter => "Top-Right Quarter"
+            WinCommand.BottomLeftQuarter => "Bottom-Left Quarter"
+            WinCommand.BottomRightQuarter => "Bottom-Right Quarter"
+            WinCommand.Maximize => "Maximize"
+            WinCommand.AlmostMaximize => "Almost Maximize"
+            WinCommand.MaximizeWidth => "Maximize Width"
+            WinCommand.MaximizeHeight => "Maximize Height"
+            WinCommand.Center => "Center"
+            WinCommand.ReasonableSize => "Reasonable Size"
+            WinCommand.Restore => "Restore"
+            WinCommand.NextDisplay => "Next Display"
+            WinCommand.PreviousDisplay => "Previous Display"
+            WinCommand.MakeLarger => "Make Larger"
+            WinCommand.MakeSmaller => "Make Smaller"
+            WinCommand.MoveUp => "Move Up"
+            WinCommand.MoveDown => "Move Down"
+            WinCommand.MoveLeft => "Move Left"
+            WinCommand.MoveRight => "Move Right"
+            WinCommand.ToggleFullscreen => "Toggle Fullscreen"
+        }
     }
 }
 
@@ -552,7 +586,7 @@ priv fn win_plan_command_units(mut layout: WindowLayoutState, cmd: WinCommand, g
                 layout.last_wid = target_wid
                 layout.last_expected = rect
                 layout.last_applied_ns = now_ns
-                return WinPlan.SetFrame { rect, label: cmd.title() }
+                return WinPlan.SetFrame { rect, label: cmd.title(false) }
             }
             .None => return WinPlan.NoRestoreHistory
         }
@@ -626,5 +660,5 @@ priv fn win_plan_command_units(mut layout: WindowLayoutState, cmd: WinCommand, g
     layout.cycle_stage = stage
     layout.last_expected = clamped
     layout.last_applied_ns = now_ns
-    WinPlan.SetFrame { rect: clamped, label: cmd.title() }
+    WinPlan.SetFrame { rect: clamped, label: cmd.title(false) }
 }

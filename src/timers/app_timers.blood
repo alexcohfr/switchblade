@@ -28,76 +28,55 @@ pub struct TimerAction {
 }
 
 /// The actions for the current timers: pause or resume and extend each one, reset, remove, and clear
-/// finished timers when any is done.
-priv fn timers_build_actions(timers: TimersState) -> Vec<TimerAction> {
+/// finished timers when any is done, with titles in English (`french` false) or French.
+priv fn timers_build_actions_lang(timers: TimersState, french: bool) -> Vec<TimerAction> {
     let out: Vec<TimerAction> = []
     for it in timers.items {
-        let name = if it.label.len() > 0 { it.label.clone() } else { "Timer" }
+        let name = timer_display_label(it.label, french)
         if it.run == TimerRun.Running {
-            out.push(TimerAction { kind: TimerActionKind.Pause, title: "Pause $name", symbol: "pause.fill", shortcut: "Space", id: it.id, label: name.clone() })
+            out.push(TimerAction { kind: TimerActionKind.Pause, title: tr(french, "Pause $name", "Mettre $name en pause"), symbol: "pause.fill", shortcut: "Space", id: it.id, label: name.clone() })
         } else if it.run == TimerRun.Paused {
-            out.push(TimerAction { kind: TimerActionKind.Resume, title: "Resume $name", symbol: "play.fill", shortcut: "Space", id: it.id, label: name.clone() })
+            out.push(TimerAction { kind: TimerActionKind.Resume, title: tr(french, "Resume $name", "Reprendre $name"), symbol: "play.fill", shortcut: "Space", id: it.id, label: name.clone() })
         }
         if it.run != TimerRun.Done {
-            out.push(TimerAction { kind: TimerActionKind.AddMinute, title: "Add 1 Minute to $name", symbol: "plus.circle", shortcut: "", id: it.id, label: name.clone() })
+            out.push(TimerAction { kind: TimerActionKind.AddMinute, title: tr(french, "Add 1 Minute to $name", "Ajouter 1 minute à $name"), symbol: "plus.circle", shortcut: "", id: it.id, label: name.clone() })
         }
-        out.push(TimerAction { kind: TimerActionKind.Reset, title: "Reset $name", symbol: "arrow.counterclockwise", shortcut: "", id: it.id, label: name.clone() })
-        out.push(TimerAction { kind: TimerActionKind.Remove, title: "Remove $name", symbol: "xmark.circle", shortcut: "", id: it.id, label: name.clone() })
+        out.push(TimerAction { kind: TimerActionKind.Reset, title: tr(french, "Reset $name", "Réinitialiser $name"), symbol: "arrow.counterclockwise", shortcut: "", id: it.id, label: name.clone() })
+        out.push(TimerAction { kind: TimerActionKind.Remove, title: tr(french, "Remove $name", "Retirer $name"), symbol: "xmark.circle", shortcut: "", id: it.id, label: name.clone() })
     }
     for it in timers.items {
         if it.run == TimerRun.Done {
-            out.push(TimerAction { kind: TimerActionKind.ClearDone, title: "Clear Finished Timers", symbol: "checkmark.circle", shortcut: "⌘⇧⌫", id: it.id, label: it.label.clone() })
+            out.push(TimerAction { kind: TimerActionKind.ClearDone, title: tr(french, "Clear Finished Timers", "Effacer les minuteurs terminés"), symbol: "checkmark.circle", shortcut: "⌘⇧⌫", id: it.id, label: it.label.clone() })
             break ()
         }
     }
     out
 }
+
+/// English action list; keeps the original signature for existing callers.
+priv fn timers_build_actions(timers: TimersState) -> Vec<TimerAction> {
+    timers_build_actions_lang(timers, false)
+}
 /// What Enter does in the Timers view: start the typed duration, else restart or pause/resume the
 /// selected timer, else start the first preset. Returns whether anything ran and the toast to show.
 priv fn timers_handle_enter(mut timers: TimersState, query: str, now_s: i64) -> (bool, str) {
-    let prefixed = timer_parse_query(query)
-    let parsed: Option<TimerSpec> = if prefixed is .None { timer_parse_bare_spec(query) } else { prefixed }
-    if parsed is .Some(spec) {
-        let _ = TimersState.start(mut timers, spec.secs, spec.label, now_s)
-        let dur = timer_format_duration(spec.secs)
-        let name = std.text.trim(spec.label)
-        return (true, if name.len() > 0 { "Started $dur · $name" } else { "Started $dur" })
-    }
-    if timers.selected < timers.items.len() {
-        let idx: u64 = timers.selected
-        let id: u32 = timers.items[idx].id
-        let name: str = timers.items[idx].label.clone()
-        let run: TimerRun = timers.items[idx].run
-        if run == TimerRun.Done {
-            TimersState.reset(mut timers, id, now_s)
-            return (true, "Restarted $name")
-        }
-        TimersState.pause_toggle(mut timers, id, now_s)
-        return (true, if run == TimerRun.Running { "Paused $name" } else { "Resumed $name" })
-    }
-    let presets = timer_presets()
-    if presets.len() > 0 {
-        let off = timers.selected - timers.items.len()
-        let pi = if off < presets.len() { off } else { 0 }
-        let spec = presets[pi]
-        let _ = TimersState.start(mut timers, spec.secs, spec.label, now_s)
-        return (true, "Started ${timer_format_duration(spec.secs)} · ${spec.label}")
-    }
-    (false, "")
+    timers_handle_enter_lang(mut timers, query, now_s, false)
 }
 
 /// Post one silent notification per finished timer, but only for a real, visible run: demo frames and
 /// headless renders never reach the platform. Returns the toast for the footer either way.
-priv fn timers_notify_finished(host: HostHandle, run_mode: RunMode, finished_labels: Vec<str>) -> str needs { Notify } {
+priv fn timers_notify_finished_lang(host: HostHandle, run_mode: RunMode, finished_labels: Vec<str>, french: bool) -> str needs { Notify } {
     let n: u64 = finished_labels.len()
     if n == 0 { return "" }
     if run_mode is RunMode.Live {
         for label in finished_labels {
-            let _ = host_notify_timer(host, "Timer", "$label finished")
+            let name = timer_display_label(label, french)
+            let body = tr(french, "$name finished", "$name terminé")
+            let _ = host_notify_timer(host, tr(french, "Timer", "Minuteur"), body)
         }
     }
-    let first: str = finished_labels[0].clone()
-    if n == 1 { "$first finished" } else { "${n} timers finished" }
+    let first = timer_display_label(finished_labels[0], french)
+    if n == 1 { tr(french, "$first finished", "$first terminé") } else { tr(french, "${n} timers finished", "${n} minuteurs terminés") }
 }
 
 /// True when `act` is an intentional timer state confirmation (pause, resume, or reset).
@@ -108,7 +87,7 @@ priv fn timer_action_has_haptic(act: RowActionKind) -> bool {
 
 /// Run `timers_handle_enter` and fire a crisp Force Touch tick when a timer starts, pauses, resumes, or resets.
 priv fn timers_handle_enter_live(mut st: LauncherState, host: HostHandle, now_s: i64) -> (bool, str) needs { Notify } {
-    let (acted, msg) = timers_handle_enter(mut st.live.timers, st.query, now_s)
+    let (acted, msg) = timers_handle_enter_lang(mut st.live.timers, st.query, now_s, st.french)
     if acted { host_haptic(host, HapticKind.Alignment) }
     (acted, msg)
 }
@@ -121,7 +100,7 @@ priv fn timers_exec_action_haptic(st: LauncherState, host: HostHandle, act: RowA
 
 /// One frame step for the app loop: advance the timers, then notify for whatever finished. Returns the
 /// toast string, empty when nothing finished.
-priv fn timers_tick_and_notify(mut timers: TimersState, host: HostHandle, run_mode: RunMode, now_s: i64) -> str needs { Notify } {
+priv fn timers_tick_and_notify_lang(mut timers: TimersState, host: HostHandle, run_mode: RunMode, now_s: i64, french: bool) -> str needs { Notify } {
     let fired: Vec<str> = TimersState.tick(mut timers, now_s)
-    timers_notify_finished(host, run_mode, fired)
+    timers_notify_finished_lang(host, run_mode, fired, french)
 }

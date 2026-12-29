@@ -173,18 +173,18 @@ static inline SbPreviewKind sbp_kind_for(const wchar_t *path) {
     return SBP_KIND_OTHER;
 }
 
-static inline const wchar_t *sbp_kind_label(SbPreviewKind kind) {
+static inline const wchar_t *sbp_kind_label(SbPreviewKind kind, bool fr) {
     switch (kind) {
         case SBP_KIND_IMAGE: return L"Image";
-        case SBP_KIND_TEXT: return L"Text";
+        case SBP_KIND_TEXT: return fr ? L"Texte" : L"Text";
         case SBP_KIND_ARCHIVE: return L"Archive";
-        case SBP_KIND_MEDIA: return L"Media";
-        case SBP_KIND_PDF: return L"PDF document";
+        case SBP_KIND_MEDIA: return fr ? L"Média" : L"Media";
+        case SBP_KIND_PDF: return fr ? L"Document PDF" : L"PDF document";
         case SBP_KIND_DOCUMENT: return L"Document";
-        case SBP_KIND_EXECUTABLE: return L"Executable";
-        case SBP_KIND_OTHER: return L"File";
+        case SBP_KIND_EXECUTABLE: return fr ? L"Exécutable" : L"Executable";
+        case SBP_KIND_OTHER: break;
     }
-    return L"File";
+    return fr ? L"Fichier" : L"File";
 }
 
 // Trims a trailing incomplete UTF-8 multi-byte sequence after a byte-capped read so strict

@@ -77,15 +77,15 @@ priv fn push_list_bindings(mut out: Vec<RowAction>, st: LauncherState, b: ItemBi
     let start = out.len()
     let has_hotkey = b.hotkey is Option.Some && !(st.mode is ViewMode.Quicklinks)
     if !hotkeys && b.alias.len() > 0 {
-        out.push(RowAction { shortcut: if aliases { "↵" } else { "" }, ..act_set_alias(true) })
+        out.push(RowAction { shortcut: if aliases { "↵" } else { "" }, ..act_set_alias(true, st.french) })
     }
     if has_hotkey {
-        let actions = build_hotkey_actions(b.hotkey)
+        let actions = build_hotkey_actions(b.hotkey, st.french)
         out.push(RowAction { shortcut: if hotkeys { "↵" } else { "" }, ..actions[0].clone() })
-        if hotkeys && b.alias.len() > 0 { out.push(act_set_alias(true)) }
+        if hotkeys && b.alias.len() > 0 { out.push(act_set_alias(true, st.french)) }
         out.push(RowAction { shortcut: if hotkeys { "⌘⌫" } else { "" }, ..actions[1].clone() })
     }
-    if b.alias.len() > 0 { out.push(RowAction { divider_before: !has_hotkey, ..act_delete_alias() }) }
+    if b.alias.len() > 0 { out.push(RowAction { divider_before: !has_hotkey, ..act_delete_alias(st.french) }) }
     act_mark_group(mut out, start)
 }
 
@@ -161,8 +161,9 @@ priv fn app_write_alias(mut st: LauncherState, key: str, alias: str, now_ns: u64
     OverrideStore.set_alias(mut st.overrides, alias, key)
     if app_save_bindings(st) { return true }
     st.overrides.aliases = original
-    if alias_editor_open(st) { st.overlay.actions.alias_ed.note = "Couldn’t save aliases" }
-    else { app_set_toast(mut st, "Couldn’t save aliases", now_ns) }
+    let message = tr(st.french, "Couldn’t save aliases", "Impossible d’enregistrer les alias")
+    if alias_editor_open(st) { st.overlay.actions.alias_ed.note = message }
+    else { app_set_toast(mut st, message, now_ns) }
     false
 }
 
@@ -185,7 +186,7 @@ priv fn app_clear_alias(mut st: LauncherState, mut vs: LauncherViewState, host: 
     if !app_write_alias(mut st, key, "", now_ns) { return () }
     app_close_alias_editor(mut st)
     app_after_aliases_changed(mut st, mut vs, host, key)
-    app_set_toast(mut st, "Removed the alias for $title", now_ns)
+    app_set_toast(mut st, tr(st.french, "Removed the alias for $title", "Alias de « $title » supprimé"), now_ns)
 }
 
 priv fn app_alias_remove(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Fs, std.sys.Clock } {
@@ -204,7 +205,7 @@ priv fn app_alias_commit(mut st: LauncherState, mut vs: LauncherViewState, host:
             if !app_write_alias(mut st, key, alias, now_ns) { return () }
             app_close_alias_editor(mut st)
             app_after_aliases_changed(mut st, mut vs, host, key)
-            app_set_toast(mut st, "Type \"$alias\" to open $title", now_ns)
+            app_set_toast(mut st, tr(st.french, "Type \"$alias\" to open $title", "Tapez « $alias » pour ouvrir $title"), now_ns)
         }
         AliasVerdict.Clear => if st.overlay.actions.alias_ed.current.len() > 0 {
             app_alias_remove(mut st, mut vs, host, now_ns)
@@ -212,7 +213,7 @@ priv fn app_alias_commit(mut st: LauncherState, mut vs: LauncherViewState, host:
             st.overlay.actions.alias_ed.draft = ""
             st.overlay.actions.alias_ed.cursor = 0
             st.overlay.actions.alias_ed.anchor = 0
-            st.overlay.actions.alias_ed.note = "Type an alias first"
+            st.overlay.actions.alias_ed.note = tr(st.french, "Type an alias first", "Saisissez un alias")
         }
         AliasVerdict.Unchanged => app_close_alias_editor(mut st)
         AliasVerdict.Taken { owner } => {
@@ -339,7 +340,7 @@ priv fn app_aliases_page_remove(mut st: LauncherState, i: u64, now_ns: u64) need
     let it = aliases_page_item(st, i) ?? return ()
     if !app_write_alias(mut st, it.key, "", now_ns) { return () }
     app_aliases_page_show(mut st, i)
-    app_set_toast(mut st, "Removed \"${it.alias}\" for ${it.title}", now_ns)
+    app_set_toast(mut st, tr(st.french, "Removed \"${it.alias}\" for ${it.title}", "Alias « ${it.alias} » supprimé pour ${it.title}"), now_ns)
 }
 
 /// Keys in Settings › Aliases: ↑/↓ pick a row, ↵ edits it, ⌫ removes it, Esc returns to Settings.

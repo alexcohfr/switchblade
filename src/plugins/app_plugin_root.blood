@@ -141,10 +141,10 @@ priv fn plugin_root_drain_outcome(
             .ClipPaste { req_id, clip, hide } => {
                 if clip.concealed {
                     let _ = Clipboard.write_text(host, clip.text, ClipboardWriteKind.ConcealedSecret)
-                    plugin_root_toast(mut st, host, ctx.title, ctx.slug, "Copied secret", now_ns)
+                    plugin_root_toast(mut st, host, ctx.title, ctx.slug, tr(st.french, "Copied secret", "Secret copié"), now_ns)
                     if hide && st.visible && st.is_live() { want_hide = true }
                 } else {
-                    let label = if ctx.title.len() > 0 { ctx.title } else { "plugin text" }
+                    let label = if ctx.title.len() > 0 { ctx.title } else { tr(st.french, "plugin text", "texte de l’extension") }
                     app_paste_back_text(mut st, host, clip.text, label, false, now_ns)
                     if hide && st.visible && st.is_live() && (st.overlay.card is PanelCard.None) {
                         want_hide = true

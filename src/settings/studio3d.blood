@@ -1,8 +1,8 @@
 /// Actions and keyboard handling for `ViewMode.AppIcon`.
 namespace switchblade
 
-priv fn build_studio3d_actions(blood_on: bool) -> Vec<RowAction> {
-    [act_make(RowActionKind.StudioBlood, if blood_on { "Hide Thread" } else { "Show Thread" }, "drop", "B")]
+priv fn build_studio3d_actions(blood_on: bool, french: bool = false) -> Vec<RowAction> {
+    [act_bi(french, RowActionKind.StudioBlood, (if blood_on { "Hide Thread" } else { "Show Thread" }, if blood_on { "Masquer le fil" } else { "Afficher le fil" }), "drop", "B")]
 }
 
 priv fn app_exec_studio3d_action(mut st: LauncherState, host: HostHandle, action: RowActionKind, now_ns: u64) needs { AppServices } {

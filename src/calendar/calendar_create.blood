@@ -38,23 +38,41 @@ pub fn CalendarDraft.pack_recur(d: CalendarDraft) -> u64 {
     d.recurrence.to_code() | (d.weekday_mask.to_u64() << 8) | ((if d.all_day { 1u64 } else { 0u64 }) << 16)
 }
 
-/// Byte length of the leading "create event "/"new event "/"add event "/"cal " trigger, or 0.
+/// Byte length of a leading English or French event-creation trigger, or 0.
 priv fn cal_trigger_len(low: str) -> u64 {
-    for prefix in ["create event ", "new event ", "add event ", "cal "] {
+    for prefix in [
+        "create event ", "new event ", "add event ", "cal ",
+        "créer un événement ", "creer un evenement ", "créer un evenement ", "creer un événement ",
+        "créer un rendez-vous ", "creer un rendez-vous ", "créer un rdv ", "creer un rdv ",
+        "nouvel événement ", "nouvel evenement ", "nouveau rendez-vous ", "nouveau rdv ",
+        "ajouter un événement ", "ajouter un evenement ", "ajouter un rendez-vous ", "ajouter un rdv ",
+        "rendez-vous ", "rendez vous ", "rdv ", "agenda ", "événement ", "evenement ", "planifier ",
+    ] {
         if std.text.starts_with(low, prefix) { break prefix.len() }
     } else {
         0
     }
 }
 
+/// Exact trigger phrases that leave an empty draft when typed alone.
+priv fn cal_is_bare_trigger(low: str) -> bool {
+    for phrase in [
+        "create event", "new event", "add event", "cal",
+        "créer un événement", "creer un evenement", "créer un rendez-vous", "creer un rendez-vous",
+        "nouvel événement", "nouvel evenement", "nouveau rendez-vous", "nouveau rdv",
+        "ajouter un événement", "ajouter un evenement", "ajouter un rendez-vous", "ajouter un rdv",
+        "rendez-vous", "rendez vous", "rdv", "agenda", "événement", "evenement", "planifier",
+    ] {
+        if low == phrase { return true }
+    }
+    false
+}
+
 /// Strip a leading trigger word or prefix; a bare trigger returns empty.
 priv fn cal_strip_trigger(raw: str) -> str {
     let t = std.text.trim(raw)
-    if std.text.eq_ignore_ascii_case(t, "create event") || std.text.eq_ignore_ascii_case(t, "new event")
-        || std.text.eq_ignore_ascii_case(t, "add event") || std.text.eq_ignore_ascii_case(t, "cal") {
-        return ""
-    }
     let low = std.text.lower(t)
+    if cal_is_bare_trigger(low) { return "" }
     let n = cal_trigger_len(low)
     if n == 0 { t.clone() } else { t[n..t.len()].clone() }
 }
@@ -96,64 +114,106 @@ priv fn cal_fmt_dur(mins: u64) -> str {
 }
 
 priv fn cal_is_conj(w: str) -> bool {
-    w == "and" || w == "or" || w == "&" || w == "," || w == "/"
+    w == "and" || w == "or" || w == "&" || w == "," || w == "/" || w == "et" || w == "ou"
 }
 
-/// The weekday mask and word count (from "every" through the last weekday) of an "every <weekday>
-/// [and|or|, <weekday> ...]" run at `i`, which must be the word "every". A conjunction that no
-/// weekday follows stays in the title; an empty mask means no weekday list followed.
-priv fn cal_every_weekdays(lows: Vec<str>, i: u64) -> (u8, u64) {
-    loop (q: u64 = i + 1, m: u8 = 0, used: u64 = 0) {
-        if q >= lows.len() { break (m, used) }
-        match dt_weekday_from_name(lows[q]) {
-            .Some(wd) => {
-                let joined = q + 2 < lows.len() && cal_is_conj(lows[q + 1]) && dt_weekday_from_name(lows[q + 2]) is .Some
-                continue(if joined { q + 2 } else { q + 1 }, m | cal_weekday_bit(wd), (q + 1) - i)
-            }
-            .None => break (m, used),
+/// The weekday mask and word count from `start` of a "<weekday> [and|or|et|ou|, <weekday> ...]"
+/// run. A conjunction that no weekday follows stays in the title; an empty mask means none matched.
+priv fn cal_weekdays_from(lows: Vec<str>, start: u64) -> (u8, u64) {
+    let n = lows.len()
+    let mask: u8 = 0
+    let used: u64 = 0
+    let q: u64 = start
+    while q < n {
+        let wd = match cal_weekday_from_word(lows[q]) {
+            .Some(v) => v,
+            .None => break (),
+        }
+        mask = mask | cal_weekday_bit(wd)
+        used = (q + 1) - start
+        // Next weekday directly ("mon wed") or through a conjunction ("mon and wed"); a trailing
+        // conjunction with no weekday after it stays in the title.
+        if q + 2 < n && cal_is_conj(lows[q + 1]) && cal_weekday_from_word(lows[q + 2]) is .Some {
+            q = q + 2
+        } else if q + 1 < n && cal_weekday_from_word(lows[q + 1]) is .Some {
+            q = q + 1
+        } else {
+            break ()
         }
     }
+    (mask, used)
 }
 
 /// The recurrence clause starting at word `i` as (rule, weekday mask, words consumed); zero words
-/// when none starts here.
+/// when none starts here. Understands English and French forms ("every day", "tous les jours").
 priv fn cal_recur_at(lows: Vec<str>, i: u64) -> (CalendarRecurrence, u8, u64) {
+    let n = lows.len()
     let w = lows[i].clone()
     let single: (CalendarRecurrence, u8) = match w {
-        "daily" => (CalendarRecurrence.Daily, 0),
-        "weekly" => (CalendarRecurrence.Weekly, 0),
-        "monthly" => (CalendarRecurrence.Monthly, 0),
-        "yearly" | "annually" => (CalendarRecurrence.Yearly, 0),
+        "daily" | "quotidien" | "quotidienne" | "quotidiennement" => (CalendarRecurrence.Daily, 0),
+        "weekly" | "hebdomadaire" | "hebdomadairement" => (CalendarRecurrence.Weekly, 0),
+        "monthly" | "mensuel" | "mensuelle" | "mensuellement" => (CalendarRecurrence.Monthly, 0),
+        "yearly" | "annually" | "annuel" | "annuelle" | "annuellement" => (CalendarRecurrence.Yearly, 0),
         "weekdays" => (CalendarRecurrence.Weekly, 0x3e),
+        "weekend" | "weekends" | "week-end" => (CalendarRecurrence.Weekly, 0x41),
         _ => (CalendarRecurrence.None, 0),
     }
     if !(single.0 is CalendarRecurrence.None) { return (single.0, single.1, 1) }
-    if lows[i] != "every" || i + 1 >= lows.len() { return (CalendarRecurrence.None, 0, 0) }
-    let unit = lows[i + 1].clone()
-    match unit {
-        "day" => (CalendarRecurrence.Daily, 0, 2),
-        "week" => (CalendarRecurrence.Weekly, 0, 2),
-        "month" => (CalendarRecurrence.Monthly, 0, 2),
-        "year" => (CalendarRecurrence.Yearly, 0, 2),
-        "weekday" | "weekdays" => (CalendarRecurrence.Weekly, 0x3e, 2),
-        "weekend" | "weekends" => (CalendarRecurrence.Weekly, 0x41, 2),
-        _ => {
-            let (mask, used) = cal_every_weekdays(lows, i)
-            if mask == 0 { (CalendarRecurrence.None, 0, 0) } else { (CalendarRecurrence.Weekly, mask, used) }
+    if w == "every" && i + 1 < n {
+        let unit = lows[i + 1].clone()
+        if unit == "day" { return (CalendarRecurrence.Daily, 0, 2) }
+        if unit == "week" { return (CalendarRecurrence.Weekly, 0, 2) }
+        if unit == "month" { return (CalendarRecurrence.Monthly, 0, 2) }
+        if unit == "year" { return (CalendarRecurrence.Yearly, 0, 2) }
+        if unit == "weekday" || unit == "weekdays" { return (CalendarRecurrence.Weekly, 0x3e, 2) }
+        if unit == "weekend" || unit == "weekends" { return (CalendarRecurrence.Weekly, 0x41, 2) }
+        let (mask, used) = cal_weekdays_from(lows, i + 1)
+        if mask != 0 { return (CalendarRecurrence.Weekly, mask, 1 + used) }
+    }
+    if w == "chaque" && i + 1 < n {
+        let unit = lows[i + 1].clone()
+        if unit == "jour" { return (CalendarRecurrence.Daily, 0, 2) }
+        if unit == "semaine" { return (CalendarRecurrence.Weekly, 0, 2) }
+        if unit == "mois" { return (CalendarRecurrence.Monthly, 0, 2) }
+        if unit == "an" || unit == "année" || unit == "annee" { return (CalendarRecurrence.Yearly, 0, 2) }
+        let (mask, used) = cal_weekdays_from(lows, i + 1)
+        if mask != 0 { return (CalendarRecurrence.Weekly, mask, 1 + used) }
+    }
+    if (w == "tous" || w == "toutes") && i + 2 < n && lows[i + 1] == "les" {
+        let unit = lows[i + 2].clone()
+        if unit == "jours" { return (CalendarRecurrence.Daily, 0, 3) }
+        if unit == "semaines" { return (CalendarRecurrence.Weekly, 0, 3) }
+        if unit == "mois" { return (CalendarRecurrence.Monthly, 0, 3) }
+        if unit == "ans" || unit == "années" || unit == "annees" { return (CalendarRecurrence.Yearly, 0, 3) }
+        let (mask, used) = cal_weekdays_from(lows, i + 2)
+        if mask != 0 { return (CalendarRecurrence.Weekly, mask, 2 + used) }
+    }
+    if w == "en" && i + 1 < n && lows[i + 1] == "semaine" { return (CalendarRecurrence.Weekly, 0x3e, 2) }
+    if w == "le" && i + 1 < n && (lows[i + 1] == "week-end" || lows[i + 1] == "weekend") { return (CalendarRecurrence.Weekly, 0x41, 2) }
+    if w == "du" && i + 3 < n && lows[i + 2] == "au" {
+        let a = cal_weekday_from_word(lows[i + 1]) ?? -1
+        let b = cal_weekday_from_word(lows[i + 3]) ?? -1
+        if a >= 0 && b >= 0 {
+            let span: u8 = cal_weekday_bit(a)
+            let k: i64 = (a + 1) % 7
+            while k != b {
+                span = span | cal_weekday_bit(k)
+                k = (k + 1) % 7
+            }
+            span = span | cal_weekday_bit(b)
+            return (CalendarRecurrence.Weekly, span, 4)
         }
     }
+    (CalendarRecurrence.None, 0, 0)
 }
 
 priv fn cal_has_meridiem(w: str) -> bool {
     std.text.ends_with(w, "am") || std.text.ends_with(w, "pm")
 }
 
-/// One whole lowercase word as a minute of the day: "1pm", "1:30pm", "14:00", "noon", "midnight".
+/// One whole lowercase word as a minute of the day: "1pm", "1:30pm", "14:00", "15h30", "midi".
 priv fn cal_clock_word(w: str) -> Option<i64> {
-    if w == "noon" { return .Some(720) }
-    if w == "midnight" { return .Some(0) }
-    let c = dt_parse_clock(w) ?? return .None
-    if c.end == w.len() { .Some(c.minutes) } else { .None }
+    cal_clock_word_any(w)
 }
 
 /// A clock at word `idx` as (minute of day, words consumed): one word ("1pm", "14:00") or a
@@ -191,7 +251,7 @@ priv fn cal_range_word(w: str) -> Option<(i64, i64)> {
 }
 
 priv fn cal_is_range_sep(w: str) -> bool {
-    w == "to" || w == "-" || w == "–" || w == "until" || w == "till"
+    w == "to" || w == "-" || w == "–" || w == "until" || w == "till" || w == "à" || w == "a" || w == "et"
 }
 
 /// What a time expression at one word resolves to. `dur` is 0 without a range; a range that does
@@ -244,8 +304,8 @@ priv fn cal_time_at(lows: Vec<str>, idx: u64) -> CalTime {
 /// Minutes in one duration unit word; None for anything that is not an hour or minute unit.
 priv fn cal_unit_min(u: str) -> Option<u64> {
     match u {
-        "h" | "hr" | "hrs" | "hour" | "hours" => .Some(60),
-        "m" | "min" | "mins" | "minute" | "minutes" => .Some(1),
+        "h" | "hr" | "hrs" | "hour" | "hours" | "heure" | "heures" => .Some(60),
+        "m" | "min" | "mins" | "minute" | "minutes" | "mn" => .Some(1),
         _ => .None,
     }
 }
@@ -262,7 +322,12 @@ priv fn cal_dur_word(w: str) -> Option<u64> {
                 }
                 match cal_unit_min(w[num.end..j]) {
                     .Some(unit) => if num.digits > 4 { break Option<u64>.None } else { continue(j, total + num.value.to_u64() * unit) },
-                    .None => break Option<u64>.None,
+                    // French "1h30": a bare trailing two-digit number after a unit reads as minutes.
+                    .None => if j == w.len() && total > 0 && num.digits <= 2 && num.value < 60 {
+                        break Option<u64>.Some(total + num.value.to_u64())
+                    } else {
+                        break Option<u64>.None
+                    },
                 }
             }
             .None => break Option<u64>.None,
@@ -277,7 +342,7 @@ priv fn cal_dur_run(lows: Vec<str>, taken: Vec<bool>, q: u64) -> (u64, u64) {
     if cal_dur_word(lows[q]) is .Some(m) { return (m, 1) }
     if q + 1 >= lows.len() || taken[q + 1] { return (0, 0) }
     let unit = cal_unit_min(lows[q + 1]) ?? return (0, 0)
-    let count: u64 = if lows[q] == "a" || lows[q] == "an" {
+    let count: u64 = if lows[q] == "a" || lows[q] == "an" || lows[q] == "un" || lows[q] == "une" {
         1
     } else {
         match dt_whole_number(lows[q]) {
@@ -294,7 +359,7 @@ priv fn cal_dur_run(lows: Vec<str>, taken: Vec<bool>, q: u64) -> (u64, u64) {
 priv fn cal_for_duration(lows: Vec<str>, taken: Vec<bool>, i: u64) -> (u64, u64) {
     loop (q: u64 = i + 1, total: u64 = 0) {
         let (m, n) = cal_dur_run(lows, taken, q)
-        let (m2, n2): (u64, u64) = if n == 0 && total > 0 && q < lows.len() && lows[q] == "and" { cal_dur_run(lows, taken, q + 1) } else { (0, 0) }
+        let (m2, n2): (u64, u64) = if n == 0 && total > 0 && q < lows.len() && (lows[q] == "and" || lows[q] == "et") { cal_dur_run(lows, taken, q + 1) } else { (0, 0) }
         if n > 0 {
             continue(q + n, total + m)
         } else if n2 > 0 {
@@ -364,10 +429,10 @@ priv fn cal_calendar_date_at(lows: Vec<str>, taken: Vec<bool>, idx: u64, earlies
         date => return date,
     }
     if idx + 1 >= lows.len() || taken[idx + 1] { return .Miss }
-    let (m, day_i) = match dt_month_from_name(lw) {
+    let (m, day_i) = match cal_month_from_word(lw) {
         .Some(month) => (month, idx + 1),
         .None => {
-            let month = dt_month_from_name(lows[idx + 1]) ?? return .Miss
+            let month = cal_month_from_word(lows[idx + 1]) ?? return .Miss
             (month, idx)
         }
     }
@@ -375,7 +440,7 @@ priv fn cal_calendar_date_at(lows: Vec<str>, taken: Vec<bool>, idx: u64, earlies
     let day_word = lows[day_i].clone()
     if day_word.len() > 1 && day_word.byte(0) == '-' && std.text.is_ascii_digit(day_word.byte(1)) { return .Bad }
     if !std.text.is_ascii_digit(day_word.byte(0)) { return .Miss }
-    let d = dt_parse_ordinal_day(day_word) ?? return .Bad
+    let d = cal_day_number(day_word) ?? return .Bad
     if idx + 2 < lows.len() && !taken[idx + 2] {
         if dt_whole_number(lows[idx + 2]) is .Some(yr) {
             if yr.digits != 4 { return .Bad }
@@ -389,19 +454,25 @@ priv fn cal_calendar_date_at(lows: Vec<str>, taken: Vec<bool>, idx: u64, earlies
 /// calendar date optionally preceded by its matching weekday ("Tue, Jan 1, 2030").
 priv fn cal_date_at(lows: Vec<str>, taken: Vec<bool>, idx: u64, today_z: i64, earliest: i64) -> CalDate {
     let lw = lows[idx].clone()
-    if lw == "today" { return CalDate.Hit { z: today_z, n: 1 } }
-    if lw == "tomorrow" || lw == "tmr" || lw == "tmrw" { return CalDate.Hit { z: today_z + 1, n: 1 } }
-    let today_wd = weekday_index(today_z).to_i64()
-    if (lw == "next" || lw == "this") && idx + 1 < lows.len() {
-        let wd = dt_weekday_from_name(lows[idx + 1]) ?? return CalDate.Miss
-        let delta = dt_floor_mod(wd - today_wd, 7)
-        return CalDate.Hit { z: today_z + (if delta == 0 && lw == "next" { 7 } else { delta }), n: 2 }
+    if lw == "today" || lw == "aujourd'hui" || lw == "aujourdhui" { return CalDate.Hit { z: today_z, n: 1 } }
+    if lw == "tomorrow" || lw == "tmr" || lw == "tmrw" || lw == "demain" { return CalDate.Hit { z: today_z + 1, n: 1 } }
+    if lw == "après-demain" || lw == "apres-demain" || lw == "après demain" || lw == "apres demain" { return CalDate.Hit { z: today_z + 2, n: 1 } }
+    let n = lows.len()
+    if (lw == "après" || lw == "apres") && idx + 1 < n && !taken[idx + 1] && lows[idx + 1] == "demain" {
+        return CalDate.Hit { z: today_z + 2, n: 2 }
     }
-    if dt_weekday_from_name(lw) is .Some(wd) {
-        if idx + 1 < lows.len() && !taken[idx + 1] {
+    let today_wd = weekday_index(today_z).to_i64()
+    if (lw == "next" || lw == "this" || lw == "ce" || lw == "cette" || lw == "prochain" || lw == "prochaine") && idx + 1 < n {
+        let wd = cal_weekday_from_word(lows[idx + 1]) ?? return CalDate.Miss
+        let delta = dt_floor_mod(wd - today_wd, 7)
+        let nextish = lw == "next" || lw == "prochain" || lw == "prochaine"
+        return CalDate.Hit { z: today_z + (if delta == 0 && nextish { 7 } else { delta }), n: 2 }
+    }
+    if cal_weekday_from_word(lw) is .Some(wd) {
+        if idx + 1 < n && !taken[idx + 1] {
             match cal_calendar_date_at(lows, taken, idx + 1, earliest) {
-                CalDate.Hit { z, n } => {
-                    if weekday_index(z).to_i64() == wd { return CalDate.Hit { z, n: n + 1 } }
+                CalDate.Hit { z, n: used } => {
+                    if weekday_index(z).to_i64() == wd { return CalDate.Hit { z, n: used + 1 } }
                     return CalDate.Bad
                 }
                 CalDate.Bad => return CalDate.Bad,
@@ -409,7 +480,8 @@ priv fn cal_date_at(lows: Vec<str>, taken: Vec<bool>, idx: u64, today_z: i64, ea
             }
         }
         let delta = dt_floor_mod(wd - today_wd, 7)
-        return CalDate.Hit { z: today_z + (if delta == 0 { 7 } else { delta }), n: 1 }
+        let used: u64 = if idx + 1 < n && !taken[idx + 1] && (lows[idx + 1] == "prochain" || lows[idx + 1] == "prochaine") { 2 } else { 1 }
+        return CalDate.Hit { z: today_z + (if delta == 0 { 7 } else { delta }), n: used }
     }
     cal_calendar_date_at(lows, taken, idx, earliest)
 }
@@ -490,6 +562,30 @@ priv fn cal_parse_input(raw: str, now_s: i64, tz_offset_s: i64, mut spans: CalSp
             taken[ti + 1] = true
             break ()
         }
+        if lows[ti] == "toute" && ti + 2 < words.len() && !taken[ti + 1] && !taken[ti + 2] && lows[ti + 1] == "la"
+            && (lows[ti + 2] == "journée" || lows[ti + 2] == "journee") {
+            spans.time = cal_span(words, offset, ti, 3)
+            all_day = true
+            taken[ti] = true
+            taken[ti + 1] = true
+            taken[ti + 2] = true
+            break ()
+        }
+        if (lows[ti] == "journée" || lows[ti] == "journee") && ti + 1 < words.len() && !taken[ti + 1]
+            && (lows[ti + 1] == "entière" || lows[ti + 1] == "entiere") {
+            spans.time = cal_span(words, offset, ti, 2)
+            all_day = true
+            taken[ti] = true
+            taken[ti + 1] = true
+            break ()
+        }
+        if lows[ti] == "jour" && ti + 1 < words.len() && !taken[ti + 1] && lows[ti + 1] == "entier" {
+            spans.time = cal_span(words, offset, ti, 2)
+            all_day = true
+            taken[ti] = true
+            taken[ti + 1] = true
+            break ()
+        }
         match cal_time_at(lows, ti) {
             CalTime.Bad => {
                 spans.invalid_time = true
@@ -502,7 +598,7 @@ priv fn cal_parse_input(raw: str, now_s: i64, tz_offset_s: i64, mut spans: CalSp
                 range_dur = dur
                 has_time = true
                 for x: u64 in 0..n { taken[ti + x] = true }
-                if ti > 0 && !taken[ti - 1] && (lows[ti - 1] == "at" || lows[ti - 1] == "from" || lows[ti - 1] == "@") { taken[ti - 1] = true }
+                if ti > 0 && !taken[ti - 1] && cal_is_time_lead(lows[ti - 1]) { taken[ti - 1] = true }
                 break ()
             }
         }
@@ -512,7 +608,7 @@ priv fn cal_parse_input(raw: str, now_s: i64, tz_offset_s: i64, mut spans: CalSp
     let for_dur: u64 = 0
     if !all_day {
         for fi: u64 in 0..words.len() {
-            if taken[fi] || lows[fi] != "for" { continue }
+            if taken[fi] || !cal_is_for_word(lows[fi]) { continue }
             let (mins, n) = cal_for_duration(lows, taken, fi)
             if n > 0 {
                 spans.duration = cal_span(words, offset, fi + 1, n - 1)
@@ -535,10 +631,10 @@ priv fn cal_parse_input(raw: str, now_s: i64, tz_offset_s: i64, mut spans: CalSp
                 return .None
             }
             CalDate.Miss => {
-                // Don't offer a default date while editing "on 31 Dec…" or "on April".
-                if di > 0 && lows[di - 1] == "on" {
-                    let day_after = di + 1 < lows.len() && !taken[di + 1] && dt_parse_ordinal_day(lows[di + 1]) is .Some
-                    if day_after || std.text.is_ascii_digit(lows[di].byte(0)) || dt_month_from_name(lows[di]) is .Some {
+                // Don't offer a default date while editing "on 31 Dec…" or "le 31 décembre…".
+                if di > 0 && cal_is_date_lead(lows[di - 1]) {
+                    let day_after = di + 1 < lows.len() && !taken[di + 1] && cal_day_number(lows[di + 1]) is .Some
+                    if day_after || std.text.is_ascii_digit(lows[di].byte(0)) || cal_month_from_word(lows[di]) is .Some {
                         spans.invalid_date = true
                         return .None
                     }
@@ -547,7 +643,7 @@ priv fn cal_parse_input(raw: str, now_s: i64, tz_offset_s: i64, mut spans: CalSp
             }
             CalDate.Hit { z, n } => {
                 for x: u64 in 0..n { taken[di + x] = true }
-                if di > 0 && !taken[di - 1] && lows[di - 1] == "on" { taken[di - 1] = true }
+                if di > 0 && !taken[di - 1] && cal_is_date_lead(lows[di - 1]) { taken[di - 1] = true }
                 if explicit_day is .None {
                     spans.date = cal_span(words, offset, di, n)
                     explicit_day = .Some(z)
@@ -601,54 +697,25 @@ priv fn cal_parse_input(raw: str, now_s: i64, tz_offset_s: i64, mut spans: CalSp
     .Some(CalendarDraft { title, year: y, month: mo, day: d, hour, minute, duration_min, all_day, recurrence, weekday_mask })
 }
 
-/// "Every weekday", "Every weekend", or the short day names a weekly mask repeats on.
-priv fn cal_weekly_label(mask: u8) -> str {
-    if mask == 0x3e { return "Every weekday" }
-    if mask == 0x41 { return "Every weekend" }
-    let names: Vec<str> = []
-    // Day 3 of the civil epoch (1970-01-04) was a Sunday, so 3 + bit names that weekday.
-    for w: i64 in 0..7 {
-        if (mask & cal_weekday_bit(w)) != 0 { names.push(weekday_name(3 + w)) }
-    }
-    if names.len() == 0 { "Weekly" } else { "Every ${std.text.join(names, ", ")}" }
-}
-
-pub fn CalendarDraft.repeat_label(d: CalendarDraft) -> str {
-    match d.recurrence {
-        CalendarRecurrence.None => "Never",
-        CalendarRecurrence.Daily => "Every day",
-        CalendarRecurrence.Weekly => cal_weekly_label(d.weekday_mask),
-        CalendarRecurrence.Monthly => "Every month",
-        CalendarRecurrence.Yearly => "Every year",
-    }
-}
-
-/// Compact human summary for a draft row ("Tomorrow · 1:00 PM – 2:00 PM (1h)").
-pub fn CalendarDraft.summary(d: CalendarDraft, today_z: i64) -> str {
-    let day_z = days_from_civil(d.year, d.month, d.day)
-    let head = if d.recurrence is CalendarRecurrence.None { sched_day_header(day_z, today_z) } else { d.repeat_label() }
-    if d.all_day {
-        "${head} · All Day"
-    } else {
-        let start_min = d.hour.to_i64() * 60 + d.minute.to_i64()
-        let end_min = start_min + d.duration_min.to_i64()
-        "${head} · ${dt_clock12(start_min)} – ${dt_clock12(end_min)} (${cal_fmt_dur(d.duration_min)})"
-    }
-}
-
-/// Build the Root inline-answer row for a parsed natural-language event.
+/// Build the Root inline-answer row for a parsed natural-language event, in English.
 priv fn calendar_draft_row(d: CalendarDraft, now_s: i64, tz_offset_s: i64, staged: bool) -> DisplayRow {
+    calendar_draft_row_lang(d, now_s, tz_offset_s, staged, false)
+}
+
+/// Build the Root inline-answer row in English or French.
+priv fn calendar_draft_row_lang(d: CalendarDraft, now_s: i64, tz_offset_s: i64, staged: bool, french: bool) -> DisplayRow {
     let today_z = sched_local_day(now_s, tz_offset_s)
     let title = d.title.clone()
-    let summary = CalendarDraft.summary(d, today_z)
+    let summary = CalendarDraft.summary(d, today_z, french)
     let copy_text = "${title} (${summary})"
+    let kind_label = tr(french, "New Event", "Nouvel événement")
     DisplayRow {
         kind: DisplayRowKind.CalendarCreate,
         title,
         subtitle: summary,
-        kind_label: "New Event",
+        kind_label: kind_label.clone(),
         copy_text,
-        answer_from: if staged { "" } else { "New Event" },
+        answer_from: if staged { "" } else { kind_label },
         uri_key: "calendar:create",
         sf_symbol: "calendar.badge.plus",
         rank_key: pack_rank_key(1, 9825, 9825, 0, 0),

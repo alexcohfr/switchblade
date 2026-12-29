@@ -47,6 +47,7 @@ priv fn conv_fx_source_needs_explicit_target(from_unit: ConvUnit, raw_token: str
     from_unit.kind is ConvKind.Money
         && conv_fx_is_ambiguous(from_unit.label)
         && !conv_fx_is_upper_code(raw_token)
+        && std.text.eq_ignore_ascii_case(raw_token, from_unit.label)
 }
 
 /// Currencies written in whole units (ISO 4217 minor-unit 0, plus IDR and HUF).

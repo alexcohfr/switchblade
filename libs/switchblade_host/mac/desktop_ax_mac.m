@@ -770,7 +770,9 @@ uint64_t switchblade_mac_open_dialog_use(uint64_t host, uint64_t expected_seq, c
         @autoreleasepool {
             AxResult wait = ax_wait_for_front(^AxResult{ return ax_od_front_state(d, pid, expected_seq, pinBundle, true); },
                                               ^(unsigned ms) { usleep(ms * 1000u); });
-            if (wait != AxReady) { ax_od_toast(host, "Open dialog changed — use Copy Path and ⇧⌘G", 2600); return; }
+            const bool fr = sb_language_is_french();
+            const char *changed = fr ? "La fenêtre a changé. Utilisez Copier le chemin puis ⇧⌘G" : "Open dialog changed — use Copy Path and ⇧⌘G";
+            if (wait != AxReady) { ax_od_toast(host, changed, 2600); return; }
             double deadline = NSProcessInfo.processInfo.systemUptime + 0.45;
             SBOpenDialogSnap *cur = nil;
             for (unsigned attempt = 0; attempt < 3u; attempt++) {
@@ -784,11 +786,13 @@ uint64_t switchblade_mac_open_dialog_use(uint64_t host, uint64_t expected_seq, c
             }
             if (!cur || !od_same_target(pin, cur) || !desktop_target_still_focused(pid) ||
                 ax_od_front_state(d, pid, expected_seq, pinBundle, true) != AxReady) {
-                ax_od_toast(host, "Open dialog changed — use Copy Path and ⇧⌘G", 2600);
+                ax_od_toast(host, changed, 2600);
                 return;
             }
             bool ok = od_apply_path(pin, cur, od_live_settable(pid, deadline, 0.08f), od_live_writer(pid, deadline, 0.08f), pathStr);
-            ax_od_toast(host, ok ? "Path filled — press Return to go" : "Couldn't fill open dialog — use Copy Path and ⇧⌘G", ok ? 2200 : 2600);
+            const char *done = fr ? "Chemin saisi. Appuyez sur Entrée pour continuer" : "Path filled — press Return to go";
+            const char *failed = fr ? "Saisie impossible. Utilisez Copier le chemin puis ⇧⌘G" : "Couldn't fill open dialog — use Copy Path and ⇧⌘G";
+            ax_od_toast(host, ok ? done : failed, ok ? 2200 : 2600);
         }
     });
     return 1uLL;

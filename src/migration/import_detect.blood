@@ -106,15 +106,15 @@ priv fn import_detect_format(raw: str, path_hint: str) -> ImportFormat {
     ImportFormat.Json
 }
 
-priv fn import_decode_alfred_lines(raw: str) -> MigrationBatch {
+priv fn import_decode_alfred_lines(raw: str, french: bool = false) -> MigrationBatch {
     let out = MigrationBatch {}
     let payload = raw[7..raw.len()].clone()
     for line in std.text.split(payload, "\n") {
         if line.len() == 0 { continue }
         if out.items.len() + out.rejected >= MIGRATION_MAX_ITEMS {
-            return MigrationBatch { issue: "Choose at most 2,000 entries" }
+            return MigrationBatch { issue: tr(french, "Choose at most 2,000 entries", "Choisissez au maximum 2 000 entrées") }
         }
-        let batch = migration_decode(line)
+        let batch = migration_decode(line, french)
         if batch.items.len() == 1 && batch.items[0].kind is MigrationKind.Snippet {
             out.items.push(batch.items[0].clone())
         } else {
@@ -127,28 +127,28 @@ priv fn import_decode_alfred_lines(raw: str) -> MigrationBatch {
 
 /// Decode a UTF-8 export payload using `fmt` (or auto-detecting when `ImportFormat.Auto`).
 /// Returns the resolved concrete format and parsed `MigrationBatch`.
-priv fn import_decode_text(raw: str, path_hint: str, fmt: ImportFormat) -> (ImportFormat, MigrationBatch) {
+priv fn import_decode_text(raw: str, path_hint: str, fmt: ImportFormat, french: bool = false) -> (ImportFormat, MigrationBatch) {
     let resolved = if fmt is ImportFormat.Auto { import_detect_format(raw, path_hint) } else { fmt }
     let batch = match resolved {
         ImportFormat.Alfred => if raw.starts_with("ALFRED\n") {
-            import_decode_alfred_lines(raw)
+            import_decode_alfred_lines(raw, french)
         } else {
-            migration_decode(raw)
+            migration_decode(raw, french)
         }
-        ImportFormat.Raycast => migration_decode(raw)
+        ImportFormat.Raycast => migration_decode(raw, french)
         ImportFormat.Json => {
             let trimmed = std.text.trim(mig_strip_bom(raw))
             if import_looks_like_macos_json(trimmed) {
-                import_macos_plist_decode(raw)
+                import_macos_plist_decode(raw, french)
             } else {
-                migration_decode(raw)
+                migration_decode(raw, french)
             }
         }
-        ImportFormat.Espanso => import_espanso_decode(raw)
-        ImportFormat.Csv => import_csv_decode(raw, path_hint)
-        ImportFormat.MacosPlist => import_macos_plist_decode(raw)
-        ImportFormat.TextExpander => import_textexpander_decode(raw)
-        ImportFormat.Auto => migration_decode(raw)
+        ImportFormat.Espanso => import_espanso_decode(raw, french)
+        ImportFormat.Csv => import_csv_decode(raw, path_hint, french)
+        ImportFormat.MacosPlist => import_macos_plist_decode(raw, french)
+        ImportFormat.TextExpander => import_textexpander_decode(raw, french)
+        ImportFormat.Auto => migration_decode(raw, french)
     }
     (resolved, batch)
 }
@@ -164,16 +164,16 @@ priv fn import_is_bplist_magic(data: [u8]) -> bool {
 }
 
 /// Decode raw file bytes (including `.alfredsnippets` ZIP archives and binary-plist detection).
-priv fn import_decode_bytes(data: [u8], path_hint: str, fmt: ImportFormat) -> (ImportFormat, MigrationBatch) {
+priv fn import_decode_bytes(data: [u8], path_hint: str, fmt: ImportFormat, french: bool = false) -> (ImportFormat, MigrationBatch) {
     let ext = import_path_ext(path_hint)
     let is_zip = ext == "alfredsnippets" || ext == "zip" || import_is_zip_magic(data)
     if is_zip && (fmt is ImportFormat.Auto | ImportFormat.Alfred) {
         if data.len() > LAUNCHER_IMPORT_MAX_INPUT_BYTES {
-            return (ImportFormat.Alfred, MigrationBatch { issue: "Alfred archive exceeds 8 MiB limit" })
+            return (ImportFormat.Alfred, MigrationBatch { issue: tr(french, "Alfred archive exceeds 8 MiB limit", "L’archive Alfred dépasse la limite de 8 MiB") })
         }
         match launcher_import_parse_alfred_zip_bytes(data, LAUNCHER_IMPORT_MAX_OUT_BYTES) {
-            .Some(decoded) => return (ImportFormat.Alfred, import_decode_alfred_lines(decoded))
-            .None => return (ImportFormat.Alfred, MigrationBatch { issue: "Couldn't read Alfred archive. Check its format and size." })
+            .Some(decoded) => return (ImportFormat.Alfred, import_decode_alfred_lines(decoded, french))
+            .None => return (ImportFormat.Alfred, MigrationBatch { issue: tr(french, "Couldn't read Alfred archive. Check its format and size.", "Impossible de lire l’archive Alfred. Vérifiez son format et sa taille.") })
         }
     }
     if import_is_bplist_magic(data) {
@@ -182,22 +182,22 @@ priv fn import_decode_bytes(data: [u8], path_hint: str, fmt: ImportFormat) -> (I
         } else {
             ImportFormat.MacosPlist
         }
-        return (resolved, MigrationBatch { issue: PLIST_BINARY_ISSUE })
+        return (resolved, MigrationBatch { issue: tr(french, PLIST_BINARY_ISSUE, "Le fichier plist binaire n’est pas pris en charge. Exportez-le en JSON ou en XML.") })
     }
     if data.len() > MIGRATION_MAX_RAW_BYTES {
         let resolved = if fmt is ImportFormat.Auto { ImportFormat.Json } else { fmt }
-        return (resolved, MigrationBatch { issue: "Choose an export file up to 1 MiB" })
+        return (resolved, MigrationBatch { issue: tr(french, "Choose an export file up to 1 MiB", "Choisissez un fichier d’export jusqu’à 1 MiB") })
     }
     if std.bytes.find_byte(data, 0, data.len(), 0) < data.len() {
         let resolved = if fmt is ImportFormat.Auto { ImportFormat.Json } else { fmt }
-        return (resolved, MigrationBatch { issue: "Import file contains NUL bytes (binary formats are not supported)" })
+        return (resolved, MigrationBatch { issue: tr(french, "Import file contains NUL bytes (binary formats are not supported)", "Le fichier d’import contient des octets NUL (formats binaires non pris en charge)") })
     }
     let text = match (try std.bytes.to_str(data)).ok() {
         .Some(s) => s
         .None => {
             let resolved = if fmt is ImportFormat.Auto { ImportFormat.Json } else { fmt }
-            return (resolved, MigrationBatch { issue: "Import file is not valid UTF-8" })
+            return (resolved, MigrationBatch { issue: tr(french, "Import file is not valid UTF-8", "Le fichier d’import n’est pas un UTF-8 valide") })
         }
     }
-    import_decode_text(text, path_hint, fmt)
+    import_decode_text(text, path_hint, fmt, french)
 }

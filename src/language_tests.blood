@@ -1,0 +1,132 @@
+namespace switchblade
+
+test "French follows the language subtag, not the region" {
+    for tag in ["fr", "fr-FR", "fr_CA.UTF-8", "FR-ch", "fr_BE@euro", "fr.UTF-8"] {
+        assert language_is_french(tag)
+    }
+    for tag in ["", "en_FR", "de-CH", "fra", "C.UTF-8", "frank"] {
+        assert !language_is_french(tag)
+    }
+    assert tr(true, "Settings", "Réglages") == "Réglages"
+    assert tr(false, "Settings", "Réglages") == "Settings"
+}
+
+test "French mode names share canonical English control identifiers" {
+    assert ViewMode.parse("Météo") is .Some(ViewMode.Weather)
+    assert ViewMode.parse("meteo") == ViewMode.parse("weather")
+    assert ViewMode.parse("réglages") == ViewMode.parse("settings")
+    assert ViewMode.parse("minuteur") == ViewMode.parse("timer")
+    assert ctl_mode_name(ViewMode.Weather) == "weather"
+}
+
+test "French speed measurements use decimal commas without changing the source" {
+    let s = SpeedTest { metrics: SpeedMetrics { down: "100.25", latency: "12" } }
+    s.french = true
+    assert s.summary() == "Débit descendant : 100,25 Mbit/s · Latence au repos : 12 ms"
+    s.french = false
+    assert s.summary() == "Download: 100.25 Mbps · Idle latency: 12 ms"
+}
+
+test "French city searches only request weather on activation and respect hidden commands" {
+    provide { std.sys.Host, std.os.Libc, AppTest } {
+        let host = HostHandle { raw: 0 }
+        let st = test_launcher(ViewMode.Root, true)
+        let vs = LauncherViewState.new()
+        st.french = true
+        vs.french = true
+        st.catalog.cmds = builtin_commands_localized(st.platform, true)
+        st.weather = WeatherState.demo_in(WeatherUnits.Metric, true)
+        st.weather.query_city = "Lille"
+        let local = ctl_live_root_rows(st, "météo demain", 10, false)
+        assert local.len() > 0 && local[0].uri_key == "cmd:weather" && local[0].command_arg == ""
+        let rows = ctl_live_root_rows(st, "météo à La Rochelle", 10, false)
+        assert rows.len() > 0 && rows[0].uri_key == "cmd:weather"
+        assert rows[0].title == "Météo · La Rochelle"
+        assert st.weather.query_city == "Lille" && !st.weather.pending
+        assert ctl_find_exact_cmd(st.catalog.cmds, "Weather") is .Some
+        assert ctl_find_exact_cmd(st.catalog.cmds, "Météo") is .Some
+        assert ctl_find_exact_cmd(st.catalog.cmds, "cmd:weather") is .Some
+        let reply = ctl_dispatch_live(mut st, mut vs, host, "{\"op\":\"run\",\"command\":\"meteo Lyon\"}", 1000)
+        assert ctl_response_is_ok(reply) && st.mode is ViewMode.Weather
+        assert st.weather.location_label == "Lyon" && st.previous_weather is .Some
+        assert st.weather.units is WeatherUnits.Metric && st.weather.french
+        assert st.weather.request_flags(false) == WX_FRENCH_FLAG
+        app_exec_weather_action(mut st, host, RowActionKind.WeatherToggleUnits, 2000)
+        assert st.weather.request_flags(true) == (WX_FRENCH_FLAG | WX_BACKGROUND | WX_IMPERIAL)
+        app_enter_mode(mut st, mut vs, host, ViewMode.Root)
+        assert st.weather.query_city == "Lille" && st.previous_weather is .None
+        assert st.weather.units is WeatherUnits.Imperial && st.weather.units_picked
+        OverrideStore.set_alias(mut st.overrides, "meteo nice", "cmd:settings")
+        let alias = ctl_live_root_rows(st, "meteo nice", 10, false)
+        assert alias.len() > 0 && alias[0].uri_key == "cmd:settings"
+        for r in alias { assert r.command_arg.len() == 0 }
+        assert OverrideStore.hide(mut st.overrides, "cmd:weather")
+        for r in ctl_live_root_rows(st, "météo Paris", 10, false) {
+            assert r.uri_key != "cmd:weather"
+        }
+    }
+}
+
+test "One live weather preview sends one request and leaving cancels it without changing the saved city" {
+    provide { std.sys.Host, std.os.Libc, HttpSimStore, AppTest } { provide { Http.Sim } {
+        let host = HostHandle { raw: 0 }
+        let st = test_launcher(ViewMode.Root, false)
+        let vs = LauncherViewState.new()
+        st.french = true
+        vs.french = true
+        st.catalog.cmds = builtin_commands_localized(st.platform, true)
+        st.weather = WeatherState { french: true, units: .Metric, query_city: "Nantes" }
+        let rows = ctl_live_root_rows(st, "météo Lyon", 10, false)
+        assert rows.len() > 0 && rows[0].command_arg == "Lyon"
+        assert HttpSimControl.requests().len() == 0
+        app_exec_ctl_root_row(mut st, mut vs, host, rows[0].clone(), "météo Lyon", 2000)
+        assert st.mode is ViewMode.Weather && st.weather.pending && st.live.http.wx.french
+        assert st.weather.query_city == "Lyon" && HttpSimControl.requests().len() == 1
+        let request = st.live.http.wx.req_id
+        app_enter_mode(mut st, mut vs, host, ViewMode.Root)
+        assert st.weather.query_city == "Nantes" && !st.weather.pending
+        assert st.previous_weather is .None && sim_http_has_id(HttpSimControl.cancelled_ids(), request)
+    } }
+}
+
+test "French translation drafts preserve the source and wait for confirmation" {
+    provide { std.sys.Host, std.os.Libc, HttpSimStore, AppTest } { provide { Http.Sim } {
+        let host = HostHandle { raw: 0 }
+        let st = test_launcher(ViewMode.Root, false)
+        let vs = LauncherViewState.new()
+        st.french = true
+        st.catalog.cmds = builtin_commands_localized(st.platform, true)
+        st.input.context_sel = "Other selection"
+        let q = "Traduire Été en ville en anglais"
+        let rows = ctl_live_root_rows(st, q, 10, false)
+        assert rows.len() > 0 && rows[0].uri_key == "cmd:translate"
+        app_exec_ctl_root_row(mut st, mut vs, host, rows[0].clone(), q, 1000)
+        assert st.mode is ViewMode.Translate && st.query == "Été en ville"
+        assert st.live.translator.dst_lang == TR_LANG_ENGLISH && st.live.translator.awaiting_submit
+        assert !st.live.translator.awaiting_context && st.live.translator.due_ns == 0 && HttpSimControl.requests().len() == 0
+        app_tr_stage_draft(mut st, host, "Bonjour en famille", 2000)
+        assert st.query == "Bonjour en famille"
+        assert OverrideStore.hide(mut st.overrides, "cmd:translate")
+        for r in ctl_live_root_rows(st, q, 10, false) { assert r.uri_key != "cmd:translate" }
+    } }
+}
+
+test "French footer captions leave the click targets and third-party labels intact" {
+    assert view_key_label(false, "Space", true) == "Espace"
+    assert view_key_label(true, "Esc", true) == "Échap"
+    assert view_key_label(false, "Space") == "Space"
+    assert footer_caption(false, "Search City") == "Search City"
+    assert footer_caption(true, "Search City") == "Rechercher une ville"
+    assert footer_caption(true, "Queue 4 Matches") == "Ajouter 4 résultats"
+    assert footer_caption(true, "Queue Top 5") == "Ajouter les 5 premiers"
+    assert footer_caption(true, "Custom Action") == "Custom Action"
+    provide { TextMeasure.Fixed } {
+        let vs = LauncherViewState.new()
+        vs.french = true
+        let _ = view_emit_footer_hint(mut vs, 700.0, FooterHint { label: "Copy", keys: ["⌘", "C"] }, ui.Rect.new(0.0, 0.0, 750.0, 460.0))
+        assert vs.footer_hits.len() == 1
+        let hit = vs.footer_hits[0]
+        assert hit.label == "Copy" && hit.key == "⌘"
+        assert hit_test_footer_hint(vs, hit.rect.x + 5.0, hit.rect.y + 5.0) is .Some(name) && name == "Copy"
+    }
+}

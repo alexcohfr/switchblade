@@ -48,17 +48,17 @@ pub enum UpdateStatus {
     Failed { message: str },
 }
 
-pub fn UpdateStatus.summary(s: UpdateStatus) -> str {
+pub fn UpdateStatus.summary(s: UpdateStatus, french: bool = false) -> str {
     match s {
-        UpdateStatus.Off => UPDATE_OFF_MESSAGE
-        UpdateStatus.Idle => "Checks automatically"
-        UpdateStatus.Checking => "Checking…"
-        UpdateStatus.UpToDate => "Switchblade is up to date"
-        UpdateStatus.Available { version } => "Switchblade $version is available"
-        UpdateStatus.Downloading { version } => "Downloading Switchblade $version…"
-        UpdateStatus.Ready { version } => "Switchblade $version is ready to install"
-        UpdateStatus.Installing { version } => "Installing Switchblade $version…"
-        UpdateStatus.Failed { message } => "Couldn't update: $message"
+        UpdateStatus.Off => tr(french, UPDATE_OFF_MESSAGE, "Mises à jour désactivées pour les versions locales")
+        UpdateStatus.Idle => tr(french, "Checks automatically", "Vérification automatique")
+        UpdateStatus.Checking => tr(french, "Checking…", "Vérification…")
+        UpdateStatus.UpToDate => tr(french, "Switchblade is up to date", "Switchblade est à jour")
+        UpdateStatus.Available { version } => tr(french, "Switchblade $version is available", "Switchblade $version est disponible")
+        UpdateStatus.Downloading { version } => tr(french, "Downloading Switchblade $version…", "Téléchargement de Switchblade $version…")
+        UpdateStatus.Ready { version } => tr(french, "Switchblade $version is ready to install", "Switchblade $version est prêt à être installé")
+        UpdateStatus.Installing { version } => tr(french, "Installing Switchblade $version…", "Installation de Switchblade $version…")
+        UpdateStatus.Failed { message } => tr(french, "Couldn't update: $message", "Impossible de mettre à jour : $message")
     }
 }
 
@@ -442,27 +442,27 @@ pub struct UpdateEventResult {
 }
 
 /// Recover immediately if the native shim refused to start an async task or timed out.
-priv fn update_on_dispatch_failed(mut st: UpdateState, msg: str, now_s: i64) -> UpdateEventResult {
-    update_fail(mut st, msg, now_s)
+priv fn update_on_dispatch_failed(mut st: UpdateState, msg: str, now_s: i64, french: bool = false) -> UpdateEventResult {
+    update_fail(mut st, msg, now_s, french)
 }
 
-priv fn update_check_busy_timeout(mut st: UpdateState, now_s: i64) -> UpdateEventResult {
+priv fn update_check_busy_timeout(mut st: UpdateState, now_s: i64, french: bool = false) -> UpdateEventResult {
     if st.status.is_busy() && st.busy_since_s > 0 && now_s >= st.busy_since_s + UPDATE_BUSY_TIMEOUT_S {
-        update_fail(mut st, "update timed out", now_s)
+        update_fail(mut st, "update timed out", now_s, french)
     } else {
         UpdateEventResult {}
     }
 }
 
-priv fn update_apply_wire_event(mut st: UpdateState, rec: str, now_s: i64) -> UpdateEventResult {
+priv fn update_apply_wire_event(mut st: UpdateState, rec: str, now_s: i64, french: bool = false) -> UpdateEventResult {
     let cols = std.text.split(rec, "\t")
     let tag = cols[0]
     if tag == "MANIFEST" || tag == "NOT_MODIFIED" {
         let (candidate_etag, manifest_text, is_fresh) = if tag == "MANIFEST" {
-            if cols.len() < 3 { return update_fail(mut st, "malformed updater response", now_s) }
+            if cols.len() < 3 { return update_fail(mut st, "malformed updater response", now_s, french) }
             (tsv_unescape(cols[1]), tsv_unescape(cols[2]), true)
         } else {
-            if st.cached_manifest.len() == 0 { return update_fail(mut st, "304 Not Modified without cached manifest", now_s) }
+            if st.cached_manifest.len() == 0 { return update_fail(mut st, "304 Not Modified without cached manifest", now_s, french) }
             (st.etag.clone(), st.cached_manifest.clone(), false)
         }
         let inst_channel: Option<str> = if update_is_release_channel(st.build_channel) {
@@ -490,7 +490,7 @@ priv fn update_apply_wire_event(mut st: UpdateState, rec: str, now_s: i64) -> Up
             } else {
                 "release manifest is unusable"
             }
-            return update_fail(mut st, msg, now_s)
+            return update_fail(mut st, msg, now_s, french)
         }
         if is_fresh {
             st.etag = candidate_etag
@@ -503,36 +503,36 @@ priv fn update_apply_wire_event(mut st: UpdateState, rec: str, now_s: i64) -> Up
                 st.available = Option<AvailableUpdate>.None
                 let discard_dir = update_discard_staged(mut st)
                 st.status = UpdateStatus.UpToDate
-                UpdateEventResult { discard_dir, toast: update_settle(mut st, "Switchblade is up to date") }
+                UpdateEventResult { discard_dir, toast: update_settle(mut st, tr(french, "Switchblade is up to date", "Switchblade est à jour")) }
             }
             ReleaseDecision.Install { version, target, .. } => {
                 if st.refused is .Some(rf) {
                     if rf.sha256 == target.sha256 {
-                        return update_fail(mut st, rf.reason.clone(), now_s)
+                        return update_fail(mut st, rf.reason.clone(), now_s, french)
                     }
                     st.refused = Option<RefusedUpdate>.None
                 }
                 if st.staged is .Some(s) && s.sha256 == target.sha256 {
                     st.status = UpdateStatus.Ready { version: version.clone() }
-                    return UpdateEventResult { toast: update_settle(mut st, "Switchblade $version is ready to install") }
+                    return UpdateEventResult { toast: update_settle(mut st, tr(french, "Switchblade $version is ready to install", "Switchblade $version est prêt à être installé")) }
                 }
                 if !st.replaceable_ok {
                     let msg = if st.replaceable_err.len() > 0 { st.replaceable_err.clone() } else { "Switchblade cannot update itself here" }
-                    return update_fail(mut st, msg, now_s)
+                    return update_fail(mut st, msg, now_s, french)
                 }
                 if !st.automatic {
                     let discard_dir = update_discard_staged(mut st)
                     st.available = Option<AvailableUpdate>.Some(AvailableUpdate { version: version.clone(), target })
                     st.status = UpdateStatus.Available { version: version.clone() }
-                    return UpdateEventResult { discard_dir, toast: update_settle(mut st, "Switchblade $version is available") }
+                    return UpdateEventResult { discard_dir, toast: update_settle(mut st, tr(french, "Switchblade $version is available", "Switchblade $version est disponible")) }
                 }
                 if st.work_root.len() == 0 {
-                    return update_fail(mut st, "staging folder unavailable", now_s)
+                    return update_fail(mut st, "staging folder unavailable", now_s, french)
                 }
-                let dl_url = release_resolve_target_url(st.service, target.url) ?? return update_fail(mut st, "invalid update target URL", now_s)
+                let dl_url = release_resolve_target_url(st.service, target.url) ?? return update_fail(mut st, "invalid update target URL", now_s, french)
                 UpdateEventResult { action: update_start_stage(mut st, dl_url, version, target, now_s) }
             }
-            ReleaseDecision.Reject { .. } => update_fail(mut st, "release manifest is unusable", now_s)
+            ReleaseDecision.Reject { .. } => update_fail(mut st, "release manifest is unusable", now_s, french)
         }
     } else if tag == "STAGED" && cols.len() >= 5 {
         let ver = tsv_unescape(cols[1])
@@ -544,10 +544,10 @@ priv fn update_apply_wire_event(mut st: UpdateState, rec: str, now_s: i64) -> Up
         st.staged = Option<StagedUpdate>.Some(StagedUpdate { version: ver.clone(), sha256: sha, dir, app })
         st.failures = 0
         st.status = UpdateStatus.Ready { version: ver.clone() }
-        UpdateEventResult { discard_dir, toast: update_settle(mut st, "Switchblade $ver is ready to install") }
+        UpdateEventResult { discard_dir, toast: update_settle(mut st, tr(french, "Switchblade $ver is ready to install", "Switchblade $ver est prêt à être installé")) }
     } else if tag == "FETCH_ERR" || tag == "STAGE_ERR" {
         let msg = if cols.len() >= 2 { tsv_unescape(cols[1]) } else { "update check failed" }
-        update_fail(mut st, msg, now_s)
+        update_fail(mut st, msg, now_s, french)
     } else if tag == "INSTALL_ERR" {
         let sha = if cols.len() >= 2 { tsv_unescape(cols[1]) } else { "" }
         let msg = if cols.len() >= 3 { tsv_unescape(cols[2]) } else { "install failed" }
@@ -556,10 +556,10 @@ priv fn update_apply_wire_event(mut st: UpdateState, rec: str, now_s: i64) -> Up
         if sha.len() > 0 && update_is_verification_failure(msg) {
             st.refused = Option<RefusedUpdate>.Some(RefusedUpdate { sha256: sha, reason: msg.clone() })
         }
-        let failed = update_fail(mut st, msg, now_s)
+        let failed = update_fail(mut st, msg, now_s, french)
         UpdateEventResult { discard_dir, toast: failed.toast }
     } else if st.status.is_busy() {
-        update_fail(mut st, "unexpected updater event", now_s)
+        update_fail(mut st, "unexpected updater event", now_s, french)
     } else {
         UpdateEventResult {}
     }
@@ -588,10 +588,10 @@ priv fn update_is_verification_failure(msg: str) -> bool {
         || std.text.contains(low, "info.plist is unreadable")
 }
 
-priv fn update_fail(mut st: UpdateState, msg: str, now_s: i64) -> UpdateEventResult {
+priv fn update_fail(mut st: UpdateState, msg: str, now_s: i64, french: bool = false) -> UpdateEventResult {
     st.failures = st.failures + 1
     st.next_check_s = now_s + update_next_check_after_s(st.channel, st.failures)
-    let toast = update_settle(mut st, "Couldn't update: $msg")
+    let toast = update_settle(mut st, tr(french, "Couldn't update: $msg", "Impossible de mettre à jour : $msg"))
     st.status = update_held_status(st) ?? UpdateStatus.Failed { message: msg.clone() }
     UpdateEventResult { toast }
 }

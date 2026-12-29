@@ -36,7 +36,16 @@ test "dict_parse_tab_keyword maps bare def, syn, and etym keywords and rejects p
     }
 }
 
-test "dict_fallback_word matches clean ASCII words and excludes keywords, punctuation, digits, and phrases" {
+test "French dictionary commands and tab searches keep the spelling of the requested word" {
+    assert dict_parse_tab_keyword("Dictionnaire") is .Some(DictTab.Definitions)
+    assert dict_parse_root_trigger("DÉFINIR été") is .Some(t) && t.word == "été" && t.tab is DictTab.Definitions
+    assert dict_parse_root_trigger("synonymes de fête") is .Some(t) && t.word == "fête" && t.tab is DictTab.Thesaurus
+    assert dict_parse_root_trigger("etymologie de Noël") is .Some(t) && t.word == "Noël" && t.tab is DictTab.Etymology
+    assert dict_fallback_word("école") == Option<str>.Some("école")
+    assert dict_fallback_word("étymologie") is .None
+}
+
+test "dict_fallback_word matches clean words and excludes keywords, punctuation, digits, and phrases" {
     assert dict_fallback_word("ephemeral") == Option<str>.Some("ephemeral")
     assert dict_fallback_word("  Safari  ") == Option<str>.Some("Safari")
     for bad in [
@@ -681,4 +690,44 @@ test "refused Root and Dictionary lookups become Miss and ignore stale replies" 
             assert dst.dict.entry.headword == "na/bad"
         }
     }
+}
+
+test "French dictionary labels, actions and views switch with the language flag" {
+    assert dict_tab_label(DictTab.Definitions, true) == "Définitions"
+    assert dict_tab_label(DictTab.Thesaurus, true) == "Synonymes"
+    assert dict_tab_label(DictTab.Etymology, true) == "Étymologie"
+    assert dict_tab_label(DictTab.Definitions) == "Definitions"
+    assert dict_open_action_label(Platform.MacOS, true) == "Ouvrir dans Dictionnaire"
+    assert dict_open_url_for("été", Platform.Windows, true) == "https://fr.wiktionary.org/wiki/%C3%A9t%C3%A9"
+    let fr_acts = build_dict_actions(DictState.demo(), true)
+    assert fr_acts.any(|a: RowAction| -> bool { a.title == "Copier la définition" })
+    let enter = if std.os.windows() { "Enter" } else { "↵" }
+    let row = dict_build_root_row(DictTrigger { tab: DictTab.Definitions, word: "ephemeral" }, DictEntry { status: DictStatus.Idle, headword: "ephemeral" }, false, true)
+    assert row.title == "Appuyez sur $enter pour rechercher « ephemeral »"
+    let vs = LauncherViewState.new()
+    vs.french = true
+    let idle = DictState { query: "eph", entry: DictEntry { status: DictStatus.Idle, headword: "eph" } }
+    let full_clip = ui.Rect { x: 0.0, y: 0.0, w: PANEL_W, h: PANEL_H }
+    provide { TextMeasure.Fixed } {
+        render_dictionary_view(mut vs, GlassConfig {}, idle, "eph", 0.0, 0.0, FrameOptions { mode: ViewMode.Dictionary }, ActionsMenuState {}, "", full_clip)
+    }
+    let txt = bytes_into_str(vs.text)
+    assert std.text.contains(txt, "Appuyez sur $enter pour rechercher « eph »")
+    let vs_ready = LauncherViewState.new()
+    vs_ready.french = true
+    provide { TextMeasure.Fixed } {
+        render_dictionary_view(mut vs_ready, GlassConfig {}, DictState.demo(), "ephemeral", 0.0, 0.0, FrameOptions { mode: ViewMode.Dictionary }, ActionsMenuState {}, "", full_clip)
+    }
+    let ready = bytes_into_str(vs_ready.text)
+    assert std.text.contains(ready, "Définitions") && std.text.contains(ready, "Synonymes") && std.text.contains(ready, "Étymologie")
+
+    // With an empty query the mode header shows its French placeholder and the empty state its French copy.
+    let vs_idle = LauncherViewState.new()
+    vs_idle.french = true
+    provide { TextMeasure.Fixed } {
+        render_dictionary_view(mut vs_idle, GlassConfig {}, DictState {}, "", 0.0, 0.0, FrameOptions { mode: ViewMode.Dictionary }, ActionsMenuState {}, "", full_clip)
+    }
+    let txt_idle = bytes_into_str(vs_idle.text)
+    assert std.text.contains(txt_idle, "Rechercher un mot…") && std.text.contains(txt_idle, "Recherchez n’importe quel mot")
+    assert std.text.contains(txt_idle, "Définitions, synonymes et origines des mots")
 }

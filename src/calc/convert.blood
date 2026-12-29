@@ -149,106 +149,16 @@ priv fn conv_match_with(name: str, rates: RateTable) -> Option<ConvUnit> {
 /// Resolve a unit word: core/physical exact and trailing-"s" plurals win (so `5 kgs` stays mass
 /// and `2 cups` stays volume), then exact 3-letter extra fiat codes (never plural-stripped).
 priv fn conv_lookup_with(word: str, rates: RateTable) -> Option<ConvUnit> {
-    if conv_match_core_with(word, rates) is .Some(unit) {
-        return Option<ConvUnit>.Some(unit)
-    }
-    if word.len() > 1 && word.byte(word.len() - 1) == 's' {
-        if conv_match_core_with(word[0..word.len() - 1].clone(), rates) is .Some(unit) {
-            return Option<ConvUnit>.Some(unit)
-        }
-    }
-    conv_match_extra_fiat(word, rates)
+    conv_bi_lookup_with(word, rates)
 }
 
-/// Read the leading number: optional sign, "," thousands separators, and a decimal part.
+/// Read the leading number: optional sign, French/English separators, and a decimal part.
 priv fn conv_parse_number(s: str, at: u64) -> Option<ConvNumber> {
-    let i: u64 = at
-    let negative: bool = false
-    if i < s.len() && s.byte(i) == '-' {
-        negative = true
-        i = i + 1
-    } else if i < s.len() && s.byte(i) == '+' {
-        i = i + 1
-    }
-    let whole: f64 = 0.0
-    let digits: u64 = 0
-    while i < s.len() {
-        let b: u8 = s.byte(i)
-        if std.text.is_ascii_digit(b) {
-            whole = whole * 10.0 + (b - '0').to_f64()
-            digits = digits + 1
-            i = i + 1
-        } else if b == ',' && digits > 0 && i + 3 < s.len()
-            && std.text.is_ascii_digit(s.byte(i + 1)) && std.text.is_ascii_digit(s.byte(i + 2)) && std.text.is_ascii_digit(s.byte(i + 3))
-            && (i + 4 >= s.len() || !std.text.is_ascii_digit(s.byte(i + 4))) {
-            i = i + 1
-        } else {
-            break ()
-        }
-    }
-    if i < s.len() && s.byte(i) == '.' {
-        i = i + 1
-        let frac: f64 = 0.0
-        let scale: f64 = 1.0
-        while i < s.len() && std.text.is_ascii_digit(s.byte(i)) {
-            frac = frac * 10.0 + (s.byte(i) - '0').to_f64()
-            scale = scale * 10.0
-            digits = digits + 1
-            i = i + 1
-        }
-        whole = whole + frac / scale
-    }
-    if digits == 0 {
-        return Option<ConvNumber>.None
-    }
-    let value: f64 = if negative { -whole } else { whole }
-    Option<ConvNumber>.Some(ConvNumber { value, end: i })
+    conv_bi_parse_number(s, at)
 }
 
 priv fn conv_parse_token(s: str, at: u64) -> Option<ConvToken> {
-    let start: u64 = at
-    if start + 1 < s.len() && s.byte(start) == 194 && s.byte(start + 1) == 176 {
-        start = start + 2
-    }
-    let i: u64 = start
-    while i < s.len() && std.text.is_ascii_alpha(s.byte(i)) {
-        i = i + 1
-    }
-    if i == start {
-        return Option<ConvToken>.None
-    }
-    Option<ConvToken>.Some(ConvToken { text: s[start..i].clone(), end: i })
-}
-
-/// Where the target unit starts, for "to", "in", "as", "into", "->", "→" and "=".
-priv fn conv_sep_end(s: str, at: u64) -> Option<u64> {
-    if at >= s.len() {
-        return Option<u64>.None
-    }
-    let b: u8 = s.byte(at)
-    if b == '=' {
-        return Option<u64>.Some(at + 1)
-    }
-    if b == '-' && at + 1 < s.len() && s.byte(at + 1) == '>' {
-        return Option<u64>.Some(at + 2)
-    }
-    if b == 0xE2 && at + 2 < s.len() && s.byte(at + 1) == 0x86 && s.byte(at + 2) == 0x92 {
-        return Option<u64>.Some(at + 3)
-    }
-    let token = conv_parse_token(s, at) ?? return Option<u64>.None
-    if token.text != "to" && token.text != "in" && token.text != "as" && token.text != "into" {
-        return Option<u64>.None
-    }
-    Option<u64>.Some(token.end)
-}
-
-/// True when the trailing tail after `<num> <unit>` is a connector or incomplete connector prefix
-/// (`i`, `in`, `int`, `into`, `t`, `to`, `a`, `as`, `-`, `->`, `=`, `→`) with no target yet.
-priv fn conv_is_partial_sep(tail: str) -> bool {
-    match tail {
-        "i" | "in" | "int" | "into" | "t" | "to" | "a" | "as" | "-" | "->" | "=" | "→" => true
-        _ => false
-    }
+    conv_bi_parse_token(s, at)
 }
 
 priv const CONV_PFX_MASS: [(str, str); 11] = [
@@ -343,13 +253,18 @@ priv fn conv_lookup_prefix_with(kind: ConvKind, raw: str, rates: RateTable) -> O
     match kind {
         ConvKind.Money => {
             if conv_prefix_match_rates(CONV_PFX_MONEY, raw, rates) is .Some(u) { return Option<ConvUnit>.Some(u) }
-            conv_prefix_match_rates(CONV_PFX_CRYPTO, raw, rates)
+            if conv_prefix_match_rates(CONV_PFX_CRYPTO, raw, rates) is .Some(u) { return Option<ConvUnit>.Some(u) }
+            conv_fr_prefix_match_with(kind, raw, rates)
         }
         ConvKind.Crypto => {
             if conv_prefix_match_rates(CONV_PFX_MONEY, raw, rates) is .Some(u) { return Option<ConvUnit>.Some(u) }
-            conv_prefix_match_rates(CONV_PFX_CRYPTO, raw, rates)
+            if conv_prefix_match_rates(CONV_PFX_CRYPTO, raw, rates) is .Some(u) { return Option<ConvUnit>.Some(u) }
+            conv_fr_prefix_match_with(kind, raw, rates)
         }
-        _ => conv_lookup_prefix(kind, raw)
+        _ => {
+            if conv_lookup_prefix(kind, raw) is .Some(u) { return Option<ConvUnit>.Some(u) }
+            conv_fr_prefix_match_with(kind, raw, rates)
+        }
     }
 }
 
@@ -475,7 +390,9 @@ priv fn conv_parse_feet_inches(lower: str) -> Option<ConvertAnswer> {
         pos + 1
     } else {
         let tk = conv_parse_token(lower, pos) ?? return Option<ConvertAnswer>.None
-        if tk.text != "ft" && tk.text != "foot" && tk.text != "feet" {
+        let ft_word = french_fold(tk.text)
+        if ft_word != "ft" && ft_word != "foot" && ft_word != "feet"
+            && ft_word != "pied" && ft_word != "pieds" && ft_word != "pi" {
             return Option<ConvertAnswer>.None
         }
         tk.end
@@ -505,48 +422,17 @@ priv fn conv_feet_inches_end(lower: str, p3: u64, by_mark: bool) -> bool {
         return skip_spaces(lower, p3 + 1) == lower.len()
     }
     if conv_parse_token(lower, p3) is .Some(tk) {
-        return (tk.text == "in" || tk.text == "inch" || tk.text == "inches") && skip_spaces(lower, tk.end) == lower.len()
+        let word = french_fold(tk.text)
+        return (word == "in" || word == "inch" || word == "inches"
+            || word == "pouce" || word == "pouces" || word == "po")
+            && skip_spaces(lower, tk.end) == lower.len()
     }
     false
 }
 
+/// Query parser (bilingual FR/EN) lives in `convert_fr_parse.blood`.
 priv fn conv_parse_query(raw: str, lower: str, rates: RateTable, default_currency: str) -> Option<ConvQuery> {
-    if conv_currency_prefix(lower) is .Some((code, start_at)) {
-        let num = conv_parse_number(lower, skip_spaces(lower, start_at)) ?? return Option<ConvQuery>.None
-        let from_unit = conv_match_with(code, rates) ?? return Option<ConvQuery>.None
-        return conv_tail_query(lower, num, from_unit, skip_spaces(lower, num.end), rates, default_currency, false)
-    }
-    let num = conv_parse_number(lower, 0) ?? return Option<ConvQuery>.None
-    let src = conv_parse_token(lower, skip_spaces(lower, num.end)) ?? return Option<ConvQuery>.None
-    let from_unit = conv_lookup_with(src.text, rates) ?? return Option<ConvQuery>.None
-    let raw_src = if conv_parse_token(raw, skip_spaces(raw, num.end)) is .Some(t) { t.text } else { "" }
-    let need_explicit = conv_fx_source_needs_explicit_target(from_unit, raw_src)
-    conv_tail_query(lower, num, from_unit, skip_spaces(lower, src.end), rates, default_currency, need_explicit)
-}
-
-/// The rest of the query after `<number> <unit>`: a bare or half-typed tail takes the natural
-/// counterpart (unless `need_explicit` guards an ambiguous lowercase currency code), and a
-/// separator with a target word resolves that word against `from_unit`.
-priv fn conv_tail_query(lower: str, num: ConvNumber, from_unit: ConvUnit, after: u64, rates: RateTable, default_currency: str, need_explicit: bool) -> Option<ConvQuery> {
-    let tail: str = lower[after..lower.len()].clone()
-    if after == lower.len() || conv_is_partial_sep(tail) {
-        if need_explicit { return .None }
-        let to_unit = conv_counterpart(from_unit, num.value, rates, default_currency) ?? return Option<ConvQuery>.None
-        return conv_query(num.value, from_unit, to_unit, true)
-    }
-    let after_sep = conv_sep_end(lower, after) ?? return Option<ConvQuery>.None
-    let after_sep_sp = skip_spaces(lower, after_sep)
-    if after_sep_sp == lower.len() {
-        if need_explicit { return .None }
-        let to_unit = conv_counterpart(from_unit, num.value, rates, default_currency) ?? return Option<ConvQuery>.None
-        return conv_query(num.value, from_unit, to_unit, true)
-    }
-    let dst = conv_parse_token(lower, after_sep_sp) ?? return Option<ConvQuery>.None
-    if skip_spaces(lower, dst.end) != lower.len() {
-        return Option<ConvQuery>.None
-    }
-    let to_unit = conv_resolve_target(from_unit, dst.text, rates, !need_explicit) ?? return Option<ConvQuery>.None
-    conv_query(num.value, from_unit, to_unit, false)
+    conv_bi_parse_query(raw, lower, rates, default_currency)
 }
 
 priv fn conv_query(value: f64, from: ConvUnit, to: ConvUnit, implicit: bool) -> Option<ConvQuery> {
@@ -636,7 +522,7 @@ priv fn crypto_usd_price(usd: f64) -> (str, str) {
 
 /// A cashtag quotes one coin directly in USD, independent of the fiat table. Small coins and
 /// stablecoins can move by fractions of a cent, so keep those digits when present.
-priv fn crypto_quote(idx: u64, rates: RateTable, now_s: i64, loading: bool) -> ConvertAnswer {
+priv fn crypto_quote(idx: u64, rates: RateTable, now_s: i64, loading: bool, french: bool = false) -> ConvertAnswer {
     let coin = RATES_CRYPTO_NAMES[idx]
     let code = rates_crypto_code(idx)
     let usd = rates.crypto_usd_per[idx]
@@ -648,15 +534,16 @@ priv fn crypto_quote(idx: u64, rates: RateTable, now_s: i64, loading: bool) -> C
     }
     let fetched = rates.crypto_updated_s[idx]
     let freshness = if fetched <= 0 || fetched > now_s {
-        "Cached · Time unknown"
+        tr(french, "Cached · Time unknown", "En cache · Heure inconnue")
     } else {
-        let status = if now_s - fetched >= RATES_CRYPTO_TTL_S { "Stale" } else { "Fetched" }
+        let status = if now_s - fetched >= RATES_CRYPTO_TTL_S { tr(french, "Stale", "Cours ancien") } else { tr(french, "Fetched", "Mis à jour") }
         "$status · ${dt_ymd(fetched / DT_DAY_S)} ${dt_hm24(fetched % DT_DAY_S)} UTC"
     }
     let (display, copy_text) = crypto_usd_price(usd)
     let note = if loading { "$coin · Refreshing · $freshness" } else { "$coin · $freshness" }
     ConvertAnswer {
-        title: "$display USD", subtitle: "1 $code", copy_text,
+        title: if french { conv_fr_value(display, true) } else { "$display USD" }, subtitle: "1 $code",
+        copy_text: if french { std.text.replace(copy_text, ".", ",") } else { copy_text },
         category: "Crypto", note,
     }
 }
@@ -675,10 +562,14 @@ priv fn conv_temp(value: f64, from: str, to: str) -> f64 {
 /// Convert "<number> <unit> <separator> <unit>" (physical, currency, or crypto) against `rates`,
 /// answering None when it isn't a conversion. Money without a target lands in `default_currency`, and
 /// money and crypto answers carry a "Rate · date" note.
-priv fn eval_convert_with(query: str, rates: RateTable, default_currency: str) -> Option<ConvertAnswer> {
-    let lead = skip_spaces(query, 0)
-    if lead >= query.len() || !conv_number_start(query.byte(lead)) { return .None }
-    let text: str = std.text.trim(query)
+priv fn eval_convert_with(query: str, rates: RateTable, default_currency: str, french: bool = false) -> Option<ConvertAnswer> {
+    let text = conv_input(query, french) ?? return .None
+    let answer = conv_evaluate(text, rates, default_currency) ?? return .None
+    if french { conv_localize(mut answer) }
+    .Some(answer)
+}
+
+priv fn conv_evaluate(text: str, rates: RateTable, default_currency: str) -> Option<ConvertAnswer> {
     let lower: str = std.text.lower(text)
     if conv_parse_feet_inches(lower) is .Some(fi) {
         return Option<ConvertAnswer>.Some(fi)
@@ -745,10 +636,8 @@ priv fn conv_missing_crypto_index(unit: ConvUnit, rates: RateTable) -> Option<u6
 
 /// Non-copyable status answer for a valid crypto conversion whose coin rate is missing in `rates`,
 /// paired with the missing coin's ticker code for its `crypto:<code>` row key.
-priv fn eval_convert_crypto_status(query: str, rates: RateTable, loading: bool, default_currency: str) -> Option<(ConvertAnswer, str)> {
-    let lead = skip_spaces(query, 0)
-    if lead >= query.len() || !conv_number_start(query.byte(lead)) { return .None }
-    let text: str = std.text.trim(query)
+priv fn eval_convert_crypto_status(query: str, rates: RateTable, loading: bool, default_currency: str, french: bool = false) -> Option<(ConvertAnswer, str)> {
+    let text = conv_input(query, french) ?? return .None
     let lower: str = std.text.lower(text)
     let probe = RateTable { fiat_usd_per: rates.fiat_usd_per, extra_fiat: rates.extra_fiat.clone(), crypto_usd_per: [1.0; 14] }
     let parts = conv_parse_query(text, lower, probe, default_currency) ?? return .None
@@ -768,10 +657,11 @@ priv fn eval_convert_crypto_status(query: str, rates: RateTable, loading: bool, 
         category: "Crypto",
         note: RATES_CRYPTO_NAMES[missing],
     }
+    if french { conv_localize(mut ans) }
     .Some((ans, rates_crypto_code(missing)))
 }
 
 /// Offline converter over the static fiat table and physical/CSS units (kept for parity and tests).
-priv fn eval_convert(query: str) -> Option<ConvertAnswer> {
-    eval_convert_with(query, RateTable.offline(), DEFAULT_CURRENCY)
+priv fn eval_convert(query: str, french: bool = false) -> Option<ConvertAnswer> {
+    eval_convert_with(query, RateTable.offline(), DEFAULT_CURRENCY, french)
 }

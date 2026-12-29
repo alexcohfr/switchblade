@@ -179,7 +179,7 @@ priv fn app_launch_wasm_plugin(
     now_ns: u64,
 ) needs { AppServices, std.sys.Clock } {
     if cmd.pack_id.to_u64() >= st.catalog.exts.packs.len() {
-        app_set_toast(mut st, "Plugin pack not found", now_ns)
+        app_set_toast(mut st, tr(st.french, "Plugin pack not found", "Paquet d’extension introuvable"), now_ns)
         return ()
     }
     let pack = ext_pack_at(st.catalog.exts, cmd.pack_id)
@@ -196,12 +196,12 @@ priv fn app_launch_wasm_plugin(
         arg: arg.clone(),
     }
     if pack.wasm_path.len() == 0 {
-        app_plugin_fail_launch(mut st, mut vs, host, meta, "Plugin has no resolved .wasm module path", now_ns)
+        app_plugin_fail_launch(mut st, mut vs, host, meta, tr(st.french, "Plugin has no resolved .wasm module path", "L’extension n’a pas de module .wasm résolu"), now_ns)
         return ()
     }
     let bytes = Extensions.read_wasm(pack.wasm_path)
     if bytes.len() == 0 {
-        app_plugin_fail_launch(mut st, mut vs, host, meta, "Could not read plugin module (missing, symlink, or over 16 MiB)", now_ns)
+        app_plugin_fail_launch(mut st, mut vs, host, meta, tr(st.french, "Could not read plugin module (missing, symlink, or over 16 MiB)", "Impossible de lire le module de l’extension (absent, lien symbolique ou plus de 16 Mio)"), now_ns)
         return ()
     }
     app_plugin_spawn_bytes(mut st, mut vs, host, meta, bytes.view_of(), now_ns)
@@ -391,10 +391,10 @@ priv fn app_plugin_apply_outcome(
             .ClipPaste { req_id, clip, hide } => {
                 if clip.concealed {
                     let _ = Clipboard.write_text(host, clip.text, ClipboardWriteKind.ConcealedSecret)
-                    app_plugin_toast(mut st, host, "Copied secret", now_ns)
+                    app_plugin_toast(mut st, host, tr(st.french, "Copied secret", "Secret copié"), now_ns)
                     if hide && st.visible && st.is_live() { app_hide(mut st, host) }
                 } else {
-                    let label = if st.live.plugin.title.len() > 0 { st.live.plugin.title.clone() } else { "plugin text" }
+                    let label = if st.live.plugin.title.len() > 0 { st.live.plugin.title.clone() } else { tr(st.french, "plugin text", "texte de l’extension") }
                     app_paste_back_text(mut st, host, clip.text, label, false, now_ns)
                     if hide && st.visible && st.is_live() && (st.overlay.card is PanelCard.None) {
                         app_hide(mut st, host)
@@ -625,7 +625,7 @@ priv fn app_plugin_trigger_action(mut st: LauncherState, host: HostHandle, actio
     if plugin_find_action(st.live.plugin, action_id, item_id) is .Some(act) {
         if act.confirm.len() > 0 || act.destructive {
             let title = if act.title.len() > 0 { act.title.clone() } else { action_id.clone() }
-            let prompt = if act.confirm.len() > 0 { act.confirm.clone() } else { "Run '$title'?" }
+            let prompt = if act.confirm.len() > 0 { act.confirm.clone() } else { tr(st.french, "Run '$title'?", "Exécuter « $title » ?") }
             st.live.plugin.pending_confirm = .Some(PendingPluginConfirm {
                 action_id: action_id.clone(),
                 item_id: item_id.clone(),
@@ -643,7 +643,7 @@ priv fn app_plugin_reload(mut st: LauncherState, mut vs: LauncherViewState, host
     st.live.plugin.pending_confirm = .None
     let ps = st.live.plugin
     if ps.wasm_path.len() == 0 {
-        app_set_toast(mut st, "No plugin module to reload", now_ns)
+        app_set_toast(mut st, tr(st.french, "No plugin module to reload", "Aucun module d’extension à recharger"), now_ns)
         return ()
     }
     let meta = PluginLaunchMeta {
@@ -660,7 +660,7 @@ priv fn app_plugin_reload(mut st: LauncherState, mut vs: LauncherViewState, host
     }
     let bytes = Extensions.read_wasm(meta.wasm_path)
     if bytes.len() == 0 {
-        app_plugin_fail_launch(mut st, mut vs, host, meta, "Could not read plugin module", now_ns)
+        app_plugin_fail_launch(mut st, mut vs, host, meta, tr(st.french, "Could not read plugin module", "Impossible de lire le module de l’extension"), now_ns)
     } else {
         app_plugin_spawn_bytes(mut st, mut vs, host, meta, bytes.view_of(), now_ns)
     }
@@ -679,7 +679,7 @@ priv fn app_plugin_dispatch_action(
             let i = index.to_u64()
             if i < st.live.plugin.menu_actions.len() {
                 let (id, item_id) = st.live.plugin.menu_actions[i].clone()
-                app_plugin_trigger_action(mut st, host, id, item_id, "Ran $id", now_ns)
+                app_plugin_trigger_action(mut st, host, id, item_id, tr(st.french, "Ran $id", "$id exécuté"), now_ns)
             }
         }
         RowActionKind.PluginReload => app_plugin_reload(mut st, mut vs, host, now_ns)
@@ -695,7 +695,7 @@ priv fn app_plugin_dispatch_action(
             if st.live.plugin.wasm_path.len() > 0 {
                 app_plugin_reload(mut st, mut vs, host, now_ns)
             } else {
-                app_set_toast(mut st, "Plugin data cleared", now_ns)
+                app_set_toast(mut st, tr(st.french, "Plugin data cleared", "Données de l’extension effacées"), now_ns)
             }
         }
         _ => ()

@@ -76,7 +76,7 @@ pub fn ContactsState.new() -> ContactsState {
 }
 
 /// First non-empty of full name, trimmed "given family", organization, nickname, first email, first phone.
-priv fn contact_display_name(c: ContactEntry) -> str {
+priv fn contact_display_name(c: ContactEntry, french: bool = false) -> str {
     if c.full_name.len() > 0 { return c.full_name.clone() }
     let combo = "${c.given} ${c.family}"
     let g = std.text.trim(combo)
@@ -85,7 +85,7 @@ priv fn contact_display_name(c: ContactEntry) -> str {
     if c.nickname.len() > 0 { return c.nickname.clone() }
     if c.emails.len() > 0 { return c.emails[0].value.clone() }
     if c.phones.len() > 0 { return c.phones[0].value.clone() }
-    "(No Name)"
+    tr(french, "(No Name)", "(Sans nom)")
 }
 
 /// Company/role line: "job · organization", or whichever is non-empty.
@@ -117,11 +117,18 @@ priv fn contact_row_subtitle(c: ContactEntry) -> str {
     contact_row_subtitle_named(c, contact_display_name(c))
 }
 
+priv const CONTACT_MONTH_FR: [str; 12] = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+
 /// "June 3, 1992" for a real year, "June 3" for a yearless birthday, empty without a date.
-priv fn contact_birthday_label(b: ContactBirthday) -> str {
+priv fn contact_birthday_label(b: ContactBirthday, french: bool = false) -> str {
     if !b.has_date() { return "" }
-    let mo = month_long_name(b.month)
-    if b.year > 0 { "${mo} ${b.day}, ${b.year}" } else { "${mo} ${b.day}" }
+    if french {
+        let mois = CONTACT_MONTH_FR[b.month - 1]
+        if b.year > 0 { "${b.day} $mois ${b.year}" } else { "${b.day} $mois" }
+    } else {
+        let mo = month_long_name(b.month)
+        if b.year > 0 { "${mo} ${b.day}, ${b.year}" } else { "${mo} ${b.day}" }
+    }
 }
 
 /// Format a contact field label for display, title-casing all-lowercase ASCII labels
@@ -489,19 +496,32 @@ priv fn settings_contacts_perm(st: LauncherState) -> PermState {
 
 /// The label the Contacts setting shows: folder availability on Windows, TCC status on macOS.
 @budget(max_heap_allocs: 0)
-priv fn contacts_perm_label(state: PermState, platform: Platform) -> str {
-    if platform.is_windows() && state is PermState.Granted { "Ready" }
-    else if platform.is_windows() && state is PermState.NotAsked { "Check" }
-    else { state.label() }
+priv fn contacts_perm_label(state: PermState, platform: Platform, french: bool = false) -> str {
+    if platform.is_windows() && state is PermState.Granted { if french { "Prêt" } else { "Ready" } }
+    else if platform.is_windows() && state is PermState.NotAsked { if french { "Vérifier" } else { "Check" } }
+    else if french {
+        match state {
+            PermState.NotAsked => "Autoriser"
+            PermState.Granted => "Autorisé"
+            PermState.Denied => "Refusé"
+            PermState.Restricted => "Restreint"
+            PermState.Limited => "Limité"
+            PermState.Unavailable => "Indisponible"
+        }
+    } else {
+        state.label()
+    }
 }
 
 /// One action label for the inline button, footer, actions menu and inspection tree.
 @budget(max_heap_allocs: 0)
-priv fn contacts_access_label(status: ContactsStatus, platform: Platform) -> str {
+priv fn contacts_access_label(status: ContactsStatus, platform: Platform, french: bool = false) -> str {
     match status {
-        ContactsStatus.NeedsPermission => "Allow Contacts"
-        ContactsStatus.Denied => if platform.is_windows() { "Open Folder" } else { "Open System Settings" }
-        ContactsStatus.Error => "Load Contacts"
+        ContactsStatus.NeedsPermission => if french { "Autoriser l’accès aux contacts" } else { "Allow Contacts" }
+        ContactsStatus.Denied => if platform.is_windows() {
+            if french { "Ouvrir le dossier" } else { "Open Folder" }
+        } else if french { "Ouvrir Réglages Système" } else { "Open System Settings" }
+        ContactsStatus.Error => if french { "Charger les contacts" } else { "Load Contacts" }
         _ => ""
     }
 }

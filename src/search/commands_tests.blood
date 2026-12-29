@@ -421,3 +421,134 @@ test "Windows built-in commands use native copy and avoid bare explorer.exe for 
     let (prog, args) = cmd_program_for(SystemAction.OpenTrash, Platform.Windows)
     assert prog == "" && args.len() == 0
 }
+
+priv fn cmd_test_has_kw(kws: Vec<str>, needle: str) -> bool {
+    for k in kws { if k == needle { return true } }
+    false
+}
+
+test "localized commands keep slugs, symbols, support, English title and add accent-folded French synonyms" {
+    for platform in [Platform.MacOS, Platform.Linux, Platform.Windows] {
+        let en = builtin_commands_for(platform)
+        let fr = builtin_commands_localized(platform, true)
+        assert fr.len() == en.len()
+        for i: u64 in 0..en.len() {
+            assert fr[i].slug == en[i].slug
+            assert fr[i].action == en[i].action
+            assert fr[i].support == en[i].support
+            assert fr[i].confirm == en[i].confirm
+            assert fr[i].symbol == en[i].symbol
+            assert fr[i].english_title == en[i].title
+            assert fr[i].title_lower == fr_cmd_lower(fr[i].title)
+            assert fr[i].subtitle.len() > 0
+            for kw in en[i].kws_lower.clone() { assert cmd_test_has_kw(fr[i].kws_lower, kw) }
+            for kw in fr[i].kws_lower.clone() {
+                assert french_fold(kw) == fr_cmd_lower(french_fold(kw))
+            }
+        }
+    }
+}
+
+test "English mode keeps original wording while French synonyms work in search" {
+    for platform in [Platform.MacOS, Platform.Linux, Platform.Windows] {
+        let en = builtin_commands_for(platform)
+        let loc = builtin_commands_localized(platform, false)
+        assert loc.len() == en.len()
+        for i: u64 in 0..en.len() {
+            assert loc[i].slug == en[i].slug
+            assert loc[i].title == en[i].title
+            assert loc[i].subtitle == en[i].subtitle
+            assert loc[i].english_title == en[i].title
+            assert loc[i].title_lower == en[i].title_lower
+            for kw in en[i].kws_lower.clone() { assert cmd_test_has_kw(loc[i].kws_lower, kw) }
+        }
+    }
+    let en = builtin_commands_localized(Platform.MacOS, false)
+    assert cmd_test_top_action(en, "éteindre écran") is .Some(SystemAction.SleepDisplays)
+    assert cmd_test_top_action(en, "eteindre ecran") is .Some(SystemAction.SleepDisplays)
+    assert cmd_test_top_action(en, "vider la corbeille") is .Some(SystemAction.EmptyTrash)
+    assert cmd_test_top_action(en, "météo") is .Some(SystemAction.OpenWeather)
+    assert cmd_test_top_action(en, "meteo") is .Some(SystemAction.OpenWeather)
+    assert cmd_test_top_action(en, "augmenter le volume") is .Some(SystemAction.AudioVolumeUp)
+}
+
+test "French mode searches accented, unaccented and English queries on every platform" {
+    let fr = builtin_commands_localized(Platform.MacOS, true)
+    assert cmd_test_top_action(fr, "éteindre écran") is .Some(SystemAction.SleepDisplays)
+    assert cmd_test_top_action(fr, "eteindre ecran") is .Some(SystemAction.SleepDisplays)
+    assert cmd_test_top_action(fr, "vider la corbeille") is .Some(SystemAction.EmptyTrash)
+    assert cmd_test_top_action(fr, "augmenter le volume") is .Some(SystemAction.AudioVolumeUp)
+    assert cmd_test_top_action(fr, "baisser le volume") is .Some(SystemAction.AudioVolumeDown)
+    assert cmd_test_top_action(fr, "mode sombre") is .Some(SystemAction.ToggleDarkMode)
+    assert cmd_test_top_action(fr, "météo") is .Some(SystemAction.OpenWeather)
+    assert cmd_test_top_action(fr, "meteo") is .Some(SystemAction.OpenWeather)
+    assert cmd_test_top_action(fr, "empty trash") is .Some(SystemAction.EmptyTrash)
+    assert cmd_test_top_action(fr, "volume up") is .Some(SystemAction.AudioVolumeUp)
+    assert cmd_test_top_action(fr, "toggle dock icon") is .Some(SystemAction.ToggleDockIcon)
+    let fr_w = cmd_test_find(fr, SystemAction.DismissNotifications)
+    assert fr_w.title == "Fermer les notifications"
+
+    let win_fr = builtin_commands_localized(Platform.Windows, true)
+    let logout = cmd_test_find(win_fr, SystemAction.LogOut)
+    assert logout.title == "Se déconnecter" && logout.english_title == "Sign Out"
+    assert logout.subtitle == "Se déconnecter de votre compte Windows"
+    let tray = cmd_test_find(win_fr, SystemAction.ToggleMenuBarIcon)
+    assert tray.title == "Afficher ou masquer l'icône de la zone de notification"
+    assert tray.subtitle == "Afficher ou masquer Switchblade dans la zone de notification"
+    assert cmd_test_top_action(win_fr, "vider la corbeille") is .Some(SystemAction.EmptyTrash)
+
+    let linux_fr = builtin_commands_localized(Platform.Linux, true)
+    let trash = cmd_test_find(linux_fr, SystemAction.OpenTrash)
+    assert trash.title == "Ouvrir la corbeille" && trash.subtitle == "Ouvrir le dossier Corbeille"
+}
+
+test "French quit-all toasts report counts and missing frontmost while English defaults stay intact" {
+    assert quit_all_toast(QuitAppsScope.All, 4, false) == "Quit 4 apps"
+    assert quit_all_toast(QuitAppsScope.All, 4, false, true) == "4 applications quittées"
+    assert quit_all_toast(QuitAppsScope.All, 1, false, true) == "1 application quittée"
+    assert quit_all_toast(QuitAppsScope.All, 0, false, true) == "Aucune application ouverte à quitter"
+    assert quit_all_toast(QuitAppsScope.ExceptFrontmost, 3, false, true) == "3 autres applications quittées"
+    assert quit_all_toast(QuitAppsScope.ExceptFrontmost, 1, false, true) == "1 autre application quittée"
+    assert quit_all_toast(QuitAppsScope.ExceptFrontmost, 0, false, true) == "Aucune autre application à quitter"
+    assert quit_all_toast(QuitAppsScope.ExceptFrontmost, 0, true, true) == "Aucune application au premier plan"
+}
+
+test "French system commands keep English search, slugs and titles while live subtitles and toasts are French" {
+    provide { std.sys.Host } {
+        provide { AppTest } {
+            let host = HostHandle { raw: 0 }
+            let vs = LauncherViewState.new()
+            let st = test_launcher(ViewMode.Root, true)
+            st.french = true
+            st.platform = Platform.MacOS
+            st.catalog.cmds = builtin_commands_localized(st.platform, true)
+            app_sync_system_cmds(mut st)
+            let awake = cmd_test_find(st.catalog.cmds, SystemAction.KeepAwake)
+            assert awake.title == "Empêcher la veille" && awake.english_title == "Keep Awake"
+            assert awake.slug == "cmd:keep_awake" && awake.run_label == "Empêcher la veille"
+            assert awake.subtitle == "Votre Mac peut se mettre en veille en cas d’inactivité"
+            assert std.text.contains(awake.keywords_lower, "prevent") && cmd_test_top_action(st.catalog.cmds, "prevent sleep") is .Some(SystemAction.KeepAwake)
+            app_run_system_action(mut st, mut vs, host, SystemAction.KeepAwake, 1000)
+            assert st.live.sys_cmds.keep_awake && st.overlay.toast == "Votre Mac restera éveillé"
+            let awake_on = cmd_test_find(st.catalog.cmds, SystemAction.KeepAwake)
+            assert awake_on.run_label == "Autoriser la veille" && awake_on.title == "Empêcher la veille" && awake_on.english_title == "Keep Awake"
+            assert awake_on.subtitle == "Votre Mac reste éveillé en cas d’inactivité"
+            app_run_system_action(mut st, mut vs, host, SystemAction.KeepAwake, 2000)
+            assert st.overlay.toast == "Votre Mac peut de nouveau se mettre en veille"
+            app_run_system_action(mut st, mut vs, host, SystemAction.ToggleHiddenFiles, 3000)
+            assert st.live.sys_cmds.hidden_files && st.overlay.toast == "Fichiers cachés affichés dans le Finder"
+            assert cmd_test_find(st.catalog.cmds, SystemAction.ToggleHiddenFiles).subtitle == "Fichiers cachés affichés dans le Finder"
+            app_run_system_action(mut st, mut vs, host, SystemAction.ToggleMicMute, 4000)
+            assert st.overlay.toast == "Microphone coupé" && cmd_test_find(st.catalog.cmds, SystemAction.ToggleMicMute).subtitle == "Coupé · Microphone par défaut coupé"
+            app_run_system_action(mut st, mut vs, host, SystemAction.EjectAllDisks, 5000)
+            assert st.overlay.toast == "Aucun disque éjectable"
+            st.live.sys_cmds.demo_ejectable_disks = 2
+            app_run_system_action(mut st, mut vs, host, SystemAction.EjectAllDisks, 6000)
+            assert st.overlay.toast == "Éjection de 2 disques…"
+            app_run_system_action(mut st, mut vs, host, SystemAction.DismissNotifications, 7000)
+            assert st.overlay.toast == "2 notifications fermées"
+            app_run_system_action(mut st, mut vs, host, SystemAction.DismissNotifications, 8000)
+            assert st.overlay.toast == "Aucune notification à fermer"
+        }
+    }
+}

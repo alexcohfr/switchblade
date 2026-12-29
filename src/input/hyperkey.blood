@@ -102,12 +102,12 @@ priv fn HyperkeyKey.from_slug(s: str) -> HyperkeyKey {
 }
 
 @budget(max_heap_allocs: 0)
-pub fn HyperkeyQuick.label(q: HyperkeyQuick) -> str {
+pub fn HyperkeyQuick.label(q: HyperkeyQuick, french: bool = false) -> str {
     match q {
-        HyperkeyQuick.Nothing => "Nothing"
-        HyperkeyQuick.Escape => "Escape"
+        HyperkeyQuick.Nothing => if french { "Rien" } else { "Nothing" }
+        HyperkeyQuick.Escape => if french { "Échap" } else { "Escape" }
         HyperkeyQuick.CapsLock => "Caps Lock"
-        HyperkeyQuick.Summon => "Open Switchblade"
+        HyperkeyQuick.Summon => if french { "Ouvrir Switchblade" } else { "Open Switchblade" }
     }
 }
 
@@ -176,27 +176,27 @@ pub fn HyperkeyConfig.mods_label(c: HyperkeyConfig) -> str {
 }
 
 /// The Settings row's value: `Off`, or the key and what it becomes (`Caps Lock → ` and the chord).
-pub fn HyperkeyConfig.summary(c: HyperkeyConfig) -> str {
-    if c.enabled { "${c.key.label()} → ${c.chord_label()}" } else { "Off" }
+pub fn HyperkeyConfig.summary(c: HyperkeyConfig, french: bool = false) -> str {
+    if c.enabled { "${c.key.label()} → ${c.chord_label()}" } else { tr(french, "Off", "Désactivée") }
 }
 
-pub fn HyperkeyConfig.summary_for(c: HyperkeyConfig, platform: Platform) -> str {
+pub fn HyperkeyConfig.summary_for(c: HyperkeyConfig, platform: Platform, french: bool = false) -> str {
     if platform.is_windows() {
-        if c.enabled { "${c.key.label_for(platform)} → ${c.chord_label_for(platform)}" } else { "Off" }
+        if c.enabled { "${c.key.label_for(platform)} → ${c.chord_label_for(platform)}" } else { tr(french, "Off", "Désactivée") }
     } else {
-        c.summary()
+        c.summary(french)
     }
 }
 
 /// The editor header: the key and the chord it becomes. Windows spells the chord once; macOS keeps
 /// its star label and the modifiers it stands for.
-pub fn HyperkeyConfig.header_for(c: HyperkeyConfig, platform: Platform) -> str {
+pub fn HyperkeyConfig.header_for(c: HyperkeyConfig, platform: Platform, french: bool = false) -> str {
     if !c.enabled {
-        "Off"
+        tr(french, "Off", "Désactivée")
     } else if platform.is_windows() {
-        "${c.key.label_for(platform)} acts as ${c.chord_label_for(platform)}"
+        tr(french, "${c.key.label_for(platform)} acts as ${c.chord_label_for(platform)}", "${c.key.label_for(platform)} agit comme ${c.chord_label_for(platform)}")
     } else {
-        "${c.key.label()} acts as ${c.chord_label()} ${c.mods_label()}"
+        tr(french, "${c.key.label()} acts as ${c.chord_label()} ${c.mods_label()}", "${c.key.label()} agit comme ${c.chord_label()} ${c.mods_label()}")
     }
 }
 
@@ -235,18 +235,18 @@ pub fn HyperkeyRow.from_ix(i: u64) -> HyperkeyRow {
 }
 
 @budget(max_heap_allocs: 0)
-pub fn HyperkeyRow.title(r: HyperkeyRow) -> str {
+pub fn HyperkeyRow.title(r: HyperkeyRow, french: bool = false) -> str {
     match r {
-        HyperkeyRow.Enabled => "Enabled"
-        HyperkeyRow.Key => "Key"
-        HyperkeyRow.Shift => "Include ⇧"
-        HyperkeyRow.Quick => "Quick Press"
+        HyperkeyRow.Enabled => if french { "Activée" } else { "Enabled" }
+        HyperkeyRow.Key => if french { "Touche" } else { "Key" }
+        HyperkeyRow.Shift => if french { "Inclure ⇧" } else { "Include ⇧" }
+        HyperkeyRow.Quick => if french { "Appui rapide" } else { "Quick Press" }
     }
 }
 
 @budget(max_heap_allocs: 0)
-pub fn HyperkeyRow.title_for(r: HyperkeyRow, platform: Platform) -> str {
-    if platform.is_windows() && r == HyperkeyRow.Shift { "Include Shift" } else { r.title() }
+pub fn HyperkeyRow.title_for(r: HyperkeyRow, platform: Platform, french: bool = false) -> str {
+    if platform.is_windows() && r == HyperkeyRow.Shift { if french { "Inclure Maj" } else { "Include Shift" } } else { r.title(french) }
 }
 
 @budget(max_heap_allocs: 0)
@@ -276,17 +276,17 @@ pub fn HyperkeyRow.cycles(r: HyperkeyRow) -> bool {
 }
 
 /// The row's value as the editor shows it: a switch's state, or the picked key or action.
-pub fn HyperkeyRow.value(r: HyperkeyRow, c: HyperkeyConfig) -> str {
+pub fn HyperkeyRow.value(r: HyperkeyRow, c: HyperkeyConfig, french: bool = false) -> str {
     match r {
-        HyperkeyRow.Enabled => if c.enabled { "On" } else { "Off" }
+        HyperkeyRow.Enabled => if c.enabled { tr(french, "On", "Activé") } else { tr(french, "Off", "Désactivé") }
         HyperkeyRow.Key => c.key.label()
-        HyperkeyRow.Shift => if c.shift { "On" } else { "Off" }
-        HyperkeyRow.Quick => c.quick.label()
+        HyperkeyRow.Shift => if c.shift { tr(french, "On", "Activé") } else { tr(french, "Off", "Désactivé") }
+        HyperkeyRow.Quick => c.quick.label(french)
     }
 }
 
-pub fn HyperkeyRow.value_for(r: HyperkeyRow, c: HyperkeyConfig, platform: Platform) -> str {
-    if r == HyperkeyRow.Key { c.key.label_for(platform) } else { r.value(c) }
+pub fn HyperkeyRow.value_for(r: HyperkeyRow, c: HyperkeyConfig, platform: Platform, french: bool = false) -> str {
+    if r == HyperkeyRow.Key { c.key.label_for(platform) } else { r.value(c, french) }
 }
 
 /// `c` after ↵, ← or → on row `r`: a switch flips, a list steps forward or back.
@@ -311,77 +311,77 @@ priv fn hyperkey_apply_row_for(c: HyperkeyConfig, r: HyperkeyRow, forward: bool,
 }
 
 /// What the toast says after row `r` changed `c`.
-priv fn hyperkey_change_toast(c: HyperkeyConfig, r: HyperkeyRow) -> str {
+priv fn hyperkey_change_toast(c: HyperkeyConfig, r: HyperkeyRow, french: bool = false) -> str {
     match r {
-        HyperkeyRow.Enabled => if c.enabled { "Hyperkey on · ${c.summary()}" } else { "Hyperkey off · ${c.key.label()} restored" }
-        HyperkeyRow.Key => "Hyperkey key · ${c.key.label()}"
-        HyperkeyRow.Shift => "Hyper is ${c.chord_label()} (${c.mods_label()})"
-        HyperkeyRow.Quick => "Quick press · ${c.quick.label()}"
+        HyperkeyRow.Enabled => if c.enabled { tr(french, "Hyperkey on · ${c.summary()}", "Hyperkey activée · ${c.summary(true)}") } else { tr(french, "Hyperkey off · ${c.key.label()} restored", "Hyperkey désactivée · ${c.key.label()} restaurée") }
+        HyperkeyRow.Key => tr(french, "Hyperkey key · ${c.key.label()}", "Touche Hyperkey · ${c.key.label()}")
+        HyperkeyRow.Shift => tr(french, "Hyper is ${c.chord_label()} (${c.mods_label()})", "Hyper correspond à ${c.chord_label()} (${c.mods_label()})")
+        HyperkeyRow.Quick => tr(french, "Quick press · ${c.quick.label()}", "Appui rapide · ${c.quick.label(true)}")
     }
 }
 
-priv fn hyperkey_change_toast_for(c: HyperkeyConfig, r: HyperkeyRow, platform: Platform) -> str {
-    if !platform.is_windows() { return hyperkey_change_toast(c, r) }
+priv fn hyperkey_change_toast_for(c: HyperkeyConfig, r: HyperkeyRow, platform: Platform, french: bool = false) -> str {
+    if !platform.is_windows() { return hyperkey_change_toast(c, r, french) }
     match r {
-        HyperkeyRow.Enabled => if c.enabled { "Hyperkey on · ${c.summary_for(platform)}" } else { "Hyperkey off · ${c.key.label_for(platform)} restored" }
-        HyperkeyRow.Key => "Hyperkey key · ${c.key.label_for(platform)}"
-        HyperkeyRow.Shift => "Hyper is ${c.chord_label_for(platform)}"
-        HyperkeyRow.Quick => "Quick press · ${c.quick.label()}"
+        HyperkeyRow.Enabled => if c.enabled { tr(french, "Hyperkey on · ${c.summary_for(platform)}", "Hyperkey activée · ${c.summary_for(platform, true)}") } else { tr(french, "Hyperkey off · ${c.key.label_for(platform)} restored", "Hyperkey désactivée · ${c.key.label_for(platform)} restaurée") }
+        HyperkeyRow.Key => tr(french, "Hyperkey key · ${c.key.label_for(platform)}", "Touche Hyperkey · ${c.key.label_for(platform)}")
+        HyperkeyRow.Shift => tr(french, "Hyper is ${c.chord_label_for(platform)}", "Hyper correspond à ${c.chord_label_for(platform)}")
+        HyperkeyRow.Quick => tr(french, "Quick press · ${c.quick.label()}", "Appui rapide · ${c.quick.label(true)}")
     }
 }
 
 /// The line under the editor's rows: why Hyperkey isn't working, or empty while it is (or is off).
-priv fn hyperkey_status_note(s: HyperkeyStatus) -> str {
+priv fn hyperkey_status_note(s: HyperkeyStatus, french: bool = false) -> str {
     match s {
         HyperkeyStatus.Off | HyperkeyStatus.Active => ""
-        HyperkeyStatus.Pending | HyperkeyStatus.Ready => "Checking the keyboard mapping"
-        HyperkeyStatus.NoKeyboard => "Connect a keyboard. Switchblade will retry automatically."
-        HyperkeyStatus.NeedsAccessibility => "Needs Accessibility: allow Switchblade in Settings › Permissions"
-        HyperkeyStatus.NeedsInputMonitoring => "Enable Switchblade in System Settings › Privacy & Security › Input Monitoring."
-        HyperkeyStatus.Failed => "Couldn’t verify the keyboard mapping. Check for other remapping apps."
+        HyperkeyStatus.Pending | HyperkeyStatus.Ready => tr(french, "Checking the keyboard mapping", "Vérification de la correspondance clavier")
+        HyperkeyStatus.NoKeyboard => tr(french, "Connect a keyboard. Switchblade will retry automatically.", "Connectez un clavier. Switchblade réessaiera automatiquement.")
+        HyperkeyStatus.NeedsAccessibility => tr(french, "Needs Accessibility: allow Switchblade in Settings › Permissions", "Accessibilité requise : autorisez Switchblade dans Réglages › Permissions")
+        HyperkeyStatus.NeedsInputMonitoring => tr(french, "Enable Switchblade in System Settings › Privacy & Security › Input Monitoring.", "Activez Switchblade dans Réglages Système › Confidentialité et sécurité › Surveillance de l’entrée.")
+        HyperkeyStatus.Failed => tr(french, "Couldn’t verify the keyboard mapping. Check for other remapping apps.", "Impossible de vérifier la correspondance clavier. Vérifiez les autres apps de remappage.")
     }
 }
 
 /// The same line spelled for `platform`; Windows installs a keyboard hook rather than a macOS HID remap.
-priv fn hyperkey_status_note_for(platform: Platform, s: HyperkeyStatus) -> str {
+priv fn hyperkey_status_note_for(platform: Platform, s: HyperkeyStatus, french: bool = false) -> str {
     if platform.is_windows() {
         match s {
             HyperkeyStatus.Off | HyperkeyStatus.Active => ""
-            HyperkeyStatus.Pending | HyperkeyStatus.Ready | HyperkeyStatus.NoKeyboard => hyperkey_status_note(s)
-            HyperkeyStatus.NeedsAccessibility | HyperkeyStatus.NeedsInputMonitoring => "Keyboard access is unavailable"
-            HyperkeyStatus.Failed => "Switchblade couldn't start the keyboard hook. Turn Hyperkey off and on."
+            HyperkeyStatus.Pending | HyperkeyStatus.Ready | HyperkeyStatus.NoKeyboard => hyperkey_status_note(s, french)
+            HyperkeyStatus.NeedsAccessibility | HyperkeyStatus.NeedsInputMonitoring => tr(french, "Keyboard access is unavailable", "L’accès au clavier est indisponible")
+            HyperkeyStatus.Failed => tr(french, "Switchblade couldn't start the keyboard hook. Turn Hyperkey off and on.", "Switchblade n’a pas pu démarrer le hook clavier. Désactivez puis réactivez Hyperkey.")
         }
     } else {
-        hyperkey_status_note(s)
+        hyperkey_status_note(s, french)
     }
 }
 
 /// A saved request is not a live remap. Only Active earns the chord and the
 /// checked switch. During setup or a failure, the same row cancels the request.
-priv fn hyperkey_state_label(c: HyperkeyConfig, status: HyperkeyStatus) -> str {
+priv fn hyperkey_state_label(c: HyperkeyConfig, status: HyperkeyStatus, french: bool = false) -> str {
     if status == HyperkeyStatus.Pending || status == HyperkeyStatus.Ready {
-        return if c.enabled { "Checking keyboard" } else { "Restoring keyboard" }
+        return tr(french, if c.enabled { "Checking keyboard" } else { "Restoring keyboard" }, if c.enabled { "Vérification du clavier" } else { "Restauration du clavier" })
     }
-    if c.enabled && status != HyperkeyStatus.Active { return "Not active" }
-    if !c.enabled && status != HyperkeyStatus.Off && status != HyperkeyStatus.Active { return "Restore failed" }
+    if c.enabled && status != HyperkeyStatus.Active { return tr(french, "Not active", "Inactive") }
+    if !c.enabled && status != HyperkeyStatus.Off && status != HyperkeyStatus.Active { return tr(french, "Restore failed", "Échec de la restauration") }
     ""
 }
 
-priv fn hyperkey_display_value(row: HyperkeyRow, config: HyperkeyConfig, platform: Platform, status: HyperkeyStatus) -> str {
+priv fn hyperkey_display_value(row: HyperkeyRow, config: HyperkeyConfig, platform: Platform, status: HyperkeyStatus, french: bool = false) -> str {
     if row == HyperkeyRow.Enabled && config.enabled && status != HyperkeyStatus.Active {
-        return if status == HyperkeyStatus.Pending { "Cancel" } else { "Turn Off" }
+        return tr(french, if status == HyperkeyStatus.Pending { "Cancel" } else { "Turn Off" }, if status == HyperkeyStatus.Pending { "Annuler" } else { "Désactiver" })
     }
-    row.value_for(config, platform)
+    row.value_for(config, platform, french)
 }
 
 /// The calm explanation under the rows while nothing needs fixing.
-priv fn hyperkey_tip(c: HyperkeyConfig) -> str {
-    "Hold ${c.key.label()} for ${c.chord_label()} (${c.mods_label()}) shortcuts in any app. Turned off or on quit, the key works as before."
+priv fn hyperkey_tip(c: HyperkeyConfig, french: bool = false) -> str {
+    tr(french, "Hold ${c.key.label()} for ${c.chord_label()} (${c.mods_label()}) shortcuts in any app. Turned off or on quit, the key works as before.", "Maintenez ${c.key.label()} pour les raccourcis ${c.chord_label()} (${c.mods_label()}) dans toute app. Désactivée ou à la fermeture, la touche fonctionne comme avant.")
 }
 
-priv fn hyperkey_tip_for(c: HyperkeyConfig, platform: Platform) -> str {
-    if !platform.is_windows() { return hyperkey_tip(c) }
-    "Hold ${c.key.label_for(platform)} for ${c.chord_label_for(platform)} shortcuts in any app. Turned off or on quit, the key works as before."
+priv fn hyperkey_tip_for(c: HyperkeyConfig, platform: Platform, french: bool = false) -> str {
+    if !platform.is_windows() { return hyperkey_tip(c, french) }
+    tr(french, "Hold ${c.key.label_for(platform)} for ${c.chord_label_for(platform)} shortcuts in any app. Turned off or on quit, the key works as before.", "Maintenez ${c.key.label_for(platform)} pour les raccourcis ${c.chord_label_for(platform)} dans toute app. Désactivée ou à la fermeture, la touche fonctionne comme avant.")
 }
 
 /// One `hidutil` UserKeyMapping entry: HID usage `src` sends `dst` instead.

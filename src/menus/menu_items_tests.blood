@@ -214,3 +214,11 @@ test "Windows menu-items view never shows macOS Accessibility copy" {
     let mac_txt = bytes_into_str(mac_vs.text)
     assert mac_txt.contains("Accessibility Required") && mac_txt.contains("Open Accessibility Settings")
 }
+
+test "French menu-item empty states translate while English defaults stay intact" {
+    let m = MenuItemsState.demo()
+    assert menu_items_empty_message(m, "zzz", Platform.MacOS, true) == "Essayez un autre élément de menu ou un autre chemin"
+    let denied = MenuItemsState { status: MenuItemsStatus.NeedsPermission }
+    assert menu_items_empty_message(denied, "", Platform.Windows, true) == "L’automatisation d’interface Windows n’a pas pu lire les menus de cette fenêtre"
+    assert menu_items_empty_message(denied, "", Platform.Windows) == "Windows UI Automation could not read this window's menus"
+}

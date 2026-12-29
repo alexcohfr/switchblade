@@ -81,7 +81,7 @@ priv fn di_join_lines(lines: Vec<str>) -> str {
     bytes_into_str(buf)
 }
 
-priv fn di_json_scalar_summary(v: std.json.Value) -> (str, str) {
+priv fn di_json_scalar_summary(v: std.json.Value, french: bool = false) -> (str, str) {
     match v {
         std.json.Value.Null => ("null", "null")
         std.json.Value.Bool { value: b } => (jbool(b), jbool(b))
@@ -92,14 +92,14 @@ priv fn di_json_scalar_summary(v: std.json.Value) -> (str, str) {
         }
         std.json.Value.List { items } => {
             let n = items.len()
-            let u = if n == 1 { "1 item" } else { "$n items" }
+            let u = if n == 1 { tr(french, "1 item", "1 élément") } else { tr(french, "$n items", "$n éléments") }
             let raw = std.json.encode<std.json.Value>(v)
             let pretty = clip_pretty_json(raw) ?? raw
             ("[$u]", pretty)
         }
         std.json.Value.Object { keys, .. } => {
             let n = keys.len()
-            let u = if n == 1 { "1 key" } else { "$n keys" }
+            let u = if n == 1 { tr(french, "1 key", "1 clé") } else { tr(french, "$n keys", "$n clés") }
             let raw = std.json.encode<std.json.Value>(v)
             let pretty = clip_pretty_json(raw) ?? raw
             ("{$u}", pretty)
@@ -115,7 +115,7 @@ priv fn di_is_std_jwt_claim(k: str) -> bool {
     k == "sub" || k == "iss" || k == "aud" || k == "iat" || k == "nbf" || k == "exp"
 }
 
-priv fn di_inspect_jwt(trimmed: str, now_s: i64) -> Option<DevInspectModel> {
+priv fn di_inspect_jwt(trimmed: str, now_s: i64, french: bool = false) -> Option<DevInspectModel> {
     let jwt = jwt_decode_parts(trimmed) ?? return .None
     let jobj = jwt.payload
 
@@ -125,16 +125,16 @@ priv fn di_inspect_jwt(trimmed: str, now_s: i64) -> Option<DevInspectModel> {
             for std_k in ["alg", "typ", "kid"] {
                 for i: u64 in 0..hk.len() {
                     if hk[i] == std_k {
-                        let (disp, cp) = di_json_scalar_summary(hv[i])
-                        fields.push(DevInspectField { label: std_k.clone(), value: disp.clone(), copy_value: cp.clone(), section: "Header" })
+                        let (disp, cp) = di_json_scalar_summary(hv[i], french)
+                        fields.push(DevInspectField { label: std_k.clone(), value: disp.clone(), copy_value: cp.clone(), section: tr(french, "Header", "En-tête") })
                     }
                 }
             }
             for i: u64 in 0..hk.len() {
                 let k = hk[i]
                 if k != "alg" && k != "typ" && k != "kid" && fields.len() < 12 {
-                    let (disp, cp) = di_json_scalar_summary(hv[i])
-                    fields.push(DevInspectField { label: k.clone(), value: disp.clone(), copy_value: cp.clone(), section: "Header" })
+                    let (disp, cp) = di_json_scalar_summary(hv[i], french)
+                    fields.push(DevInspectField { label: k.clone(), value: disp.clone(), copy_value: cp.clone(), section: tr(french, "Header", "En-tête") })
                 }
             }
         }
@@ -142,52 +142,52 @@ priv fn di_inspect_jwt(trimmed: str, now_s: i64) -> Option<DevInspectModel> {
 
     for std_c in ["sub", "iss", "aud"] {
         if json_get(jobj, std_c) is .Some(cv) {
-            let (disp, cp) = di_json_scalar_summary(cv)
-            fields.push(DevInspectField { label: std_c.clone(), value: disp.clone(), copy_value: cp.clone(), section: "Claims" })
+            let (disp, cp) = di_json_scalar_summary(cv, french)
+            fields.push(DevInspectField { label: std_c.clone(), value: disp.clone(), copy_value: cp.clone(), section: tr(french, "Claims", "Champs") })
         }
     }
     for ts_c in ["iat", "nbf", "exp"] {
         if di_jwt_epoch(jobj, ts_c) is .Some(ts) {
             let rel = if ts_c == "exp" {
                 let d = ts - now_s
-                if d >= 0 { "in ${fmt_delta_short(d)}" } else { "${fmt_delta_short(d)} ago" }
+                if d >= 0 { tr(french, "in ${fmt_delta_short(d)}", "dans ${fmt_delta_short(d)}") } else { tr(french, "${fmt_delta_short(d)} ago", "il y a ${fmt_delta_short(d)}") }
             } else {
                 dt_relative(ts, now_s)
             }
-            fields.push(DevInspectField { label: ts_c.clone(), value: "${dt_utc_text(ts)} · $rel", copy_value: "$ts", section: "Claims" })
+            fields.push(DevInspectField { label: ts_c.clone(), value: "${dt_utc_text(ts)} · $rel", copy_value: "$ts", section: tr(french, "Claims", "Champs") })
         }
     }
     if jobj is std.json.Value.Object { keys: pk, values: pv } {
         for i: u64 in 0..pk.len() {
             let k = pk[i]
             if !di_is_std_jwt_claim(k) && fields.len() < 32 {
-                let (disp, cp) = di_json_scalar_summary(pv[i])
-                fields.push(DevInspectField { label: k.clone(), value: disp.clone(), copy_value: cp.clone(), section: "Claims" })
+                let (disp, cp) = di_json_scalar_summary(pv[i], french)
+                fields.push(DevInspectField { label: k.clone(), value: disp.clone(), copy_value: cp.clone(), section: tr(french, "Claims", "Champs") })
             }
         }
     }
     if jwt.signature.len() > 0 {
-        fields.push(DevInspectField { label: "sig", value: clip_make_preview(jwt.signature), copy_value: jwt.signature.clone(), section: "Signature" })
+        fields.push(DevInspectField { label: "sig", value: clip_make_preview(jwt.signature), copy_value: jwt.signature.clone(), section: tr(french, "Signature", "Signature") })
     }
 
     let (status_pill, status_tone): (str, u8) = match di_jwt_epoch(jobj, "exp") {
         .Some(exp_s) => {
             let diff = exp_s - now_s
             if diff < 0 {
-                ("Expired ${fmt_delta_short(diff)} ago", 3)
+                (tr(french, "Expired ${fmt_delta_short(diff)} ago", "Expiré depuis ${fmt_delta_short(diff)}"), 3)
             } else if (di_jwt_epoch(jobj, "nbf") ?? 0) > now_s {
                 let nbf_s = di_jwt_epoch(jobj, "nbf") ?? now_s
-                ("Active in ${fmt_delta_short(nbf_s - now_s)}", 2)
+                (tr(french, "Active in ${fmt_delta_short(nbf_s - now_s)}", "Actif dans ${fmt_delta_short(nbf_s - now_s)}"), 2)
             } else if diff < 3600 {
-                ("Valid · Expires in ${fmt_delta_short(diff)}", 2)
+                (tr(french, "Valid · Expires in ${fmt_delta_short(diff)}", "Valide · Expire dans ${fmt_delta_short(diff)}"), 2)
             } else {
-                ("Valid · Expires in ${fmt_delta_short(diff)}", 1)
+                (tr(french, "Valid · Expires in ${fmt_delta_short(diff)}", "Valide · Expire dans ${fmt_delta_short(diff)}"), 1)
             }
         }
-        .None => if jwt.signature.len() == 0 { ("Unsigned · No exp", 2) } else { ("No exp claim", 0) }
+        .None => if jwt.signature.len() == 0 { (tr(french, "Unsigned · No exp", "Non signé · Sans expiration"), 2) } else { (tr(french, "No exp claim", "Aucune date d’expiration"), 0) }
     }
 
-    let title = if jwt.ident.len() > 0 { "JWT · ${jwt.ident}" } else { "JSON Web Token" }
+    let title = if jwt.ident.len() > 0 { "JWT · ${jwt.ident}" } else { tr(french, "JSON Web Token", "Jeton Web JSON") }
     let pretty = clip_pretty_json(jwt.payload_raw) ?? jwt.payload_raw
     .Some(DevInspectModel {
             kind_badge: "JWT",
@@ -195,13 +195,13 @@ priv fn di_inspect_jwt(trimmed: str, now_s: i64) -> Option<DevInspectModel> {
             status_pill,
             status_tone,
             fields,
-            body_title: "Pretty Payload",
+            body_title: tr(french, "Pretty Payload", "Charge utile formatée"),
             body_lines: di_split_lines(pretty),
             copy_all: pretty,
         })
 }
 
-priv fn di_inspect_json(trimmed: str) -> Option<DevInspectModel> {
+priv fn di_inspect_json(trimmed: str, french: bool = false) -> Option<DevInspectModel> {
     let val = sniff_json_container(trimmed) ?? return .None
     let fields: Vec<DevInspectField> = []
     let (title, status_pill): (str, str) = match val {
@@ -209,23 +209,23 @@ priv fn di_inspect_json(trimmed: str) -> Option<DevInspectModel> {
             let n = keys.len()
             let lim = std.num.min(n, 64)
             for i: u64 in 0..lim {
-                let (disp, cp) = di_json_scalar_summary(values[i])
-                fields.push(DevInspectField { label: keys[i].clone(), value: disp.clone(), copy_value: cp.clone(), section: "Properties" })
+                let (disp, cp) = di_json_scalar_summary(values[i], french)
+                fields.push(DevInspectField { label: keys[i].clone(), value: disp.clone(), copy_value: cp.clone(), section: tr(french, "Properties", "Propriétés") })
             }
-            if n == 0 { fields.push(DevInspectField { label: "(empty)", value: "{}", copy_value: "{}", section: "Properties" }) }
-            let u = if n == 1 { "1 key" } else { "$n keys" }
-            ("JSON Object", "$u · ${trimmed.len()} B")
+            if n == 0 { fields.push(DevInspectField { label: tr(french, "(empty)", "(vide)"), value: "{}", copy_value: "{}", section: tr(french, "Properties", "Propriétés") }) }
+            let u = if n == 1 { tr(french, "1 key", "1 clé") } else { tr(french, "$n keys", "$n clés") }
+            (tr(french, "JSON Object", "Objet JSON"), "$u · ${trimmed.len()} B")
         }
         std.json.Value.List { items } => {
             let n = items.len()
             let lim = std.num.min(n, 64)
             for i: u64 in 0..lim {
-                let (disp, cp) = di_json_scalar_summary(items[i])
-                fields.push(DevInspectField { label: "[$i]", value: disp.clone(), copy_value: cp.clone(), section: "Items" })
+                let (disp, cp) = di_json_scalar_summary(items[i], french)
+                fields.push(DevInspectField { label: "[$i]", value: disp.clone(), copy_value: cp.clone(), section: tr(french, "Items", "Éléments") })
             }
-            if n == 0 { fields.push(DevInspectField { label: "(empty)", value: "[]", copy_value: "[]", section: "Items" }) }
-            let u = if n == 1 { "1 item" } else { "$n items" }
-            ("JSON Array", "$u · ${trimmed.len()} B")
+            if n == 0 { fields.push(DevInspectField { label: tr(french, "(empty)", "(vide)"), value: "[]", copy_value: "[]", section: tr(french, "Items", "Éléments") }) }
+            let u = if n == 1 { tr(french, "1 item", "1 élément") } else { tr(french, "$n items", "$n éléments") }
+            (tr(french, "JSON Array", "Tableau JSON"), "$u · ${trimmed.len()} B")
         }
         _ => return .None
     }
@@ -236,13 +236,13 @@ priv fn di_inspect_json(trimmed: str) -> Option<DevInspectModel> {
             status_pill,
             status_tone: 1,
             fields,
-            body_title: "Pretty JSON",
+            body_title: tr(french, "Pretty JSON", "JSON formaté"),
             body_lines: di_split_lines(pretty),
             copy_all: pretty,
         })
 }
 
-priv fn di_inspect_url(trimmed: str) -> Option<DevInspectModel> {
+priv fn di_inspect_url(trimmed: str, french: bool = false) -> Option<DevInspectModel> {
     if !url_is_inspectable(trimmed) { return .None }
     let low = std.text.lower(trimmed)
     let (scheme, after_scheme): (str, u64) = if low.starts_with("https://") { ("https", 8) } else { ("http", 7) }
@@ -260,12 +260,12 @@ priv fn di_inspect_url(trimmed: str) -> Option<DevInspectModel> {
     let clean_url = clip_strip_tracking_url(trimmed) ?? trimmed.clone()
 
     let fields: Vec<DevInspectField> = [
-        DevInspectField { label: "Scheme", value: scheme.clone(), copy_value: scheme.clone(), section: "URL" },
-        DevInspectField { label: "Host", value: authority.clone(), copy_value: authority.clone(), section: "URL" },
-        DevInspectField { label: "Path", value: path_dec.clone(), copy_value: path_dec.clone(), section: "URL" },
+        DevInspectField { label: tr(french, "Scheme", "Schéma"), value: scheme.clone(), copy_value: scheme.clone(), section: "URL" },
+        DevInspectField { label: tr(french, "Host", "Hôte"), value: authority.clone(), copy_value: authority.clone(), section: "URL" },
+        DevInspectField { label: tr(french, "Path", "Chemin"), value: path_dec.clone(), copy_value: path_dec.clone(), section: "URL" },
     ]
-    if h_pos < trimmed.len() { fields.push(DevInspectField { label: "Fragment", value: "#$frag_dec", copy_value: frag_dec.clone(), section: "URL" }) }
-    fields.push(DevInspectField { label: "Clean URL", value: clip_make_preview(clean_url), copy_value: clean_url.clone(), section: "URL" })
+    if h_pos < trimmed.len() { fields.push(DevInspectField { label: tr(french, "Fragment", "Ancre"), value: "#$frag_dec", copy_value: frag_dec.clone(), section: "URL" }) }
+    fields.push(DevInspectField { label: tr(french, "Clean URL", "URL nettoyée"), value: clip_make_preview(clean_url), copy_value: clean_url.clone(), section: "URL" })
 
     let param_n: u64 = 0
     let track_n: u64 = 0
@@ -279,20 +279,20 @@ priv fn di_inspect_url(trimmed: str) -> Option<DevInspectModel> {
             let is_tr = clip_is_tracking_param(std.text.lower(k_dec))
             param_n = param_n + 1
             if is_tr { track_n = track_n + 1 }
-            let sec = if is_tr { "Tracking Params" } else { "Query Params" }
-            fields.push(DevInspectField { label: k_dec.clone(), value: if v_dec.len() > 0 { v_dec.clone() } else { "(empty)" }, copy_value: v_dec.clone(), section: sec.clone() })
+            let sec = if is_tr { tr(french, "Tracking Params", "Paramètres de suivi") } else { tr(french, "Query Params", "Paramètres de requête") }
+            fields.push(DevInspectField { label: k_dec.clone(), value: if v_dec.len() > 0 { v_dec.clone() } else { tr(french, "(empty)", "(vide)") }, copy_value: v_dec.clone(), section: sec.clone() })
             let tag = if is_tr { "  [tracking]" } else { "" }
             param_lines.push("$k_dec = $v_dec$tag")
         }
     }
 
     let (status_pill, status_tone): (str, u8) = if param_n > 0 && track_n > 0 {
-        let pu = if param_n == 1 { "1 param" } else { "$param_n params" }
-        ("$pu · $track_n tracking", 2)
+        let pu = if param_n == 1 { tr(french, "1 param", "1 paramètre") } else { tr(french, "$param_n params", "$param_n paramètres") }
+        (tr(french, "$pu · $track_n tracking", "$pu · $track_n de suivi"), 2)
     } else if param_n > 0 {
-        (if param_n == 1 { "1 param" } else { "$param_n params" }, 1)
+        (if param_n == 1 { tr(french, "1 param", "1 paramètre") } else { tr(french, "$param_n params", "$param_n paramètres") }, 1)
     } else if frag_dec.len() > 0 {
-        ("Fragment #$frag_dec", 0)
+        (tr(french, "Fragment #$frag_dec", "Ancre #$frag_dec"), 0)
     } else {
         ("", 0)
     }
@@ -310,7 +310,7 @@ priv fn di_inspect_url(trimmed: str) -> Option<DevInspectModel> {
             status_pill,
             status_tone,
             fields,
-            body_title: "Clean URL",
+            body_title: tr(french, "Clean URL", "URL nettoyée"),
             body_lines,
             copy_all: clean_url,
         })
@@ -332,7 +332,7 @@ priv fn di_hex_preview(s: str) -> (str, str) {
     (bytes_into_str(prev), bytes_into_str(full))
 }
 
-priv fn di_inspect_base64(trimmed: str) -> Option<DevInspectModel> {
+priv fn di_inspect_base64(trimmed: str, french: bool = false) -> Option<DevInspectModel> {
     let low = std.text.lower(trimmed)
     let decoded: str = if low.starts_with("b64 ") && trimmed.len() > 4 {
         trimmed[4..trimmed.len()].clone()
@@ -346,11 +346,11 @@ priv fn di_inspect_base64(trimmed: str) -> Option<DevInspectModel> {
     std.enc.push_base64(mut url_b64, decoded, decoded.len(), std.enc.Base64.UrlNoPad)
     let (hex_prev, hex_full) = di_hex_preview(decoded)
     let fields: Vec<DevInspectField> = [
-        DevInspectField { label: "Decoded UTF-8", value: clip_make_preview(decoded), copy_value: decoded.clone(), section: "Payload" },
-        DevInspectField { label: "Byte Length", value: "${decoded.len()} B", copy_value: "${decoded.len()}", section: "Payload" },
-        DevInspectField { label: "Standard", value: clip_make_preview(std_b64), copy_value: std_b64.clone(), section: "Variants" },
-        DevInspectField { label: "URL-Safe", value: clip_make_preview(url_b64), copy_value: url_b64.clone(), section: "Variants" },
-        DevInspectField { label: "Hex Preview", value: hex_prev.clone(), copy_value: hex_full.clone(), section: "Variants" },
+        DevInspectField { label: tr(french, "Decoded UTF-8", "UTF-8 décodé"), value: clip_make_preview(decoded), copy_value: decoded.clone(), section: tr(french, "Payload", "Charge utile") },
+        DevInspectField { label: tr(french, "Byte Length", "Longueur en octets"), value: "${decoded.len()} B", copy_value: "${decoded.len()}", section: tr(french, "Payload", "Charge utile") },
+        DevInspectField { label: "Standard", value: clip_make_preview(std_b64), copy_value: std_b64.clone(), section: tr(french, "Variants", "Variantes") },
+        DevInspectField { label: tr(french, "URL-Safe", "URL sécurisée"), value: clip_make_preview(url_b64), copy_value: url_b64.clone(), section: tr(french, "Variants", "Variantes") },
+        DevInspectField { label: tr(french, "Hex Preview", "Aperçu hexadécimal"), value: hex_prev.clone(), copy_value: hex_full.clone(), section: tr(french, "Variants", "Variantes") },
     ]
     let lines = di_split_lines(decoded)
     .Some(DevInspectModel {
@@ -359,8 +359,8 @@ priv fn di_inspect_base64(trimmed: str) -> Option<DevInspectModel> {
             status_pill: "${decoded.len()} B · UTF-8",
             status_tone: 1,
             fields,
-            body_title: "Decoded UTF-8",
-            body_lines: if lines.len() > 0 { lines } else { ["(empty)"] },
+            body_title: tr(french, "Decoded UTF-8", "UTF-8 décodé"),
+            body_lines: if lines.len() > 0 { lines } else { [tr(french, "(empty)", "(vide)")] },
             copy_all: decoded,
         })
 }
@@ -378,23 +378,23 @@ priv fn di_ipv4_binary(ip: u64) -> str {
     bytes_into_str(buf)
 }
 
-priv fn di_ipv4_scope(net: u64) -> str {
+priv fn di_ipv4_scope(net: u64, french: bool = false) -> str {
     let a = (net >> 24) & 255
     let b = (net >> 16) & 255
     if a == 10 || (a == 172 && b >= 16 && b <= 31) || (a == 192 && b == 168) {
-        "Private (RFC 1918)"
+        tr(french, "Private (RFC 1918)", "Privée (RFC 1918)")
     } else if a == 127 {
-        "Loopback"
+        tr(french, "Loopback", "Boucle locale")
     } else if a == 169 && b == 254 {
-        "Link-Local"
+        tr(french, "Link-Local", "Lien local")
     } else if a >= 224 && a <= 239 {
-        "Multicast"
+        tr(french, "Multicast", "Multidiffusion")
     } else {
-        "Public"
+        tr(french, "Public", "Publique")
     }
 }
 
-priv fn di_inspect_cidr(trimmed: str) -> Option<DevInspectModel> {
+priv fn di_inspect_cidr(trimmed: str, french: bool = false) -> Option<DevInspectModel> {
     let c = cidr_calc(trimmed) ?? return .None
     let net_s = fmt_ipv4(c.net)
     let bcast_s = fmt_ipv4(c.bcast)
@@ -403,17 +403,17 @@ priv fn di_inspect_cidr(trimmed: str) -> Option<DevInspectModel> {
     let last_s = fmt_ipv4(c.last)
     let usable_s = format_u64_commas(c.usable)
     let total_s = format_u64_commas(c.total)
-    let scope = di_ipv4_scope(c.net)
-    let host_word = if c.usable == 1 { "1 host" } else { "$usable_s hosts" }
+    let scope = di_ipv4_scope(c.net, french)
+    let host_word = if c.usable == 1 { tr(french, "1 host", "1 hôte") } else { tr(french, "$usable_s hosts", "$usable_s hôtes") }
 
     let fields: Vec<DevInspectField> = [
-        DevInspectField { label: "Network", value: net_s.clone(), copy_value: net_s.clone(), section: "Addresses" },
-        DevInspectField { label: "Broadcast", value: bcast_s.clone(), copy_value: bcast_s.clone(), section: "Addresses" },
-        DevInspectField { label: "Subnet Mask", value: mask_s.clone(), copy_value: mask_s.clone(), section: "Addresses" },
-        DevInspectField { label: "First Host", value: first_s.clone(), copy_value: first_s.clone(), section: "Addresses" },
-        DevInspectField { label: "Last Host", value: last_s.clone(), copy_value: last_s.clone(), section: "Addresses" },
-        DevInspectField { label: "Usable Hosts", value: usable_s.clone(), copy_value: "${c.usable}", section: "Capacity" },
-        DevInspectField { label: "Total Hosts", value: total_s.clone(), copy_value: "${c.total}", section: "Capacity" },
+        DevInspectField { label: tr(french, "Network", "Réseau"), value: net_s.clone(), copy_value: net_s.clone(), section: tr(french, "Addresses", "Adresses") },
+        DevInspectField { label: tr(french, "Broadcast", "Diffusion"), value: bcast_s.clone(), copy_value: bcast_s.clone(), section: tr(french, "Addresses", "Adresses") },
+        DevInspectField { label: tr(french, "Subnet Mask", "Masque de sous-réseau"), value: mask_s.clone(), copy_value: mask_s.clone(), section: tr(french, "Addresses", "Adresses") },
+        DevInspectField { label: tr(french, "First Host", "Premier hôte"), value: first_s.clone(), copy_value: first_s.clone(), section: tr(french, "Addresses", "Adresses") },
+        DevInspectField { label: tr(french, "Last Host", "Dernier hôte"), value: last_s.clone(), copy_value: last_s.clone(), section: tr(french, "Addresses", "Adresses") },
+        DevInspectField { label: tr(french, "Usable Hosts", "Hôtes utilisables"), value: usable_s.clone(), copy_value: "${c.usable}", section: tr(french, "Capacity", "Capacité") },
+        DevInspectField { label: tr(french, "Total Hosts", "Hôtes au total"), value: total_s.clone(), copy_value: "${c.total}", section: tr(french, "Capacity", "Capacité") },
     ]
     let lines: Vec<str> = [
         "CIDR         $net_s/${c.prefix} ($scope)",
@@ -432,12 +432,12 @@ priv fn di_inspect_cidr(trimmed: str) -> Option<DevInspectModel> {
             status_tone: 1,
             fields,
             copy_all: di_join_lines(lines),
-            body_title: "Subnet Summary",
+            body_title: tr(french, "Subnet Summary", "Résumé du sous-réseau"),
             body_lines: lines,
         })
 }
 
-priv fn di_inspect_color(query: str) -> Option<DevInspectModel> {
+priv fn di_inspect_color(query: str, french: bool = false) -> Option<DevInspectModel> {
     let col = eval_color(query) ?? return .None
     // Contrast pairs store the composited foreground in col.r/g/b for swatch rendering;
     // compare vs Dark/Light against the original uncomposited foreground from col.hex.
@@ -460,9 +460,9 @@ priv fn di_inspect_color(query: str) -> Option<DevInspectModel> {
     } else if best_ratio >= 4.5 {
         ("AA ✓", 1)
     } else if best_ratio >= 3.0 {
-        ("AA Large", 2)
+        (tr(french, "AA Large", "AA grand texte"), 2)
     } else {
-        ("Low Contrast", 3)
+        (tr(french, "Low Contrast", "Contraste faible"), 3)
     }
 
     let fields: Vec<DevInspectField> = [
@@ -472,10 +472,10 @@ priv fn di_inspect_color(query: str) -> Option<DevInspectModel> {
         DevInspectField { label: "OKLCH", value: col.oklch_str.clone(), copy_value: col.oklch_str.clone(), section: "Notations" },
     ]
     if col.is_contrast {
-        fields.push(DevInspectField { label: "Pair Ratio", value: col.title.clone(), copy_value: col.copy_text.clone(), section: "WCAG Contrast" })
+        fields.push(DevInspectField { label: tr(french, "Pair Ratio", "Ratio de la paire"), value: col.title.clone(), copy_value: col.copy_text.clone(), section: tr(french, "WCAG Contrast", "Contraste WCAG") })
     }
-    fields.push(DevInspectField { label: "vs Dark", value: dark_c.title.clone(), copy_value: dark_c.copy_text.clone(), section: "WCAG Contrast" })
-    fields.push(DevInspectField { label: "vs Light", value: light_c.title.clone(), copy_value: light_c.copy_text.clone(), section: "WCAG Contrast" })
+    fields.push(DevInspectField { label: tr(french, "vs Dark", "vs sombre"), value: dark_c.title.clone(), copy_value: dark_c.copy_text.clone(), section: tr(french, "WCAG Contrast", "Contraste WCAG") })
+    fields.push(DevInspectField { label: tr(french, "vs Light", "vs clair"), value: light_c.title.clone(), copy_value: light_c.copy_text.clone(), section: tr(french, "WCAG Contrast", "Contraste WCAG") })
 
     let lines: Vec<str> = [
         "HEX     ${col.hex}",
@@ -492,7 +492,7 @@ priv fn di_inspect_color(query: str) -> Option<DevInspectModel> {
             status_tone,
             fields,
             copy_all: di_join_lines(lines),
-            body_title: "Swatch & Channels",
+            body_title: tr(french, "Swatch & Channels", "Nuancier et canaux"),
             body_lines: lines,
             has_swatch: true,
             swatch_r: col.r,
@@ -507,20 +507,20 @@ priv fn di_inspect_color(query: str) -> Option<DevInspectModel> {
 }
 
 /// Build a `DevInspectModel` for `query` using explicit `tz_offset_s` for local timestamps and cron runs.
-priv fn dev_inspect_build_tz(query: str, now_s: i64, tz_offset_s: i64) -> Option<DevInspectModel> {
+priv fn dev_inspect_build_tz(query: str, now_s: i64, tz_offset_s: i64, french: bool = false) -> Option<DevInspectModel> {
     let trimmed = std.text.trim(query)
     if trimmed.len() < 2 { return .None }
-    if di_inspect_jwt(trimmed, now_s) is .Some(m) { return .Some(m) }
-    if di_inspect_json(trimmed) is .Some(m) { return .Some(m) }
-    if di_inspect_url(trimmed) is .Some(m) { return .Some(m) }
-    if di_inspect_cidr(trimmed) is .Some(m) { return .Some(m) }
-    if di_inspect_cron(trimmed, now_s, tz_offset_s) is .Some(m) { return .Some(m) }
-    if di_inspect_base64(trimmed) is .Some(m) { return .Some(m) }
-    if di_inspect_timestamp(trimmed, now_s, tz_offset_s) is .Some(m) { return .Some(m) }
-    di_inspect_color(trimmed)
+    if di_inspect_jwt(trimmed, now_s, french) is .Some(m) { return .Some(m) }
+    if di_inspect_json(trimmed, french) is .Some(m) { return .Some(m) }
+    if di_inspect_url(trimmed, french) is .Some(m) { return .Some(m) }
+    if di_inspect_cidr(trimmed, french) is .Some(m) { return .Some(m) }
+    if di_inspect_cron(trimmed, now_s, tz_offset_s, french) is .Some(m) { return .Some(m) }
+    if di_inspect_base64(trimmed, french) is .Some(m) { return .Some(m) }
+    if di_inspect_timestamp(trimmed, now_s, tz_offset_s, french) is .Some(m) { return .Some(m) }
+    di_inspect_color(trimmed, french)
 }
 
 /// Build a `DevInspectModel` for `query` at `now_s` (UTC `tz_offset_s = 0`).
-priv fn dev_inspect_build(query: str, now_s: i64) -> Option<DevInspectModel> {
-    dev_inspect_build_tz(query, now_s, 0)
+priv fn dev_inspect_build(query: str, now_s: i64, french: bool = false) -> Option<DevInspectModel> {
+    dev_inspect_build_tz(query, now_s, 0, french)
 }

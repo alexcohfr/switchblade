@@ -1,0 +1,600 @@
+/// French localisation for Weather: place names, WMO conditions, compact dates, metric defaults,
+/// French/Météo command queries, and the pure-Blood French geocoding wrappers.
+namespace switchblade
+
+/// English to French place-name pairs used for built-in cities and fallback geocoder payloads.
+/// A single table covers countries, regions and cities; unknown names pass through unchanged.
+priv const WX_PLACE_FR_TABLE: [str; 120] = [
+    // Countries
+    "United States\tÉtats-Unis",
+    "United Kingdom\tRoyaume-Uni",
+    "Germany\tAllemagne",
+    "Japan\tJapon",
+    "Iceland\tIslande",
+    "Australia\tAustralie",
+    "Switzerland\tSuisse",
+    "Mexico\tMexique",
+    "Brazil\tBrésil",
+    "Argentina\tArgentine",
+    "Chile\tChili",
+    "Colombia\tColombie",
+    "Peru\tPérou",
+    "Ireland\tIrlande",
+    "Netherlands\tPays-Bas",
+    "Belgium\tBelgique",
+    "Austria\tAutriche",
+    "Italy\tItalie",
+    "Spain\tEspagne",
+    "Denmark\tDanemark",
+    "Sweden\tSuède",
+    "Norway\tNorvège",
+    "Finland\tFinlande",
+    "Czechia\tTchéquie",
+    "Czech Republic\tRépublique tchèque",
+    "Poland\tPologne",
+    "Hungary\tHongrie",
+    "Greece\tGrèce",
+    "Turkey\tTurquie",
+    "Romania\tRoumanie",
+    "Russia\tRussie",
+    "Israel\tIsraël",
+    "United Arab Emirates\tÉmirats arabes unis",
+    "Saudi Arabia\tArabie saoudite",
+    "Egypt\tÉgypte",
+    "South Africa\tAfrique du Sud",
+    "Nigeria\tNigéria",
+    "Morocco\tMaroc",
+    "India\tInde",
+    "Singapore\tSingapour",
+    "Thailand\tThaïlande",
+    "Vietnam\tViêt Nam",
+    "Malaysia\tMalaisie",
+    "Indonesia\tIndonésie",
+    "South Korea\tCorée du Sud",
+    "China\tChine",
+    "New Zealand\tNouvelle-Zélande",
+    "Malta\tMalte",
+    // Regions and states
+    "California\tCalifornie",
+    "New Mexico\tNouveau-Mexique",
+    "Florida\tFloride",
+    "Georgia\tGéorgie",
+    "North Carolina\tCaroline du Nord",
+    "Louisiana\tLouisiane",
+    "District of Columbia\tDistrict de Columbia",
+    "Virginia\tVirginie",
+    "Pennsylvania\tPensylvanie",
+    "Hawaii\tHawaï",
+    "British Columbia\tColombie-Britannique",
+    "Quebec\tQuébec",
+    "England\tAngleterre",
+    "Scotland\tÉcosse",
+    "North Holland\tHollande-Septentrionale",
+    "Brussels Capital\tBruxelles-Capitale",
+    "Bavaria\tBavière",
+    "Hamburg\tHambourg",
+    "Vienna\tVienne",
+    "Geneva\tGenève",
+    "Lombardy\tLombardie",
+    "Lazio\tLatium",
+    "Tuscany\tToscane",
+    "Veneto\tVénétie",
+    "Catalonia\tCatalogne",
+    "Lisbon\tLisbonne",
+    "Capital Region\tRégion capitale",
+    "Masovia\tMazovie",
+    "Attica\tAttique",
+    "Bucharest\tBucarest",
+    "Moscow\tMoscou",
+    "Dubai\tDubaï",
+    "Abu Dhabi\tAbou Dabi",
+    "Riyadh\tRiyad",
+    "Cairo\tLe Caire",
+    "Western Cape\tCap-Occidental",
+    "Telangana\tTélangana",
+    "West Bengal\tBengale-Occidental",
+    "Ho Chi Minh City\tHô Chi Minh-Ville",
+    "Hanoi\tHanoï",
+    "Metro Manila\tGrand Manille",
+    "Seoul\tSéoul",
+    "Busan\tPusan",
+    "Hokkaido\tHokkaidō",
+    "Beijing\tPékin",
+    "New South Wales\tNouvelle-Galles du Sud",
+    "Western Australia\tAustralie-Occidentale",
+    // Cities
+    "London\tLondres",
+    "Montreal\tMontréal",
+    "Brussels\tBruxelles",
+    "Venice\tVenise",
+    "Florence\tFlorence",
+    "Warsaw\tVarsovie",
+    "Athens\tAthènes",
+    "Copenhagen\tCopenhague",
+    "Edinburgh\tÉdimbourg",
+    "Frankfurt\tFrancfort",
+    "Cape Town\tLe Cap",
+    "Mexico City\tMexico",
+    "Philadelphia\tPhiladelphie",
+    "New Orleans\tLa Nouvelle-Orléans",
+    "Reykjavik\tReykjavik",
+    "Zurich\tZurich",
+    "Munich\tMunich",
+    "Prague\tPrague",
+    "Kyiv\tKyiv",
+    "Istanbul\tIstanbul",
+    "Bangkok\tBangkok",
+    "Taipei\tTaipei",
+    "Osaka\tOsaka",
+    "Rome\tRome",
+    "Milan\tMilan",
+]
+
+/// French translation for an English country/region/city name, or `name` unchanged.
+priv fn wx_place_term_fr(name: str) -> str {
+    for row in WX_PLACE_FR_TABLE {
+        let tab = find_sub_from(row, "\t", 0) ?? continue
+        if row[0..tab] == name { return row[(tab + 1)..].clone() }
+    }
+    name.clone()
+}
+
+/// Display name for a place (city exonym where French has one, otherwise the source name).
+pub fn WxPlace.name_lang(p: WxPlace, french: bool) -> str {
+    if french { wx_place_term_fr(p.name) } else { p.name.clone() }
+}
+
+/// Deduplicated region/country subtitle, localised to French when `french`.
+pub fn WxPlace.detail_lang(p: WxPlace, french: bool) -> str {
+    if !french { return p.detail() }
+    let name = wx_place_term_fr(p.name)
+    let has_adm = p.admin1.len() > 0 && p.admin1 != p.name
+    let raw_ctry = if p.country.len() > 0 { p.country.clone() } else { p.country_code.clone() }
+    let adm = wx_place_term_fr(p.admin1)
+    let ctry = wx_place_term_fr(raw_ctry)
+    let same_raw = raw_ctry == p.name || raw_ctry == p.admin1
+    let same_fr = ctry == name || (has_adm && ctry == adm)
+    let has_ctry = ctry.len() > 0 && !same_raw && !same_fr && (!has_adm || adm != ctry)
+    if has_adm && has_ctry {
+        "$adm, $ctry"
+    } else if has_adm {
+        adm
+    } else if has_ctry {
+        ctry
+    } else {
+        ""
+    }
+}
+
+/// Compact forecast label localised to French when `french` ("Londres, Angleterre").
+pub fn WxPlace.label_lang(p: WxPlace, french: bool) -> str {
+    if !french { return p.label() }
+    let name = wx_place_term_fr(p.name)
+    let adm = wx_place_term_fr(p.admin1)
+    let raw_ctry = if p.country.len() > 0 { p.country.clone() } else { p.country_code.clone() }
+    let ctry = wx_place_term_fr(raw_ctry)
+    if p.admin1.len() > 0 && p.admin1 != p.name {
+        "$name, $adm"
+    } else if ctry.len() > 0 && ctry != name {
+        "$name, $ctry"
+    } else {
+        name
+    }
+}
+
+/// WMO condition label from `weather_cond_info`, translated to French.
+priv fn weather_cond_info_lang(code: u16, is_day: bool, french: bool) -> (str, str, Ink) {
+    let (en, sym, ink) = weather_cond_info(code, is_day)
+    if !french { return (en, sym, ink) }
+    let fr = match en {
+        "Sunny" => "Ensoleillé"
+        "Clear" => "Dégagé"
+        "Mostly Sunny" => "Plutôt ensoleillé"
+        "Mostly Clear" => "Plutôt dégagé"
+        "Partly Cloudy" => "Partiellement nuageux"
+        "Overcast" => "Couvert"
+        "Fog" => "Brouillard"
+        "Drizzle" => "Bruine"
+        "Freezing Rain" => "Pluie verglaçante"
+        "Rain" => "Pluie"
+        "Snow" => "Neige"
+        "Showers" => "Averses"
+        "Thunderstorm" => "Orage"
+        _ => "Conditions"
+    }
+    (fr, sym, ink)
+}
+
+/// Compass label for a wind bearing, with French west (O/NO/SO) abbreviations.
+priv fn weather_wind_cardinal_lang(deg: u16, french: bool) -> str {
+    let card = weather_wind_cardinal(deg)
+    if !french { return card }
+    match card {
+        "W" => "O"
+        "NW" => "NO"
+        "SW" => "SO"
+        _ => card
+    }
+}
+
+/// Wind string in the active units with a localised cardinal direction.
+priv fn weather_fmt_wind_lang(wind_x10: i64, deg: u16, units: WeatherUnits, french: bool) -> str {
+    let r = weather_round_x10(wind_x10)
+    let u = if units is WeatherUnits.Imperial { "mph" } else { "km/h" }
+    let card = weather_wind_cardinal_lang(deg, french)
+    "$r $u $card"
+}
+
+/// French month/weekday abbreviations for forecast rows (matching the 56 pt day column).
+priv fn wx_weekday_fr(z: i64) -> str {
+    match weekday_name(z) {
+        "Mon" => "Lun."
+        "Tue" => "Mar."
+        "Wed" => "Mer."
+        "Thu" => "Jeu."
+        "Fri" => "Ven."
+        "Sat" => "Sam."
+        _ => "Dim."
+    }
+}
+
+/// Compact day label for daily row `idx`, localised to French when `french`.
+priv fn weather_day_label_lang(iso: str, idx: u64, french: bool) -> str {
+    if !french { return w_parse_day_label(iso, idx) }
+    if idx == 0 { return "Aujourd’hui" }
+    if iso.len() >= 10 && iso.byte(4) == '-' && iso.byte(7) == '-' {
+        let y = (w_ascii_digits(iso, 0, 4) ?? 2026).to_i64()
+        let m = w_ascii_digits(iso, 5, 7) ?? 1
+        let d = w_ascii_digits(iso, 8, 10) ?? 1
+        wx_weekday_fr(days_from_civil(y, m, d))
+    } else {
+        iso.clone()
+    }
+}
+
+/// Compact hour label for hourly row `idx`: "Maintenant" then 24-hour "14h" in French.
+priv fn weather_hour_label_lang(iso: str, idx: u64, french: bool) -> str {
+    if !french { return w_parse_hour_label(iso, idx) }
+    if idx == 0 {
+        "Maintenant"
+    } else if iso.len() >= 13 {
+        let hh = w_ascii_digits(iso, 11, 13) ?? 0
+        "${hh}h"
+    } else {
+        "--"
+    }
+}
+
+/// Hour label at draw time, falling back to `wall_hour` if a forecast was parsed in English.
+priv fn weather_hour_label_view(h: WeatherHour, idx: u64, french: bool) -> str {
+    if !french { return h.label.clone() }
+    if idx == 0 || h.label == "Now" || h.label == "Maintenant" { return "Maintenant" }
+    if h.wall_hour >= 0.0 {
+        let hh = std.num.clamp(h.wall_hour.to_i64(), 0, 23)
+        "${hh}h"
+    } else {
+        h.label.clone()
+    }
+}
+
+/// Localise a known Weather fetch error; unknown messages pass through unchanged.
+priv fn weather_error_fr(msg: str) -> str {
+    if msg == "Unable to determine location" { "Impossible de déterminer la position" }
+    else if msg == "Unable to reach weather service" { "Impossible de joindre le service météo" }
+    else if msg == "Weather unavailable" { "Météo indisponible" }
+    else if msg.starts_with("Location not found: ") { "Ville introuvable : ${msg[20..].clone()}" }
+    else if msg.starts_with("Unable to look up ") { "Impossible de rechercher ${msg[18..].clone()}" }
+    else { msg.clone() }
+}
+
+/// Apply the French translation to a stored error when the UI is French.
+priv fn weather_localize_error(french: bool, msg: str) -> str {
+    if french { weather_error_fr(msg) } else { msg.clone() }
+}
+
+priv struct WxQueryWord {
+    start: u64
+    end: u64
+    norm: str
+}
+
+priv fn wx_query_words(q: str) -> Vec<WxQueryWord> {
+    let out: Vec<WxQueryWord> = []
+    let i: u64 = 0
+    while i < q.len() {
+        while i < q.len() && (q.byte(i) == ' ' || q.byte(i) == '\t' || q.byte(i) == '\n') { i += 1 }
+        if i >= q.len() { break () }
+        let start = i
+        while i < q.len() && q.byte(i) != ' ' && q.byte(i) != '\t' && q.byte(i) != '\n' { i += 1 }
+        out.push(WxQueryWord { start, end: i, norm: wx_fold_text(q[start..i]) })
+    }
+    out
+}
+
+/// Strong leading weather keywords ("météo Paris", "weather Paris", "prévisions Paris").
+priv fn wx_query_strong_lead(w: str) -> bool {
+    match w {
+        "meteo" | "weather" | "forecast" | "previsions" | "prevision" => true,
+        _ => false,
+    }
+}
+
+/// Question openers accepted only when directly followed by a weather word ("quel temps",
+/// "quelle météo"); "quel jour" and "quelle heure" must stay ordinary searches.
+priv fn wx_query_question_word(w: str) -> bool {
+    w == "quel" || w == "quelle"
+}
+
+priv fn wx_query_second_is_weather(q: str, from: u64) -> bool {
+    let (s1, e1) = wx_word_range(q, from) ?? return false
+    let second = wx_fold_text(q[s1..e1])
+    match second {
+        "temps" | "meteo" | "weather" | "forecast" | "previsions" | "prevision" => true,
+        _ => false,
+    }
+}
+
+/// "temps à Paris" is a forecast query; "temps de cuisson" and "temps partiel" are not.
+priv fn wx_query_second_is_place(q: str, from: u64) -> bool {
+    let (s1, e1) = wx_word_range(q, from) ?? return false
+    let second = wx_fold_text(q[s1..e1])
+    match second {
+        "a" | "au" | "aux" | "en" | "pour" | "sur" | "dans" => true,
+        _ => false,
+    }
+}
+
+priv fn wx_query_tail_kw(w: str) -> bool {
+    w == "meteo" || w == "weather" || w == "forecast"
+}
+
+/// True when the last word of a multi-word query is a trailing weather keyword ("Paris météo").
+priv fn wx_query_tail_only(q: str) -> bool {
+    let last = wx_last_word_range(q) ?? return false
+    let (ls, le) = last
+    if ls == 0 { return false }
+    wx_query_tail_kw(wx_fold_text(q[ls..le]))
+}
+
+/// Tokens stripped before the city once a weather phrase is confirmed. Articles (`le`, `la`,
+/// `les`, `l'`) are deliberately absent so "Le Havre", "La Rochelle" and "Les Sables" survive.
+priv fn wx_query_lead_kw(w: str) -> bool {
+    match w {
+        "meteo" | "weather" | "forecast" | "previsions" | "prevision" | "temps" => true,
+        "quel" | "quelle" | "fait-il" | "fait" | "fera-t-il" | "fera" | "il" | "qu'il" | "quil" => true,
+        _ => false,
+    }
+}
+
+priv fn wx_query_connector(w: str) -> bool {
+    match w {
+        "a" | "au" | "aux" | "en" | "dans" | "pour" | "sur" | "de" | "du" | "des" | "in" | "for" | "at" => true,
+        _ => false,
+    }
+}
+
+priv fn wx_word_range(q: str, from: u64) -> Option<(u64, u64)> {
+    let i = from
+    while i < q.len() && (q.byte(i) == ' ' || q.byte(i) == '\t' || q.byte(i) == '\n') { i += 1 }
+    if i >= q.len() { return .None }
+    let start = i
+    while i < q.len() && q.byte(i) != ' ' && q.byte(i) != '\t' && q.byte(i) != '\n' { i += 1 }
+    .Some((start, i))
+}
+
+priv fn wx_last_word_range(q: str) -> Option<(u64, u64)> {
+    if q.len() == 0 { return .None }
+    let end = q.len()
+    let i = end
+    while i > 0 && (q.byte(i - 1) == ' ' || q.byte(i - 1) == '\t' || q.byte(i - 1) == '\n') { i -= 1 }
+    if i == 0 { return .None }
+    let stop = i
+    while i > 0 && q.byte(i - 1) != ' ' && q.byte(i - 1) != '\t' && q.byte(i - 1) != '\n' { i -= 1 }
+    .Some((i, stop))
+}
+
+/// If `query` is a weather command phrase ("météo Paris", "meteo a paris", "weather in Paris",
+/// "quel temps à Paris", "Paris météo"), return the city part (possibly "" for a bare keyword).
+/// Non-weather queries return `.None` after folding at most the first and last word, so this is
+/// cheap enough for every keystroke in Root search.
+pub fn weather_phrase_city(query: str) -> Option<str> {
+    let q = std.text.trim(query)
+    if q.ends_with("?") { q = std.text.trim(q[0..q.len() - 1].clone()) }
+    if q.len() == 0 { return .None }
+    let (s0, e0) = wx_word_range(q, 0) ?? return .None
+    let first = wx_fold_text(q[s0..e0])
+    if wx_query_question_word(first) {
+        if !wx_query_second_is_weather(q, e0) { return .None }
+    } else if first == "temps" {
+        if !wx_query_second_is_place(q, e0) { return .None }
+    } else if !wx_query_strong_lead(first) && !wx_query_tail_only(q) {
+        return .None
+    }
+    let words = wx_query_words(q)
+    if words.len() == 0 { return .None }
+    let lo: u64 = 0
+    let hi: u64 = words.len()
+    while hi > lo && (wx_query_tail_kw(words[hi - 1].norm) || wx_forecast_day(words[hi - 1].norm)) { hi -= 1 }
+    while lo < hi {
+        let w = words[lo].norm
+        if wx_query_lead_kw(w) || wx_query_connector(w) || wx_forecast_day(w) {
+            lo += 1
+        } else {
+            break ()
+        }
+    }
+    if lo >= hi { return .Some("") }
+    let from = words[lo].start
+    let to = words[hi - 1].end
+    .Some(q[from..to].clone())
+}
+
+/// Today and tomorrow are both in the forecast. Never send these words to the geocoder.
+priv fn wx_forecast_day(w: str) -> bool {
+    w == "demain" || w == "aujourd'hui" || w == "aujourdhui" || w == "tomorrow" || w == "today"
+}
+
+/// City part of a Weather search box query: strips French/English weather phrases, otherwise
+/// returns the trimmed query unchanged. A bare "météo" returns "" so it never geocodes itself.
+pub fn weather_search_city(query: str) -> str {
+    if weather_phrase_city(query) is .Some(city) { city } else { std.text.trim(query).clone() }
+}
+
+/// Region/country match accepting both source and French place names.
+priv fn wx_region_matches_lang(p: WxPlace, q_region: str, exact_only: bool) -> bool {
+    if wx_region_matches(p, q_region, exact_only) { return true }
+    let adm = wx_norm(wx_place_term_fr(p.admin1))
+    let raw_ctry = if p.country.len() > 0 { p.country.clone() } else { p.country_code.clone() }
+    let ctry = wx_norm(wx_place_term_fr(raw_ctry))
+    let cc = std.text.lower(p.country_code)
+    if exact_only {
+        adm == q_region || ctry == q_region || cc == q_region
+    } else {
+        adm.starts_with(q_region) || ctry.starts_with(q_region) || cc == q_region
+    }
+}
+
+/// Rank a place for French display/search (accent-folded city, region and translated names).
+priv fn wx_place_rank_lang(p: WxPlace, q: str, q_city: str, q_region: str, french: bool) -> u64 {
+    if !french { return wx_place_rank(p, q, q_city, q_region) }
+    let nm = wx_norm(wx_place_term_fr(p.name))
+    let lbl = wx_norm(p.label_lang(true))
+    let adm = wx_norm(wx_place_term_fr(p.admin1))
+    let raw_ctry = if p.country.len() > 0 { p.country.clone() } else { p.country_code.clone() }
+    let ctry = wx_norm(wx_place_term_fr(raw_ctry))
+    let cc = std.text.lower(p.country_code)
+    let reg_exact = wx_region_matches_lang(p, q_region, true)
+    let reg_prefix = reg_exact || adm.starts_with(q_region) || ctry.starts_with(q_region) || wx_region_matches_lang(p, q_region, false)
+    if q_city.len() > 0 {
+        if nm == q_city && reg_exact { return 0 }
+        if (nm == q_city || nm.starts_with(q_city)) && reg_prefix { return 1 }
+        if lbl.starts_with(q) { return 1 }
+        return 5
+    }
+    if nm == q || lbl == q { return 0 }
+    if nm.starts_with(q) || lbl.starts_with(q) { return 1 }
+    if std.text.contains(nm, " $q") || std.text.contains(nm, "-$q") { return 2 }
+    if std.text.contains(nm, q) { return 3 }
+    if adm.starts_with(q) || ctry.starts_with(q) || cc == q { return 4 }
+    5
+}
+
+/// Instant built-in suggestions with French/English matching.
+priv fn weather_local_suggestions_lang(query: str, french: bool) -> Vec<WxPlace> {
+    let q = wx_norm(query)
+    if !weather_suggest_eligible(q) { return [] }
+    let (q_city, q_region) = wx_split_city_region(q)
+    let exact: Vec<WxPlace> = []
+    let prefix: Vec<WxPlace> = []
+    let word: Vec<WxPlace> = []
+    let sub: Vec<WxPlace> = []
+    let area: Vec<WxPlace> = []
+    for p in weather_builtin_places() {
+        match wx_place_rank_lang(p, q, q_city, q_region, french) {
+            0 => if exact.len() < WX_SUGGEST_COUNT { exact.push(p.clone()) }
+            1 => if prefix.len() < WX_SUGGEST_COUNT { prefix.push(p.clone()) }
+            2 => if word.len() < WX_SUGGEST_COUNT { word.push(p.clone()) }
+            3 => if sub.len() < WX_SUGGEST_COUNT { sub.push(p.clone()) }
+            4 => if area.len() < WX_SUGGEST_COUNT { area.push(p.clone()) }
+            _ => ()
+        }
+    }
+    let out: Vec<WxPlace> = []
+    wx_append_capped(mut out, exact)
+    wx_append_capped(mut out, prefix)
+    wx_append_capped(mut out, word)
+    wx_append_capped(mut out, sub)
+    wx_append_capped(mut out, area)
+    out
+}
+
+/// Keep previously shown suggestions matching a smaller query, using French matching when needed.
+priv fn weather_filter_places_lang(items: Vec<WxPlace>, query: str, french: bool) -> Vec<WxPlace> {
+    let q = wx_norm(query)
+    if !weather_suggest_eligible(q) || items.len() == 0 { return [] }
+    let (q_city, q_region) = wx_split_city_region(q)
+    let out: Vec<WxPlace> = []
+    for p in items {
+        if out.len() >= WX_SUGGEST_COUNT { break () }
+        if wx_place_rank_lang(p, q, q_city, q_region, french) <= 3 { out.push(p.clone()) }
+    }
+    out
+}
+
+/// Demo suggestions with French matching (keeps the same prefix-first order as English).
+priv fn weather_demo_suggestions_lang(query: str, french: bool) -> Vec<WxPlace> {
+    if !french { return weather_demo_suggestions(query) }
+    let q = wx_norm(query)
+    if !weather_suggest_eligible(q) { return [] }
+    let out: Vec<WxPlace> = []
+    let mid: Vec<WxPlace> = []
+    let rest: Vec<WxPlace> = []
+    for p in weather_demo_places() {
+        let nm = wx_norm(wx_place_term_fr(p.name))
+        let lbl = wx_norm(p.label_lang(true))
+        let adm = wx_norm(wx_place_term_fr(p.admin1))
+        let ctry = wx_norm(wx_place_term_fr(p.country))
+        if nm.starts_with(q) || lbl.starts_with(q) {
+            if out.len() < WX_SUGGEST_COUNT { out.push(p.clone()) }
+        } else if std.text.contains(nm, q) {
+            mid.push(p.clone())
+        } else if adm.starts_with(q) || ctry.starts_with(q) || std.text.lower(p.country_code) == q {
+            rest.push(p.clone())
+        }
+    }
+    for p in mid {
+        if out.len() >= WX_SUGGEST_COUNT { break () }
+        out.push(p.clone())
+    }
+    for p in rest {
+        if out.len() >= WX_SUGGEST_COUNT { break () }
+        out.push(p.clone())
+    }
+    out
+}
+
+/// Localise the hard-coded demo forecast to French (labels, weekdays and place).
+pub fn WeatherState.demo_lang(french: bool) -> WeatherState {
+    let w = WeatherState.demo()
+    if !french { return w }
+    w.french = true
+    w.location_label = "San Francisco, Californie"
+    for i in 0..w.hourly.len() {
+        w.hourly[i].label = if i == 0 { "Maintenant" } else { "${12 + i}h" }
+    }
+    for i in 0..w.daily.len() {
+        w.daily[i].day_label = weather_day_label_lang(w.daily[i].iso_date, i, true)
+    }
+    w
+}
+
+/// Set the Weather state's display language before prefs/cache/forecast parsing.
+pub fn WeatherState.set_language(mut w: WeatherState, french: bool) {
+    w.french = french
+}
+
+/// Parse Open-Meteo `/v1/search?count=1` JSON with French place-label localisation.
+priv fn wx_parse_geo_openmeteo_lang(raw: str, city_arg: str, french: bool) -> WxGeoResult {
+    if !french { return wx_parse_geo_openmeteo(raw, city_arg) }
+    let root = json_parse(raw) ?? return WxGeoResult.NetError
+    if !(root is std.json.Value.Object { .. }) { return WxGeoResult.NetError }
+    let results_val = json_get(root, "results") ?? return WxGeoResult.NotFound
+    match results_val {
+        std.json.Value.List { items } => {
+            if items.len() == 0 { return WxGeoResult.NotFound }
+            let p = wx_place_from(items[0], city_arg) ?? return WxGeoResult.NotFound
+            WxGeoResult.Found { loc: WxLocation { lat: p.lat, lon: p.lon, label: p.label_lang(true) } }
+        }
+        _ => WxGeoResult.NotFound
+    }
+}
+
+/// IP geolocation parser whose fallback label is "Ma position" in French.
+priv fn wx_parse_ip_geo_lang(raw: str, require_success: bool, french: bool) -> Option<WxLocation> {
+    let loc = wx_parse_ip_geo(raw, require_success) ?? return .None
+    if french && loc.label == "Local" {
+        .Some(WxLocation { lat: loc.lat, lon: loc.lon, label: "Ma position" })
+    } else {
+        .Some(loc)
+    }
+}

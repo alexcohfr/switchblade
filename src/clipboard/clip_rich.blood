@@ -41,17 +41,17 @@ priv fn clip_has_rich(e: ClipEntry) -> bool {
 }
 
 /// The rich format a clip carries: `Rich Text`, `HTML`, or "".
-priv fn clip_rich_label(e: ClipEntry) -> str {
+priv fn clip_rich_label(e: ClipEntry, french: bool) -> str {
     if e.kind is ClipKind.Image { "" }
-    else if e.rtf.len() > 0 { "Rich Text" }
+    else if e.rtf.len() > 0 { tr(french, "Rich Text", "Texte enrichi") }
     else if e.html.len() > 0 { "HTML" }
     else { "" }
 }
 
 /// The detail pane's Type value: the kind, then the rich format when there is one (`Code · Rich Text`).
-priv fn clip_type_label(e: ClipEntry) -> str {
-    let rich = clip_rich_label(e)
-    if rich.len() > 0 { "${clip_kind_label(e.kind)} · $rich" } else { clip_kind_label(e.kind) }
+priv fn clip_type_label(e: ClipEntry, french: bool) -> str {
+    let rich = clip_rich_label(e, french)
+    if rich.len() > 0 { "${clip_kind_label(e.kind, french)} · $rich" } else { clip_kind_label(e.kind, french) }
 }
 
 /// Attach the flavors read with the newest clip (the one just recorded), replacing what an earlier

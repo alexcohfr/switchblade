@@ -50,13 +50,15 @@ priv fn audio_dir_wire(d: AudioDirection) -> str {
 }
 
 @budget(max_heap_allocs: 0)
-priv fn audio_dir_title(d: AudioDirection) -> str {
-    if d is AudioDirection.Input { "Input" } else { "Output" }
+priv fn audio_dir_title(d: AudioDirection, french: bool = false) -> str {
+    if french { if d is AudioDirection.Input { "Entrée" } else { "Sortie" } }
+    else if d is AudioDirection.Input { "Input" } else { "Output" }
 }
 
 @budget(max_heap_allocs: 0)
-priv fn audio_dir_lower(d: AudioDirection) -> str {
-    if d is AudioDirection.Input { "input" } else { "output" }
+priv fn audio_dir_lower(d: AudioDirection, french: bool = false) -> str {
+    if french { if d is AudioDirection.Input { "entrée" } else { "sortie" } }
+    else if d is AudioDirection.Input { "input" } else { "output" }
 }
 
 @budget(max_heap_allocs: 0)
@@ -82,21 +84,21 @@ priv fn audio_transport_parse_strict(w: str) -> Option<AudioTransport> {
 }
 
 @budget(max_heap_allocs: 0)
-priv fn audio_transport_label(t: AudioTransport) -> str {
+priv fn audio_transport_label(t: AudioTransport, french: bool = false) -> str {
     match t {
-        AudioTransport.BuiltIn => "Built-in"
+        AudioTransport.BuiltIn => if french { "Intégré" } else { "Built-in" }
         AudioTransport.Bluetooth => "Bluetooth"
         AudioTransport.Usb => "USB"
         AudioTransport.AirPlay => "AirPlay"
-        AudioTransport.Virtual => "Virtual"
+        AudioTransport.Virtual => if french { "Virtuel" } else { "Virtual" }
         AudioTransport.Other => ""
     }
 }
 
 @budget(max_heap_allocs: 0)
-priv fn audio_transport_tag(t: AudioTransport) -> str {
-    let lbl = audio_transport_label(t)
-    if lbl.len() > 0 { lbl } else { "Other" }
+priv fn audio_transport_tag(t: AudioTransport, french: bool = false) -> str {
+    let lbl = audio_transport_label(t, french)
+    if lbl.len() > 0 { lbl } else if french { "Autre" } else { "Other" }
 }
 
 @budget(max_heap_allocs: 0)
@@ -239,7 +241,7 @@ priv fn audio_target_resolve(devs: Vec<AudioDevice>, target: AudioDeviceTarget) 
 
 /// Differentiate same-direction devices sharing a name by transport when transports differ, and by
 /// 1-based ordinal (matching the Audio view) when they share a transport too.
-priv fn audio_device_display_label(devs: Vec<AudioDevice>, idx: u64) -> str {
+priv fn audio_device_display_label(devs: Vec<AudioDevice>, idx: u64, french: bool = false) -> str {
     if idx >= devs.len() { return "" }
     let d = devs[idx]
     let same_name: u32 = 0
@@ -262,15 +264,15 @@ priv fn audio_device_display_label(devs: Vec<AudioDevice>, idx: u64) -> str {
     } else if !other_tr {
         "${d.name} $same_tr_upto"
     } else if same_tr <= 1 {
-        "${d.name} (${audio_transport_tag(d.transport)})"
+        "${d.name} (${audio_transport_tag(d.transport, french)})"
     } else {
-        "${d.name} (${audio_transport_tag(d.transport)} $same_tr_upto)"
+        "${d.name} (${audio_transport_tag(d.transport, french)} $same_tr_upto)"
     }
 }
 
 /// Label for a disconnected target, adding its transport when a same-name peer on another transport
 /// is connected and its ordinal when it targets the second or later identical device.
-priv fn audio_target_label(devs: Vec<AudioDevice>, target: AudioDeviceTarget) -> str {
+priv fn audio_target_label(devs: Vec<AudioDevice>, target: AudioDeviceTarget, french: bool = false) -> str {
     let other_tr = for d in devs {
         if d.direction == target.direction && d.name_lower == target.name_lower && d.transport != target.transport {
             break true
@@ -279,7 +281,7 @@ priv fn audio_target_label(devs: Vec<AudioDevice>, target: AudioDeviceTarget) ->
         false
     }
     if other_tr {
-        let tag = audio_transport_tag(target.transport)
+        let tag = audio_transport_tag(target.transport, french)
         if target.occurrence > 1 { "${target.name} ($tag ${target.occurrence})" } else { "${target.name} ($tag)" }
     } else if target.occurrence > 1 {
         "${target.name} ${target.occurrence}"
@@ -288,15 +290,16 @@ priv fn audio_target_label(devs: Vec<AudioDevice>, target: AudioDeviceTarget) ->
     }
 }
 
-priv fn audio_cmd_title(dir: AudioDirection, label: str) -> str {
-    "${audio_dir_title(dir)}: $label"
+priv fn audio_cmd_title(dir: AudioDirection, label: str, french: bool = false) -> str {
+    let title = audio_dir_title(dir, french)
+    if french { "$title : $label" } else { "$title: $label" }
 }
 
-priv fn audio_cmd_subtitle(d: AudioDevice) -> str {
-    let base = "Audio ${audio_dir_title(d.direction)}"
-    let tr = audio_transport_label(d.transport)
-    let with_tr = if tr.len() > 0 { "$base · $tr" } else { base }
-    if d.is_default { "$with_tr · Current" } else { with_tr }
+priv fn audio_cmd_subtitle(d: AudioDevice, french: bool = false) -> str {
+    let base = "Audio ${audio_dir_title(d.direction, french)}"
+    let kind = audio_transport_label(d.transport, french)
+    let with_tr = if kind.len() > 0 { "$base · $kind" } else { base }
+    if d.is_default { tr(french, "$with_tr · Current", "$with_tr · Actuel") } else { with_tr }
 }
 
 priv fn audio_cmd_keywords(d: AudioDevice) -> str {
@@ -306,7 +309,7 @@ priv fn audio_cmd_keywords(d: AudioDevice) -> str {
 
 /// Build macOS Root commands for every cached device, outputs first then inputs in CoreAudio order.
 /// Keeps "audio" in keywords (not the title) so "audio" still ranks `Audio & Volume` first.
-priv fn audio_device_commands(a: AudioState) -> Vec<SystemCmd> {
+priv fn audio_device_commands(a: AudioState, french: bool = false) -> Vec<SystemCmd> {
     let out: Vec<SystemCmd> = []
     for pass: u64 in 0..2 {
         let want_input = pass == 1
@@ -314,8 +317,8 @@ priv fn audio_device_commands(a: AudioState) -> Vec<SystemCmd> {
             if (a.devices[i].direction is AudioDirection.Input) != want_input { continue }
             let d = a.devices[i].clone()
             let target = audio_device_target_at(a.devices, i)
-            let label = audio_device_display_label(a.devices, i)
-            let title = audio_cmd_title(d.direction, label)
+            let label = audio_device_display_label(a.devices, i, french)
+            let title = audio_cmd_title(d.direction, label, french)
             let title_lower = std.text.lower(title)
             let ws_mask = compute_word_starts(title)
             let keywords_lower = std.text.lower(audio_cmd_keywords(d))
@@ -328,9 +331,9 @@ priv fn audio_device_commands(a: AudioState) -> Vec<SystemCmd> {
                 slug: audio_device_cmd_slug(target),
                 title,
                 title_lower,
-                run_label: "Switch",
+                run_label: tr(french, "Switch", "Basculer"),
                 ws_mask,
-                subtitle: audio_cmd_subtitle(d),
+                subtitle: audio_cmd_subtitle(d, french),
                 keywords_lower,
                 kws_lower: kws,
                 kws_ws: ws,
@@ -357,16 +360,16 @@ priv fn audio_device_cmds_match(cmds: Vec<SystemCmd>, desired: Vec<SystemCmd>) -
 }
 
 /// Display title and SF Symbol for an `audio:` hotkey in Settings › Hotkeys, even when disconnected.
-priv fn audio_device_hotkey_label(a: AudioState, key: str) -> Option<(str, str)> {
+priv fn audio_device_hotkey_label(a: AudioState, key: str, french: bool = false) -> Option<(str, str)> {
     let target = audio_parse_cmd_slug(key) ?? return Option<(str, str)>.None
     match audio_target_resolve(a.devices, target) {
         .Some(idx) => {
             let d = a.devices[idx]
-            let label = audio_device_display_label(a.devices, idx)
-            Option<(str, str)>.Some((audio_cmd_title(d.direction, label), audio_device_symbol(d)))
+            let label = audio_device_display_label(a.devices, idx, french)
+            Option<(str, str)>.Some((audio_cmd_title(d.direction, label, french), audio_device_symbol(d)))
         }
         .None => {
-            let label = audio_target_label(a.devices, target)
+            let label = audio_target_label(a.devices, target, french)
             let sym = audio_device_symbol(AudioDevice {
                 id: AudioDeviceId { raw: 0 },
                 direction: target.direction,
@@ -375,18 +378,22 @@ priv fn audio_device_hotkey_label(a: AudioState, key: str) -> Option<(str, str)>
                 name: target.name.clone(),
                 name_lower: target.name_lower.clone(),
             })
-            Option<(str, str)>.Some((audio_cmd_title(target.direction, label), sym))
+            Option<(str, str)>.Some((audio_cmd_title(target.direction, label, french), sym))
         }
     }
 }
 
 /// Status toast for a device switch attempt.
-priv fn audio_switch_toast(outcome: AudioSwitchOutcome, dir: AudioDirection, label: str) -> str {
+priv fn audio_switch_toast(outcome: AudioSwitchOutcome, dir: AudioDirection, label: str, french: bool = false) -> str {
     match outcome {
-        AudioSwitchOutcome.Switched => "${audio_dir_title(dir)}: $label"
-        AudioSwitchOutcome.AlreadyDefault => "Already ${audio_dir_lower(dir)}: $label"
-        AudioSwitchOutcome.Unavailable => "${audio_dir_title(dir)} unavailable: $label"
-        AudioSwitchOutcome.Failed => "Couldn't switch ${audio_dir_lower(dir)} to $label"
+        AudioSwitchOutcome.Switched => if french { "${audio_dir_title(dir, true)} : $label" } else { "${audio_dir_title(dir)}: $label" }
+        AudioSwitchOutcome.AlreadyDefault => tr(french, "Already ${audio_dir_lower(dir)}: $label", "Déjà en ${audio_dir_lower(dir, true)} : $label")
+        AudioSwitchOutcome.Unavailable => tr(french, "${audio_dir_title(dir)} unavailable: $label", "${audio_dir_title(dir, true)} indisponible : $label")
+        AudioSwitchOutcome.Failed => if french {
+            if dir is AudioDirection.Input { "Impossible de basculer l’entrée sur $label" } else { "Impossible de basculer la sortie sur $label" }
+        } else {
+            "Couldn't switch ${audio_dir_lower(dir)} to $label"
+        }
     }
 }
 
@@ -472,18 +479,18 @@ priv fn audio_paired_device_index(devs: Vec<AudioDevice>, idx: u64) -> Option<u6
 }
 
 /// Status toast for a combined output + input device switch.
-priv fn audio_switch_both_toast(out_o: AudioSwitchOutcome, in_o: AudioSwitchOutcome, label: str) -> str {
+priv fn audio_switch_both_toast(out_o: AudioSwitchOutcome, in_o: AudioSwitchOutcome, label: str, french: bool = false) -> str {
     let out_ok = out_o is AudioSwitchOutcome.Switched | AudioSwitchOutcome.AlreadyDefault
     let in_ok = in_o is AudioSwitchOutcome.Switched | AudioSwitchOutcome.AlreadyDefault
     if (out_o is AudioSwitchOutcome.AlreadyDefault) && (in_o is AudioSwitchOutcome.AlreadyDefault) {
-        "Already output & input: $label"
+        tr(french, "Already output & input: $label", "Sortie et entrée déjà réglées : $label")
     } else if out_ok && in_ok {
-        "Output & Input: $label"
+        tr(french, "Output & Input: $label", "Sortie et entrée : $label")
     } else if out_o is AudioSwitchOutcome.Switched {
-        "Output: $label (couldn't switch input)"
+        tr(french, "Output: $label (couldn't switch input)", "Sortie : $label (impossible de basculer l’entrée)")
     } else if in_o is AudioSwitchOutcome.Switched {
-        "Input: $label (couldn't switch output)"
+        tr(french, "Input: $label (couldn't switch output)", "Entrée : $label (impossible de basculer la sortie)")
     } else {
-        "Couldn't switch output & input to $label"
+        tr(french, "Couldn't switch output & input to $label", "Impossible de basculer la sortie et l’entrée vers $label")
     }
 }

@@ -1,0 +1,364 @@
+/// Bilingual French emoji synonyms: a folded French word or phrase maps to an English keyword the
+/// catalog already carries, so French queries find emoji while English search and the data stay intact.
+namespace switchblade
+
+/// `fr|en` rows, all lowercase unaccented ASCII: `emoji_fr_fold` normalizes queries to the same form.
+priv const EMOJI_FR_TABLE: str = "amour|love
+aimer|love
+coeur|heart
+coeurs|heart
+bisou|kiss
+bisous|kiss
+embrasser|kiss
+calin|hug
+calins|hug
+etreinte|hug
+rire|laugh
+rires|laugh
+rigoler|laugh
+pleurer|cry
+pleurs|cry
+larme|cry
+triste|sad
+tristesse|sad
+heureux|happy
+heureuse|happy
+joie|joy
+sourire|smile
+content|happy
+contente|happy
+fache|angry
+fachee|angry
+colere|rage
+peur|scared
+effraye|scared
+surpris|surprised
+surprise|surprised
+choque|shocked
+choc|shocked
+fatigue|tired
+fatiguee|tired
+dormir|sleep
+sommeil|sleep
+dodo|sleep
+penser|think
+reflechir|think
+idee|idea
+feu|fire
+flamme|fire
+eau|water
+soleil|sun
+lune|moon
+etoile|star
+etoiles|star
+nuage|cloud
+pluie|rain
+neige|snow
+orage|storm
+tempete|storm
+meteo|weather
+plage|beach
+mer|wave
+ocean|wave
+vague|wave
+voyage|travel
+vacances|vacation
+avion|plane
+voiture|car
+velo|bike
+maison|house
+famille|family
+ami|friends
+amie|friends
+amis|friends
+copain|friends
+bebe|baby
+chien|dog
+chienne|dog
+chiot|puppy
+chat|cat
+chatte|cat
+chaton|kitten
+souris|mouse
+chauve souris|bat
+oiseau|bird
+poisson|fish
+fleur|flower
+arbre|tree
+musique|music
+danser|dance
+danse|dance
+chanter|sing
+chanson|music
+jeu|game
+jouer|game
+livre|book
+lire|read
+ecrire|write
+ordinateur|computer
+portable|laptop
+telephone|phone
+appel|call
+appeler|call
+courriel|email
+message|message
+sport|sport
+courir|run
+course|run
+marcher|walk
+marche|walk
+ecole|school
+etude|study
+travail|work
+bureau|work
+reunion|meeting
+argent|money
+riche|rich
+banque|bank
+achat|shopping
+courses|shopping
+magasin|store
+manger|eat
+nourriture|food
+faim|hungry
+boire|drink
+boisson|drink
+cafe|coffee
+the|tea
+biere|beer
+vin|wine
+sante|health
+anniversaire|birthday
+fete|party
+mariage|wedding
+noel|christmas
+matin|morning
+soir|evening
+bonsoir|evening
+nuit|night
+bonjour|hello
+salut|hello
+coucou|hello
+bienvenue|welcome
+merci|thanks
+pardon|sorry
+desole|sorry
+desolee|sorry
+s il te plait|please
+s il vous plait|please
+stp|please
+svp|please
+oui|yes
+non|no
+peut etre|maybe
+d accord|okay
+super|awesome
+genial|awesome
+tres bien|awesome
+pas mal|nice
+bien|nice
+degoute|gross
+malade|sick
+douleur|pain
+medecin|doctor
+docteur|doctor
+hopital|hospital
+aide|help
+urgence|emergency
+attention|warning
+alerte|alert
+poubelle|trash
+casse|broken
+reparer|fix
+corriger|fix
+fusee|rocket
+espace|space
+cerveau|brain
+temps|time
+retard|late
+rapide|fast
+lent|slow
+fort|strong
+grand|big
+petit|small
+verifier|check
+attendre|wait
+demarrer|start
+recommencer|restart
+recharger|refresh
+repeter|repeat
+reglages|settings
+outils|tools
+chercher|search
+trouver|find
+carte|map
+lieu|location
+nouvelles|news
+pourquoi|why
+bravo|kudos
+felicitations|congrats
+bonne chance|luck
+joyeux anniversaire|birthday
+bonne annee|celebrate
+je t aime|love
+ca va|hello
+a plus|goodbye
+au revoir|goodbye
+bonne nuit|night
+bon matin|morning
+bon appetit|eat
+gateau|cake
+chocolat|chocolate
+pomme|apple
+banane|banana
+fromage|cheese
+pain|bread
+oeuf|egg
+lait|milk
+riz|rice
+frites|fries
+fraise|strawberry
+pasteque|watermelon
+citron|lemon
+cerise|cherry
+peche|peach
+poire|pear
+tomate|tomato
+concombre|cucumber
+carotte|carrot
+pomme de terre|potato
+crepe|pancakes
+croissant|croissant
+baguette|baguette
+avocat|avocado
+biscuit|cookie
+beignet|doughnut
+bonbon|candy
+miel|honey
+cuillere|spoon
+fourchette|fork
+assiette|plate
+bol|bowl
+tasse|cup
+bouteille|bottle
+cocktail|cocktail
+champagne|champagne
+jus|juice
+beurre|butter
+salade|salad
+soupe|soup
+pates|pasta
+nouilles|noodles
+curry|curry
+taco|taco
+burrito|burrito
+popcorn|popcorn
+bretzel|pretzel
+bagel|bagel
+gaufre|waffle
+froid|cold
+chaud|hot
+tonnerre|thunder
+flocon|snowflake
+pouce|thumbs
+applaudir|clap
+victoire|victory
+medaille|medal
+trophee|trophy
+montagne|mountain
+riviere|river
+foret|forest
+feuille|leaf
+arc en ciel|rainbow
+champignon|mushroom
+tulipe|tulip
+clavier|keyboard
+lunettes|glasses
+montre|watch
+appareil photo|camera
+cle|key
+cadeau|gift
+lettre|letter
+valise|suitcase
+billet|ticket
+parapluie|umbrella
+bougie|candle
+couteau|knife
+epee|sword
+croix|cross
+information|info"
+
+/// Lowercase, unaccented ASCII words separated by single spaces, so "Cœur" and "cœur" both read "coeur".
+priv fn emoji_fr_fold(raw: str) -> str {
+    let out = std.bytes.Bytes.with_capacity(raw.len())
+    let pending = false
+    let i: u64 = 0
+    while i < raw.len() {
+        let (c, n) = combo_scalar_at(raw, i)
+        i = i + n
+        let rep: str = match c {
+            0xE9 | 0xE8 | 0xEA | 0xEB | 0xC9 | 0xC8 | 0xCA | 0xCB => "e",
+            0xE0 | 0xE2 | 0xE4 | 0xC0 | 0xC2 | 0xC4 => "a",
+            0xEE | 0xEF | 0xCE | 0xCF => "i",
+            0xF4 | 0xF6 | 0xD4 | 0xD6 => "o",
+            0xF9 | 0xFB | 0xFC | 0xD9 | 0xDB | 0xDC => "u",
+            0xE7 | 0xC7 => "c",
+            0xFF | 0x178 => "y",
+            0x153 | 0x152 => "oe",
+            0xE6 | 0xC6 => "ae",
+            _ => "",
+        }
+        if rep.len() > 0 {
+            if pending && out.len() > 0 { out.push_byte(' '); pending = false }
+            out.push_str(rep)
+        } else if c < 0x80 {
+            let b = c.to_u8()
+            let lb = if b >= 'A' && b <= 'Z' { b + 32 } else { b }
+            if (lb >= 'a' && lb <= 'z') || (lb >= '0' && lb <= '9') {
+                if pending && out.len() > 0 { out.push_byte(' '); pending = false }
+                out.push_byte(lb)
+            } else if lb != '\'' && out.len() > 0 {
+                pending = true
+            }
+        } else if out.len() > 0 {
+            pending = true
+        }
+    }
+    bytes_into_str(out)
+}
+
+/// The English keyword for one folded French word or phrase in `EMOJI_FR_TABLE`, or "" when absent.
+priv fn emoji_fr_lookup(folded: str) -> str {
+    let table: str = EMOJI_FR_TABLE
+    let n = table.len()
+    let start: u64 = 0
+    while start < n {
+        let end = find_byte_at(table, '\n', start) ?? n
+        if find_byte_at(table, '|', start) is .Some(bar) {
+            if bar < end && table[start..bar] == folded {
+                return table[(bar + 1)..end].clone()
+            }
+        }
+        start = end + 1
+    }
+    ""
+}
+
+/// English search query for a French `raw` query: the whole phrase when listed, else every mapped
+/// word in order; "" when nothing maps, so English search runs alone.
+priv fn emoji_fr_translate_query(raw: str) -> str {
+    let folded = emoji_fr_fold(raw)
+    if folded.len() == 0 { return "" }
+    let whole = emoji_fr_lookup(folded)
+    if whole.len() > 0 { return whole }
+    let out = std.bytes.Bytes.with_capacity(folded.len())
+    let hit = false
+    for w in std.text.split(folded, " ") {
+        let en = emoji_fr_lookup(w)
+        if en.len() == 0 { continue }
+        if hit { out.push_byte(' ') }
+        out.push_str(en)
+        hit = true
+    }
+    if hit { bytes_into_str(out) } else { "" }
+}

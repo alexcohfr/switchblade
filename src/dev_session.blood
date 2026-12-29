@@ -279,7 +279,7 @@ priv fn app_dev_session_restore(
     st.scope = snap.scope
     st.input.clip_filter = snap.clip_filter
     st.query = snap.query.clone()
-    if st.mode is ViewMode.Root { dt_sync_memo(mut st.input.dt_memo, st.query) }
+    if st.mode is ViewMode.Root { dt_sync_memo(mut st.input.dt_memo, st.query, st.french) }
     st.input.query_cursor = utf8_floor(st.query, snap.query_cursor)
     st.input.query_anchor = st.input.query_cursor
     st.input.query_sel_all = false
@@ -506,7 +506,7 @@ priv fn ctl_apply_dev_set(
         st.input.query_cursor = st.query.len()
         st.input.query_anchor = st.input.query_cursor
         st.input.query_sel_all = false
-        if st.mode is ViewMode.Root { dt_sync_memo(mut st.input.dt_memo, st.query) }
+        if st.mode is ViewMode.Root { dt_sync_memo(mut st.input.dt_memo, st.query, st.french) }
     }
     if json_has(req, "query_cursor") {
         st.input.query_cursor = utf8_floor(st.query, json_u64(req, "query_cursor", st.query.len()))

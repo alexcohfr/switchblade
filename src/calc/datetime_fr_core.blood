@@ -1,0 +1,375 @@
+/// French datetime support: text folding (accents, apostrophes), vocabulary, and French formatting.
+namespace switchblade
+
+priv const FR_WEEKDAY_SHORT: [str; 7] = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."]
+priv const FR_WEEKDAY_LONG: [str; 7] = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
+priv const FR_MONTH_SHORT: [str; 12] = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+priv const FR_MONTH_LONG: [str; 12] = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+
+/// Lowercase ASCII and strip French diacritics, ligatures and curly apostrophes, byte by byte.
+priv fn dt_fr_fold(raw: str) -> str {
+    let src = std.text.trim(raw)
+    let buf = std.bytes.Bytes.with_capacity(src.len())
+    let i: u64 = 0
+    while i < src.len() {
+        let b = src.byte(i)
+        if b < 0x80 {
+            buf.push_byte(std.text.ascii_lower(b))
+            i = i + 1
+        } else if b == 0xC3 && i + 1 < src.len() {
+            let c = src.byte(i + 1)
+            let mapped: u8 = match c {
+                0x80 | 0x81 | 0x82 | 0x83 | 0x84 | 0x85 | 0xA0 | 0xA1 | 0xA2 | 0xA3 | 0xA4 | 0xA5 => 'a',
+                0x87 | 0xA7 => 'c',
+                0x88 | 0x89 | 0x8A | 0x8B | 0xA8 | 0xA9 | 0xAA | 0xAB => 'e',
+                0x8C | 0x8D | 0x8E | 0x8F | 0xAC | 0xAD | 0xAE | 0xAF => 'i',
+                0x91 | 0xB1 => 'n',
+                0x92 | 0x93 | 0x94 | 0x95 | 0x96 | 0x98 | 0xB2 | 0xB3 | 0xB4 | 0xB5 | 0xB6 | 0xB8 => 'o',
+                0x99 | 0x9A | 0x9B | 0x9C | 0xB9 | 0xBA | 0xBB | 0xBC => 'u',
+                0x9D | 0x9F | 0xBD | 0xBF => 'y',
+                _ => 0,
+            }
+            if mapped != 0 { buf.push_byte(mapped) }
+            i = i + 2
+        } else if b == 0xC5 && i + 1 < src.len() {
+            let c = src.byte(i + 1)
+            if c == 0x92 || c == 0x93 {
+                buf.push_byte('o')
+                buf.push_byte('e')
+                i = i + 2
+            } else if c == 0x80 || c == 0x81 {
+                buf.push_byte('a')
+                buf.push_byte('e')
+                i = i + 2
+            } else {
+                i = i + 1
+            }
+        } else if b == 0xE2 && i + 2 < src.len() && src.byte(i + 1) == 0x80
+            && (src.byte(i + 2) == 0x99 || src.byte(i + 2) == 0x98) {
+            buf.push_byte('\'')
+            i = i + 3
+        } else {
+            i = i + 1
+        }
+    }
+    bytes_into_str(buf)
+}
+
+/// Folded, lowercase, without `?`, commas, semicolons, apostrophes or repeated spaces.
+priv fn dt_fr_squash(raw: str) -> str {
+    let folded = dt_fr_fold(raw)
+    let buf = std.bytes.Bytes.with_capacity(folded.len())
+    let i: u64 = 0
+    let gap: bool = false
+    while i < folded.len() {
+        let b = folded.byte(i)
+        if b == '?' || b == '\'' || b == ',' || b == ';' || b == '!' {
+            if buf.len() > 0 { gap = true }
+            i = i + 1
+        } else if b == '-' {
+            let prev: u8 = if i > 0 { folded.byte(i - 1) } else { 0 }
+            let next: u8 = if i + 1 < folded.len() { folded.byte(i + 1) } else { 0 }
+            let keep = (dt_digit(prev) && dt_digit(next)) || (prev == ' ' && next == ' ') || next == '>'
+            if keep {
+                if gap { buf.push_byte(' '); gap = false }
+                buf.push_byte('-')
+            } else if buf.len() > 0 {
+                gap = true
+            }
+            i = i + 1
+        } else if std.text.is_ascii_space(b) {
+            if buf.len() > 0 { gap = true }
+            i = i + 1
+        } else {
+            if gap { buf.push_byte(' '); gap = false }
+            buf.push_byte(b)
+            i = i + 1
+        }
+    }
+    bytes_into_str(buf)
+}
+
+priv fn dt_fr_words(s: str) -> Vec<str> {
+    let out: Vec<str> = []
+    let i: u64 = 0
+    while i < s.len() {
+        while i < s.len() && s.byte(i) == ' ' { i = i + 1 }
+        let start = i
+        while i < s.len() && s.byte(i) != ' ' { i = i + 1 }
+        if i > start { out.push(s[start..i].clone()) }
+    }
+    out
+}
+
+priv fn dt_fr_after(s: str, pfx: str) -> Option<str> {
+    if std.text.starts_with(s, pfx) { return .Some(s[pfx.len()..s.len()].clone()) }
+    .None
+}
+
+priv fn dt_fr_month_of(w: str) -> Option<u64> {
+    match w {
+        "janvier" | "janv" => .Some(1)
+        "fevrier" | "fevr" | "fev" => .Some(2)
+        "mars" => .Some(3)
+        "avril" | "avr" => .Some(4)
+        "mai" => .Some(5)
+        "juin" => .Some(6)
+        "juillet" | "juil" => .Some(7)
+        "aout" => .Some(8)
+        "septembre" | "sept" => .Some(9)
+        "octobre" | "oct" => .Some(10)
+        "novembre" | "nov" => .Some(11)
+        "decembre" | "dec" => .Some(12)
+        _ => .None,
+    }
+}
+
+priv fn dt_fr_weekday_of(w: str) -> Option<i64> {
+    match w {
+        "dimanche" | "dim" => .Some(0)
+        "lundi" | "lun" => .Some(1)
+        "mardi" | "mar" => .Some(2)
+        "mercredi" | "mer" => .Some(3)
+        "jeudi" | "jeu" => .Some(4)
+        "vendredi" | "ven" => .Some(5)
+        "samedi" | "sam" => .Some(6)
+        _ => .None,
+    }
+}
+
+priv fn dt_fr_ordinal_day(w: str) -> Option<u64> {
+    let num = dt_parse_digits(w, 0) ?? return .None
+    if num.digits > 2 || num.value < 1 || num.value > 31 { return .None }
+    let sfx = w[num.end..w.len()]
+    if sfx == "" || sfx == "er" || sfx == "ere" || sfx == "e" || sfx == "eme" || sfx == "ieme" {
+        .Some(num.value.to_u64())
+    } else {
+        .None
+    }
+}
+
+priv fn dt_fr_number_word(w: str) -> Option<i64> {
+    match w {
+        "zero" => .Some(0)
+        "un" | "une" => .Some(1)
+        "deux" => .Some(2)
+        "trois" => .Some(3)
+        "quatre" => .Some(4)
+        "cinq" => .Some(5)
+        "six" => .Some(6)
+        "sept" => .Some(7)
+        "huit" => .Some(8)
+        "neuf" => .Some(9)
+        "dix" => .Some(10)
+        "onze" => .Some(11)
+        "douze" => .Some(12)
+        "treize" => .Some(13)
+        "quatorze" => .Some(14)
+        "quinze" => .Some(15)
+        "seize" => .Some(16)
+        "vingt" => .Some(20)
+        "trente" => .Some(30)
+        "quarante" => .Some(40)
+        "cinquante" => .Some(50)
+        "soixante" => .Some(60)
+        _ => .None,
+    }
+}
+
+priv fn dt_fr_number(w: str) -> Option<i64> {
+    if dt_whole_number(w) is .Some(num) {
+        if num.digits <= 6 { return .Some(num.value) }
+        return .None
+    }
+    dt_fr_number_word(w)
+}
+
+priv fn dt_fr_unit_of(w: str) -> Option<DtUnit> {
+    match w {
+        "min" | "mins" | "mn" | "minute" | "minutes" => .Some(DtUnit.Minute)
+        "h" | "hr" | "hrs" | "heure" | "heures" => .Some(DtUnit.Hour)
+        "j" | "jour" | "jours" => .Some(DtUnit.Day)
+        "jour ouvre" | "jours ouvres" | "jour ouvrable" | "jours ouvrables" => .Some(DtUnit.BusinessDay)
+        "semaine" | "semaines" => .Some(DtUnit.Week)
+        "mois" => .Some(DtUnit.Month)
+        "an" | "ans" | "annee" | "annees" => .Some(DtUnit.Year)
+        _ => .None,
+    }
+}
+
+priv fn dt_fr_diff_unit_of(w: str) -> Option<DtDiffUnit> {
+    match w {
+        "difference" | "temps" => .Some(DtDiffUnit.Calendar)
+        "jour" | "jours" => .Some(DtDiffUnit.Days)
+        "jour ouvre" | "jours ouvres" | "jour ouvrable" | "jours ouvrables" => .Some(DtDiffUnit.BusinessDays)
+        "semaine" | "semaines" => .Some(DtDiffUnit.Weeks)
+        "mois" => .Some(DtDiffUnit.Months)
+        "an" | "ans" | "annee" | "annees" => .Some(DtDiffUnit.Years)
+        "heure" | "heures" => .Some(DtDiffUnit.Hours)
+        _ => .None,
+    }
+}
+
+/// Parse "<number> <unit>" where the number is digits or a small French word.
+priv fn dt_fr_count_unit(s: str) -> Option<(i64, DtUnit)> {
+    let words = dt_fr_words(s)
+    let nw = words.len()
+    if nw == 2 {
+        let n = dt_fr_number(words[0]) ?? return .None
+        let u = dt_fr_unit_of(words[1]) ?? return .None
+        return .Some((n, u))
+    }
+    if nw == 3 {
+        let n = dt_fr_number(words[0]) ?? return .None
+        let u = dt_fr_unit_of("${words[1]} ${words[2]}") ?? return .None
+        return .Some((n, u))
+    }
+    .None
+}
+
+priv fn dt_fr_day_unit_from(u: DtUnit) -> Option<DtCalcUnit> {
+    match u {
+        DtUnit.Day => .Some(DtCalcUnit.Day)
+        DtUnit.BusinessDay => .Some(DtCalcUnit.BusinessDay)
+        DtUnit.Week => .Some(DtCalcUnit.Week)
+        DtUnit.Month => .Some(DtCalcUnit.Month)
+        DtUnit.Year => .Some(DtCalcUnit.Year)
+        DtUnit.Minute | DtUnit.Hour => .None,
+    }
+}
+
+priv fn dt_fr_plural(n: i64, one: str, many: str) -> str {
+    if n <= 1 { "$n $one" } else { "$n $many" }
+}
+
+priv fn dt_fr_days_word(n: i64) -> str {
+    dt_fr_plural(n, "jour", "jours")
+}
+
+priv fn dt_fr_shift_unit_phrase(n: i64, u: DtUnit) -> str {
+    match u {
+        DtUnit.Minute => dt_fr_plural(n, "minute", "minutes"),
+        DtUnit.Hour => dt_fr_plural(n, "heure", "heures"),
+        DtUnit.Day => dt_fr_plural(n, "jour", "jours"),
+        DtUnit.BusinessDay => dt_fr_plural(n, "jour ouvré", "jours ouvrés"),
+        DtUnit.Week => dt_fr_plural(n, "semaine", "semaines"),
+        DtUnit.Month => dt_fr_plural(n, "mois", "mois"),
+        DtUnit.Year => dt_fr_plural(n, "an", "ans"),
+    }
+}
+
+priv fn dt_fr_month_long(m: u64) -> str {
+    FR_MONTH_LONG[if m >= 1 && m <= 12 { m - 1 } else { 11 }]
+}
+
+priv fn dt_fr_month_short(m: u64) -> str {
+    FR_MONTH_SHORT[if m >= 1 && m <= 12 { m - 1 } else { 11 }]
+}
+
+priv fn dt_fr_day_label(d: u64) -> str {
+    if d == 1 { "1er" } else { "$d" }
+}
+
+/// "mercredi 25 novembre 2026"
+priv fn dt_fr_long_date(z: i64) -> str {
+    let (y, m, d) = civil_from_days(z)
+    "${FR_WEEKDAY_LONG[weekday_index(z)]} ${dt_fr_day_label(d)} ${dt_fr_month_long(m)} $y"
+}
+
+/// "25 novembre 2026"
+priv fn dt_fr_date_mdy(z: i64) -> str {
+    let (y, m, d) = civil_from_days(z)
+    "${dt_fr_day_label(d)} ${dt_fr_month_long(m)} $y"
+}
+
+/// "mer. 25 nov."
+priv fn dt_fr_short_date(z: i64) -> str {
+    let (_, m, d) = civil_from_days(z)
+    "${FR_WEEKDAY_SHORT[weekday_index(z)]} ${dt_fr_day_label(d)} ${dt_fr_month_short(m)}"
+}
+
+/// "mer. 25 nov. 2026"
+priv fn dt_fr_short_date_y(z: i64) -> str {
+    let (y, m, d) = civil_from_days(z)
+    "${FR_WEEKDAY_SHORT[weekday_index(z)]} ${dt_fr_day_label(d)} ${dt_fr_month_short(m)} $y"
+}
+
+/// "14:05" for a minute of the day.
+priv fn dt_fr_clock24(minute_of_day: i64) -> str {
+    dt_hm24(minute_of_day * 60)
+}
+
+/// "mar. 14 nov. 2023 14:13:20" for a local second.
+priv fn dt_fr_local_long(local_s: i64) -> str {
+    let day: i64 = dt_floor_div(local_s, DT_DAY_S)
+    "${dt_fr_short_date_y(day)} ${dt_hms(dt_floor_mod(local_s, DT_DAY_S))}"
+}
+
+/// "17 h", "2 h 30" or "45 min".
+priv fn dt_fr_duration_hm(secs: i64) -> str {
+    let mag: i64 = secs.abs()
+    let h: i64 = mag / 3600
+    let m: i64 = (mag % 3600) / 60
+    if h == 0 { "${m} min" }
+    else if m == 0 { "$h h" }
+    else if m < 10 { "$h h 0$m" }
+    else { "$h h $m" }
+}
+
+priv fn dt_fr_signed_hm(secs: i64) -> str {
+    let sign: str = if secs < 0 { "-" } else { "+" }
+    "$sign${dt_fr_duration_hm(secs)}"
+}
+
+/// "il y a 3 ans", "dans 4 jours" or "à l'instant".
+priv fn dt_fr_relative(t: i64, now_s: i64) -> str {
+    let delta: i64 = t - now_s
+    let mag: i64 = delta.abs()
+    if mag < 60 { return "à l'instant" }
+    let amount: str = if mag < 3600 {
+        dt_fr_plural(mag / 60, "minute", "minutes")
+    } else if mag < DT_DAY_S {
+        dt_fr_plural(mag / 3600, "heure", "heures")
+    } else if mag < 365 * DT_DAY_S {
+        dt_fr_plural(mag / DT_DAY_S, "jour", "jours")
+    } else {
+        dt_fr_plural(mag / (365 * DT_DAY_S), "an", "ans")
+    }
+    if delta > 0 { "dans $amount" } else { "il y a $amount" }
+}
+
+priv fn dt_fr_calendar_span_text(lo: i64, hi: i64) -> str {
+    let (yrs, mos, dys) = dt_calendar_parts(lo, hi)
+    if yrs == 0 && mos == 0 && dys == 0 { return "0 jour" }
+    let parts: Vec<str> = []
+    if yrs > 0 { parts.push(dt_fr_plural(yrs, "an", "ans")) }
+    if mos > 0 { parts.push(dt_fr_plural(mos, "mois", "mois")) }
+    if dys > 0 { parts.push(dt_fr_days_word(dys)) }
+    let out: str = ""
+    for i: u64 in 0..parts.len() {
+        if i > 0 { out.push(", ") }
+        out.push(parts[i])
+    }
+    out
+}
+
+priv fn dt_fr_weeks_days_text(mag: i64) -> str {
+    let w = mag / 7
+    let d = mag % 7
+    if w == 0 { return dt_fr_days_word(d) }
+    let w_txt = dt_fr_plural(w, "semaine", "semaines")
+    if d == 0 { w_txt } else { "$w_txt, ${dt_fr_days_word(d)}" }
+}
+
+priv fn dt_fr_format_date_card(z: i64, today: i64) -> Option<DateTimeAnswer> {
+    if z < dt_min_day() || z > dt_max_day() { return .None }
+    let diff: i64 = z - today
+    let rel: str = if diff == 0 { "aujourd'hui" }
+        else if diff == 1 { "demain" }
+        else if diff == -1 { "hier" }
+        else if diff > 0 { "dans ${dt_fr_days_word(diff)}" }
+        else { "il y a ${dt_fr_days_word(0 - diff)}" }
+    let title: str = dt_fr_long_date(z)
+    let sub: str = "${dt_ymd(z)}  ·  $rel"
+    .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: title.clone(), category: "Date" })
+}

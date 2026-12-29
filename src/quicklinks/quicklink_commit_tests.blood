@@ -63,12 +63,12 @@ test "Editing a Quicklink preserves neighboring rows, local comments and disable
     let keep = "# list\r\n-note\r\nxj\tOther\thttps://example.org/\tglobe\t\tfuture\r\n"
     let raw = "${keep}qr\tDocs\thttps://example.com/\nqr\tReference\thttps://example.net/"
     let before = merge_quicklinks_tsv(raw)
-    let (next, err) = quicklinks_upsert(before, "qr", QuicklinkInput { keyword: "qr", name: "Lookup", url: "example.net/lookup", symbol: "globe", app: "" })
+    let (next, err) = quicklinks_upsert(before, "qr", QuicklinkInput { keyword: "qr", name: "Lookup", url: "example.net/lookup", symbol: "globe", app: "" }, false)
     let edited = quicklinks_changed_tsv(raw, before, next)
     assert err.len() == 0
     assert edited.starts_with(keep) && edited.ends_with("https://example.net/lookup\tglobe\r\n")
     assert merge_quicklinks_tsv(edited) == next
-    let (first, _) = quicklinks_upsert(next, "xj", QuicklinkInput { keyword: "xj", name: "Edited", url: "example.org/edit", symbol: "globe", app: "" })
+    let (first, _) = quicklinks_upsert(next, "xj", QuicklinkInput { keyword: "xj", name: "Edited", url: "example.org/edit", symbol: "globe", app: "" }, false)
     assert merge_quicklinks_tsv(quicklinks_changed_tsv(edited, next, first)) == first
     assert quicklinks_changed_tsv(raw, before, quicklinks_delete(before, "qr")) == keep
 }
@@ -77,7 +77,7 @@ test "editing a re-added builtin or custom link keeps order and allows another e
     for key in ["g", "fresh"] {
         let raw = "$key\tFirst\thttps://example.org/\n-$key\nmid\tMiddle\thttps://example.com/\n$key\tLast\thttps://example.net/\n"
         let before = merge_quicklinks_tsv(raw)
-        let (next, err) = quicklinks_upsert(before, key, QuicklinkInput { keyword: key.clone(), name: "Updated", url: "example.org/update", symbol: "globe", app: "" })
+        let (next, err) = quicklinks_upsert(before, key, QuicklinkInput { keyword: key.clone(), name: "Updated", url: "example.org/update", symbol: "globe", app: "" }, false)
         assert err.len() == 0
         let saved = quicklinks_changed_tsv(raw, before, next)
         assert merge_quicklinks_tsv(saved) == next

@@ -1,0 +1,356 @@
+/// Bilingual FR/EN unit vocabulary: accent folding, French aliases, multi-word phrases and
+/// partial-target prefixes. English stays the canonical internal spelling.
+namespace switchblade
+
+/// In French `1,500` means 1.5. Retain `1,000.50` and `1,000,000` as English inputs.
+priv fn conv_input(query: str, french: bool) -> Option<str> {
+    let lead = skip_spaces(query, 0)
+    if lead < query.len() && std.text.ascii_lower(query.byte(lead)) == 'c' {
+        let word = std.text.skip_bytes(query, lead, std.text.is_ascii_alpha)
+        if word == query.len() || !std.text.is_ascii_space(query.byte(word)) { return .None }
+        let prefix = std.text.lower(query[lead..word])
+        if prefix != "convertir" && prefix != "conversion" && prefix != "convertis" { return .None }
+        lead = skip_spaces(query, word)
+    }
+    if lead >= query.len() || (!conv_number_start(query.byte(lead)) && !(french && query.byte(lead) == ',')) { return .None }
+    let text = std.text.trim(query[lead..query.len()])
+    if french && !text.contains(".") {
+        if find_sub_from(text, ",", 0) is .Some(i) && conv_bi_digit_at(text, i + 1)
+            && find_sub_from(text, ",", i + 1) is .None {
+            return .Some(std.text.replace(text, ",", "."))
+        }
+    }
+    .Some(text)
+}
+
+/// Only format converter output. Developer tools share the same row type.
+priv fn conv_fr_value(text: str, money: bool) -> str {
+    if money {
+        let value = std.text.replace(std.text.replace(text, ",", " "), ".", ",")
+        let sign = if value.starts_with("-") { "-" } else { "" }
+        for symbol in ["$", "€", "£", "¥", "Rp"] {
+            if value.starts_with("$sign$symbol") {
+                let i = sign.len() + symbol.len()
+                return "$sign${value[i..value.len()]} $symbol"
+            }
+        }
+        return value
+    }
+    let value = std.text.replace(text, ".", ",")
+    let i = find_sub_from(value, " ", 0) ?? return value
+    let unit = match value[(i + 1)..value.len()] {
+        "B" => "o", "KB" => "Ko", "MB" => "Mo", "GB" => "Go", "TB" => "To",
+        "KiB" => "Kio", "MiB" => "Mio", "GiB" => "Gio", "TiB" => "Tio",
+        "hr" => "h", "d" => "j", "wk" => "sem.", "mo" => "mois", "yr" => if value.starts_with("1 ") { "an" } else { "ans" },
+        "tsp" => "c. à café", "tbsp" => "c. à soupe", "cup" => if value.starts_with("1 ") { "tasse" } else { "tasses" },
+        "ft" => "pi", "in" => "po", _ => "",
+    }
+    if unit.len() == 0 { value } else { "${value[0..i]} $unit" }
+}
+
+priv fn conv_localize(mut answer: ConvertAnswer) {
+    let money = answer.category == "Currency" || answer.category == "Crypto"
+    answer.title = conv_fr_value(answer.title, money)
+    answer.subtitle = conv_fr_value(answer.subtitle, money)
+    answer.copy_text = std.text.replace(answer.copy_text, ".", ",")
+    if !money && answer.note.len() > 0 { answer.note = conv_fr_value(answer.note, false) }
+}
+
+/// Canonical English unit key for a folded French word, including regular `-s` plurals.
+priv fn conv_fr_alias_key(norm: str) -> Option<str> {
+    match norm {
+        "pouce" => Option<str>.Some("in")
+        "pied" => Option<str>.Some("ft")
+        "milles" => Option<str>.Some("mi")
+        "gramme" => Option<str>.Some("g")
+        "kilogramme" => Option<str>.Some("kg")
+        "milligramme" => Option<str>.Some("mg")
+        "livre" => Option<str>.Some("lb")
+        "once" => Option<str>.Some("oz")
+        "octet" => Option<str>.Some("b")
+        "kilooctet" => Option<str>.Some("kb")
+        "megaoctet" => Option<str>.Some("mb")
+        "gigaoctet" => Option<str>.Some("gb")
+        "teraoctet" => Option<str>.Some("tb")
+        "kibioctet" => Option<str>.Some("kib")
+        "mebioctet" => Option<str>.Some("mib")
+        "gibioctet" => Option<str>.Some("gib")
+        "tebioctet" => Option<str>.Some("tib")
+        "ko" => Option<str>.Some("kb")
+        "go" => Option<str>.Some("gb")
+        "milliseconde" => Option<str>.Some("ms")
+        "seconde" => Option<str>.Some("s")
+        "heure" => Option<str>.Some("hr")
+        "jour" => Option<str>.Some("d")
+        "semaine" => Option<str>.Some("wk")
+        "mois" => Option<str>.Some("mo")
+        "an" => Option<str>.Some("yr")
+        "annee" => Option<str>.Some("yr")
+        "noeud" => Option<str>.Some("kt")
+        "tasse" => Option<str>.Some("cup")
+        "pinte" => Option<str>.Some("pt")
+        "yuan" => Option<str>.Some("cny")
+        "renminbi" => Option<str>.Some("cny")
+        "won" => Option<str>.Some("krw")
+        "roupie" => Option<str>.Some("inr")
+        "peso" => Option<str>.Some("mxn")
+        "zloty" => Option<str>.Some("pln")
+        "baht" => Option<str>.Some("thb")
+        "dong" => Option<str>.Some("vnd")
+        "rand" => Option<str>.Some("zar")
+        "real" | "reais" => Option<str>.Some("brl")
+        "ringgit" => Option<str>.Some("myr")
+        "lek" => Option<str>.Some("all")
+        "dirham" => Option<str>.Some("mad")
+        "som" => Option<str>.Some("kgs")
+        "paanga" => Option<str>.Some("top")
+        "km/h" => Option<str>.Some("kph")
+        "m/s" => Option<str>.Some("mps")
+        "mi/h" => Option<str>.Some("mph")
+        "centigrade" => Option<str>.Some("c")
+        _ => {
+            if norm.len() > 1 && (norm.byte(norm.len() - 1) == 's' || norm.byte(norm.len() - 1) == 'x') {
+                return conv_fr_alias_key(norm[0..norm.len() - 1].clone())
+            }
+            Option<str>.None
+        }
+    }
+}
+
+priv fn conv_fr_alias_unit(norm: str, rates: RateTable) -> Option<ConvUnit> {
+    let key = conv_fr_alias_key(norm) ?? return Option<ConvUnit>.None
+    conv_match_with(key, rates)
+}
+
+/// Bilingual word lookup used by every parser path; English core/physical wins, then plurals,
+/// then French aliases, then exact 3-letter extra fiat codes.
+priv fn conv_bi_lookup_with(word: str, rates: RateTable) -> Option<ConvUnit> {
+    let norm = french_fold(word)
+    if conv_match_core_with(norm, rates) is .Some(unit) {
+        return Option<ConvUnit>.Some(unit)
+    }
+    if norm.len() > 1 && norm.byte(norm.len() - 1) == 's' {
+        if conv_match_core_with(norm[0..norm.len() - 1].clone(), rates) is .Some(unit) {
+            return Option<ConvUnit>.Some(unit)
+        }
+    }
+    if conv_fr_alias_unit(norm, rates) is .Some(unit) {
+        return Option<ConvUnit>.Some(unit)
+    }
+    conv_match_extra_fiat(norm, rates)
+}
+
+/// Multi-word units and currencies: (first folded word, remaining folded words, canonical key).
+priv const CONV_FR_PHRASES: [(str, str, str); 80] = [
+    ("degres", "celsius", "c"), ("degre", "celsius", "c"),
+    ("degres", "fahrenheit", "f"), ("degre", "fahrenheit", "f"),
+    ("degres", "kelvin", "k"), ("degre", "kelvin", "k"),
+    ("degres", "c", "c"), ("degre", "c", "c"),
+    ("degres", "f", "f"), ("degre", "f", "f"),
+    ("degres", "k", "k"), ("degre", "k", "k"),
+    ("degres", "centigrades", "c"), ("degre", "centigrade", "c"),
+    ("livres", "sterling", "gbp"), ("livre", "sterling", "gbp"),
+    ("dollars", "americains", "usd"), ("dollar", "americain", "usd"),
+    ("dollars", "us", "usd"), ("dollar", "us", "usd"),
+    ("dollars", "canadiens", "cad"), ("dollar", "canadien", "cad"),
+    ("dollars", "australiens", "aud"), ("dollar", "australien", "aud"),
+    ("dollars", "singapouriens", "sgd"), ("dollar", "singapourien", "sgd"),
+    ("dollars", "de singapour", "sgd"),
+    ("dollars", "hongkongais", "hkd"), ("dollar", "hongkongais", "hkd"),
+    ("dollars", "de hong kong", "hkd"),
+    ("francs", "suisses", "chf"), ("franc", "suisse", "chf"),
+    ("roupies", "indiennes", "inr"), ("roupie", "indienne", "inr"),
+    ("roupies", "indonesiennes", "idr"), ("roupie", "indonesienne", "idr"),
+    ("pesos", "mexicains", "mxn"), ("peso", "mexicain", "mxn"),
+    ("couronnes", "suedoises", "sek"), ("couronne", "suedoise", "sek"),
+    ("livres", "turques", "try"), ("livre", "turque", "try"),
+    ("couronnes", "tcheques", "czk"), ("couronne", "tcheque", "czk"),
+    ("couronnes", "danoises", "dkk"), ("couronne", "danoise", "dkk"),
+    ("couronnes", "norvegiennes", "nok"), ("couronne", "norvegienne", "nok"),
+    ("pesos", "colombiens", "cop"), ("peso", "colombien", "cop"),
+    ("pesos", "philippins", "php"), ("peso", "philippin", "php"),
+    ("pesos", "chiliens", "clp"), ("peso", "chilien", "clp"),
+    ("pesos", "cubains", "cup"), ("peso", "cubain", "cup"),
+    ("dirhams", "marocains", "mad"), ("dirham", "marocain", "mad"),
+    ("francs", "comoriens", "kmf"), ("franc", "comorien", "kmf"),
+    ("sols", "peruviens", "pen"), ("sol", "peruvien", "pen"),
+    ("milles", "marins", "nmi"), ("mille", "marin", "nmi"),
+    ("milles", "nautiques", "nmi"), ("mille", "nautique", "nmi"),
+    ("kilometres", "par heure", "kph"), ("kilometre", "par heure", "kph"),
+    ("miles", "par heure", "mph"), ("mile", "par heure", "mph"),
+    ("metres", "par seconde", "mps"), ("metre", "par seconde", "mps"),
+    ("cuilleres", "a cafe", "tsp"), ("cuillere", "a cafe", "tsp"),
+    ("cuilleres", "a the", "tsp"), ("cuillere", "a the", "tsp"),
+    ("cuilleres", "a soupe", "tbsp"), ("cuillere", "a soupe", "tbsp"),
+    ("onces", "liquides", "floz"), ("once", "liquide", "floz"),
+]
+
+priv fn conv_fr_phrase_tail(s: str, at: u64, phrase: str) -> Option<u64> {
+    let pos: u64 = at
+    let i: u64 = 0
+    while i < phrase.len() {
+        let j: u64 = i
+        while j < phrase.len() && phrase.byte(j) != ' ' { j = j + 1 }
+        let start = conv_bi_skip_blanks(s, pos)
+        if start == pos { return Option<u64>.None }
+        let tk = conv_bi_parse_token(s, start) ?? return Option<u64>.None
+        if french_fold(tk.text) != phrase[i..j] { return Option<u64>.None }
+        pos = tk.end
+        i = j + 1
+    }
+    Option<u64>.Some(pos)
+}
+
+/// Longest phrase beginning at `at`, matched token by token on folded words.
+priv fn conv_fr_phrase_unit(s: str, at: u64, rates: RateTable) -> Option<(ConvUnit, u64)> {
+    let first = conv_bi_parse_token(s, at) ?? return Option<(ConvUnit, u64)>.None
+    let head = french_fold(first.text)
+    for item in CONV_FR_PHRASES {
+        if item.0 == head {
+            let tail = conv_fr_phrase_tail(s, first.end, item.1)
+            if tail is .Some(end) {
+                if conv_match_with(item.2, rates) is .Some(unit) {
+                    return Option<(ConvUnit, u64)>.Some((unit, end))
+                }
+            }
+        }
+    }
+    Option<(ConvUnit, u64)>.None
+}
+
+/// Resolve a single word or multi-word unit phrase at `at`; returns (unit, byte end).
+priv fn conv_bi_unit_at(s: str, at: u64, rates: RateTable) -> Option<(ConvUnit, u64)> {
+    if conv_fr_phrase_unit(s, at, rates) is .Some(hit) {
+        return Option<(ConvUnit, u64)>.Some(hit)
+    }
+    let tk = conv_bi_parse_token(s, at) ?? return Option<(ConvUnit, u64)>.None
+    let unit = conv_bi_lookup_with(tk.text, rates) ?? return Option<(ConvUnit, u64)>.None
+    Option<(ConvUnit, u64)>.Some((unit, tk.end))
+}
+
+priv const CONV_PFX_FR_MASS: [(str, str); 12] = [
+    ("grammes", "g"), ("gramme", "g"), ("kilogrammes", "kg"), ("kilogramme", "kg"),
+    ("milligrammes", "mg"), ("milligramme", "mg"), ("livres", "lb"), ("livre", "lb"),
+    ("onces", "oz"), ("once", "oz"), ("tonnes", "tonne"), ("tonne", "tonne"),
+]
+priv const CONV_PFX_FR_LENGTH: [(str, str); 16] = [
+    ("metres", "m"), ("metre", "m"), ("kilometres", "km"), ("kilometre", "km"),
+    ("centimetres", "cm"), ("centimetre", "cm"), ("millimetres", "mm"), ("millimetre", "mm"),
+    ("pouces", "in"), ("pouce", "in"), ("pieds", "ft"), ("pied", "ft"),
+    ("yards", "yd"), ("yard", "yd"), ("milles", "mi"), ("mille", "mi"),
+]
+priv const CONV_PFX_FR_TEMP: [(str, str); 3] = [
+    ("celsius", "c"), ("fahrenheit", "f"), ("kelvin", "k"),
+]
+priv const CONV_PFX_FR_VOLUME: [(str, str); 14] = [
+    ("millilitres", "ml"), ("millilitre", "ml"), ("litres", "l"), ("litre", "l"),
+    ("gallons", "gal"), ("gallon", "gal"), ("tasses", "cup"), ("tasse", "cup"),
+    ("pintes", "pt"), ("pinte", "pt"), ("quarts", "qt"), ("quart", "qt"),
+    ("cuilleres", "tbsp"), ("cuillere", "tbsp"),
+]
+priv const CONV_PFX_FR_DATA: [(str, str); 24] = [
+    ("octets", "b"), ("octet", "b"), ("kilooctets", "kb"), ("kilooctet", "kb"),
+    ("megaoctets", "mb"), ("megaoctet", "mb"), ("gigaoctets", "gb"), ("gigaoctet", "gb"),
+    ("teraoctets", "tb"), ("teraoctet", "tb"), ("kibioctets", "kib"), ("kibioctet", "kib"),
+    ("mebioctets", "mib"), ("mebioctet", "mib"), ("gibioctets", "gib"), ("gibioctet", "gib"),
+    ("tebioctets", "tib"), ("tebioctet", "tib"),
+    ("ko", "kb"), ("mo", "mb"), ("go", "gb"), ("to", "tb"), ("kio", "kib"), ("mio", "mib"),
+]
+priv const CONV_PFX_FR_TIME: [(str, str); 18] = [
+    ("millisecondes", "ms"), ("milliseconde", "ms"), ("secondes", "s"), ("seconde", "s"),
+    ("minutes", "min"), ("minute", "min"), ("heures", "hr"), ("heure", "hr"),
+    ("jours", "d"), ("jour", "d"), ("semaines", "wk"), ("semaine", "wk"),
+    ("mois", "mo"), ("annees", "yr"), ("annee", "yr"), ("ans", "yr"), ("an", "yr"), ("jr", "d"),
+]
+priv const CONV_PFX_FR_SPEED: [(str, str); 6] = [
+    ("noeuds", "kt"), ("noeud", "kt"), ("km/h", "kph"), ("m/s", "mps"),
+    ("mi/h", "mph"), ("kilometres", "kph"),
+]
+priv const CONV_PFX_FR_CSS: [(str, str); 3] = [("pixels", "px"), ("pixel", "px"), ("rem", "rem")]
+priv const CONV_PFX_FR_MONEY: [(str, str); 27] = [
+    ("dollars", "usd"), ("dollar", "usd"), ("euros", "eur"), ("euro", "eur"),
+    ("livres", "gbp"), ("livre", "gbp"), ("yens", "jpy"), ("yen", "jpy"),
+    ("yuans", "cny"), ("yuan", "cny"), ("francs", "chf"), ("franc", "chf"),
+    ("roupies", "inr"), ("roupie", "inr"), ("pesos", "mxn"), ("peso", "mxn"),
+    ("wons", "krw"), ("won", "krw"), ("zlotys", "pln"), ("zloty", "pln"),
+    ("couronnes", "sek"), ("couronne", "sek"), ("livres sterling", "gbp"),
+    ("dollars canadiens", "cad"), ("dollars australiens", "aud"),
+    ("francs suisses", "chf"), ("pesos mexicains", "mxn"),
+]
+
+/// Allocation-free folded prefix test: does `item` start with folded `raw`? Used inside the
+/// original heap-budgeted prefix path, so it walks accented bytes without building a string.
+priv fn conv_fr_prefix_eq(item: str, raw: str) -> bool {
+    let fi: u64 = 0
+    let ri: u64 = 0
+    while ri < raw.len() {
+        let b = raw.byte(ri)
+        if std.text.is_ascii_upper(b) {
+            if fi >= item.len() || item.byte(fi) != std.text.ascii_lower(b) { return false }
+            fi = fi + 1
+            ri = ri + 1
+        } else if (b == 0xC3 || b == 0xC5) && ri + 1 < raw.len() {
+            let rep = french_letter(b, raw.byte(ri + 1))
+            if rep.len() == 0 { return false }
+            let k: u64 = 0
+            while k < rep.len() {
+                if fi >= item.len() || item.byte(fi) != rep.byte(k) { return false }
+                fi = fi + 1
+                k = k + 1
+            }
+            ri = ri + 2
+        } else {
+            if fi >= item.len() || item.byte(fi) != b { return false }
+            fi = fi + 1
+            ri = ri + 1
+        }
+    }
+    true
+}
+
+/// Folded French prefix fallback for target words (`mèt` -> m, `livr` -> lb, `zlot` -> PLN).
+@budget(max_heap_allocs: 0)
+priv fn conv_fr_prefix_match_with(kind: ConvKind, raw: str, rates: RateTable) -> Option<ConvUnit> {
+    if raw.len() == 0 { return Option<ConvUnit>.None }
+    if kind is ConvKind.Money || kind is ConvKind.Crypto {
+        for item in CONV_PFX_FR_MONEY {
+            if conv_fr_prefix_eq(item.0, raw) { return conv_match_with(item.1, rates) }
+        }
+        return Option<ConvUnit>.None
+    }
+    match kind {
+        ConvKind.Mass => {
+            for item in CONV_PFX_FR_MASS { if conv_fr_prefix_eq(item.0, raw) { return conv_match_with(item.1, rates) } }
+            Option<ConvUnit>.None
+        }
+        ConvKind.Length => {
+            for item in CONV_PFX_FR_LENGTH { if conv_fr_prefix_eq(item.0, raw) { return conv_match_with(item.1, rates) } }
+            Option<ConvUnit>.None
+        }
+        ConvKind.Temp => {
+            for item in CONV_PFX_FR_TEMP { if conv_fr_prefix_eq(item.0, raw) { return conv_match_with(item.1, rates) } }
+            Option<ConvUnit>.None
+        }
+        ConvKind.Volume => {
+            for item in CONV_PFX_FR_VOLUME { if conv_fr_prefix_eq(item.0, raw) { return conv_match_with(item.1, rates) } }
+            Option<ConvUnit>.None
+        }
+        ConvKind.Data => {
+            for item in CONV_PFX_FR_DATA { if conv_fr_prefix_eq(item.0, raw) { return conv_match_with(item.1, rates) } }
+            Option<ConvUnit>.None
+        }
+        ConvKind.Time => {
+            for item in CONV_PFX_FR_TIME { if conv_fr_prefix_eq(item.0, raw) { return conv_match_with(item.1, rates) } }
+            Option<ConvUnit>.None
+        }
+        ConvKind.Speed => {
+            for item in CONV_PFX_FR_SPEED { if conv_fr_prefix_eq(item.0, raw) { return conv_match_with(item.1, rates) } }
+            Option<ConvUnit>.None
+        }
+        ConvKind.Css => {
+            for item in CONV_PFX_FR_CSS { if conv_fr_prefix_eq(item.0, raw) { return conv_match_with(item.1, rates) } }
+            Option<ConvUnit>.None
+        }
+        _ => Option<ConvUnit>.None
+    }
+}

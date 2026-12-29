@@ -27,23 +27,25 @@ priv fn hit_test_gif_tile(px: f32, py: f32, scroll_y: f32, count: u64) -> Option
     if col < GIF_COLS && lx < GIF_TILE_W && idx < count { .Some(idx) } else { .None }
 }
 
-priv fn gif_empty_state(g: GifState) -> EmptyState {
+priv fn gif_empty_state(g: GifState, french: bool = false) -> EmptyState {
     if g.request is .Some(req) {
         if g.job.stage is GifStage.Failed && gif_request_matches(req, g.job.req, g.user_home) {
-            return EmptyState { symbol: "exclamationmark.triangle", headline: "Couldn’t make the GIF", message: g.job.error.clone(), hint_label: "Convert", hint_keys: "↵" }
+            return EmptyState { symbol: "exclamationmark.triangle", headline: tr(french, "Couldn’t make the GIF", "Impossible de créer le GIF"), message: g.job.error.clone(), hint_label: tr(french, "Convert", "Convertir"), hint_keys: "↵" }
         }
         if g.job.busy() {
-            return EmptyState { symbol: "timer", headline: "Making your GIF…", message: g.job.status() }
+            return EmptyState { symbol: "timer", headline: tr(french, "Making your GIF…", "Création de votre GIF…"), message: g.job.status(french) }
         }
-        let range = if req.end_ms > 0 { " · ${gif_seconds_arg(req.start_ms)}–${gif_seconds_arg(req.end_ms)} s" } else if req.start_ms > 0 { " · from ${gif_seconds_arg(req.start_ms)} s" } else { "" }
+        let range = if req.end_ms > 0 { " · ${gif_seconds_arg(req.start_ms)}–${gif_seconds_arg(req.end_ms)} s" } else if req.start_ms > 0 { tr(french, " · from ${gif_seconds_arg(req.start_ms)} s", " · dès ${gif_seconds_arg(req.start_ms)} s") } else { "" }
         let caption = if req.caption.len() > 0 { " · “${req.caption}”" } else { "" }
-        return EmptyState { symbol: "play.rectangle.on.rectangle", headline: "Convert ${req.source.label()}$range$caption", message: "Makes a looping GIF under ${gif_size_label(g.config.max_bytes)}, copies it and saves it to your library", hint_label: "Convert", hint_keys: "↵" }
+        let src_label = req.source.label(french)
+        let limit = file_size_label(g.config.max_bytes, french)
+        return EmptyState { symbol: "play.rectangle.on.rectangle", headline: tr(french, "Convert $src_label$range$caption", "Convertir $src_label$range$caption"), message: tr(french, "Makes a looping GIF under $limit, copies it and saves it to your library", "Crée un GIF en boucle de moins de $limit, le copie et l’enregistre dans votre bibliothèque"), hint_label: tr(french, "Convert", "Convertir"), hint_keys: "↵" }
     }
     if g.items.len() == 0 {
         let enter = if std.os.windows() { "Enter" } else { "↵" }
-        return EmptyState { symbol: "play.rectangle.on.rectangle", headline: "No GIFs yet", message: "Paste an X post, a video link or a file path and press $enter. Library: ${g.root}" }
+        return EmptyState { symbol: "play.rectangle.on.rectangle", headline: tr(french, "No GIFs yet", "Aucun GIF pour l’instant"), message: tr(french, "Paste an X post, a video link or a file path and press $enter. Library: ${g.root}", "Collez un post X, un lien vidéo ou un chemin de fichier puis appuyez sur $enter. Bibliothèque : ${g.root}") }
     }
-    EmptyState { symbol: "magnifyingglass", headline: "No matching GIFs", message: "Try another word, or paste an X post or video link to make one" }
+    EmptyState { symbol: "magnifyingglass", headline: tr(french, "No matching GIFs", "Aucun GIF correspondant"), message: tr(french, "Try another word, or paste an X post or video link to make one", "Essayez un autre mot, ou collez un post X ou un lien vidéo pour en créer un") }
 }
 
 priv fn gif_emit_tile(mut vs: LauncherViewState, glass: GlassConfig, it: GifItem, tile: ui.Rect, idx: u64, selected: bool, actions_open: bool, clip: ui.Rect) {
@@ -65,9 +67,9 @@ priv fn render_gif_view(mut vs: LauncherViewState, st: LauncherState, sy: f32, o
     let g = st.live.gif
     let cnt = g.hits.len()
     let open = st.overlay.actions.open
-    view_emit_counted_header(mut vs, st.query, st.input.query_w, "Search GIFs or paste a link…", cnt, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: open }, clip)
+    view_emit_counted_header(mut vs, st.query, st.input.query_w, tr(vs.french, "Search GIFs or paste a link…", "Rechercher des GIFs ou coller un lien…"), cnt, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: open }, clip)
     if cnt == 0 {
-        view_emit_empty_state(mut vs, gif_empty_state(g), clip)
+        view_emit_empty_state(mut vs, gif_empty_state(g, vs.french), clip)
     } else {
         let cell_w = GIF_TILE_W + GIF_GAP
         let lv = gif_grid_viewport(cnt)
@@ -90,9 +92,9 @@ priv fn render_gif_view(mut vs: LauncherViewState, st: LauncherState, sy: f32, o
     }
     hints.push(footer_actions_hint())
     let left = if g.job.busy() {
-        FooterLeft { symbol: "timer", label: g.job.status() }
+        FooterLeft { symbol: "timer", label: g.job.status(vs.french) }
     } else if g.job.stage is GifStage.Failed && g.request is .None {
-        FooterLeft { symbol: "exclamationmark.triangle", label: "Couldn’t make the GIF: ${g.job.error}" }
+        FooterLeft { symbol: "exclamationmark.triangle", label: tr(vs.french, "Couldn’t make the GIF: ${g.job.error}", "Impossible de créer le GIF : ${g.job.error}") }
     } else if g.request is .None && GifState.selected_item(g, st.selected) is .Some(it) {
         FooterLeft { symbol: "play.rectangle.on.rectangle", label: if it.tags.len() > 0 { "${it.name}  ·  ${it.tags}" } else { it.name.clone() } }
     } else {
@@ -106,7 +108,7 @@ priv fn ui_emit_gif_tiles(st: LauncherState, crisp_vp: ui.Rect, hover_row: Optio
     let g = st.live.gif
     let total = g.hits.len()
     if total == 0 {
-        let es = gif_empty_state(g)
+        let es = gif_empty_state(g, st.french)
         els.push(UiElement { ref_id: "empty:gif", role: UiRole.EmptyState, label: es.headline, subtitle: es.message, rect: crisp_vp })
         return ()
     }

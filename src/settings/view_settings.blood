@@ -80,7 +80,7 @@ priv fn view_emit_app_icon_drill(mut vs: LauncherViewState, ry: f32, summary: st
 
 /// Permission status pill on the right spine: readable, not yet asked, or blocked.
 priv fn view_emit_perm_state_pill(mut vs: LauncherViewState, cy: f32, state: PermState, denied_lbl: str, clip: ui.Rect) needs { TextMeasure } {
-    let label = if state is PermState.Denied { denied_lbl.clone() } else { state.label() }
+    let label = if state is PermState.Denied { denied_lbl.clone() } else { settings_perm_label(state, vs.french) }
     let w = header_pill_lead_w(label)
     let r = ui.Rect { x: PANEL_W - SPINE_X - w, y: cy - HEADER_PILL_H * 0.5, w, h: HEADER_PILL_H }
     match state {
@@ -174,13 +174,13 @@ priv fn view_emit_settings_row(mut vs: LauncherViewState, s: SettingsSnapshot, r
     let cy = ry + ROW_H * 0.5
     let right = PANEL_W - SPINE_X
     view_emit_row_symbol_tile(mut vs, row_icon_rect(ry), RowSymbolTile { symbol: row.symbol(), selected: is_sel }, clip, LAYER_BASE)
-    view_ink_text(mut vs, ui.Rect { x: ROW_TEXT_X, y: cy - 10.5, w: 320.0, h: 21.0 }, clip, row.title_for(s.platform), TYPE_ROW, 0, 0, if is_sel { Ink.Title } else { Ink.Text }, if is_sel { State.Selected } else { State.Rest })
+    view_ink_text(mut vs, ui.Rect { x: ROW_TEXT_X, y: cy - 10.5, w: 320.0, h: 21.0 }, clip, settings_row_title(row, s.platform, s.french), TYPE_ROW, 0, 0, if is_sel { Ink.Title } else { Ink.Text }, if is_sel { State.Selected } else { State.Rest })
     match row {
         SettingRow.Appearance => view_emit_settings_value(mut vs, cy, s.appearance, is_sel, clip)
         SettingRow.Accent => view_emit_accent_swatches(mut vs, ry, s.accent, clip)
         SettingRow.AppIcon => view_emit_app_icon_drill(mut vs, ry, s.app_icon_summary, s.app_icon_thumb, is_sel, clip)
         SettingRow.UiScale => view_emit_settings_value(mut vs, cy, s.ui_scale_label, is_sel, clip)
-        SettingRow.LabsFocusedSearch => view_emit_settings_value(mut vs, cy, if s.labs_focused_search { "Compact" } else { "Expanded" }, is_sel, clip)
+        SettingRow.LabsFocusedSearch => view_emit_settings_value(mut vs, cy, if s.labs_focused_search { "Compact" } else { tr(s.french, "Expanded", "Étendu") }, is_sel, clip)
         SettingRow.Glass => view_emit_glass_chips(mut vs, ry, s, is_sel, clip)
         SettingRow.GlassKnobs => if s.glass_backdrop.len() > 0 { view_emit_settings_value(mut vs, cy, s.glass_backdrop, is_sel, clip) } else { view_emit_widget_switch(mut vs, cy, s.knobs_open, clip) }
         SettingRow.Widgets => view_emit_settings_drill(mut vs, cy, s.widgets, is_sel, clip)
@@ -188,8 +188,8 @@ priv fn view_emit_settings_row(mut vs: LauncherViewState, s: SettingsSnapshot, r
         SettingRow.CmdTabSwitcher => view_emit_widget_switch(mut vs, cy, s.cmd_tab_switcher, clip)
         SettingRow.Hyperkey => view_emit_settings_drill(mut vs, cy, s.hyperkey, is_sel, clip)
         SettingRow.WindowGaps => view_emit_settings_value(mut vs, cy, s.window_gaps, is_sel, clip)
-        SettingRow.Applications => view_emit_settings_drill(mut vs, cy, apps_hidden_label(s.hidden_apps_n), is_sel, clip)
-        SettingRow.Aliases => view_emit_settings_drill(mut vs, cy, aliases_count_label(s.aliases_n), is_sel, clip)
+        SettingRow.Applications => view_emit_settings_drill(mut vs, cy, settings_apps_hidden_label(s.hidden_apps_n, s.french), is_sel, clip)
+        SettingRow.Aliases => view_emit_settings_drill(mut vs, cy, settings_aliases_count_label(s.aliases_n, s.french), is_sel, clip)
         SettingRow.FallbackCommands => view_emit_settings_drill(mut vs, cy, s.fallbacks_label, is_sel, clip)
         SettingRow.ImportLauncher => view_emit_settings_drill(mut vs, cy, "", is_sel, clip)
         SettingRow.LoginItem => view_emit_widget_switch(mut vs, cy, s.login_item, clip)
@@ -202,8 +202,8 @@ priv fn view_emit_settings_row(mut vs: LauncherViewState, s: SettingsSnapshot, r
         SettingRow.ClipMaxItems => view_emit_settings_value(mut vs, cy, s.clip_max_items, is_sel, clip)
         SettingRow.ClipMaxBytes => view_emit_settings_value(mut vs, cy, s.clip_max_bytes, is_sel, clip)
         SettingRow.ClipEnterAction => view_emit_settings_value(mut vs, cy, s.clip_enter_action, is_sel, clip)
-        SettingRow.ClipIgnoredApps => view_emit_settings_drill(mut vs, cy, settings_ignored_label(s.clip_ignored_n), is_sel, clip)
-        SettingRow.ClipIgnoredPatterns => view_emit_settings_drill(mut vs, cy, settings_ignored_patterns_label(s.clip_ignored_patterns_n), is_sel, clip)
+        SettingRow.ClipIgnoredApps => view_emit_settings_drill(mut vs, cy, settings_ignored_apps_text(s.clip_ignored_n, s.french), is_sel, clip)
+        SettingRow.ClipIgnoredPatterns => view_emit_settings_drill(mut vs, cy, settings_ignored_patterns_text(s.clip_ignored_patterns_n, s.french), is_sel, clip)
         SettingRow.ClipIgnoreSecrets => view_emit_widget_switch(mut vs, cy, s.ignore_secrets, clip)
         SettingRow.LinkPreviews => view_emit_widget_switch(mut vs, cy, s.link_previews, clip)
         SettingRow.ClipInSearch => view_emit_widget_switch(mut vs, cy, s.clip_in_search, clip)
@@ -211,7 +211,7 @@ priv fn view_emit_settings_row(mut vs: LauncherViewState, s: SettingsSnapshot, r
         SettingRow.DefaultCurrency => view_emit_settings_drill(mut vs, cy, s.default_currency, is_sel, clip)
         SettingRow.ExtensionsFolder => view_emit_settings_drill(mut vs, cy, view_fit_text(extensions_folder_label(s.platform), 320.0, TYPE_LABEL, 0), is_sel, clip)
         SettingRow.OpenCodeUrl => {
-            let st_lbl = oc_conn_label(s.opencode_conn)
+            let st_lbl = settings_oc_conn_label(s.opencode_conn, s.french)
             let url_lbl = view_fit_text(s.opencode_url_label, if st_lbl.len() > 0 { 220.0 } else { 300.0 }, TYPE_LABEL, 0)
             view_emit_settings_drill(mut vs, cy, url_lbl, is_sel, clip)
             if st_lbl.len() > 0 {
@@ -221,13 +221,13 @@ priv fn view_emit_settings_row(mut vs: LauncherViewState, s: SettingsSnapshot, r
                 view_emit_header_pill(mut vs, pr, HeaderPill { label: st_lbl, lead: PillLead.Dot { signal: oc_conn_signal(s.opencode_conn) }, ink: Ink.Quiet }, clip)
             }
         }
-        SettingRow.OpenCodePassword => view_emit_settings_drill(mut vs, cy, oc_password_state_label(s.opencode_password_set), is_sel, clip)
+        SettingRow.OpenCodePassword => view_emit_settings_drill(mut vs, cy, settings_oc_password_state_label(s.opencode_password_set, s.french), is_sel, clip)
         SettingRow.OpenCodeCliHint => view_emit_settings_value(mut vs, cy, "switchblade ctl opencode-url <url>", is_sel, clip)
         SettingRow.AiCommandsModel => view_emit_settings_drill(mut vs, cy, view_fit_text(s.ai_model_label, 280.0, TYPE_LABEL, 0), is_sel, clip)
         SettingRow.ScreenShare => view_emit_widget_switch(mut vs, cy, s.screen_share_private, clip)
         SettingRow.AutoUpdates => view_emit_widget_switch(mut vs, cy, s.auto_updates, clip)
         SettingRow.CheckUpdates => {
-            let lbl = if s.update_pill.len() > 0 { s.update_pill.clone() } else { "v$SWITCHBLADE_VERSION · Local" }
+            let lbl = if s.update_pill.len() > 0 { s.update_pill.clone() } else { tr(s.french, "v$SWITCHBLADE_VERSION · Local", "v$SWITCHBLADE_VERSION · Locale") }
             if s.update_ready {
                 let w = header_pill_lead_w(lbl)
                 let r = ui.Rect { x: right - w, y: cy - HEADER_PILL_H * 0.5, w, h: HEADER_PILL_H }
@@ -237,11 +237,11 @@ priv fn view_emit_settings_row(mut vs: LauncherViewState, s: SettingsSnapshot, r
             }
         }
         SettingRow.SendFeedback => view_emit_settings_drill(mut vs, cy, "GitHub", is_sel, clip)
-        SettingRow.Accessibility => view_emit_perm_state_pill(mut vs, cy, if s.ax_trusted { PermState.Granted } else { PermState.Denied }, "Required", clip)
-        SettingRow.Camera => view_emit_perm_state_pill(mut vs, cy, s.cam_perm, "Denied", clip)
-        SettingRow.Calendar => view_emit_perm_state_pill(mut vs, cy, s.cal_perm, "Denied", clip)
-        SettingRow.Contacts => if s.platform.is_windows() { view_emit_settings_value(mut vs, cy, contacts_perm_label(s.contacts_perm, s.platform), is_sel, clip) } else { view_emit_perm_state_pill(mut vs, cy, s.contacts_perm, "Denied", clip) }
-        SettingRow.LabsExpandMotion => view_emit_settings_value(mut vs, cy, if s.labs_expand_spring { "Spring" } else { "Instant" }, is_sel, clip)
+        SettingRow.Accessibility => view_emit_perm_state_pill(mut vs, cy, if s.ax_trusted { PermState.Granted } else { PermState.Denied }, tr(s.french, "Required", "Requis"), clip)
+        SettingRow.Camera => view_emit_perm_state_pill(mut vs, cy, s.cam_perm, tr(s.french, "Denied", "Refusé"), clip)
+        SettingRow.Calendar => view_emit_perm_state_pill(mut vs, cy, s.cal_perm, tr(s.french, "Denied", "Refusé"), clip)
+        SettingRow.Contacts => if s.platform.is_windows() { view_emit_settings_value(mut vs, cy, settings_contacts_perm_label(s.contacts_perm, s.platform, s.french), is_sel, clip) } else { view_emit_perm_state_pill(mut vs, cy, s.contacts_perm, tr(s.french, "Denied", "Refusé"), clip) }
+        SettingRow.LabsExpandMotion => view_emit_settings_value(mut vs, cy, if s.labs_expand_spring { tr(s.french, "Spring", "Ressort") } else { tr(s.french, "Instant", "Instantané") }, is_sel, clip)
         SettingRow.LabsHideRowTypes => view_emit_widget_switch(mut vs, cy, s.labs_hide_row_types, clip)
         SettingRow.LabsInlineGhost => view_emit_widget_switch(mut vs, cy, s.labs_inline_ghost, clip)
         SettingRow.LabsGifMode => view_emit_widget_switch(mut vs, cy, s.labs_gif_mode, clip)
@@ -279,19 +279,19 @@ priv fn render_settings_view(
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
     let reserved = if s.filtering { SETTINGS_MATCH_W + SPINE_X - HEADER_INSET_X } else { 0.0 }
-    view_emit_mode_header(mut vs, query, query_w_pt, "Filter settings…", reserved, SearchInputOptions { sel_all: options.query_sel_all }, full_clip)
+    view_emit_mode_header(mut vs, query, query_w_pt, tr(vs.french, "Filter settings…", "Filtrer les réglages…"), reserved, SearchInputOptions { sel_all: options.query_sel_all }, full_clip)
     view_emit_settings_tabs(mut vs, s)
     let fixed = s.rows.len()
     let ext_end = fixed + s.ext_rows.len()
     let cnt = ext_end + s.hotkey_rows.len()
     if s.filtering {
-        view_text(mut vs, settings_match_count_rect(), full_clip, if cnt == 1 { "1 match" } else { "$cnt matches" }, size: TYPE_MICRO, align: 2, ink: Ink.Faint)
+        view_text(mut vs, settings_match_count_rect(), full_clip, if cnt == 1 { tr(vs.french, "1 match", "1 résultat") } else { tr(vs.french, "$cnt matches", "$cnt résultats") }, size: TYPE_MICRO, align: 2, ink: Ink.Faint)
     }
     if cnt == 0 {
         if !s.filtering && s.tab == SettingsSection.Hotkeys {
-            view_emit_empty_state(mut vs, EmptyState { symbol: "keyboard", headline: "No custom hotkeys", message: "Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.", hint_label: "Add from an item", hint_keys: "⌘K" }, full_clip)
+            view_emit_empty_state(mut vs, EmptyState { symbol: "keyboard", headline: tr(vs.french, "No custom hotkeys", "Aucun raccourci personnalisé"), message: tr(vs.french, "Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.", "Utilise X11 ou GlobalShortcuts ; sinon, associez switchblade --show."), hint_label: tr(vs.french, "Add from an item", "À ajouter depuis un élément"), hint_keys: "⌘K" }, full_clip)
         } else {
-            view_emit_empty_state(mut vs, EmptyState { symbol: "gearshape", headline: "No matching settings", message: "Try another word, like Clipboard or Accent" }, full_clip)
+            view_emit_empty_state(mut vs, EmptyState { symbol: "gearshape", headline: tr(vs.french, "No matching settings", "Aucun réglage correspondant"), message: tr(vs.french, "Try another word, like Clipboard or Accent", "Essayez un autre mot, comme Presse-papiers ou Accent") }, full_clip)
         }
     } else {
         let lv = settings_list_viewport(cnt)
@@ -334,5 +334,5 @@ priv fn render_settings_view(
         hints.push(FooterHint { label: "Change Hotkey", keys: ["↵"], primary: true })
         hints.push(footer_actions_hint_for(s.platform))
     }
-    view_emit_footer(mut vs, FooterLeft { symbol: "gearshape", label: "Settings" }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "gearshape", label: tr(vs.french, "Settings", "Réglages") }, toast, hints, full_clip)
 }

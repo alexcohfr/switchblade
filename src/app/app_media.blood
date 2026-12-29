@@ -16,26 +16,26 @@ priv fn media_request_refresh(host: HostHandle, home: str, run_mode: RunMode) ne
 }
 
 /// The toast label a transport command shows.
-priv fn media_command_label(cmd: u64) -> str {
+priv fn media_command_label(cmd: u64, french: bool = false) -> str {
     match cmd {
-        1 => "Play / Pause",
-        2 => "Play",
-        3 => "Pause",
-        4 => "Next Track",
-        5 => "Previous Track",
-        _ => "Playback",
+        1 => tr(french, "Play / Pause", "Lecture / Pause"),
+        2 => tr(french, "Play", "Lire"),
+        3 => tr(french, "Pause", "Pause"),
+        4 => tr(french, "Next Track", "Piste suivante"),
+        5 => tr(french, "Previous Track", "Piste précédente"),
+        _ => tr(french, "Playback", "Lecture"),
     }
 }
 
 /// Send a transport command (1 play/pause, 2 play, 3 pause, 4 next, 5 previous), then queue a refresh
 /// so the strip catches up, and return the toast label. Demo and headless runs only return the label.
-priv fn media_run_command(host: HostHandle, home: str, run_mode: RunMode, cmd: u64) -> str needs { AppServices } {
-    let label = media_command_label(cmd)
+priv fn media_run_command(host: HostHandle, home: str, run_mode: RunMode, cmd: u64, french: bool = false) -> str needs { AppServices } {
+    let label = media_command_label(cmd, french)
     if run_mode is RunMode.Synthetic {
         label
     } else {
         match host_media_command(host, cmd) {
-            MediaDelivery.Rejected => "Playback unavailable"
+            MediaDelivery.Rejected => tr(french, "Playback unavailable", "Lecture indisponible")
             MediaDelivery.Queued => label // The worker refreshes after the transport operation.
             MediaDelivery.Sent => {
                 host_haptic(host, HapticKind.Alignment)
