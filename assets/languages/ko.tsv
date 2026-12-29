@@ -814,7 +814,7 @@ Steer session…	세션 조정…
 Steer follow-up…	후속 조정…
 Copied	복사됨
 Press ↵ to retry	다시 시도하려면 ↵를 누르세요
-Enter	입력
+Enter	Enter
 No models available	사용 가능한 모델 없음
 Open OpenCode to add a provider or enable a model	OpenCode를 열어 제공자를 추가하거나 모델을 활성화하세요
 Password required	비밀번호 필요
@@ -1314,7 +1314,7 @@ Units	단위
 City suggestions	도시 제안
 Allow Calendar	캘린더 허용
 Allow Camera	카메라 허용
-Snap	스냅
+Snap	촬영
 Dismiss Context	컨텍스트 닫기
 Latest	최신
 Copy Code	코드 복사

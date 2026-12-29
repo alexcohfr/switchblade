@@ -814,7 +814,7 @@ Steer session…	Nasměrovat relaci…
 Steer follow-up…	Nasměrovat navazující zprávu…
 Copied	Zkopírováno
 Press ↵ to retry	Stiskněte ↵ pro opakování
-Enter	Vstoupit
+Enter	Enter
 No models available	Žádné dostupné modely
 Open OpenCode to add a provider or enable a model	Otevřete OpenCode pro přidání poskytovatele nebo povolení modelu
 Password required	Vyžadováno heslo
@@ -1314,7 +1314,7 @@ Units	Jednotky
 City suggestions	Návrhy měst
 Allow Calendar	Povolit Kalendář
 Allow Camera	Povolit kameru
-Snap	Přichytit
+Snap	Vyfotit
 Dismiss Context	Zavřít kontext
 Latest	Nejnovější
 Copy Code	Kopírovat kód

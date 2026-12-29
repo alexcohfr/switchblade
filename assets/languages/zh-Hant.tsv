@@ -814,7 +814,7 @@ Steer session…	引導工作階段…
 Steer follow-up…	引導後續訊息…
 Copied	已複製
 Press ↵ to retry	按 ↵ 重試
-Enter	輸入
+Enter	Enter
 No models available	沒有可用的模型
 Open OpenCode to add a provider or enable a model	開啟 OpenCode 以新增供應商或啟用模型
 Password required	需要密碼
@@ -1314,7 +1314,7 @@ Units	單位
 City suggestions	城市建議
 Allow Calendar	允許取用行事曆
 Allow Camera	允許取用相機
-Snap	快照
+Snap	拍照
 Dismiss Context	移除內容
 Latest	最新
 Copy Code	複製程式碼
