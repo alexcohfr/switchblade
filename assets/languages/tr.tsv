@@ -814,7 +814,7 @@ Steer session…	Oturumu yönlendir…
 Steer follow-up…	Takip isteğini yönlendir…
 Copied	Kopyalandı
 Press ↵ to retry	Yeniden denemek için ↵ tuşuna basın
-Enter	Gir
+Enter	Enter
 No models available	Kullanılabilir model yok
 Open OpenCode to add a provider or enable a model	Sağlayıcı eklemek veya bir modeli etkinleştirmek için OpenCode'u açın
 Password required	Parola gerekli
@@ -1314,7 +1314,7 @@ Units	Birimler
 City suggestions	Şehir önerileri
 Allow Calendar	Takvim'e İzin Ver
 Allow Camera	Kameraya İzin Ver
-Snap	Yakala
+Snap	Fotoğraf çek
 Dismiss Context	Bağlamı Kapat
 Latest	En yeni
 Copy Code	Kodu Kopyala
