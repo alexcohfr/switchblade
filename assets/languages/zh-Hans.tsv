@@ -1,0 +1,654 @@
+switchblade-language-v1	zh-Hans
+Search apps, files, and commands…	搜索应用、文件和命令…
+Search files…	搜索文件…
+Ask	提问
+Actions	操作
+Files	文件
+Screenshots	截图
+1 result	1 个结果
+{n} results	{n} 个结果
+No results for “{q}”	“{q}” 没有结果
+Check your spelling or press {key} to ask OpenCode	检查拼写，或按 {key} 询问 OpenCode
+Check your spelling or try a different path	检查拼写或尝试其他路径
+No matching results	无匹配结果
+Search for an app, file, or command above	在上方搜索应用、文件或命令
+Open Switchblade	打开 Switchblade
+Settings	设置
+Hide Menu Bar Icon	隐藏菜单栏图标
+View	视图
+Enter Full Screen	进入全屏
+Use ⌘Space (Disable Spotlight)	使用 ⌘Space（停用 Spotlight）
+Application	应用程序
+App	应用
+Applications	应用程序
+Command	命令
+Commands	命令
+Search	搜索
+Open	打开
+Suggestions	建议
+Recent	最近
+Pinned	已固定
+Running	正在运行
+Show in Finder	在访达中显示
+Copy	复制
+Paste	粘贴
+Back	返回
+Continue	继续
+Skip for Now	暂时跳过
+Skip	跳过
+Done	完成
+Delete	删除
+Cancel	取消
+Quit	退出
+Edit	编辑
+Change	更改
+Pin	固定
+Unpin	取消固定
+Remove	移除
+Save	保存
+Close	关闭
+Start	开始
+Stop	停止
+Create	创建
+Reset	重置
+Try Again	重试
+Loading…	加载中…
+All	全部
+Add	添加
+Select	选择
+Show	显示
+Hide	隐藏
+On	开
+Off	关
+System	系统
+Light	浅色
+Dark	深色
+Automatic	自动
+Enabled	已启用
+Disabled	已禁用
+Allow	允许
+Granted	已授权
+Denied	已拒绝
+Limited	受限
+Restricted	受限制
+Unavailable	不可用
+Required	必需
+Small	小
+Default	默认
+Large	大
+None	无
+Always	始终
+Never	从不
+Copy Only	仅复制
+Paste to App	粘贴到应用
+Server default	服务器默认
+Filter settings…	筛选设置…
+No matching settings	没有匹配的设置
+Try another word, like Clipboard or Accent	试试其他词，比如“剪贴板”或“强调色”
+No matching actions	没有匹配的操作
+Filter actions…	筛选操作…
+Search actions…	搜索操作…
+Step {n} of {total}	第 {n} 步，共 {total} 步
+All set	全部就绪
+No instant answer	没有即时答案
+Try math, a date, a unit, or a feeling	试试数学、日期、单位或心情
+A fast, native launcher built in Blood.	用 Blood 构建的原生快速启动器。
+Summon	唤起
+Bind this command to a shortcut	将此命令绑定到快捷键
+in your compositor settings:	在合成器设置中：
+Summon with	唤起方式
+Space	空格
+Replace Spotlight	替换 Spotlight
+Alongside Spotlight	与 Spotlight 并存
+Alternative launcher shortcut	启动器备选快捷键
+Default on Windows	Windows 默认
+Turns off Spotlight’s shortcut	关闭 Spotlight 的快捷键
+The classic launcher chord	经典启动器快捷键
+Nothing else changes	其他都不变
+Change it anytime in Settings.	随时可在设置中更改。
+Instant answers, zero wait.	即时解答，无需等待。
+Math, dates, units and emoji, as you type.	边输入边计算数学、日期、单位和表情符号。
+Type anything…	输入任何内容…
+Paste & expand anywhere.	随处粘贴并展开。
+Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	辅助功能权限可让 Switchblade 在其他应用中粘贴剪贴板项目并自动展开片段。
+Not granted yet	尚未授权
+Open Accessibility Settings	打开辅助功能设置
+Switchblade can paste and expand snippets now.	Switchblade 现在可以粘贴和展开片段了。
+Optional. You can grant it later in Settings.	可选。稍后可在设置中授权。
+Set your feel.	打造你的手感。
+Every change applies right away.	每项更改立即生效。
+Accent	强调色
+Size	大小
+Panel	面板
+Expanded	展开
+Compact	紧凑
+App Icon	应用图标
+Import from Raycast or Alfred…	从 Raycast 或 Alfred 导入…
+Try It	试试看
+Import from Raycast or Alfred	从 Raycast 或 Alfred 导入
+Appearance	外观
+General	通用
+Hotkeys	快捷键
+Clipboard	剪贴板
+Extensions	扩展
+OpenCode	OpenCode
+Permissions	权限
+Updates	更新
+Labs	实验室
+Interface Size	界面大小
+Default Panel	默认面板
+Glass	玻璃
+Glass Knobs	玻璃参数
+Widgets	小组件
+Launch at Login	登录时启动
+Show Dock Icon	显示程序坞图标
+Show Menu Bar Icon	显示菜单栏图标
+Meeting Reminders	会议提醒
+Auto-Expand Snippets	自动展开片段
+Hide from Screen Share	在屏幕共享中隐藏
+Replace ⌘Tab Switcher	替换 ⌘Tab 切换器
+Hyperkey	Hyper 键
+Window Gaps	窗口间隙
+Aliases	别名
+Fallback Commands	回退命令
+Summon Hotkey	唤起快捷键
+Clipboard History	剪贴板历史
+Retention	保留时间
+History Size	历史记录数量
+Storage Limit	存储上限
+Return Key	回车键
+Ignored Apps	忽略的应用
+Ignored Patterns	忽略的模式
+Ignore API Keys & Secrets	忽略 API 密钥和机密
+Link Previews	链接预览
+Show Clipboard Items in Search	在搜索中显示剪贴板项目
+Show Files in Search	在搜索中显示文件
+Default Currency	默认货币
+Extensions Folder	扩展文件夹
+Server URL	服务器 URL
+Server Password	服务器密码
+Configure via CLI	通过 CLI 配置
+Default AI Command Model	默认 AI 命令模型
+Accessibility	辅助功能
+Camera	相机
+Calendar	日历
+Contacts	通讯录
+Automatic Updates	自动更新
+Check for Updates	检查更新
+Send Feedback	发送反馈
+Expand Motion	展开动画
+Hide Row Types	隐藏行类型
+Inline Autocomplete	行内自动补全
+GIF Mode	GIF 模式
+Search copied text & images	搜索复制的文本和图片
+Emoji	表情符号
+Search and copy emoji	搜索并复制表情符号
+Preview and snap a photo	预览并拍照
+Processes	进程
+Inspect processes & listening ports	检查进程和监听端口
+Weather	天气
+Current conditions & 7-day forecast	当前天气和 7 天预报
+Schedule	日程
+Upcoming calendar events & meetings	即将到来的日历事件和会议
+Search Files	搜索文件
+Browse and fuzzy-search all indexed files	浏览并模糊搜索所有已索引文件
+Ask AI	询问 AI
+Quick read-only answer via OpenCode	通过 OpenCode 快速获取只读回答
+Dictionary & Thesaurus	词典和同义词库
+Definitions, synonyms & word origins	释义、同义词和词源
+Timers & Countdowns	计时器和倒计时
+Start countdowns & Pomodoro timers	启动倒计时和番茄钟
+Browser Tabs	浏览器标签页
+Search & switch open browser tabs	搜索并切换已打开的浏览器标签页
+Switch Window	切换窗口
+Search & switch open application windows	搜索并切换已打开的应用窗口
+Storage	存储
+Explore disk usage by folder and file	按文件夹和文件查看磁盘使用情况
+Play / Pause Media	播放/暂停媒体
+Toggle playback on Music, Spotify or browser	切换音乐、Spotify 或浏览器的播放状态
+Toggle playback on Spotify, browser or media player	切换 Spotify、浏览器或媒体播放器的播放状态
+Next Track	下一曲
+Skip to next track	跳到下一曲
+Previous Track	上一曲
+Go back to previous track	返回上一曲
+Copy Now Playing	复制正在播放
+Copy current track title & artist	复制当前曲目的标题和艺术家
+Pick Color	拾取颜色
+Sample a color from anywhere on screen	从屏幕任意位置取色
+Glass Settings	玻璃设置
+Tune glass opacity, backdrop, rim, and frost	调整玻璃的不透明度、背景、边缘和磨砂
+Customize Root widgets and follow a stock or crypto price	自定义 Root 小组件并关注股票或加密货币价格
+Sleep Displays	显示器休眠
+Turn off monitors	关闭显示器
+Lock Screen	锁定屏幕
+Lock your Mac	锁定你的 Mac
+Lock your session	锁定你的会话
+Start Screen Saver	启动屏幕保护程序
+Launch macOS screen saver	启动 macOS 屏幕保护程序
+Toggle Dark Mode	切换深色模式
+Switch macOS appearance	切换 macOS 外观
+Empty Trash	清空废纸篓
+Permanently empty Finder Trash	永久清空访达废纸篓
+Reindex Apps & Files	重建应用和文件索引
+Rescan applications and rebuild file index	重新扫描应用并重建文件索引
+Reload Applications	重新加载应用
+Rescan macOS application bundles	重新扫描 macOS 应用程序包
+Rescan desktop application entries	重新扫描桌面应用程序条目
+Reset All Ranking	重置所有排序
+Clear all learned frecency & query history	清除所有已学习的使用频率和查询历史
+Unhide Hidden Items	取消隐藏项目
+Restore all hidden apps and excluded files	恢复所有隐藏的应用和排除的文件
+Audio & Volume	音频和音量
+Switch input/output devices & control volume	切换输入/输出设备并控制音量
+Bluetooth	蓝牙
+Connect & disconnect paired Bluetooth devices	连接和断开已配对的蓝牙设备
+Toggle Mute	切换静音
+Mute or unmute system audio	静音或取消静音系统音频
+Volume Up	音量加
+Increase system volume by 10%	将系统音量提高 10%
+Volume Down	音量减
+Decrease system volume by 10%	将系统音量降低 10%
+Next Output Device	下一个输出设备
+Switch to the next audio output	切换到下一个音频输出
+Next Input Device	下一个输入设备
+Switch to the next audio input	切换到下一个音频输入
+Screen OCR	屏幕 OCR
+Select screen region and copy text	选择屏幕区域并复制文本
+Snippets	片段
+Search and paste reusable text templates	搜索并粘贴可复用的文本模板
+Create Snippet	创建片段
+Save a reusable text template	保存可复用的文本模板
+Paste Deck	粘贴队列
+Peel & paste queued clips in FIFO order	按先进先出顺序逐个粘贴排队的剪贴片段
+Preview snippets and Quicklinks	预览片段和快速链接
+Quicklinks	快速链接
+Browse, add, and edit quicklinks in Switchblade	在 Switchblade 中浏览、添加和编辑快速链接
+Save Current Page as Quicklink	将当前页面保存为快速链接
+Save the active browser tab as a quicklink	将当前浏览器标签页保存为快速链接
+Open Scripts Folder	打开脚本文件夹
+Open ~/.config/switchblade/scripts in Finder	在访达中打开 ~/.config/switchblade/scripts
+Open ~/.config/switchblade/scripts	打开 ~/.config/switchblade/scripts
+Reload Scripts	重新加载脚本
+Rescan ~/.config/switchblade/scripts	重新扫描 ~/.config/switchblade/scripts
+Switch Summon Hotkey	切换唤起快捷键
+Toggle between ⌘Space and ⌥Space	在 ⌘Space 和 ⌥Space 之间切换
+Restore Spotlight ⌘Space	恢复 Spotlight ⌘Space
+Re-enable macOS Spotlight on ⌘Space and switch Switchblade to ⌥Space	重新启用 ⌘Space 上的 macOS Spotlight，并将 Switchblade 切换到 ⌥Space
+Toggle Dock Icon	切换程序坞图标
+Show or hide Switchblade in the macOS Dock	在 macOS 程序坞中显示或隐藏 Switchblade
+Toggle Menu Bar Icon	切换菜单栏图标
+Show or hide Switchblade in the macOS menu bar	在 macOS 菜单栏中显示或隐藏 Switchblade
+Choose the Vamp or Velvet app icon	选择 Vamp 或 Velvet 应用图标
+Copy Latest Download	复制最新下载
+Copy the newest file from ~/Downloads	复制 ~/Downloads 中最新的文件
+Open Latest Download	打开最新下载
+Open the newest file in ~/Downloads	打开 ~/Downloads 中最新的文件
+Switchblade Settings	Switchblade 设置
+Accent, glass, privacy and permissions	强调色、玻璃、隐私和权限
+Accent, clipboard, updates and labs	强调色、剪贴板、更新和实验室
+Welcome Tour	欢迎导览
+Replay the interactive first-run walkthrough	重播交互式首次运行引导
+Confetti	彩纸
+Flood the screen with blood from the top, then let it drain	让血液从顶部淹没屏幕，然后排空
+Open the GitHub issue form with version details	打开带有版本详情的 GitHub 问题表单
+Quit Switchblade	退出 Switchblade
+Exit Switchblade	退出 Switchblade
+Restart	重新启动
+Restart your Mac	重新启动你的 Mac
+Restart your computer	重新启动你的计算机
+Shut Down	关机
+Shut down your Mac	关闭你的 Mac
+Power off your computer	关闭你的计算机
+Log Out	注销
+Log out of your current user account	退出当前用户账户
+End your current desktop session	结束当前桌面会话
+Sleep	睡眠
+Put your Mac to sleep	让你的 Mac 进入睡眠
+Suspend your computer	让你的计算机休眠
+Eject All Disks	推出所有磁盘
+Unmount and eject external drives & disk images	卸载并推出外置驱动器和磁盘映像
+Toggle Microphone Mute	切换麦克风静音
+Mute or unmute default microphone	静音或取消静音默认麦克风
+Keep Awake	保持唤醒
+Toggle Hidden Files	切换隐藏文件
+Show or hide hidden files in Finder	在访达中显示或隐藏隐藏文件
+Show Desktop	显示桌面
+Reveal desktop via Mission Control	通过调度中心显示桌面
+Hide All Apps Except Frontmost	隐藏除最前面应用外的所有应用
+Hide every open app except the current one	隐藏除当前应用外的所有已打开应用
+Unhide All Apps	取消隐藏所有应用
+Show windows for all hidden applications	显示所有隐藏应用的窗口
+Restart Frontmost App	重新启动最前面的应用
+Quit and relaunch the active application	退出并重新启动当前应用
+Dismiss Notifications	关闭通知
+Clear active Notification Center banners	清除活动的通知中心横幅
+Open Trash	打开废纸篓
+Open Trash in Finder	在访达中打开废纸篓
+Open Trash folder	打开废纸篓文件夹
+Search Menu Items	搜索菜单项
+Search & press menu bar items of the frontmost app	搜索并点击最前面应用的菜单栏项目
+Join Next Meeting	加入下一个会议
+Open the next calendar video call in Meet, Zoom, Teams or FaceTime	在 Meet、Zoom、Teams 或 FaceTime 中打开下一个日历视频通话
+Create Event	创建事件
+Add a calendar event with natural language	用自然语言添加日历事件
+Calculator History	计算器历史
+Browse, copy and paste recent calculations & conversions	浏览、复制并粘贴最近的计算和转换
+Left Half	左半屏
+Tile frontmost window to left half (cycles ½ → ⅔ → ⅓)	将最前面的窗口平铺到左半部分（循环 ½ → ⅔ → ⅓）
+Right Half	右半屏
+Tile frontmost window to right half (cycles ½ → ⅔ → ⅓)	将最前面的窗口平铺到右半部分（循环 ½ → ⅔ → ⅓）
+Top Half	上半屏
+Tile frontmost window to top half (cycles ½ → ⅔ → ⅓)	将最前面的窗口平铺到上半部分（循环 ½ → ⅔ → ⅓）
+Bottom Half	下半屏
+Tile frontmost window to bottom half (cycles ½ → ⅔ → ⅓)	将最前面的窗口平铺到下半部分（循环 ½ → ⅔ → ⅓）
+First Third	左侧三分之一
+Tile frontmost window to leftmost third	将最前面的窗口平铺到最左侧三分之一
+Center Third	中间三分之一
+Tile frontmost window to middle third	将最前面的窗口平铺到中间三分之一
+Last Third	右侧三分之一
+Tile frontmost window to rightmost third	将最前面的窗口平铺到最右侧三分之一
+First Two Thirds	左侧三分之二
+Tile frontmost window across left two thirds	将最前面的窗口平铺到左侧三分之二
+Last Two Thirds	右侧三分之二
+Tile frontmost window across right two thirds	将最前面的窗口平铺到右侧三分之二
+Top-Left Quarter	左上四分之一
+Tile frontmost window to top-left corner	将最前面的窗口平铺到左上角
+Top-Right Quarter	右上四分之一
+Tile frontmost window to top-right corner	将最前面的窗口平铺到右上角
+Bottom-Left Quarter	左下四分之一
+Tile frontmost window to bottom-left corner	将最前面的窗口平铺到左下角
+Bottom-Right Quarter	右下四分之一
+Tile frontmost window to bottom-right corner	将最前面的窗口平铺到右下角
+Maximize	最大化
+Fill usable display area with frontmost window	用最前面的窗口填满可用显示区域
+Almost Maximize	近乎最大化
+Resize frontmost window to 90% centered	将最前面的窗口调整为 90% 并居中
+Maximize Width	最大化宽度
+Stretch frontmost window horizontally across display	将最前面的窗口水平拉伸至整个显示器
+Maximize Height	最大化高度
+Stretch frontmost window vertically across display	将最前面的窗口垂直拉伸至整个显示器
+Center	居中
+Center frontmost window on its display without resizing	将最前面的窗口在其显示器上居中且不改变大小
+Reasonable Size	合适大小
+Resize and center frontmost window to comfortable dimensions	将最前面的窗口调整并居中到舒适尺寸
+Restore	还原
+Restore frontmost window to its previous frame	将最前面的窗口还原到之前的位置和大小
+Next Display	下一个显示器
+Move frontmost window to next display	将最前面的窗口移到下一个显示器
+Previous Display	上一个显示器
+Move frontmost window to previous display	将最前面的窗口移到上一个显示器
+Make Larger	放大
+Grow frontmost window symmetrically	对称放大最前面的窗口
+Make Smaller	缩小
+Shrink frontmost window symmetrically	对称缩小最前面的窗口
+Move Up	上移
+Nudge frontmost window upward	将最前面的窗口略微上移
+Move Down	下移
+Nudge frontmost window downward	将最前面的窗口略微下移
+Move Left	左移
+Nudge frontmost window left	将最前面的窗口略微左移
+Move Right	右移
+Nudge frontmost window right	将最前面的窗口略微右移
+Toggle Fullscreen	切换全屏
+Enter or exit native fullscreen on frontmost window	进入或退出最前面窗口的原生全屏
+Enter or exit fullscreen on frontmost window	进入或退出最前面窗口的全屏
+Search contacts, birthdays & quick actions	搜索联系人、生日和快捷操作
+System Monitor	系统监视器
+CPU, memory, disk, battery & network	CPU、内存、磁盘、电池和网络
+Translate	翻译
+Translate text side by side	并排翻译文本
+Set Default AI Command Model	设置默认 AI 命令模型
+Edit or reset the default in OpenCode settings	在 OpenCode 设置中编辑或重置默认值
+GIF	GIF
+Search your GIFs or turn a link into one	搜索你的 GIF 或将链接转换为 GIF
+Search Screenshots	搜索截图
+Find screenshots on disk by name or text	按名称或文本查找磁盘上的截图
+Quit All Apps	退出所有应用
+Gracefully quit all open applications	正常退出所有已打开的应用
+Quit All Apps Except Frontmost	退出除最前面应用外的所有应用
+Gracefully quit every app except the current one	正常退出除当前应用外的每个应用
+Start with Windows	随 Windows 启动
+Show Tray Icon	显示托盘图标
+Replace Alt+Tab Switcher	替换 Alt+Tab 切换器
+Enter Key	回车键
+Backdrop	背景
+Search for a city…	搜索城市…
+Search City	搜索城市
+Select City	选择城市
+Fetching forecast…	正在获取天气预报…
+Weather unavailable	天气不可用
+Checking current conditions and hourly outlook	正在检查当前天气和逐小时预报
+Current Location	当前位置
+Feels like	体感温度
+Precipitation	降水
+Humidity	湿度
+Wind	风
+Sunny	晴
+Clear	清除
+Mostly Sunny	大部晴朗
+Mostly Clear	大部晴
+Partly Cloudy	局部多云
+Overcast	阴
+Fog	雾
+Drizzle	毛毛雨
+Freezing Rain	冻雨
+Rain	雨
+Snow	雪
+Showers	阵雨
+Thunderstorm	雷暴
+Today	今天
+Tomorrow	明天
+Yesterday	昨天
+Now	现在
+Mon	周一
+Tue	周二
+Wed	周三
+Thu	周四
+Fri	周五
+Sat	周六
+Sun	周日
+Color	颜色
+Quicklink	快速链接
+Search Web	搜索网页
+Process	进程
+Calculator	计算器
+Convert	转换
+Currency	货币
+Date	日期
+Time	时间
+Timestamp	时间戳
+Duration	时长
+Time Zone	时区
+World Clock	世界时钟
+Timer	计时器
+New Event	新建事件
+App Setting	应用设置
+Setting	设置
+Snippet	片段
+Script	脚本
+Extension	扩展
+Transform	转换
+Font	字体
+Screenshot	截图
+Text match	文本匹配
+Password	密码
+Folder	文件夹
+File	文件
+Text	文本
+Log	日志
+Executable	可执行文件
+Installer	安装程序
+Shortcut	快捷方式
+Library	资源库
+Archive	压缩包
+Registry	注册表
+Config	配置
+Undo	撤销
+Change Hotkey	更改快捷键
+Choose	选择
+Choose App	选择应用
+Complete	完成
+Confirm	确认
+Connect	连接
+Continue in Chat	在聊天中继续
+Copy All	全部复制
+Copy Def	复制释义
+Copy Email	复制邮箱
+Copy Field	复制字段
+Copy GIF	复制 GIF
+Copy Origin	复制词源
+Copy Phone	复制电话
+Copy URL	复制 URL
+Deck	队列
+Define	释义
+Delete Alias	删除别名
+Delete Hotkey	删除快捷键
+Dictionary	词典
+Disconnect	断开连接
+Dismiss	关闭
+Drop	丢弃
+Edit Alias	编辑别名
+Enter Password	输入密码
+Etymology	词源
+Explore	浏览
+Finish	结束
+Focus	专注
+Follow	跟随
+Force Quit	强制退出
+Get OpenCode	获取 OpenCode
+Inspect	检查
+Join	加入
+List	列表
+Look Up	查询
+Make a Combo…	创建组合…
+Mark	标记
+Minimize	最小化
+Move	移动
+Move to Trash	移到废纸篓
+Move to Recycle Bin	移到回收站
+New Line	换行
+Next	下一个
+Next Field	下一字段
+Open Settings	打开设置
+Open OpenCode	打开 OpenCode
+Open in OpenCode	在 OpenCode 中打开
+Paste Next	粘贴下一个
+Play	播放
+Play / Pause	播放/暂停
+Presets	预设
+Press	按下
+Preview	预览
+Quick Look	快速查看
+Queue 1 Match	加入 1 个匹配项到队列
+Quit & Deep Clean	退出并深度清理
+Quit & Move to Trash	退出并移到废纸篓
+Quit & Move to Recycle Bin	退出并移到回收站
+Quit & Uninstall Cask	退出并卸载 Cask
+Release to Switch	松开以切换
+Reload	重新加载
+Remove Last	移除最后一个
+Reorder	重新排序
+Resume	继续
+Retry	重试
+Reveal	显示位置
+Review Event	查看事件
+Run	运行
+Run Again	再次运行
+Run Test	运行测试
+Save…	保存…
+Save Combo	保存组合
+Save Event	保存事件
+Scan Again	重新扫描
+Send	发送
+Sink	移到底部
+Sort by CPU	按 CPU 排序
+Sort by Memory	按内存排序
+Stack	堆叠
+Start OpenCode	启动 OpenCode
+Start Preset	启动预设
+Start Timer	开始计时
+Steer	引导
+Swap	交换
+Switch	切换
+Tab	标签页
+Thesaurus	同义词库
+Thread	话题
+Toggle	切换
+Turn Off	关闭
+Turn On	开启
+Uninstall	卸载
+Uninstall Cask	卸载 Cask
+Uninstall & Deep Clean	卸载并深度清理
+Unmark	取消标记
+Audio	音频
+Emoji Combo	表情符号组合
+Open With	打开方式
+Network	网络
+Tabs	标签页
+Root Widgets	Root 小组件
+Window Layout	窗口布局
+Search audio devices…	搜索音频设备…
+Search calculator history…	搜索计算器历史…
+Ask anything…	问任何问题…
+Ask a follow-up…	继续追问…
+Working…	正在处理…
+Search contacts…	搜索联系人…
+Look up a word…	查询单词…
+Search GIFs or paste a link…	搜索 GIF 或粘贴链接…
+Search screenshots…	搜索截图…
+Search menu items…	搜索菜单项…
+Search…	搜索…
+Search applications…	搜索应用程序…
+Search quicklinks…	搜索快速链接…
+Search currencies…	搜索货币…
+Search snippets…	搜索片段…
+Filter files and folders…	筛选文件和文件夹…
+Search Bluetooth devices…	搜索蓝牙设备…
+Search open browser tabs…	搜索已打开的浏览器标签页…
+Translating…	正在翻译…
+Filter apps…	筛选应用…
+Checking for updates…	正在检查更新…
+Filter processes or :port…	筛选进程或输入 :port…
+Search emoji…	搜索表情符号…
+Filter upcoming events…	筛选即将到来的事件…
+Search open windows…	搜索已打开的窗口…
+Search clipboard…	搜索剪贴板…
+No results	没有结果
+No items	没有项目
+No matching clips	没有匹配的剪贴片段
+No matching contacts	没有匹配的联系人
+No matching applications	没有匹配的应用程序
+No matching quicklinks	没有匹配的快速链接
+No matching snippets	没有匹配的片段
+No matching tabs	没有匹配的标签页
+No matching emoji	没有匹配的表情符号
+No matching events	没有匹配的事件
+No matching windows	没有匹配的窗口
+No active timers	没有活动计时器
+No matching calculations	没有匹配的计算
+No calculations yet	尚无计算记录
+No matching processes	没有匹配的进程
+No matching devices	没有匹配的设备
+No upcoming events	没有即将到来的事件
+No entry found	未找到条目
+No custom hotkeys	没有自定义快捷键
+No clipboard text available	没有可用的剪贴板文本
+No screenshots found	未找到截图
+Results	结果
+Answer	答案
+Answers	答案
+Clear sky	晴朗
+Search {name} for "{q}"	在 {name} 中搜索“{q}”
+@weather	*的天气|*天气|天气 *
+@to	换算成|转换为|转|等于
+@convert	换算
+@decimal	.
+@m	米
+@km	公里|千米
+@mi	英里
+@ft	英尺
+@in	英寸
+@lb	磅
+@hr	小时
+@min	分钟
+@s	秒

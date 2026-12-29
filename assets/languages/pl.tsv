@@ -1,0 +1,654 @@
+switchblade-language-v1	pl
+Search apps, files, and commands…	Szukaj aplikacji, plików i poleceń…
+Search files…	Szukaj plików…
+Ask	Zapytaj
+Actions	Działania
+Files	Pliki
+Screenshots	Zrzuty ekranu
+1 result	1 wynik
+{n} results	Wyniki: {n}
+No results for “{q}”	Brak wyników dla „{q}”
+Check your spelling or press {key} to ask OpenCode	Sprawdź pisownię lub naciśnij {key}, aby zapytać OpenCode
+Check your spelling or try a different path	Sprawdź pisownię lub spróbuj innej ścieżki
+No matching results	Brak pasujących wyników
+Search for an app, file, or command above	Wyszukaj aplikację, plik lub polecenie powyżej
+Open Switchblade	Otwórz Switchblade
+Settings	Ustawienia
+Hide Menu Bar Icon	Ukryj ikonę na pasku menu
+View	Wyświetl
+Enter Full Screen	Pełny ekran
+Use ⌘Space (Disable Spotlight)	Użyj ⌘Space (wyłącz Spotlight)
+Application	Aplikacja
+App	Aplikacja
+Applications	Aplikacje
+Command	Polecenie
+Commands	Polecenia
+Search	Szukaj
+Open	Otwórz
+Suggestions	Sugestie
+Recent	Ostatnie
+Pinned	Przypięte
+Running	Uruchomione
+Show in Finder	Pokaż w Finder
+Copy	Kopiuj
+Paste	Wklej
+Back	Wstecz
+Continue	Dalej
+Skip for Now	Pomiń teraz
+Skip	Pomiń
+Done	Gotowe
+Delete	Usuń
+Cancel	Anuluj
+Quit	Zakończ
+Edit	Edytuj
+Change	Zmień
+Pin	Przypnij
+Unpin	Odepnij
+Remove	Usuń
+Save	Zapisz
+Close	Zamknij
+Start	Start
+Stop	Zatrzymaj
+Create	Utwórz
+Reset	Resetuj
+Try Again	Spróbuj ponownie
+Loading…	Ładowanie…
+All	Wszystkie
+Add	Dodaj
+Select	Wybierz
+Show	Pokaż
+Hide	Ukryj
+On	Wł.
+Off	Wył.
+System	Systemowy
+Light	Jasny
+Dark	Ciemny
+Automatic	Automatyczny
+Enabled	Włączone
+Disabled	Wyłączone
+Allow	Zezwól
+Granted	Przyznano
+Denied	Odmówiono
+Limited	Częściowe
+Restricted	Ograniczone
+Unavailable	Niedostępne
+Required	Wymagane
+Small	Mały
+Default	Domyślny
+Large	Duży
+None	Brak
+Always	Zawsze
+Never	Nigdy
+Copy Only	Tylko kopiuj
+Paste to App	Wklej do aplikacji
+Server default	Domyślne serwera
+Filter settings…	Filtruj ustawienia…
+No matching settings	Brak pasujących ustawień
+Try another word, like Clipboard or Accent	Spróbuj innego słowa, np. Schowek lub Akcent
+No matching actions	Brak pasujących działań
+Filter actions…	Filtruj działania…
+Search actions…	Szukaj działań…
+Step {n} of {total}	Krok {n} z {total}
+All set	Wszystko gotowe
+No instant answer	Brak natychmiastowej odpowiedzi
+Try math, a date, a unit, or a feeling	Spróbuj matematyki, daty, jednostki lub nastroju
+A fast, native launcher built in Blood.	Szybki, natywny launcher napisany w Blood.
+Summon	Przywołaj
+Bind this command to a shortcut	Przypisz to polecenie do skrótu
+in your compositor settings:	w ustawieniach kompozytora:
+Summon with	Przywołaj za pomocą
+Space	Spacja
+Replace Spotlight	Zastąp Spotlight
+Alongside Spotlight	Obok Spotlight
+Alternative launcher shortcut	Alternatywny skrót launchera
+Default on Windows	Domyślnie w Windows
+Turns off Spotlight’s shortcut	Wyłącza skrót Spotlight
+The classic launcher chord	Klasyczny skrót launchera
+Nothing else changes	Nic więcej się nie zmienia
+Change it anytime in Settings.	Zmień to w dowolnej chwili w Ustawieniach.
+Instant answers, zero wait.	Natychmiastowe odpowiedzi, bez czekania.
+Math, dates, units and emoji, as you type.	Matematyka, daty, jednostki i emoji podczas pisania.
+Type anything…	Wpisz cokolwiek…
+Paste & expand anywhere.	Wklejaj i rozwijaj wszędzie.
+Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	Dostępność pozwala Switchblade wklejać elementy schowka i automatycznie rozwijać snippety w innych aplikacjach.
+Not granted yet	Jeszcze nieprzyznane
+Open Accessibility Settings	Otwórz Ustawienia Dostępności
+Switchblade can paste and expand snippets now.	Switchblade może teraz wklejać i rozwijać snippety.
+Optional. You can grant it later in Settings.	Opcjonalne. Możesz przyznać je później w Ustawieniach.
+Set your feel.	Dobierz swój wygląd.
+Every change applies right away.	Każda zmiana działa od razu.
+Accent	Akcent
+Size	Rozmiar
+Panel	Panel
+Expanded	Rozwinięty
+Compact	Kompaktowy
+App Icon	Ikona aplikacji
+Import from Raycast or Alfred…	Importuj z Raycast lub Alfred…
+Try It	Wypróbuj
+Import from Raycast or Alfred	Importuj z Raycast lub Alfred
+Appearance	Wygląd
+General	Ogólne
+Hotkeys	Skróty klawiszowe
+Clipboard	Schowek
+Extensions	Rozszerzenia
+OpenCode	OpenCode
+Permissions	Uprawnienia
+Updates	Aktualizacje
+Labs	Laboratorium
+Interface Size	Rozmiar interfejsu
+Default Panel	Domyślny panel
+Glass	Szkło
+Glass Knobs	Suwaki szkła
+Widgets	Widżety
+Launch at Login	Uruchamiaj przy logowaniu
+Show Dock Icon	Pokaż ikonę w Docku
+Show Menu Bar Icon	Pokaż ikonę na pasku menu
+Meeting Reminders	Przypomnienia o spotkaniach
+Auto-Expand Snippets	Automatyczne rozwijanie snippetów
+Hide from Screen Share	Ukryj przed udostępnianiem ekranu
+Replace ⌘Tab Switcher	Zastąp przełącznik ⌘Tab
+Hyperkey	Klawisz Hyper
+Window Gaps	Odstępy okien
+Aliases	Aliasy
+Fallback Commands	Polecenia zapasowe
+Summon Hotkey	Skrót przywołania
+Clipboard History	Historia schowka
+Retention	Okres przechowywania
+History Size	Rozmiar historii
+Storage Limit	Limit pamięci
+Return Key	Klawisz Return
+Ignored Apps	Ignorowane aplikacje
+Ignored Patterns	Ignorowane wzorce
+Ignore API Keys & Secrets	Ignoruj klucze API i sekrety
+Link Previews	Podgląd linków
+Show Clipboard Items in Search	Pokazuj elementy schowka w wyszukiwaniu
+Show Files in Search	Pokazuj pliki w wyszukiwaniu
+Default Currency	Domyślna waluta
+Extensions Folder	Folder rozszerzeń
+Server URL	Adres URL serwera
+Server Password	Hasło serwera
+Configure via CLI	Skonfiguruj przez CLI
+Default AI Command Model	Domyślny model poleceń AI
+Accessibility	Dostępność
+Camera	Kamera
+Calendar	Kalendarz
+Contacts	Kontakty
+Automatic Updates	Automatyczne aktualizacje
+Check for Updates	Sprawdź aktualizacje
+Send Feedback	Wyślij opinię
+Expand Motion	Animacja rozwijania
+Hide Row Types	Ukryj typy wierszy
+Inline Autocomplete	Autouzupełnianie w wierszu
+GIF Mode	Tryb GIF
+Search copied text & images	Szukaj skopiowanego tekstu i obrazów
+Emoji	Emoji
+Search and copy emoji	Wyszukuj i kopiuj emoji
+Preview and snap a photo	Podejrzyj i zrób zdjęcie
+Processes	Procesy
+Inspect processes & listening ports	Sprawdź procesy i otwarte porty
+Weather	Pogoda
+Current conditions & 7-day forecast	Aktualne warunki i prognoza na 7 dni
+Schedule	Harmonogram
+Upcoming calendar events & meetings	Nadchodzące wydarzenia w kalendarzu i spotkania
+Search Files	Szukaj plików
+Browse and fuzzy-search all indexed files	Przeglądaj i wyszukuj rozmyto wszystkie zaindeksowane pliki
+Ask AI	Zapytaj AI
+Quick read-only answer via OpenCode	Szybka odpowiedź tylko do odczytu przez OpenCode
+Dictionary & Thesaurus	Słownik i tezaurus
+Definitions, synonyms & word origins	Definicje, synonimy i pochodzenie słów
+Timers & Countdowns	Minutniki i odliczanie
+Start countdowns & Pomodoro timers	Uruchamiaj odliczania i timery Pomodoro
+Browser Tabs	Karty przeglądarki
+Search & switch open browser tabs	Szukaj i przełączaj otwarte karty przeglądarki
+Switch Window	Przełącz okno
+Search & switch open application windows	Szukaj i przełączaj otwarte okna aplikacji
+Storage	Pamięć
+Explore disk usage by folder and file	Przeglądaj użycie dysku według folderów i plików
+Play / Pause Media	Odtwarzaj / Pauzuj multimedia
+Toggle playback on Music, Spotify or browser	Przełącz odtwarzanie w Music, Spotify lub przeglądarce
+Toggle playback on Spotify, browser or media player	Przełącz odtwarzanie w Spotify, przeglądarce lub odtwarzaczu
+Next Track	Następny utwór
+Skip to next track	Przejdź do następnego utworu
+Previous Track	Poprzedni utwór
+Go back to previous track	Wróć do poprzedniego utworu
+Copy Now Playing	Kopiuj odtwarzany utwór
+Copy current track title & artist	Kopiuj tytuł i wykonawcę bieżącego utworu
+Pick Color	Próbkuj kolor
+Sample a color from anywhere on screen	Próbkuj kolor z dowolnego miejsca na ekranie
+Glass Settings	Ustawienia szkła
+Tune glass opacity, backdrop, rim, and frost	Dostrój krycie, tło, krawędź i szron szkła
+Customize Root widgets and follow a stock or crypto price	Dostosuj widżety główne i śledź cenę akcji lub kryptowaluty
+Sleep Displays	Uśpij monitory
+Turn off monitors	Wyłącz monitory
+Lock Screen	Zablokuj ekran
+Lock your Mac	Zablokuj Maca
+Lock your session	Zablokuj sesję
+Start Screen Saver	Uruchom wygaszacz ekranu
+Launch macOS screen saver	Uruchom wygaszacz ekranu macOS
+Toggle Dark Mode	Przełącz tryb ciemny
+Switch macOS appearance	Przełącz wygląd macOS
+Empty Trash	Opróżnij kosz
+Permanently empty Finder Trash	Trwale opróżnij kosz Findera
+Reindex Apps & Files	Ponownie zaindeksuj aplikacje i pliki
+Rescan applications and rebuild file index	Ponownie przeskanuj aplikacje i odbuduj indeks plików
+Reload Applications	Przeładuj aplikacje
+Rescan macOS application bundles	Ponownie przeskanuj pakiety aplikacji macOS
+Rescan desktop application entries	Ponownie przeskanuj wpisy aplikacji pulpitu
+Reset All Ranking	Resetuj całe rankowanie
+Clear all learned frecency & query history	Wyczyść całą wyuczoną historię częstotliwości i zapytań
+Unhide Hidden Items	Odkryj ukryte elementy
+Restore all hidden apps and excluded files	Przywróć wszystkie ukryte aplikacje i wykluczone pliki
+Audio & Volume	Dźwięk i głośność
+Switch input/output devices & control volume	Przełącz urządzenia wejścia/wyjścia i kontroluj głośność
+Bluetooth	Bluetooth
+Connect & disconnect paired Bluetooth devices	Połącz i rozłącz sparowane urządzenia Bluetooth
+Toggle Mute	Przełącz wyciszenie
+Mute or unmute system audio	Wycisz lub włącz dźwięk systemu
+Volume Up	Głośniej
+Increase system volume by 10%	Zwiększ głośność systemu o 10%
+Volume Down	Ciszej
+Decrease system volume by 10%	Zmniejsz głośność systemu o 10%
+Next Output Device	Następne wyjście audio
+Switch to the next audio output	Przełącz na następne wyjście audio
+Next Input Device	Następne wejście audio
+Switch to the next audio input	Przełącz na następne wejście audio
+Screen OCR	OCR ekranu
+Select screen region and copy text	Zaznacz obszar ekranu i skopiuj tekst
+Snippets	Snippety
+Search and paste reusable text templates	Wyszukuj i wklejaj szablony tekstu wielokrotnego użytku
+Create Snippet	Utwórz snippet
+Save a reusable text template	Zapisz szablon tekstu wielokrotnego użytku
+Paste Deck	Talia wklejania
+Peel & paste queued clips in FIFO order	Zdejmuj i wklejaj zakolejkowane klipy w kolejności FIFO
+Preview snippets and Quicklinks	Podgląd snippetów i Szybkich linków
+Quicklinks	Szybkie linki
+Browse, add, and edit quicklinks in Switchblade	Przeglądaj, dodawaj i edytuj szybkie linki w Switchblade
+Save Current Page as Quicklink	Zapisz bieżącą stronę jako szybki link
+Save the active browser tab as a quicklink	Zapisz aktywną kartę przeglądarki jako szybki link
+Open Scripts Folder	Otwórz folder skryptów
+Open ~/.config/switchblade/scripts in Finder	Otwórz ~/.config/switchblade/scripts w Finderze
+Open ~/.config/switchblade/scripts	Otwórz ~/.config/switchblade/scripts
+Reload Scripts	Przeładuj skrypty
+Rescan ~/.config/switchblade/scripts	Ponownie przeskanuj ~/.config/switchblade/scripts
+Switch Summon Hotkey	Przełącz skrót przywołania
+Toggle between ⌘Space and ⌥Space	Przełączaj między ⌘Space i ⌥Space
+Restore Spotlight ⌘Space	Przywróć Spotlight ⌘Space
+Re-enable macOS Spotlight on ⌘Space and switch Switchblade to ⌥Space	Włącz ponownie Spotlight macOS na ⌘Space i przełącz Switchblade na ⌥Space
+Toggle Dock Icon	Przełącz ikonę w Docku
+Show or hide Switchblade in the macOS Dock	Pokaż lub ukryj Switchblade w Docku macOS
+Toggle Menu Bar Icon	Przełącz ikonę na pasku menu
+Show or hide Switchblade in the macOS menu bar	Pokaż lub ukryj Switchblade na pasku menu macOS
+Choose the Vamp or Velvet app icon	Wybierz ikonę aplikacji Vamp lub Velvet
+Copy Latest Download	Kopiuj najnowsze pobranie
+Copy the newest file from ~/Downloads	Skopiuj najnowszy plik z ~/Downloads
+Open Latest Download	Otwórz najnowsze pobranie
+Open the newest file in ~/Downloads	Otwórz najnowszy plik w ~/Downloads
+Switchblade Settings	Ustawienia Switchblade
+Accent, glass, privacy and permissions	Akcent, szkło, prywatność i uprawnienia
+Accent, clipboard, updates and labs	Akcent, schowek, aktualizacje i laboratorium
+Welcome Tour	Samouczek powitalny
+Replay the interactive first-run walkthrough	Powtórz interaktywne wprowadzenie przy pierwszym uruchomieniu
+Confetti	Konfetti
+Flood the screen with blood from the top, then let it drain	Zalej ekran krwią od góry, a potem pozwól jej spłynąć
+Open the GitHub issue form with version details	Otwórz formularz zgłoszenia na GitHub z danymi wersji
+Quit Switchblade	Zakończ Switchblade
+Exit Switchblade	Zamknij Switchblade
+Restart	Uruchom ponownie
+Restart your Mac	Uruchom ponownie Maca
+Restart your computer	Uruchom ponownie komputer
+Shut Down	Wyłącz
+Shut down your Mac	Wyłącz Maca
+Power off your computer	Wyłącz komputer
+Log Out	Wyloguj
+Log out of your current user account	Wyloguj z bieżącego konta użytkownika
+End your current desktop session	Zakończ bieżącą sesję pulpitu
+Sleep	Uśpij
+Put your Mac to sleep	Uśpij Maca
+Suspend your computer	Uśpij komputer
+Eject All Disks	Wysuń wszystkie dyski
+Unmount and eject external drives & disk images	Odmontuj i wysuń zewnętrzne dyski i obrazy dysków
+Toggle Microphone Mute	Przełącz wyciszenie mikrofonu
+Mute or unmute default microphone	Wycisz lub włącz domyślny mikrofon
+Keep Awake	Podtrzymuj wybudzenie
+Toggle Hidden Files	Przełącz ukryte pliki
+Show or hide hidden files in Finder	Pokaż lub ukryj ukryte pliki w Finderze
+Show Desktop	Pokaż pulpit
+Reveal desktop via Mission Control	Pokaż pulpit przez Mission Control
+Hide All Apps Except Frontmost	Ukryj wszystkie aplikacje poza aktywną
+Hide every open app except the current one	Ukryj każdą otwartą aplikację poza bieżącą
+Unhide All Apps	Odkryj wszystkie aplikacje
+Show windows for all hidden applications	Pokaż okna wszystkich ukrytych aplikacji
+Restart Frontmost App	Uruchom ponownie aktywną aplikację
+Quit and relaunch the active application	Zakończ i uruchom ponownie aktywną aplikację
+Dismiss Notifications	Odrzuć powiadomienia
+Clear active Notification Center banners	Wyczyść aktywne banery Centrum powiadomień
+Open Trash	Otwórz kosz
+Open Trash in Finder	Otwórz kosz w Finderze
+Open Trash folder	Otwórz folder kosza
+Search Menu Items	Szukaj elementów menu
+Search & press menu bar items of the frontmost app	Wyszukuj i naciskaj elementy paska menu aktywnej aplikacji
+Join Next Meeting	Dołącz do następnego spotkania
+Open the next calendar video call in Meet, Zoom, Teams or FaceTime	Otwórz następne połączenie wideo z kalendarza w Meet, Zoom, Teams lub FaceTime
+Create Event	Utwórz wydarzenie
+Add a calendar event with natural language	Dodaj wydarzenie w kalendarzu w języku naturalnym
+Calculator History	Historia kalkulatora
+Browse, copy and paste recent calculations & conversions	Przeglądaj, kopiuj i wklejaj ostatnie obliczenia i konwersje
+Left Half	Lewa połowa
+Tile frontmost window to left half (cycles ½ → ⅔ → ⅓)	Przytnij aktywne okno do lewej połowy (cykl ½ → ⅔ → ⅓)
+Right Half	Prawa połowa
+Tile frontmost window to right half (cycles ½ → ⅔ → ⅓)	Przytnij aktywne okno do prawej połowy (cykl ½ → ⅔ → ⅓)
+Top Half	Górna połowa
+Tile frontmost window to top half (cycles ½ → ⅔ → ⅓)	Przytnij aktywne okno do górnej połowy (cykl ½ → ⅔ → ⅓)
+Bottom Half	Dolna połowa
+Tile frontmost window to bottom half (cycles ½ → ⅔ → ⅓)	Przytnij aktywne okno do dolnej połowy (cykl ½ → ⅔ → ⅓)
+First Third	Pierwsza tercja
+Tile frontmost window to leftmost third	Przytnij aktywne okno do lewej tercji
+Center Third	Środkowa tercja
+Tile frontmost window to middle third	Przytnij aktywne okno do środkowej tercji
+Last Third	Ostatnia tercja
+Tile frontmost window to rightmost third	Przytnij aktywne okno do prawej tercji
+First Two Thirds	Pierwsze dwie tercje
+Tile frontmost window across left two thirds	Przytnij aktywne okno do dwóch lewych tercji
+Last Two Thirds	Ostatnie dwie tercje
+Tile frontmost window across right two thirds	Przytnij aktywne okno do dwóch prawych tercji
+Top-Left Quarter	Lewa górna ćwiartka
+Tile frontmost window to top-left corner	Przytnij aktywne okno do lewego górnego rogu
+Top-Right Quarter	Prawa górna ćwiartka
+Tile frontmost window to top-right corner	Przytnij aktywne okno do prawego górnego rogu
+Bottom-Left Quarter	Lewa dolna ćwiartka
+Tile frontmost window to bottom-left corner	Przytnij aktywne okno do lewego dolnego rogu
+Bottom-Right Quarter	Prawa dolna ćwiartka
+Tile frontmost window to bottom-right corner	Przytnij aktywne okno do prawego dolnego rogu
+Maximize	Maksymalizuj
+Fill usable display area with frontmost window	Wypełnij dostępny obszar ekranu aktywnym oknem
+Almost Maximize	Prawie maksymalizuj
+Resize frontmost window to 90% centered	Zmień rozmiar aktywnego okna do 90% i wyśrodkuj
+Maximize Width	Maksymalizuj szerokość
+Stretch frontmost window horizontally across display	Rozciągnij aktywne okno poziomo na ekranie
+Maximize Height	Maksymalizuj wysokość
+Stretch frontmost window vertically across display	Rozciągnij aktywne okno pionowo na ekranie
+Center	Wyśrodkuj
+Center frontmost window on its display without resizing	Wyśrodkuj aktywne okno na jego ekranie bez zmiany rozmiaru
+Reasonable Size	Rozsądny rozmiar
+Resize and center frontmost window to comfortable dimensions	Zmień rozmiar i wyśrodkuj aktywne okno do wygodnych wymiarów
+Restore	Przywróć
+Restore frontmost window to its previous frame	Przywróć aktywne okno do poprzednich wymiarów
+Next Display	Następny ekran
+Move frontmost window to next display	Przenieś aktywne okno na następny ekran
+Previous Display	Poprzedni ekran
+Move frontmost window to previous display	Przenieś aktywne okno na poprzedni ekran
+Make Larger	Powiększ
+Grow frontmost window symmetrically	Powiększ symetrycznie aktywne okno
+Make Smaller	Pomniejsz
+Shrink frontmost window symmetrically	Pomniejsz symetrycznie aktywne okno
+Move Up	Przesuń w górę
+Nudge frontmost window upward	Przesuń aktywne okno odrobinę w górę
+Move Down	Przesuń w dół
+Nudge frontmost window downward	Przesuń aktywne okno odrobinę w dół
+Move Left	Przesuń w lewo
+Nudge frontmost window left	Przesuń aktywne okno odrobinę w lewo
+Move Right	Przesuń w prawo
+Nudge frontmost window right	Przesuń aktywne okno odrobinę w prawo
+Toggle Fullscreen	Przełącz pełny ekran
+Enter or exit native fullscreen on frontmost window	Wejdź lub wyjdź z natywnego pełnego ekranu aktywnego okna
+Enter or exit fullscreen on frontmost window	Wejdź lub wyjdź z pełnego ekranu aktywnego okna
+Search contacts, birthdays & quick actions	Szukaj kontaktów, urodzin i szybkich działań
+System Monitor	Monitor systemu
+CPU, memory, disk, battery & network	CPU, pamięć, dysk, bateria i sieć
+Translate	Tłumacz
+Translate text side by side	Tłumacz tekst obok siebie
+Set Default AI Command Model	Ustaw domyślny model poleceń AI
+Edit or reset the default in OpenCode settings	Edytuj lub zresetuj domyślny w ustawieniach OpenCode
+GIF	GIF
+Search your GIFs or turn a link into one	Szukaj swoich GIF-ów lub zamień link w GIF
+Search Screenshots	Szukaj zrzutów ekranu
+Find screenshots on disk by name or text	Znajdź zrzuty ekranu na dysku według nazwy lub tekstu
+Quit All Apps	Zakończ wszystkie aplikacje
+Gracefully quit all open applications	Łagodnie zakończ wszystkie otwarte aplikacje
+Quit All Apps Except Frontmost	Zakończ wszystkie aplikacje poza aktywną
+Gracefully quit every app except the current one	Łagodnie zakończ każdą aplikację poza bieżącą
+Start with Windows	Uruchamiaj z Windows
+Show Tray Icon	Pokaż ikonę w zasobniku
+Replace Alt+Tab Switcher	Zastąp przełącznik Alt+Tab
+Enter Key	Klawisz Enter
+Backdrop	Tło
+Search for a city…	Szukaj miasta…
+Search City	Szukaj miasta
+Select City	Wybierz miasto
+Fetching forecast…	Pobieranie prognozy…
+Weather unavailable	Pogoda niedostępna
+Checking current conditions and hourly outlook	Sprawdzanie aktualnych warunków i prognozy godzinowej
+Current Location	Bieżąca lokalizacja
+Feels like	Odczuwalna
+Precipitation	Opady
+Humidity	Wilgotność
+Wind	Wiatr
+Sunny	Słonecznie
+Clear	Wyczyść
+Mostly Sunny	Przeważnie słonecznie
+Mostly Clear	Przeważnie bezchmurnie
+Partly Cloudy	Częściowe zachmurzenie
+Overcast	Zachmurzone
+Fog	Mgła
+Drizzle	Mżawka
+Freezing Rain	Marznący deszcz
+Rain	Deszcz
+Snow	Śnieg
+Showers	Przelotne opady
+Thunderstorm	Burza z piorunami
+Today	Dziś
+Tomorrow	Jutro
+Yesterday	Wczoraj
+Now	Teraz
+Mon	Pon
+Tue	Wt
+Wed	Śr
+Thu	Czw
+Fri	Pt
+Sat	Sob
+Sun	Nd
+Color	Kolor
+Quicklink	Szybki link
+Search Web	Szukaj w sieci
+Process	Proces
+Calculator	Kalkulator
+Convert	Konwertuj
+Currency	Waluta
+Date	Data
+Time	Czas
+Timestamp	Znacznik czasu
+Duration	Czas trwania
+Time Zone	Strefa czasowa
+World Clock	Zegar światowy
+Timer	Minutnik
+New Event	Nowe wydarzenie
+App Setting	Ustawienie aplikacji
+Setting	Ustawienie
+Snippet	Snippet
+Script	Skrypt
+Extension	Rozszerzenie
+Transform	Przekształcenie
+Font	Czcionka
+Screenshot	Zrzut ekranu
+Text match	Dopasowanie tekstu
+Password	Hasło
+Folder	Folder
+File	Plik
+Text	Tekst
+Log	Log
+Executable	Plik wykonywalny
+Installer	Instalator
+Shortcut	Skrót
+Library	Biblioteka
+Archive	Archiwum
+Registry	Rejestr
+Config	Konfiguracja
+Undo	Cofnij
+Change Hotkey	Zmień skrót
+Choose	Wybierz
+Choose App	Wybierz aplikację
+Complete	Zakończ
+Confirm	Potwierdź
+Connect	Połącz
+Continue in Chat	Kontynuuj w czacie
+Copy All	Kopiuj wszystko
+Copy Def	Kopiuj definicję
+Copy Email	Kopiuj e-mail
+Copy Field	Kopiuj pole
+Copy GIF	Kopiuj GIF
+Copy Origin	Kopiuj źródło
+Copy Phone	Kopiuj telefon
+Copy URL	Kopiuj URL
+Deck	Talia
+Define	Zdefiniuj
+Delete Alias	Usuń alias
+Delete Hotkey	Usuń skrót
+Dictionary	Słownik
+Disconnect	Rozłącz
+Dismiss	Odrzuć
+Drop	Upuść
+Edit Alias	Edytuj alias
+Enter Password	Wpisz hasło
+Etymology	Etymologia
+Explore	Przeglądaj
+Finish	Zakończ
+Focus	Skup
+Follow	Śledź
+Force Quit	Wymuś zakończenie
+Get OpenCode	Pobierz OpenCode
+Inspect	Zbadaj
+Join	Dołącz
+List	Lista
+Look Up	Sprawdź
+Make a Combo…	Utwórz kombinację…
+Mark	Oznacz
+Minimize	Zminimalizuj
+Move	Przenieś
+Move to Trash	Przenieś do kosza
+Move to Recycle Bin	Przenieś do kosza
+New Line	Nowy wiersz
+Next	Następne
+Next Field	Następne pole
+Open Settings	Otwórz ustawienia
+Open OpenCode	Otwórz OpenCode
+Open in OpenCode	Otwórz w OpenCode
+Paste Next	Wklej następne
+Play	Odtwórz
+Play / Pause	Odtwarzaj / Pauzuj
+Presets	Ustawienia wstępne
+Press	Naciśnij
+Preview	Podgląd
+Quick Look	Szybki podgląd
+Queue 1 Match	Kolejkuj 1 dopasowanie
+Quit & Deep Clean	Zakończ i głęboko wyczyść
+Quit & Move to Trash	Zakończ i przenieś do kosza
+Quit & Move to Recycle Bin	Zakończ i przenieś do kosza
+Quit & Uninstall Cask	Zakończ i odinstaluj Cask
+Release to Switch	Zwolnij, aby przełączyć
+Reload	Przeładuj
+Remove Last	Usuń ostatni
+Reorder	Zmień kolejność
+Resume	Wznów
+Retry	Ponów
+Reveal	Ujawnij
+Review Event	Przejrzyj wydarzenie
+Run	Uruchom
+Run Again	Uruchom ponownie
+Run Test	Uruchom test
+Save…	Zapisz…
+Save Combo	Zapisz kombinację
+Save Event	Zapisz wydarzenie
+Scan Again	Skanuj ponownie
+Send	Wyślij
+Sink	Na koniec
+Sort by CPU	Sortuj według CPU
+Sort by Memory	Sortuj według pamięci
+Stack	Stos
+Start OpenCode	Uruchom OpenCode
+Start Preset	Uruchom preset
+Start Timer	Uruchom minutnik
+Steer	Steruj
+Swap	Zamień
+Switch	Przełącz
+Tab	Karta
+Thesaurus	Tezaurus
+Thread	Wątek
+Toggle	Przełącz
+Turn Off	Wyłącz
+Turn On	Włącz
+Uninstall	Odinstaluj
+Uninstall Cask	Odinstaluj Cask
+Uninstall & Deep Clean	Odinstaluj i głęboko wyczyść
+Unmark	Odznacz
+Audio	Audio
+Emoji Combo	Kombinacja emoji
+Open With	Otwórz za pomocą
+Network	Sieć
+Tabs	Karty
+Root Widgets	Widżety główne
+Window Layout	Układ okien
+Search audio devices…	Szukaj urządzeń audio…
+Search calculator history…	Szukaj w historii kalkulatora…
+Ask anything…	Zapytaj o cokolwiek…
+Ask a follow-up…	Zapytaj o uzupełnienie…
+Working…	Pracuję…
+Search contacts…	Szukaj kontaktów…
+Look up a word…	Sprawdź słowo…
+Search GIFs or paste a link…	Szukaj GIF-ów lub wklej link…
+Search screenshots…	Szukaj zrzutów ekranu…
+Search menu items…	Szukaj elementów menu…
+Search…	Szukaj…
+Search applications…	Szukaj aplikacji…
+Search quicklinks…	Szukaj szybkich linków…
+Search currencies…	Szukaj walut…
+Search snippets…	Szukaj snippetów…
+Filter files and folders…	Filtruj pliki i foldery…
+Search Bluetooth devices…	Szukaj urządzeń Bluetooth…
+Search open browser tabs…	Szukaj otwartych kart przeglądarki…
+Translating…	Tłumaczenie…
+Filter apps…	Filtruj aplikacje…
+Checking for updates…	Sprawdzanie aktualizacji…
+Filter processes or :port…	Filtruj procesy lub :port…
+Search emoji…	Szukaj emoji…
+Filter upcoming events…	Filtruj nadchodzące wydarzenia…
+Search open windows…	Szukaj otwartych okien…
+Search clipboard…	Szukaj w schowku…
+No results	Brak wyników
+No items	Brak elementów
+No matching clips	Brak pasujących klipów
+No matching contacts	Brak pasujących kontaktów
+No matching applications	Brak pasujących aplikacji
+No matching quicklinks	Brak pasujących szybkich linków
+No matching snippets	Brak pasujących snippetów
+No matching tabs	Brak pasujących kart
+No matching emoji	Brak pasujących emoji
+No matching events	Brak pasujących wydarzeń
+No matching windows	Brak pasujących okien
+No active timers	Brak aktywnych minutników
+No matching calculations	Brak pasujących obliczeń
+No calculations yet	Brak obliczeń
+No matching processes	Brak pasujących procesów
+No matching devices	Brak pasujących urządzeń
+No upcoming events	Brak nadchodzących wydarzeń
+No entry found	Nie znaleziono wpisu
+No custom hotkeys	Brak niestandardowych skrótów
+No clipboard text available	Brak tekstu w schowku
+No screenshots found	Nie znaleziono zrzutów ekranu
+Results	Wyniki
+Answer	Odpowiedź
+Answers	Odpowiedzi
+Clear sky	Bezchmurnie
+Search {name} for "{q}"	Szukaj „{q}” w {name}
+@weather	pogoda w *|pogoda we *|pogoda dla *|pogoda *
+@to	na|w
+@convert	przelicz
+@decimal	,
+@m	metr|metry|metrów
+@km	kilometr|kilometry|kilometrów
+@mi	mila|mile|mil
+@ft	stopa|stopy|stóp
+@in	cal|cale|cali
+@lb	funt|funty|funtów
+@hr	godzina|godziny|godzin
+@min	minuta|minuty|minut
+@s	sekunda|sekundy|sekund

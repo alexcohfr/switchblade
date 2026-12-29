@@ -1,0 +1,654 @@
+switchblade-language-v1	tr
+Search apps, files, and commands…	Uygulama, dosya ve komut ara…
+Search files…	Dosya ara…
+Ask	Sor
+Actions	Eylemler
+Files	Dosyalar
+Screenshots	Ekran Görüntüleri
+1 result	1 sonuç
+{n} results	{n} sonuç
+No results for “{q}”	“{q}” için sonuç yok
+Check your spelling or press {key} to ask OpenCode	Yazımınızı kontrol edin veya OpenCode'a sormak için {key} tuşuna basın
+Check your spelling or try a different path	Yazımınızı kontrol edin veya farklı bir yol deneyin
+No matching results	Eşleşen sonuç yok
+Search for an app, file, or command above	Yukarıdan bir uygulama, dosya veya komut arayın
+Open Switchblade	Switchblade'i Aç
+Settings	Ayarlar
+Hide Menu Bar Icon	Menü Çubuğu Simgesini Gizle
+View	Görünüm
+Enter Full Screen	Tam Ekrana Geç
+Use ⌘Space (Disable Spotlight)	⌘Space Kullan (Spotlight'ı Devre Dışı Bırak)
+Application	Uygulama
+App	Uygulama
+Applications	Uygulamalar
+Command	Komut
+Commands	Komutlar
+Search	Ara
+Open	Aç
+Suggestions	Öneriler
+Recent	Son Kullanılanlar
+Pinned	Sabitlenenler
+Running	Çalışanlar
+Show in Finder	Finder'da Göster
+Copy	Kopyala
+Paste	Yapıştır
+Back	Geri
+Continue	Devam
+Skip for Now	Şimdilik Atla
+Skip	Atla
+Done	Tamam
+Delete	Sil
+Cancel	İptal
+Quit	Çık
+Edit	Düzenle
+Change	Değiştir
+Pin	Sabitle
+Unpin	Sabitlemeyi Kaldır
+Remove	Kaldır
+Save	Kaydet
+Close	Kapat
+Start	Başlat
+Stop	Durdur
+Create	Oluştur
+Reset	Sıfırla
+Try Again	Tekrar Dene
+Loading…	Yükleniyor…
+All	Tümü
+Add	Ekle
+Select	Seç
+Show	Göster
+Hide	Gizle
+On	Açık
+Off	Kapalı
+System	Sistem
+Light	Açık
+Dark	Koyu
+Automatic	Otomatik
+Enabled	Etkin
+Disabled	Devre Dışı
+Allow	İzin Ver
+Granted	Verildi
+Denied	Reddedildi
+Limited	Sınırlı
+Restricted	Kısıtlı
+Unavailable	Kullanılamıyor
+Required	Gerekli
+Small	Küçük
+Default	Varsayılan
+Large	Büyük
+None	Yok
+Always	Her Zaman
+Never	Asla
+Copy Only	Yalnızca Kopyala
+Paste to App	Uygulamaya Yapıştır
+Server default	Sunucu varsayılanı
+Filter settings…	Ayarları filtrele…
+No matching settings	Eşleşen ayar yok
+Try another word, like Clipboard or Accent	Başka bir kelime deneyin; Pano veya Vurgu gibi
+No matching actions	Eşleşen eylem yok
+Filter actions…	Eylemleri filtrele…
+Search actions…	Eylem ara…
+Step {n} of {total}	Adım {n}/{total}
+All set	Hazır
+No instant answer	Anında yanıt yok
+Try math, a date, a unit, or a feeling	Matematik, tarih, birim veya duygu deneyin
+A fast, native launcher built in Blood.	Blood ile yazılmış hızlı, yerel bir başlatıcı.
+Summon	Çağır
+Bind this command to a shortcut	Bu komutu bir kısayola bağla
+in your compositor settings:	compositor ayarlarınızda:
+Summon with	Şununla çağır
+Space	Boşluk
+Replace Spotlight	Spotlight'ın Yerine Kullan
+Alongside Spotlight	Spotlight ile Birlikte
+Alternative launcher shortcut	Alternatif başlatıcı kısayolu
+Default on Windows	Windows'ta varsayılan
+Turns off Spotlight’s shortcut	Spotlight kısayolunu devre dışı bırakır
+The classic launcher chord	Klasik başlatıcı kısayolu
+Nothing else changes	Başka hiçbir şey değişmez
+Change it anytime in Settings.	İstediğiniz zaman Ayarlar'dan değiştirin.
+Instant answers, zero wait.	Anında yanıtlar, sıfır bekleme.
+Math, dates, units and emoji, as you type.	Yazarken matematik, tarih, birimler ve emoji.
+Type anything…	Herhangi bir şey yazın…
+Paste & expand anywhere.	Her yerde yapıştırın ve genişletin.
+Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	Erişilebilirlik, Switchblade'in diğer uygulamalarda pano öğelerini yapıştırmasına ve snippet'ları otomatik genişletmesine olanak tanır.
+Not granted yet	Henüz verilmedi
+Open Accessibility Settings	Erişilebilirlik Ayarlarını Aç
+Switchblade can paste and expand snippets now.	Switchblade artık snippet'ları yapıştırıp genişletebilir.
+Optional. You can grant it later in Settings.	İsteğe bağlı. Daha sonra Ayarlar'dan verebilirsiniz.
+Set your feel.	Hissini ayarla.
+Every change applies right away.	Her değişiklik hemen uygulanır.
+Accent	Vurgu
+Size	Boyut
+Panel	Panel
+Expanded	Genişletilmiş
+Compact	Kompakt
+App Icon	Uygulama Simgesi
+Import from Raycast or Alfred…	Raycast veya Alfred'den içe aktar…
+Try It	Deneyin
+Import from Raycast or Alfred	Raycast veya Alfred'den İçe Aktar
+Appearance	Görünüm
+General	Genel
+Hotkeys	Kısayol Tuşları
+Clipboard	Pano
+Extensions	Uzantılar
+OpenCode	OpenCode
+Permissions	İzinler
+Updates	Güncellemeler
+Labs	Laboratuvar
+Interface Size	Arayüz Boyutu
+Default Panel	Varsayılan Panel
+Glass	Cam
+Glass Knobs	Cam Ayar Düğmeleri
+Widgets	Araç Takımları
+Launch at Login	Oturum Açılışında Başlat
+Show Dock Icon	Dock Simgesini Göster
+Show Menu Bar Icon	Menü Çubuğu Simgesini Göster
+Meeting Reminders	Toplantı Hatırlatıcıları
+Auto-Expand Snippets	Snippet'ları Otomatik Genişlet
+Hide from Screen Share	Ekran Paylaşımından Gizle
+Replace ⌘Tab Switcher	⌘Tab Değiştiricisinin Yerine Kullan
+Hyperkey	Hyperkey
+Window Gaps	Pencere Aralıkları
+Aliases	Takma Adlar
+Fallback Commands	Yedek Komutlar
+Summon Hotkey	Çağırma Kısayolu
+Clipboard History	Pano Geçmişi
+Retention	Saklama Süresi
+History Size	Geçmiş Boyutu
+Storage Limit	Depolama Sınırı
+Return Key	Return Tuşu
+Ignored Apps	Yoksayılan Uygulamalar
+Ignored Patterns	Yoksayılan Desenler
+Ignore API Keys & Secrets	API Anahtarlarını ve Gizli Bilgileri Yoksay
+Link Previews	Bağlantı Önizlemeleri
+Show Clipboard Items in Search	Pano Öğelerini Aramada Göster
+Show Files in Search	Dosyaları Aramada Göster
+Default Currency	Varsayılan Para Birimi
+Extensions Folder	Uzantı Klasörü
+Server URL	Sunucu URL'si
+Server Password	Sunucu Parolası
+Configure via CLI	CLI ile Yapılandır
+Default AI Command Model	Varsayılan Yapay Zekâ Komut Modeli
+Accessibility	Erişilebilirlik
+Camera	Kamera
+Calendar	Takvim
+Contacts	Kişiler
+Automatic Updates	Otomatik Güncellemeler
+Check for Updates	Güncellemeleri Denetle
+Send Feedback	Geri Bildirim Gönder
+Expand Motion	Genişletme Hareketi
+Hide Row Types	Satır Türlerini Gizle
+Inline Autocomplete	Satır İçi Otomatik Tamamlama
+GIF Mode	GIF Modu
+Search copied text & images	Kopyalanan metin ve görüntülerde ara
+Emoji	Emoji
+Search and copy emoji	Emoji ara ve kopyala
+Preview and snap a photo	Bir fotoğrafı önizle ve çek
+Processes	Süreçler
+Inspect processes & listening ports	Süreçleri ve dinlenen bağlantı noktalarını incele
+Weather	Hava Durumu
+Current conditions & 7-day forecast	Güncel koşullar ve 7 günlük tahmin
+Schedule	Program
+Upcoming calendar events & meetings	Yaklaşan takvim etkinlikleri ve toplantılar
+Search Files	Dosya Ara
+Browse and fuzzy-search all indexed files	Dizine alınan tüm dosyalara göz atın ve bulanık arama yapın
+Ask AI	Yapay Zekâya Sor
+Quick read-only answer via OpenCode	OpenCode üzerinden hızlı, salt okunur yanıt
+Dictionary & Thesaurus	Sözlük ve Eş Anlamlılar
+Definitions, synonyms & word origins	Tanımlar, eş anlamlılar ve kelime kökenleri
+Timers & Countdowns	Zamanlayıcılar ve Geri Sayımlar
+Start countdowns & Pomodoro timers	Geri sayımları ve Pomodoro zamanlayıcılarını başlat
+Browser Tabs	Tarayıcı Sekmeleri
+Search & switch open browser tabs	Açık tarayıcı sekmelerini arayın ve değiştirin
+Switch Window	Pencere Değiştir
+Search & switch open application windows	Açık uygulama pencerelerini arayın ve değiştirin
+Storage	Depolama
+Explore disk usage by folder and file	Disk kullanımını klasör ve dosya bazında inceleyin
+Play / Pause Media	Medyayı Oynat / Duraklat
+Toggle playback on Music, Spotify or browser	Music, Spotify veya tarayıcıda oynatmayı aç/kapat
+Toggle playback on Spotify, browser or media player	Spotify, tarayıcı veya medya oynatıcıda oynatmayı aç/kapat
+Next Track	Sonraki Parça
+Skip to next track	Sonraki parçaya geç
+Previous Track	Önceki Parça
+Go back to previous track	Önceki parçaya dön
+Copy Now Playing	Çalan Parçayı Kopyala
+Copy current track title & artist	Çalan parçanın adını ve sanatçısını kopyala
+Pick Color	Renk Seç
+Sample a color from anywhere on screen	Ekranın herhangi bir yerinden renk örnekleyin
+Glass Settings	Cam Ayarları
+Tune glass opacity, backdrop, rim, and frost	Camın opaklığını, arka planını, kenarını ve buğusunu ayarlayın
+Customize Root widgets and follow a stock or crypto price	Root araç takımlarını özelleştirin ve bir hisse senedi veya kripto fiyatını takip edin
+Sleep Displays	Ekranları Uyut
+Turn off monitors	Monitörleri kapatın
+Lock Screen	Ekranı Kilitle
+Lock your Mac	Mac'inizi kilitleyin
+Lock your session	Oturumunuzu kilitleyin
+Start Screen Saver	Ekran Koruyucuyu Başlat
+Launch macOS screen saver	macOS ekran koruyucusunu başlatın
+Toggle Dark Mode	Koyu Modu Aç/Kapat
+Switch macOS appearance	macOS görünümünü değiştirin
+Empty Trash	Çöp Sepetini Boşalt
+Permanently empty Finder Trash	Finder Çöp Sepetini kalıcı olarak boşaltın
+Reindex Apps & Files	Uygulama ve Dosyaları Yeniden Dizinle
+Rescan applications and rebuild file index	Uygulamaları yeniden tarayın ve dosya dizinini yeniden oluşturun
+Reload Applications	Uygulamaları Yeniden Yükle
+Rescan macOS application bundles	macOS uygulama paketlerini yeniden tarayın
+Rescan desktop application entries	Masaüstü uygulama girdilerini yeniden tarayın
+Reset All Ranking	Tüm Sıralamayı Sıfırla
+Clear all learned frecency & query history	Öğrenilen tüm sıklık ve sorgu geçmişini temizle
+Unhide Hidden Items	Gizli Öğeleri Göster
+Restore all hidden apps and excluded files	Gizlenen tüm uygulamaları ve hariç tutulan dosyaları geri yükle
+Audio & Volume	Ses ve Ses Düzeyi
+Switch input/output devices & control volume	Giriş/çıkış aygıtlarını değiştirin ve ses düzeyini denetleyin
+Bluetooth	Bluetooth
+Connect & disconnect paired Bluetooth devices	Eşleştirilmiş Bluetooth aygıtlarını bağlayın ve bağlantısını kesin
+Toggle Mute	Sessize Al/Aç
+Mute or unmute system audio	Sistem sesini sessize alın veya açın
+Volume Up	Sesi Aç
+Increase system volume by 10%	Sistem sesini %10 artır
+Volume Down	Sesi Kıs
+Decrease system volume by 10%	Sistem sesini %10 azalt
+Next Output Device	Sonraki Çıkış Aygıtı
+Switch to the next audio output	Sonraki ses çıkışına geç
+Next Input Device	Sonraki Giriş Aygıtı
+Switch to the next audio input	Sonraki ses girişine geç
+Screen OCR	Ekran OCR
+Select screen region and copy text	Ekran bölgesini seçin ve metni kopyalayın
+Snippets	Snippet'lar
+Search and paste reusable text templates	Yeniden kullanılabilir metin şablonlarını arayın ve yapıştırın
+Create Snippet	Snippet Oluştur
+Save a reusable text template	Yeniden kullanılabilir bir metin şablonu kaydet
+Paste Deck	Yapıştırma Destesi
+Peel & paste queued clips in FIFO order	Kuyruktaki klipleri sırayla ayırıp yapıştırın
+Preview snippets and Quicklinks	Snippet'ları ve Hızlı Bağlantıları önizle
+Quicklinks	Hızlı Bağlantılar
+Browse, add, and edit quicklinks in Switchblade	Switchblade'de hızlı bağlantılara göz atın, ekleyin ve düzenleyin
+Save Current Page as Quicklink	Geçerli Sayfayı Hızlı Bağlantı Olarak Kaydet
+Save the active browser tab as a quicklink	Etkin tarayıcı sekmesini hızlı bağlantı olarak kaydet
+Open Scripts Folder	Betikler Klasörünü Aç
+Open ~/.config/switchblade/scripts in Finder	~/.config/switchblade/scripts klasörünü Finder'da aç
+Open ~/.config/switchblade/scripts	~/.config/switchblade/scripts klasörünü aç
+Reload Scripts	Betikleri Yeniden Yükle
+Rescan ~/.config/switchblade/scripts	~/.config/switchblade/scripts klasörünü yeniden tara
+Switch Summon Hotkey	Çağırma Kısayolunu Değiştir
+Toggle between ⌘Space and ⌥Space	⌘Space ile ⌥Space arasında geçiş yap
+Restore Spotlight ⌘Space	Spotlight ⌘Space'i Geri Yükle
+Re-enable macOS Spotlight on ⌘Space and switch Switchblade to ⌥Space	macOS Spotlight'ı ⌘Space'te yeniden etkinleştirin ve Switchblade'i ⌥Space'e geçirin
+Toggle Dock Icon	Dock Simgesini Aç/Kapat
+Show or hide Switchblade in the macOS Dock	Switchblade'i macOS Dock'ta gösterin veya gizleyin
+Toggle Menu Bar Icon	Menü Çubuğu Simgesini Aç/Kapat
+Show or hide Switchblade in the macOS menu bar	Switchblade'i macOS menü çubuğunda gösterin veya gizleyin
+Choose the Vamp or Velvet app icon	Vamp veya Velvet uygulama simgesini seçin
+Copy Latest Download	En Son İndirileni Kopyala
+Copy the newest file from ~/Downloads	~/Downloads klasöründeki en yeni dosyayı kopyala
+Open Latest Download	En Son İndirileni Aç
+Open the newest file in ~/Downloads	~/Downloads klasöründeki en yeni dosyayı aç
+Switchblade Settings	Switchblade Ayarları
+Accent, glass, privacy and permissions	Vurgu, cam, gizlilik ve izinler
+Accent, clipboard, updates and labs	Vurgu, pano, güncellemeler ve laboratuvar
+Welcome Tour	Hoş Geldin Turu
+Replay the interactive first-run walkthrough	Etkileşimli ilk kullanım turunu yeniden oynat
+Confetti	Konfeti
+Flood the screen with blood from the top, then let it drain	Ekranı yukarıdan kanla doldur, sonra akmasına izin ver
+Open the GitHub issue form with version details	Sürüm bilgileriyle GitHub sorun formunu aç
+Quit Switchblade	Switchblade'den Çık
+Exit Switchblade	Switchblade'den Çık
+Restart	Yeniden Başlat
+Restart your Mac	Mac'inizi yeniden başlat
+Restart your computer	Bilgisayarınızı yeniden başlat
+Shut Down	Kapat
+Shut down your Mac	Mac'inizi kapatın
+Power off your computer	Bilgisayarınızı kapatın
+Log Out	Oturumu Kapat
+Log out of your current user account	Geçerli kullanıcı hesabınızdan çıkış yapın
+End your current desktop session	Geçerli masaüstü oturumunuzu sonlandırın
+Sleep	Uyku
+Put your Mac to sleep	Mac'inizi uyku moduna alın
+Suspend your computer	Bilgisayarınızı askıya alın
+Eject All Disks	Tüm Diskleri Çıkar
+Unmount and eject external drives & disk images	Harici sürücüleri ve disk imajlarını bağlantıdan ayırıp çıkarın
+Toggle Microphone Mute	Mikrofonu Sessize Al/Aç
+Mute or unmute default microphone	Varsayılan mikrofonu sessize alın veya açın
+Keep Awake	Uyanık Tut
+Toggle Hidden Files	Gizli Dosyaları Aç/Kapat
+Show or hide hidden files in Finder	Finder'da gizli dosyaları gösterin veya gizleyin
+Show Desktop	Masaüstünü Göster
+Reveal desktop via Mission Control	Mission Control ile masaüstünü göster
+Hide All Apps Except Frontmost	Öndeki Hariç Tüm Uygulamaları Gizle
+Hide every open app except the current one	Geçerli olan dışında açık tüm uygulamaları gizleyin
+Unhide All Apps	Tüm Uygulamaları Göster
+Show windows for all hidden applications	Gizli tüm uygulamaların pencerelerini gösterin
+Restart Frontmost App	Öndeki Uygulamayı Yeniden Başlat
+Quit and relaunch the active application	Etkin uygulamadan çıkıp yeniden başlatın
+Dismiss Notifications	Bildirimleri Kapat
+Clear active Notification Center banners	Etkin Bildirim Merkezi başlıklarını temizleyin
+Open Trash	Çöp Sepetini Aç
+Open Trash in Finder	Çöp Sepetini Finder'da Aç
+Open Trash folder	Çöp Sepeti klasörünü aç
+Search Menu Items	Menü Öğelerini Ara
+Search & press menu bar items of the frontmost app	Öndeki uygulamanın menü çubuğu öğelerini arayın ve basın
+Join Next Meeting	Sonraki Toplantıya Katıl
+Open the next calendar video call in Meet, Zoom, Teams or FaceTime	Sonraki takvim görüntülü görüşmesini Meet, Zoom, Teams veya FaceTime'da aç
+Create Event	Etkinlik Oluştur
+Add a calendar event with natural language	Doğal dille takvim etkinliği ekleyin
+Calculator History	Hesap Makinesi Geçmişi
+Browse, copy and paste recent calculations & conversions	Son hesaplamalara ve dönüşümlere göz atın, kopyalayın ve yapıştırın
+Left Half	Sol Yarı
+Tile frontmost window to left half (cycles ½ → ⅔ → ⅓)	Öndeki pencereyi sol yarıya yerleştirin (½ → ⅔ → ⅓ döngüsü)
+Right Half	Sağ Yarı
+Tile frontmost window to right half (cycles ½ → ⅔ → ⅓)	Öndeki pencereyi sağ yarıya yerleştirin (½ → ⅔ → ⅓ döngüsü)
+Top Half	Üst Yarı
+Tile frontmost window to top half (cycles ½ → ⅔ → ⅓)	Öndeki pencereyi üst yarıya yerleştirin (½ → ⅔ → ⅓ döngüsü)
+Bottom Half	Alt Yarı
+Tile frontmost window to bottom half (cycles ½ → ⅔ → ⅓)	Öndeki pencereyi alt yarıya yerleştirin (½ → ⅔ → ⅓ döngüsü)
+First Third	İlk Üçte Bir
+Tile frontmost window to leftmost third	Öndeki pencereyi en soldaki üçte bire yerleştirin
+Center Third	Orta Üçte Bir
+Tile frontmost window to middle third	Öndeki pencereyi orta üçte bire yerleştirin
+Last Third	Son Üçte Bir
+Tile frontmost window to rightmost third	Öndeki pencereyi en sağdaki üçte bire yerleştirin
+First Two Thirds	İlk Üçte İki
+Tile frontmost window across left two thirds	Öndeki pencereyi soldaki üçte ikiyi kaplayacak şekilde yerleştirin
+Last Two Thirds	Son Üçte İki
+Tile frontmost window across right two thirds	Öndeki pencereyi sağdaki üçte ikiyi kaplayacak şekilde yerleştirin
+Top-Left Quarter	Sol Üst Çeyrek
+Tile frontmost window to top-left corner	Öndeki pencereyi sol üst köşeye yerleştirin
+Top-Right Quarter	Sağ Üst Çeyrek
+Tile frontmost window to top-right corner	Öndeki pencereyi sağ üst köşeye yerleştirin
+Bottom-Left Quarter	Sol Alt Çeyrek
+Tile frontmost window to bottom-left corner	Öndeki pencereyi sol alt köşeye yerleştirin
+Bottom-Right Quarter	Sağ Alt Çeyrek
+Tile frontmost window to bottom-right corner	Öndeki pencereyi sağ alt köşeye yerleştirin
+Maximize	Ekranı Kapla
+Fill usable display area with frontmost window	Öndeki pencereyle kullanılabilir ekran alanını doldurun
+Almost Maximize	Neredeyse Ekranı Kapla
+Resize frontmost window to 90% centered	Öndeki pencereyi ortalanmış olarak %90 boyutuna getirin
+Maximize Width	Genişliği Büyüt
+Stretch frontmost window horizontally across display	Öndeki pencereyi ekran boyunca yatay olarak genişletin
+Maximize Height	Yüksekliği Büyüt
+Stretch frontmost window vertically across display	Öndeki pencereyi ekran boyunca dikey olarak genişletin
+Center	Ortala
+Center frontmost window on its display without resizing	Öndeki pencereyi boyutunu değiştirmeden ekranında ortalayın
+Reasonable Size	Makul Boyut
+Resize and center frontmost window to comfortable dimensions	Öndeki pencereyi rahat boyutlara getirip ortalayın
+Restore	Geri Yükle
+Restore frontmost window to its previous frame	Öndeki pencereyi önceki konumuna ve boyutuna geri yükleyin
+Next Display	Sonraki Ekran
+Move frontmost window to next display	Öndeki pencereyi sonraki ekrana taşıyın
+Previous Display	Önceki Ekran
+Move frontmost window to previous display	Öndeki pencereyi önceki ekrana taşıyın
+Make Larger	Büyüt
+Grow frontmost window symmetrically	Öndeki pencereyi simetrik olarak büyütün
+Make Smaller	Küçült
+Shrink frontmost window symmetrically	Öndeki pencereyi simetrik olarak küçültün
+Move Up	Yukarı Taşı
+Nudge frontmost window upward	Öndeki pencereyi yukarı kaydırın
+Move Down	Aşağı Taşı
+Nudge frontmost window downward	Öndeki pencereyi aşağı kaydırın
+Move Left	Sola Taşı
+Nudge frontmost window left	Öndeki pencereyi sola kaydırın
+Move Right	Sağa Taşı
+Nudge frontmost window right	Öndeki pencereyi sağa kaydırın
+Toggle Fullscreen	Tam Ekranı Aç/Kapat
+Enter or exit native fullscreen on frontmost window	Öndeki pencerede yerel tam ekrana gir veya çık
+Enter or exit fullscreen on frontmost window	Öndeki pencerede tam ekrana gir veya çık
+Search contacts, birthdays & quick actions	Kişiler, doğum günleri ve hızlı eylemlerde ara
+System Monitor	Sistem Monitörü
+CPU, memory, disk, battery & network	CPU, bellek, disk, pil ve ağ
+Translate	Çevir
+Translate text side by side	Metni yan yana çevir
+Set Default AI Command Model	Varsayılan Yapay Zekâ Komut Modelini Ayarla
+Edit or reset the default in OpenCode settings	Varsayılanı OpenCode ayarlarında düzenle veya sıfırla
+GIF	GIF
+Search your GIFs or turn a link into one	GIF'lerinizde arayın veya bir bağlantıyı GIF'e dönüştürün
+Search Screenshots	Ekran Görüntüsü Ara
+Find screenshots on disk by name or text	Diskteki ekran görüntülerini ada veya metne göre bulun
+Quit All Apps	Tüm Uygulamalardan Çık
+Gracefully quit all open applications	Açık tüm uygulamalardan düzgünce çık
+Quit All Apps Except Frontmost	Öndeki Hariç Tüm Uygulamalardan Çık
+Gracefully quit every app except the current one	Geçerli olan dışındaki tüm uygulamalardan düzgünce çık
+Start with Windows	Windows ile Başlat
+Show Tray Icon	Sistem Tepsisi Simgesini Göster
+Replace Alt+Tab Switcher	Alt+Tab Değiştiricisinin Yerine Kullan
+Enter Key	Enter Tuşu
+Backdrop	Arka Plan
+Search for a city…	Şehir ara…
+Search City	Şehir Ara
+Select City	Şehir Seç
+Fetching forecast…	Tahmin alınıyor…
+Weather unavailable	Hava durumu kullanılamıyor
+Checking current conditions and hourly outlook	Güncel koşullar ve saatlik görünüm kontrol ediliyor
+Current Location	Mevcut Konum
+Feels like	Hissedilen
+Precipitation	Yağış
+Humidity	Nem
+Wind	Rüzgâr
+Sunny	Güneşli
+Clear	Temizle
+Mostly Sunny	Çoğunlukla Güneşli
+Mostly Clear	Çoğunlukla Açık
+Partly Cloudy	Parçalı Bulutlu
+Overcast	Kapalı
+Fog	Sisli
+Drizzle	Çisenti
+Freezing Rain	Dondurucu Yağmur
+Rain	Yağmurlu
+Snow	Karlı
+Showers	Sağanak
+Thunderstorm	Gök Gürültülü Fırtına
+Today	Bugün
+Tomorrow	Yarın
+Yesterday	Dün
+Now	Şimdi
+Mon	Pzt
+Tue	Sal
+Wed	Çar
+Thu	Per
+Fri	Cum
+Sat	Cmt
+Sun	Paz
+Color	Renk
+Quicklink	Hızlı Bağlantı
+Search Web	Web'de Ara
+Process	Süreç
+Calculator	Hesap Makinesi
+Convert	Dönüştür
+Currency	Para Birimi
+Date	Tarih
+Time	Saat
+Timestamp	Zaman Damgası
+Duration	Süre
+Time Zone	Saat Dilimi
+World Clock	Dünya Saati
+Timer	Zamanlayıcı
+New Event	Yeni Etkinlik
+App Setting	Uygulama Ayarı
+Setting	Ayar
+Snippet	Snippet
+Script	Betik
+Extension	Uzantı
+Transform	Dönüştür
+Font	Yazı Tipi
+Screenshot	Ekran Görüntüsü
+Text match	Metin eşleşmesi
+Password	Parola
+Folder	Klasör
+File	Dosya
+Text	Metin
+Log	Günlük
+Executable	Çalıştırılabilir
+Installer	Yükleyici
+Shortcut	Kısayol
+Library	Kitaplık
+Archive	Arşiv
+Registry	Kayıt Defteri
+Config	Yapılandırma
+Undo	Geri Al
+Change Hotkey	Kısayolu Değiştir
+Choose	Seç
+Choose App	Uygulama Seç
+Complete	Tamamla
+Confirm	Onayla
+Connect	Bağlan
+Continue in Chat	Sohbette Devam Et
+Copy All	Tümünü Kopyala
+Copy Def	Tanımı Kopyala
+Copy Email	E-postayı Kopyala
+Copy Field	Alanı Kopyala
+Copy GIF	GIF'i Kopyala
+Copy Origin	Kökeni Kopyala
+Copy Phone	Telefonu Kopyala
+Copy URL	URL'yi Kopyala
+Deck	Deste
+Define	Tanımla
+Delete Alias	Takma Adı Sil
+Delete Hotkey	Kısayolu Sil
+Dictionary	Sözlük
+Disconnect	Bağlantıyı Kes
+Dismiss	Kapat
+Drop	Çıkar
+Edit Alias	Takma Adı Düzenle
+Enter Password	Parola Gir
+Etymology	Köken Bilgisi
+Explore	Keşfet
+Finish	Bitir
+Focus	Odakla
+Follow	Takip Et
+Force Quit	Zorla Çık
+Get OpenCode	OpenCode'u Edin
+Inspect	İncele
+Join	Katıl
+List	Listele
+Look Up	Sözlükte Ara
+Make a Combo…	Kombinasyon Oluştur…
+Mark	İşaretle
+Minimize	Küçült
+Move	Taşı
+Move to Trash	Çöp Sepetine Taşı
+Move to Recycle Bin	Geri Dönüşüm Kutusuna Taşı
+New Line	Yeni Satır
+Next	Sonraki
+Next Field	Sonraki Alan
+Open Settings	Ayarları Aç
+Open OpenCode	OpenCode'u Aç
+Open in OpenCode	OpenCode'da Aç
+Paste Next	Sonrakini Yapıştır
+Play	Oynat
+Play / Pause	Oynat / Duraklat
+Presets	Ön Ayarlar
+Press	Bas
+Preview	Önizle
+Quick Look	Hızlı Bakış
+Queue 1 Match	1 Eşleşmeyi Kuyruğa Ekle
+Quit & Deep Clean	Çık ve Derin Temizle
+Quit & Move to Trash	Çık ve Çöp Sepetine Taşı
+Quit & Move to Recycle Bin	Çık ve Geri Dönüşüm Kutusuna Taşı
+Quit & Uninstall Cask	Çık ve Cask'i Kaldır
+Release to Switch	Geçmek İçin Bırak
+Reload	Yeniden Yükle
+Remove Last	Sonuncuyu Kaldır
+Reorder	Yeniden Sırala
+Resume	Devam Et
+Retry	Yeniden Dene
+Reveal	Göster
+Review Event	Etkinliği İncele
+Run	Çalıştır
+Run Again	Yeniden Çalıştır
+Run Test	Testi Çalıştır
+Save…	Kaydet…
+Save Combo	Kombinasyonu Kaydet
+Save Event	Etkinliği Kaydet
+Scan Again	Yeniden Tara
+Send	Gönder
+Sink	En alta taşı
+Sort by CPU	CPU'ya Göre Sırala
+Sort by Memory	Belleğe Göre Sırala
+Stack	Yığ
+Start OpenCode	OpenCode'u Başlat
+Start Preset	Ön Ayarı Başlat
+Start Timer	Zamanlayıcıyı Başlat
+Steer	Yönlendir
+Swap	Yer Değiştir
+Switch	Geçiş Yap
+Tab	Sekme
+Thesaurus	Eş Anlamlılar
+Thread	Konuşma
+Toggle	Aç/Kapat
+Turn Off	Kapat
+Turn On	Aç
+Uninstall	Kaldır
+Uninstall Cask	Cask'i Kaldır
+Uninstall & Deep Clean	Kaldır ve Derin Temizle
+Unmark	İşareti Kaldır
+Audio	Ses
+Emoji Combo	Emoji Kombinasyonu
+Open With	Birlikte Aç
+Network	Ağ
+Tabs	Sekmeler
+Root Widgets	Root Araç Takımları
+Window Layout	Pencere Düzeni
+Search audio devices…	Ses aygıtlarını ara…
+Search calculator history…	Hesap makinesi geçmişinde ara…
+Ask anything…	Herhangi bir şey sor…
+Ask a follow-up…	Takip sorusu sor…
+Working…	Çalışıyor…
+Search contacts…	Kişi ara…
+Look up a word…	Bir kelime ara…
+Search GIFs or paste a link…	GIF'lerde ara veya bağlantı yapıştır…
+Search screenshots…	Ekran görüntülerinde ara…
+Search menu items…	Menü öğelerinde ara…
+Search…	Ara…
+Search applications…	Uygulamalarda ara…
+Search quicklinks…	Hızlı bağlantılarda ara…
+Search currencies…	Para birimlerinde ara…
+Search snippets…	Snippet'larda ara…
+Filter files and folders…	Dosya ve klasörleri filtrele…
+Search Bluetooth devices…	Bluetooth aygıtlarında ara…
+Search open browser tabs…	Açık tarayıcı sekmelerinde ara…
+Translating…	Çevriliyor…
+Filter apps…	Uygulamaları filtrele…
+Checking for updates…	Güncellemeler denetleniyor…
+Filter processes or :port…	Süreçleri veya :port filtrele…
+Search emoji…	Emoji ara…
+Filter upcoming events…	Yaklaşan etkinlikleri filtrele…
+Search open windows…	Açık pencerelerde ara…
+Search clipboard…	Panoda ara…
+No results	Sonuç yok
+No items	Öğe yok
+No matching clips	Eşleşen klip yok
+No matching contacts	Eşleşen kişi yok
+No matching applications	Eşleşen uygulama yok
+No matching quicklinks	Eşleşen hızlı bağlantı yok
+No matching snippets	Eşleşen snippet yok
+No matching tabs	Eşleşen sekme yok
+No matching emoji	Eşleşen emoji yok
+No matching events	Eşleşen etkinlik yok
+No matching windows	Eşleşen pencere yok
+No active timers	Etkin zamanlayıcı yok
+No matching calculations	Eşleşen hesaplama yok
+No calculations yet	Henüz hesaplama yok
+No matching processes	Eşleşen süreç yok
+No matching devices	Eşleşen aygıt yok
+No upcoming events	Yaklaşan etkinlik yok
+No entry found	Girdi bulunamadı
+No custom hotkeys	Özel kısayol yok
+No clipboard text available	Kullanılabilir pano metni yok
+No screenshots found	Ekran görüntüsü bulunamadı
+Results	Sonuçlar
+Answer	Yanıt
+Answers	Yanıtlar
+Clear sky	Açık
+Search {name} for "{q}"	{name} içinde “{q}” ara
+@weather	* hava durumu|hava durumu *|* hava
+@to	kaç|->
+@convert	çevir
+@decimal	,
+@m	metre
+@km	kilometre
+@mi	mil
+@ft	ayak
+@in	inç
+@lb	libre
+@hr	saat
+@min	dakika
+@s	saniye

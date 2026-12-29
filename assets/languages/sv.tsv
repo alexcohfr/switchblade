@@ -1,0 +1,654 @@
+switchblade-language-v1	sv
+Search apps, files, and commands…	Sök appar, filer och kommandon…
+Search files…	Sök filer…
+Ask	Fråga
+Actions	Åtgärder
+Files	Filer
+Screenshots	Skärmbilder
+1 result	1 träff
+{n} results	{n} träffar
+No results for “{q}”	Inga träffar för ”{q}”
+Check your spelling or press {key} to ask OpenCode	Kontrollera stavningen eller tryck på {key} för att fråga OpenCode
+Check your spelling or try a different path	Kontrollera stavningen eller prova en annan sökväg
+No matching results	Inga matchande träffar
+Search for an app, file, or command above	Sök efter en app, fil eller ett kommando ovan
+Open Switchblade	Öppna Switchblade
+Settings	Inställningar
+Hide Menu Bar Icon	Dölj menyradsikon
+View	Visa
+Enter Full Screen	Gå till helskärm
+Use ⌘Space (Disable Spotlight)	Använd ⌘Space (inaktivera Spotlight)
+Application	Program
+App	App
+Applications	Program
+Command	Kommando
+Commands	Kommandon
+Search	Sök
+Open	Öppna
+Suggestions	Förslag
+Recent	Senaste
+Pinned	Fästa
+Running	Körs
+Show in Finder	Visa i Finder
+Copy	Kopiera
+Paste	Klistra in
+Back	Tillbaka
+Continue	Fortsätt
+Skip for Now	Hoppa över för nu
+Skip	Hoppa över
+Done	Klar
+Delete	Ta bort
+Cancel	Avbryt
+Quit	Avsluta
+Edit	Redigera
+Change	Ändra
+Pin	Fäst
+Unpin	Lossa
+Remove	Ta bort
+Save	Spara
+Close	Stäng
+Start	Starta
+Stop	Stoppa
+Create	Skapa
+Reset	Återställ
+Try Again	Försök igen
+Loading…	Laddar…
+All	Alla
+Add	Lägg till
+Select	Välj
+Show	Visa
+Hide	Dölj
+On	På
+Off	Av
+System	System
+Light	Ljust
+Dark	Mörkt
+Automatic	Automatiskt
+Enabled	Aktiverad
+Disabled	Inaktiverad
+Allow	Tillåt
+Granted	Beviljad
+Denied	Nekad
+Limited	Begränsad
+Restricted	Spärrad
+Unavailable	Ej tillgänglig
+Required	Krävs
+Small	Liten
+Default	Standard
+Large	Stor
+None	Ingen
+Always	Alltid
+Never	Aldrig
+Copy Only	Endast kopiera
+Paste to App	Klistra in i app
+Server default	Serverns standard
+Filter settings…	Filtrera inställningar…
+No matching settings	Inga matchande inställningar
+Try another word, like Clipboard or Accent	Prova ett annat ord, till exempel Urklipp eller Accent
+No matching actions	Inga matchande åtgärder
+Filter actions…	Filtrera åtgärder…
+Search actions…	Sök åtgärder…
+Step {n} of {total}	Steg {n} av {total}
+All set	Klart
+No instant answer	Inget direkt svar
+Try math, a date, a unit, or a feeling	Prova matte, ett datum, en enhet eller en känsla
+A fast, native launcher built in Blood.	En snabb, inbyggd startare byggd i Blood.
+Summon	Framkalla
+Bind this command to a shortcut	Koppla det här kommandot till en genväg
+in your compositor settings:	i inställningarna för din compositor:
+Summon with	Framkalla med
+Space	Blanksteg
+Replace Spotlight	Ersätt Spotlight
+Alongside Spotlight	Jämsides med Spotlight
+Alternative launcher shortcut	Alternativ genväg för startaren
+Default on Windows	Standard i Windows
+Turns off Spotlight’s shortcut	Stänger av Spotlights genväg
+The classic launcher chord	Den klassiska startarkombinationen
+Nothing else changes	Inget annat ändras
+Change it anytime in Settings.	Du kan ändra det när som helst i Inställningar.
+Instant answers, zero wait.	Direkta svar, ingen väntan.
+Math, dates, units and emoji, as you type.	Matematik, datum, enheter och emoji medan du skriver.
+Type anything…	Skriv vad som helst…
+Paste & expand anywhere.	Klistra in och expandera var som helst.
+Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	Hjälpmedel låter Switchblade klistra in urklippsobjekt och automatiskt expandera utdrag i andra appar.
+Not granted yet	Inte beviljad ännu
+Open Accessibility Settings	Öppna inställningar för Hjälpmedel
+Switchblade can paste and expand snippets now.	Switchblade kan nu klistra in och expandera utdrag.
+Optional. You can grant it later in Settings.	Valfritt. Du kan bevilja det senare i Inställningar.
+Set your feel.	Välj din känsla.
+Every change applies right away.	Varje ändring gäller direkt.
+Accent	Accent
+Size	Storlek
+Panel	Panel
+Expanded	Utökad
+Compact	Kompakt
+App Icon	Appikon
+Import from Raycast or Alfred…	Importera från Raycast eller Alfred…
+Try It	Prova
+Import from Raycast or Alfred	Importera från Raycast eller Alfred
+Appearance	Utseende
+General	Allmänt
+Hotkeys	Kortkommandon
+Clipboard	Urklipp
+Extensions	Tillägg
+OpenCode	OpenCode
+Permissions	Behörigheter
+Updates	Uppdateringar
+Labs	Labs
+Interface Size	Gränssnittsstorlek
+Default Panel	Standardpanel
+Glass	Glas
+Glass Knobs	Glasreglage
+Widgets	Widgetar
+Launch at Login	Starta vid inloggning
+Show Dock Icon	Visa Dock-ikon
+Show Menu Bar Icon	Visa menyradsikon
+Meeting Reminders	Mötespåminnelser
+Auto-Expand Snippets	Expandera utdrag automatiskt
+Hide from Screen Share	Dölj vid skärmdelning
+Replace ⌘Tab Switcher	Ersätt ⌘Tab-växlaren
+Hyperkey	Hyperkey
+Window Gaps	Fönstergap
+Aliases	Alias
+Fallback Commands	Reservkommandon
+Summon Hotkey	Framkallningsgenväg
+Clipboard History	Urklippshistorik
+Retention	Lagringstid
+History Size	Historikstorlek
+Storage Limit	Lagringsgräns
+Return Key	Returtangent
+Ignored Apps	Ignorerade appar
+Ignored Patterns	Ignorerade mönster
+Ignore API Keys & Secrets	Ignorera API-nycklar och hemligheter
+Link Previews	Länkförhandsvisningar
+Show Clipboard Items in Search	Visa urklippsobjekt i sökningen
+Show Files in Search	Visa filer i sökningen
+Default Currency	Standardvaluta
+Extensions Folder	Tilläggsmapp
+Server URL	Server-URL
+Server Password	Serverlösenord
+Configure via CLI	Konfigurera via CLI
+Default AI Command Model	Standardmodell för AI-kommandon
+Accessibility	Hjälpmedel
+Camera	Kamera
+Calendar	Kalender
+Contacts	Kontakter
+Automatic Updates	Automatiska uppdateringar
+Check for Updates	Sök efter uppdateringar
+Send Feedback	Skicka feedback
+Expand Motion	Expansionsrörelse
+Hide Row Types	Dölj radtyper
+Inline Autocomplete	Inline-autokomplettering
+GIF Mode	GIF-läge
+Search copied text & images	Sök i kopierad text och bilder
+Emoji	Emoji
+Search and copy emoji	Sök och kopiera emoji
+Preview and snap a photo	Förhandsvisa och ta en bild
+Processes	Processer
+Inspect processes & listening ports	Granska processer och lyssnande portar
+Weather	Väder
+Current conditions & 7-day forecast	Aktuellt väderläge och 7-dygnsprognos
+Schedule	Schema
+Upcoming calendar events & meetings	Kommande kalenderhändelser och möten
+Search Files	Sök filer
+Browse and fuzzy-search all indexed files	Bläddra och gör oskarp sökning i alla indexerade filer
+Ask AI	Fråga AI
+Quick read-only answer via OpenCode	Snabbt skrivskyddat svar via OpenCode
+Dictionary & Thesaurus	Ordbok och synonymordbok
+Definitions, synonyms & word origins	Definitioner, synonymer och ordursprung
+Timers & Countdowns	Timers och nedräkningar
+Start countdowns & Pomodoro timers	Starta nedräkningar och Pomodoro-timers
+Browser Tabs	Webbläsarflikar
+Search & switch open browser tabs	Sök och växla mellan öppna webbläsarflikar
+Switch Window	Växla fönster
+Search & switch open application windows	Sök och växla mellan öppna appfönster
+Storage	Lagring
+Explore disk usage by folder and file	Utforska diskutrymme per mapp och fil
+Play / Pause Media	Spela upp / Pausa media
+Toggle playback on Music, Spotify or browser	Växla uppspelning i Music, Spotify eller webbläsare
+Toggle playback on Spotify, browser or media player	Växla uppspelning i Spotify, webbläsare eller mediaspelare
+Next Track	Nästa spår
+Skip to next track	Hoppa till nästa spår
+Previous Track	Föregående spår
+Go back to previous track	Gå tillbaka till föregående spår
+Copy Now Playing	Kopiera nu spelas
+Copy current track title & artist	Kopiera aktuellt spårs titel och artist
+Pick Color	Välj färg
+Sample a color from anywhere on screen	Hämta en färg var som helst på skärmen
+Glass Settings	Glasinställningar
+Tune glass opacity, backdrop, rim, and frost	Justera glasets opacitet, bakgrund, kant och frost
+Customize Root widgets and follow a stock or crypto price	Anpassa rotwidgetar och följ en aktie- eller kryptokurs
+Sleep Displays	Viloläge för skärmar
+Turn off monitors	Stäng av bildskärmar
+Lock Screen	Lås skärmen
+Lock your Mac	Lås din Mac
+Lock your session	Lås din session
+Start Screen Saver	Starta skärmsläckaren
+Launch macOS screen saver	Starta macOS skärmsläckare
+Toggle Dark Mode	Växla mörkt läge
+Switch macOS appearance	Växla macOS utseende
+Empty Trash	Töm papperskorgen
+Permanently empty Finder Trash	Töm Finder-papperskorgen permanent
+Reindex Apps & Files	Omindexera appar och filer
+Rescan applications and rebuild file index	Skanna om program och bygg om filindexet
+Reload Applications	Läs in program igen
+Rescan macOS application bundles	Skanna om macOS-programpaket
+Rescan desktop application entries	Skanna om skrivbordsprogramposter
+Reset All Ranking	Återställ all rangordning
+Clear all learned frecency & query history	Rensa all inlärd frekvens och sökhistorik
+Unhide Hidden Items	Visa dolda objekt
+Restore all hidden apps and excluded files	Återställ alla dolda appar och undantagna filer
+Audio & Volume	Ljud och volym
+Switch input/output devices & control volume	Byt in-/ut-enheter och styr volymen
+Bluetooth	Bluetooth
+Connect & disconnect paired Bluetooth devices	Anslut och koppla från parade Bluetooth-enheter
+Toggle Mute	Växla tyst läge
+Mute or unmute system audio	Slå på eller av tyst läge för systemljud
+Volume Up	Höj volymen
+Increase system volume by 10%	Höj systemvolymen med 10 %
+Volume Down	Sänk volymen
+Decrease system volume by 10%	Sänk systemvolymen med 10 %
+Next Output Device	Nästa ut-enhet
+Switch to the next audio output	Byt till nästa ljudutgång
+Next Input Device	Nästa in-enhet
+Switch to the next audio input	Byt till nästa ljudingång
+Screen OCR	Skärm-OCR
+Select screen region and copy text	Markera ett skärmområde och kopiera text
+Snippets	Utdrag
+Search and paste reusable text templates	Sök och klistra in återanvändbara textmallar
+Create Snippet	Skapa utdrag
+Save a reusable text template	Spara en återanvändbar textmall
+Paste Deck	Inklistringskortlek
+Peel & paste queued clips in FIFO order	Skala och klistra in köade urklipp i FIFO-ordning
+Preview snippets and Quicklinks	Förhandsvisa utdrag och snabblänkar
+Quicklinks	Snabblänkar
+Browse, add, and edit quicklinks in Switchblade	Bläddra, lägg till och redigera snabblänkar i Switchblade
+Save Current Page as Quicklink	Spara aktuell sida som snabblänk
+Save the active browser tab as a quicklink	Spara den aktiva webbläsarfliken som snabblänk
+Open Scripts Folder	Öppna skriptmappen
+Open ~/.config/switchblade/scripts in Finder	Öppna ~/.config/switchblade/scripts i Finder
+Open ~/.config/switchblade/scripts	Öppna ~/.config/switchblade/scripts
+Reload Scripts	Läs in skript igen
+Rescan ~/.config/switchblade/scripts	Skanna om ~/.config/switchblade/scripts
+Switch Summon Hotkey	Byt framkallningsgenväg
+Toggle between ⌘Space and ⌥Space	Växla mellan ⌘Space och ⌥Space
+Restore Spotlight ⌘Space	Återställ Spotlights ⌘Space
+Re-enable macOS Spotlight on ⌘Space and switch Switchblade to ⌥Space	Aktivera macOS Spotlight igen på ⌘Space och växla Switchblade till ⌥Space
+Toggle Dock Icon	Växla Dock-ikon
+Show or hide Switchblade in the macOS Dock	Visa eller dölj Switchblade i macOS Dock
+Toggle Menu Bar Icon	Växla menyradsikon
+Show or hide Switchblade in the macOS menu bar	Visa eller dölj Switchblade i macOS menyrad
+Choose the Vamp or Velvet app icon	Välj appikonen Vamp eller Velvet
+Copy Latest Download	Kopiera senaste nedladdning
+Copy the newest file from ~/Downloads	Kopiera den nyaste filen från ~/Downloads
+Open Latest Download	Öppna senaste nedladdning
+Open the newest file in ~/Downloads	Öppna den nyaste filen i ~/Downloads
+Switchblade Settings	Switchblade-inställningar
+Accent, glass, privacy and permissions	Accent, glas, integritet och behörigheter
+Accent, clipboard, updates and labs	Accent, urklipp, uppdateringar och labs
+Welcome Tour	Välkomstturné
+Replay the interactive first-run walkthrough	Spela upp den interaktiva första rundturen igen
+Confetti	Konfetti
+Flood the screen with blood from the top, then let it drain	Fyll skärmen med blod uppifrån och låt det rinna av
+Open the GitHub issue form with version details	Öppna GitHub-ärendeformuläret med versionsuppgifter
+Quit Switchblade	Avsluta Switchblade
+Exit Switchblade	Avsluta Switchblade
+Restart	Starta om
+Restart your Mac	Starta om din Mac
+Restart your computer	Starta om datorn
+Shut Down	Stäng av
+Shut down your Mac	Stäng av din Mac
+Power off your computer	Stäng av datorn
+Log Out	Logga ut
+Log out of your current user account	Logga ut från ditt nuvarande användarkonto
+End your current desktop session	Avsluta din nuvarande skrivbordssession
+Sleep	Viloläge
+Put your Mac to sleep	Försätt din Mac i viloläge
+Suspend your computer	Försätt datorn i viloläge
+Eject All Disks	Mata ut alla diskar
+Unmount and eject external drives & disk images	Avmontera och mata ut externa enheter och diskavbildningar
+Toggle Microphone Mute	Växla mikrofonens tystläge
+Mute or unmute default microphone	Slå på eller av tystläge för standardmikrofonen
+Keep Awake	Håll vaken
+Toggle Hidden Files	Växla dolda filer
+Show or hide hidden files in Finder	Visa eller dölj dolda filer i Finder
+Show Desktop	Visa skrivbordet
+Reveal desktop via Mission Control	Visa skrivbordet via Mission Control
+Hide All Apps Except Frontmost	Dölj alla appar utom den främsta
+Hide every open app except the current one	Dölj varje öppen app utom den aktuella
+Unhide All Apps	Visa alla appar
+Show windows for all hidden applications	Visa fönster för alla dolda program
+Restart Frontmost App	Starta om den främsta appen
+Quit and relaunch the active application	Avsluta och starta om det aktiva programmet
+Dismiss Notifications	Stäng aviseringar
+Clear active Notification Center banners	Rensa aktiva banners i Aviseringscentret
+Open Trash	Öppna papperskorgen
+Open Trash in Finder	Öppna papperskorgen i Finder
+Open Trash folder	Öppna papperskorgsmappen
+Search Menu Items	Sök menykommandon
+Search & press menu bar items of the frontmost app	Sök och tryck på menyradsposter i den främsta appen
+Join Next Meeting	Gå med i nästa möte
+Open the next calendar video call in Meet, Zoom, Teams or FaceTime	Öppna nästa videomöte i kalendern i Meet, Zoom, Teams eller FaceTime
+Create Event	Skapa händelse
+Add a calendar event with natural language	Lägg till en kalenderhändelse med naturligt språk
+Calculator History	Kalkylatorhistorik
+Browse, copy and paste recent calculations & conversions	Bläddra, kopiera och klistra in senaste beräkningar och omvandlingar
+Left Half	Vänster halva
+Tile frontmost window to left half (cycles ½ → ⅔ → ⅓)	Placera det främsta fönstret i vänster halva (växlar ½ → ⅔ → ⅓)
+Right Half	Höger halva
+Tile frontmost window to right half (cycles ½ → ⅔ → ⅓)	Placera det främsta fönstret i höger halva (växlar ½ → ⅔ → ⅓)
+Top Half	Övre halva
+Tile frontmost window to top half (cycles ½ → ⅔ → ⅓)	Placera det främsta fönstret i övre halva (växlar ½ → ⅔ → ⅓)
+Bottom Half	Nedre halva
+Tile frontmost window to bottom half (cycles ½ → ⅔ → ⅓)	Placera det främsta fönstret i nedre halva (växlar ½ → ⅔ → ⅓)
+First Third	Första tredjedelen
+Tile frontmost window to leftmost third	Placera det främsta fönstret i vänstra tredjedelen
+Center Third	Mellersta tredjedelen
+Tile frontmost window to middle third	Placera det främsta fönstret i mellersta tredjedelen
+Last Third	Sista tredjedelen
+Tile frontmost window to rightmost third	Placera det främsta fönstret i högra tredjedelen
+First Two Thirds	Första två tredjedelarna
+Tile frontmost window across left two thirds	Placera det främsta fönstret över vänstra två tredjedelarna
+Last Two Thirds	Sista två tredjedelarna
+Tile frontmost window across right two thirds	Placera det främsta fönstret över högra två tredjedelarna
+Top-Left Quarter	Övre vänstra fjärdedelen
+Tile frontmost window to top-left corner	Placera det främsta fönstret i övre vänstra hörnet
+Top-Right Quarter	Övre högra fjärdedelen
+Tile frontmost window to top-right corner	Placera det främsta fönstret i övre högra hörnet
+Bottom-Left Quarter	Nedre vänstra fjärdedelen
+Tile frontmost window to bottom-left corner	Placera det främsta fönstret i nedre vänstra hörnet
+Bottom-Right Quarter	Nedre högra fjärdedelen
+Tile frontmost window to bottom-right corner	Placera det främsta fönstret i nedre högra hörnet
+Maximize	Maximera
+Fill usable display area with frontmost window	Fyll den användbara skärmytan med det främsta fönstret
+Almost Maximize	Nästan maximera
+Resize frontmost window to 90% centered	Ändra storlek på det främsta fönstret till 90 % centrerat
+Maximize Width	Maximera bredd
+Stretch frontmost window horizontally across display	Sträck ut det främsta fönstret horisontellt över skärmen
+Maximize Height	Maximera höjd
+Stretch frontmost window vertically across display	Sträck ut det främsta fönstret vertikalt över skärmen
+Center	Centrera
+Center frontmost window on its display without resizing	Centrera det främsta fönstret på skärmen utan att ändra storlek
+Reasonable Size	Lagom storlek
+Resize and center frontmost window to comfortable dimensions	Ändra storlek på och centrera det främsta fönstret till bekväma mått
+Restore	Återställ
+Restore frontmost window to its previous frame	Återställ det främsta fönstret till sin tidigare storlek och position
+Next Display	Nästa skärm
+Move frontmost window to next display	Flytta det främsta fönstret till nästa skärm
+Previous Display	Föregående skärm
+Move frontmost window to previous display	Flytta det främsta fönstret till föregående skärm
+Make Larger	Gör större
+Grow frontmost window symmetrically	Förstora det främsta fönstret symmetriskt
+Make Smaller	Gör mindre
+Shrink frontmost window symmetrically	Förminska det främsta fönstret symmetriskt
+Move Up	Flytta upp
+Nudge frontmost window upward	Knuffa det främsta fönstret uppåt
+Move Down	Flytta ner
+Nudge frontmost window downward	Knuffa det främsta fönstret nedåt
+Move Left	Flytta vänster
+Nudge frontmost window left	Knuffa det främsta fönstret åt vänster
+Move Right	Flytta höger
+Nudge frontmost window right	Knuffa det främsta fönstret åt höger
+Toggle Fullscreen	Växla helskärm
+Enter or exit native fullscreen on frontmost window	Gå in i eller ut ur inbyggd helskärm för det främsta fönstret
+Enter or exit fullscreen on frontmost window	Gå in i eller ut ur helskärm för det främsta fönstret
+Search contacts, birthdays & quick actions	Sök kontakter, födelsedagar och snabbåtgärder
+System Monitor	Systemövervakning
+CPU, memory, disk, battery & network	CPU, minne, disk, batteri och nätverk
+Translate	Översätt
+Translate text side by side	Översätt text sida vid sida
+Set Default AI Command Model	Ange standardmodell för AI-kommandon
+Edit or reset the default in OpenCode settings	Redigera eller återställ standarden i OpenCode-inställningarna
+GIF	GIF
+Search your GIFs or turn a link into one	Sök dina GIF:ar eller gör en GIF av en länk
+Search Screenshots	Sök skärmbilder
+Find screenshots on disk by name or text	Hitta skärmbilder på disken efter namn eller text
+Quit All Apps	Avsluta alla appar
+Gracefully quit all open applications	Avsluta alla öppna program snyggt
+Quit All Apps Except Frontmost	Avsluta alla appar utom den främsta
+Gracefully quit every app except the current one	Avsluta varje app snyggt utom den aktuella
+Start with Windows	Starta med Windows
+Show Tray Icon	Visa systemfältikon
+Replace Alt+Tab Switcher	Ersätt Alt+Tab-växlaren
+Enter Key	Enter-tangent
+Backdrop	Bakgrund
+Search for a city…	Sök efter en stad…
+Search City	Sök stad
+Select City	Välj stad
+Fetching forecast…	Hämtar prognos…
+Weather unavailable	Väder ej tillgängligt
+Checking current conditions and hourly outlook	Kontrollerar aktuellt väderläge och timprognos
+Current Location	Nuvarande plats
+Feels like	Känns som
+Precipitation	Nederbörd
+Humidity	Luftfuktighet
+Wind	Vind
+Sunny	Soligt
+Clear	Rensa
+Mostly Sunny	Mestadels soligt
+Mostly Clear	Mestadels klart
+Partly Cloudy	Delvis molnigt
+Overcast	Mulet
+Fog	Dimma
+Drizzle	Duggregn
+Freezing Rain	Underkylt regn
+Rain	Regn
+Snow	Snö
+Showers	Regnskurar
+Thunderstorm	Åska
+Today	Idag
+Tomorrow	Imorgon
+Yesterday	Igår
+Now	Nu
+Mon	mån
+Tue	tis
+Wed	ons
+Thu	tors
+Fri	fre
+Sat	lör
+Sun	sön
+Color	Färg
+Quicklink	Snabblänk
+Search Web	Sök på webben
+Process	Process
+Calculator	Kalkylator
+Convert	Konvertera
+Currency	Valuta
+Date	Datum
+Time	Tid
+Timestamp	Tidsstämpel
+Duration	Varaktighet
+Time Zone	Tidszon
+World Clock	Världsklocka
+Timer	Timer
+New Event	Ny händelse
+App Setting	Appinställning
+Setting	Inställning
+Snippet	Utdrag
+Script	Skript
+Extension	Tillägg
+Transform	Omvandla
+Font	Typsnitt
+Screenshot	Skärmbild
+Text match	Textmatchning
+Password	Lösenord
+Folder	Mapp
+File	Fil
+Text	Text
+Log	Logg
+Executable	Körbar fil
+Installer	Installationsprogram
+Shortcut	Genväg
+Library	Bibliotek
+Archive	Arkiv
+Registry	Register
+Config	Konfiguration
+Undo	Ångra
+Change Hotkey	Ändra kortkommando
+Choose	Välj
+Choose App	Välj app
+Complete	Slutför
+Confirm	Bekräfta
+Connect	Anslut
+Continue in Chat	Fortsätt i chatt
+Copy All	Kopiera alla
+Copy Def	Kopiera def.
+Copy Email	Kopiera e-post
+Copy Field	Kopiera fält
+Copy GIF	Kopiera GIF
+Copy Origin	Kopiera ursprung
+Copy Phone	Kopiera telefon
+Copy URL	Kopiera URL
+Deck	Kortlek
+Define	Definiera
+Delete Alias	Ta bort alias
+Delete Hotkey	Ta bort kortkommando
+Dictionary	Ordbok
+Disconnect	Koppla från
+Dismiss	Stäng
+Drop	Släpp
+Edit Alias	Redigera alias
+Enter Password	Ange lösenord
+Etymology	Etymologi
+Explore	Utforska
+Finish	Slutför
+Focus	Fokusera
+Follow	Följ
+Force Quit	Tvinga att avsluta
+Get OpenCode	Hämta OpenCode
+Inspect	Granska
+Join	Gå med
+List	Lista
+Look Up	Slå upp
+Make a Combo…	Skapa en kombination…
+Mark	Markera
+Minimize	Minimera
+Move	Flytta
+Move to Trash	Flytta till papperskorgen
+Move to Recycle Bin	Flytta till papperskorgen
+New Line	Ny rad
+Next	Nästa
+Next Field	Nästa fält
+Open Settings	Öppna inställningar
+Open OpenCode	Öppna OpenCode
+Open in OpenCode	Öppna i OpenCode
+Paste Next	Klistra in nästa
+Play	Spela upp
+Play / Pause	Spela upp / Pausa
+Presets	Förinställningar
+Press	Tryck
+Preview	Förhandsvisa
+Quick Look	Snabbtitt
+Queue 1 Match	Köa 1 träff
+Quit & Deep Clean	Avsluta och djuprengör
+Quit & Move to Trash	Avsluta och flytta till papperskorgen
+Quit & Move to Recycle Bin	Avsluta och flytta till papperskorgen
+Quit & Uninstall Cask	Avsluta och avinstallera cask
+Release to Switch	Släpp för att växla
+Reload	Läs in igen
+Remove Last	Ta bort sista
+Reorder	Ändra ordning
+Resume	Återuppta
+Retry	Försök igen
+Reveal	Visa
+Review Event	Granska händelse
+Run	Kör
+Run Again	Kör igen
+Run Test	Kör test
+Save…	Spara…
+Save Combo	Spara kombination
+Save Event	Spara händelse
+Scan Again	Skanna igen
+Send	Skicka
+Sink	Flytta längst ned
+Sort by CPU	Sortera efter CPU
+Sort by Memory	Sortera efter minne
+Stack	Stapla
+Start OpenCode	Starta OpenCode
+Start Preset	Starta förinställning
+Start Timer	Starta timer
+Steer	Styr
+Swap	Byt
+Switch	Växla
+Tab	Flik
+Thesaurus	Synonymordbok
+Thread	Tråd
+Toggle	Växla
+Turn Off	Stäng av
+Turn On	Slå på
+Uninstall	Avinstallera
+Uninstall Cask	Avinstallera cask
+Uninstall & Deep Clean	Avinstallera och djuprengör
+Unmark	Avmarkera
+Audio	Ljud
+Emoji Combo	Emoji-kombination
+Open With	Öppna med
+Network	Nätverk
+Tabs	Flikar
+Root Widgets	Rotwidgetar
+Window Layout	Fönsterlayout
+Search audio devices…	Sök ljudenheter…
+Search calculator history…	Sök i kalkylatorhistoriken…
+Ask anything…	Fråga vad som helst…
+Ask a follow-up…	Ställ en följdfråga…
+Working…	Arbetar…
+Search contacts…	Sök kontakter…
+Look up a word…	Slå upp ett ord…
+Search GIFs or paste a link…	Sök GIF:ar eller klistra in en länk…
+Search screenshots…	Sök skärmbilder…
+Search menu items…	Sök menykommandon…
+Search…	Sök…
+Search applications…	Sök program…
+Search quicklinks…	Sök snabblänkar…
+Search currencies…	Sök valutor…
+Search snippets…	Sök utdrag…
+Filter files and folders…	Filtrera filer och mappar…
+Search Bluetooth devices…	Sök Bluetooth-enheter…
+Search open browser tabs…	Sök öppna webbläsarflikar…
+Translating…	Översätter…
+Filter apps…	Filtrera appar…
+Checking for updates…	Söker efter uppdateringar…
+Filter processes or :port…	Filtrera processer eller :port…
+Search emoji…	Sök emoji…
+Filter upcoming events…	Filtrera kommande händelser…
+Search open windows…	Sök öppna fönster…
+Search clipboard…	Sök i urklipp…
+No results	Inga träffar
+No items	Inga objekt
+No matching clips	Inga matchande urklipp
+No matching contacts	Inga matchande kontakter
+No matching applications	Inga matchande program
+No matching quicklinks	Inga matchande snabblänkar
+No matching snippets	Inga matchande utdrag
+No matching tabs	Inga matchande flikar
+No matching emoji	Inga matchande emoji
+No matching events	Inga matchande händelser
+No matching windows	Inga matchande fönster
+No active timers	Inga aktiva timers
+No matching calculations	Inga matchande beräkningar
+No calculations yet	Inga beräkningar ännu
+No matching processes	Inga matchande processer
+No matching devices	Inga matchande enheter
+No upcoming events	Inga kommande händelser
+No entry found	Ingen post hittades
+No custom hotkeys	Inga anpassade kortkommandon
+No clipboard text available	Ingen urklippstext tillgänglig
+No screenshots found	Inga skärmbilder hittades
+Results	Resultat
+Answer	Svar
+Answers	Svar
+Clear sky	Klart
+Search {name} for "{q}"	Sök efter ”{q}” på {name}
+@weather	väder i *|vädret i *|väder *|vädret *
+@to	till|i
+@convert	omvandla
+@decimal	,
+@m	meter
+@km	kilometer
+@mi	miles
+@ft	fot
+@in	tum
+@lb	pund
+@hr	timme|timmar
+@min	minut|minuter
+@s	sekund|sekunder

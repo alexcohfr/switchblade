@@ -1,0 +1,654 @@
+switchblade-language-v1	ja
+Search apps, files, and commands…	アプリ、ファイル、コマンドを検索…
+Search files…	ファイルを検索…
+Ask	質問
+Actions	アクション
+Files	ファイル
+Screenshots	スクリーンショット
+1 result	1 件の結果
+{n} results	{n} 件の結果
+No results for “{q}”	「{q}」の結果はありません
+Check your spelling or press {key} to ask OpenCode	スペルを確認するか、{key} を押して OpenCode に質問してください
+Check your spelling or try a different path	スペルを確認するか、別のパスを試してください
+No matching results	一致する結果はありません
+Search for an app, file, or command above	上の検索欄からアプリ、ファイル、コマンドを検索してください
+Open Switchblade	Switchblade を開く
+Settings	設定
+Hide Menu Bar Icon	メニューバーアイコンを隠す
+View	表示
+Enter Full Screen	フルスクリーンにする
+Use ⌘Space (Disable Spotlight)	⌘Space を使用（Spotlight を無効化）
+Application	アプリケーション
+App	アプリ
+Applications	アプリケーション
+Command	コマンド
+Commands	コマンド
+Search	検索
+Open	開く
+Suggestions	候補
+Recent	最近
+Pinned	ピン留め
+Running	実行中
+Show in Finder	Finder で表示
+Copy	コピー
+Paste	貼り付け
+Back	戻る
+Continue	続ける
+Skip for Now	今はスキップ
+Skip	スキップ
+Done	完了
+Delete	削除
+Cancel	キャンセル
+Quit	終了
+Edit	編集
+Change	変更
+Pin	ピン留め
+Unpin	ピン留めを解除
+Remove	削除
+Save	保存
+Close	閉じる
+Start	開始
+Stop	停止
+Create	作成
+Reset	リセット
+Try Again	再試行
+Loading…	読み込み中…
+All	すべて
+Add	追加
+Select	選択
+Show	表示
+Hide	隠す
+On	オン
+Off	オフ
+System	システム
+Light	ライト
+Dark	ダーク
+Automatic	自動
+Enabled	有効
+Disabled	無効
+Allow	許可
+Granted	許可済み
+Denied	拒否済み
+Limited	制限付き
+Restricted	制限あり
+Unavailable	利用不可
+Required	必須
+Small	小
+Default	デフォルト
+Large	大
+None	なし
+Always	常に
+Never	繰り返さない
+Copy Only	コピーのみ
+Paste to App	アプリに貼り付け
+Server default	サーバーのデフォルト
+Filter settings…	設定を絞り込み…
+No matching settings	一致する設定はありません
+Try another word, like Clipboard or Accent	「クリップボード」や「アクセント」など、別の単語をお試しください
+No matching actions	一致するアクションはありません
+Filter actions…	アクションを絞り込み…
+Search actions…	アクションを検索…
+Step {n} of {total}	ステップ {n}/{total}
+All set	準備完了
+No instant answer	インスタント回答なし
+Try math, a date, a unit, or a feeling	計算、日付、単位、気持ちを試してみましょう
+A fast, native launcher built in Blood.	Blood で作られた高速なネイティブランチャー。
+Summon	呼び出す
+Bind this command to a shortcut	このコマンドをショートカットに割り当てる
+in your compositor settings:	コンポジター設定で：
+Summon with	呼び出すキー
+Space	Space
+Replace Spotlight	Spotlight を置き換える
+Alongside Spotlight	Spotlight と併用
+Alternative launcher shortcut	代替ランチャーのショートカット
+Default on Windows	Windows のデフォルト
+Turns off Spotlight’s shortcut	Spotlight のショートカットを無効にします
+The classic launcher chord	定番のランチャーキー
+Nothing else changes	ほかに変更はありません
+Change it anytime in Settings.	設定でいつでも変更できます。
+Instant answers, zero wait.	待ち時間ゼロのインスタント回答。
+Math, dates, units and emoji, as you type.	入力するだけで計算、日付、単位、絵文字に。
+Type anything…	何でも入力…
+Paste & expand anywhere.	どこでも貼り付けて展開。
+Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	アクセシビリティを許可すると、Switchblade が他のアプリでクリップボードの項目を貼り付けたり、スニペットを自動展開したりできるようになります。
+Not granted yet	まだ許可されていません
+Open Accessibility Settings	アクセシビリティ設定を開く
+Switchblade can paste and expand snippets now.	Switchblade でスニペットの貼り付けと展開ができるようになりました。
+Optional. You can grant it later in Settings.	任意です。後から設定で許可できます。
+Set your feel.	好みの操作感に。
+Every change applies right away.	変更はすべてすぐに反映されます。
+Accent	アクセント
+Size	サイズ
+Panel	パネル
+Expanded	広め
+Compact	コンパクト
+App Icon	アプリアイコン
+Import from Raycast or Alfred…	Raycast または Alfred からインポート…
+Try It	試す
+Import from Raycast or Alfred	Raycast または Alfred からインポート
+Appearance	外観
+General	一般
+Hotkeys	ホットキー
+Clipboard	クリップボード
+Extensions	拡張機能
+OpenCode	OpenCode
+Permissions	権限
+Updates	アップデート
+Labs	ラボ
+Interface Size	インターフェースサイズ
+Default Panel	デフォルトパネル
+Glass	ガラス
+Glass Knobs	ガラス調整
+Widgets	ウィジェット
+Launch at Login	ログイン時に起動
+Show Dock Icon	Dock アイコンを表示
+Show Menu Bar Icon	メニューバーアイコンを表示
+Meeting Reminders	会議リマインダー
+Auto-Expand Snippets	スニペットを自動展開
+Hide from Screen Share	画面共有から隠す
+Replace ⌘Tab Switcher	⌘Tab スイッチャーを置き換える
+Hyperkey	Hyperkey
+Window Gaps	ウィンドウの間隔
+Aliases	エイリアス
+Fallback Commands	フォールバックコマンド
+Summon Hotkey	呼び出しホットキー
+Clipboard History	クリップボード履歴
+Retention	保持期間
+History Size	履歴サイズ
+Storage Limit	保存容量の上限
+Return Key	Return キー
+Ignored Apps	除外アプリ
+Ignored Patterns	除外パターン
+Ignore API Keys & Secrets	API キーとシークレットを無視
+Link Previews	リンクプレビュー
+Show Clipboard Items in Search	検索結果にクリップボード項目を表示
+Show Files in Search	検索結果にファイルを表示
+Default Currency	デフォルト通貨
+Extensions Folder	拡張機能フォルダ
+Server URL	サーバー URL
+Server Password	サーバーパスワード
+Configure via CLI	CLI で設定
+Default AI Command Model	デフォルトの AI コマンドモデル
+Accessibility	アクセシビリティ
+Camera	カメラ
+Calendar	カレンダー
+Contacts	連絡先
+Automatic Updates	自動アップデート
+Check for Updates	アップデートを確認
+Send Feedback	フィードバックを送信
+Expand Motion	展開アニメーション
+Hide Row Types	行の種類を非表示
+Inline Autocomplete	インライン自動補完
+GIF Mode	GIF モード
+Search copied text & images	コピーしたテキストと画像を検索
+Emoji	絵文字
+Search and copy emoji	絵文字を検索してコピー
+Preview and snap a photo	写真をプレビューして撮影
+Processes	プロセス
+Inspect processes & listening ports	プロセスと待ち受けポートを確認
+Weather	天気
+Current conditions & 7-day forecast	現在の状況と 7 日間予報
+Schedule	予定
+Upcoming calendar events & meetings	今後のカレンダー予定と会議
+Search Files	ファイルを検索
+Browse and fuzzy-search all indexed files	インデックス済みの全ファイルを閲覧・あいまい検索
+Ask AI	AI に質問
+Quick read-only answer via OpenCode	OpenCode ですばやく読み取り専用の回答を取得
+Dictionary & Thesaurus	辞書・類語辞典
+Definitions, synonyms & word origins	定義、類義語、語源
+Timers & Countdowns	タイマー・カウントダウン
+Start countdowns & Pomodoro timers	カウントダウンとポモドーロタイマーを開始
+Browser Tabs	ブラウザのタブ
+Search & switch open browser tabs	開いているブラウザのタブを検索して切り替え
+Switch Window	ウィンドウを切り替え
+Search & switch open application windows	開いているアプリのウィンドウを検索して切り替え
+Storage	ストレージ
+Explore disk usage by folder and file	フォルダとファイルごとのディスク使用量を確認
+Play / Pause Media	メディアを再生／一時停止
+Toggle playback on Music, Spotify or browser	Music、Spotify、ブラウザの再生を切り替え
+Toggle playback on Spotify, browser or media player	Spotify、ブラウザ、メディアプレーヤーの再生を切り替え
+Next Track	次のトラック
+Skip to next track	次のトラックへスキップ
+Previous Track	前のトラック
+Go back to previous track	前のトラックに戻る
+Copy Now Playing	再生中の曲をコピー
+Copy current track title & artist	現在の曲のタイトルとアーティストをコピー
+Pick Color	色を取得
+Sample a color from anywhere on screen	画面上の任意の場所から色を取得
+Glass Settings	ガラス設定
+Tune glass opacity, backdrop, rim, and frost	ガラスの不透明度、背景、縁、すりガラス感を調整
+Customize Root widgets and follow a stock or crypto price	ホームのウィジェットをカスタマイズし、株式や暗号資産の価格を追跡
+Sleep Displays	ディスプレイをスリープ
+Turn off monitors	モニターの電源を切る
+Lock Screen	画面をロック
+Lock your Mac	Mac をロック
+Lock your session	セッションをロック
+Start Screen Saver	スクリーンセーバーを開始
+Launch macOS screen saver	macOS のスクリーンセーバーを起動
+Toggle Dark Mode	ダークモードを切り替え
+Switch macOS appearance	macOS の外観を切り替え
+Empty Trash	ゴミ箱を空にする
+Permanently empty Finder Trash	Finder のゴミ箱を完全に空にする
+Reindex Apps & Files	アプリとファイルを再インデックス
+Rescan applications and rebuild file index	アプリを再スキャンしてファイルインデックスを再構築
+Reload Applications	アプリケーションを再読み込み
+Rescan macOS application bundles	macOS のアプリケーションバンドルを再スキャン
+Rescan desktop application entries	デスクトップアプリのエントリを再スキャン
+Reset All Ranking	すべてのランキングをリセット
+Clear all learned frecency & query history	学習した利用頻度とクエリ履歴をすべて消去
+Unhide Hidden Items	非表示の項目を再表示
+Restore all hidden apps and excluded files	非表示のアプリと除外ファイルをすべて復元
+Audio & Volume	オーディオと音量
+Switch input/output devices & control volume	入出力デバイスを切り替えて音量を調整
+Bluetooth	Bluetooth
+Connect & disconnect paired Bluetooth devices	ペアリング済みの Bluetooth デバイスを接続・切断
+Toggle Mute	ミュートを切り替え
+Mute or unmute system audio	システム音声をミュート／解除
+Volume Up	音量を上げる
+Increase system volume by 10%	システム音量を 10% 上げる
+Volume Down	音量を下げる
+Decrease system volume by 10%	システム音量を 10% 下げる
+Next Output Device	次の出力デバイス
+Switch to the next audio output	次のオーディオ出力に切り替え
+Next Input Device	次の入力デバイス
+Switch to the next audio input	次のオーディオ入力に切り替え
+Screen OCR	画面 OCR
+Select screen region and copy text	画面の範囲を選択してテキストをコピー
+Snippets	スニペット
+Search and paste reusable text templates	再利用可能なテキストテンプレートを検索して貼り付け
+Create Snippet	スニペットを作成
+Save a reusable text template	再利用可能なテキストテンプレートを保存
+Paste Deck	ペーストデッキ
+Peel & paste queued clips in FIFO order	キューに並んだクリップを先入れ先出しでめくって貼り付け
+Preview snippets and Quicklinks	スニペットとクイックリンクをプレビュー
+Quicklinks	クイックリンク
+Browse, add, and edit quicklinks in Switchblade	Switchblade でクイックリンクを閲覧、追加、編集
+Save Current Page as Quicklink	現在のページをクイックリンクとして保存
+Save the active browser tab as a quicklink	アクティブなブラウザタブをクイックリンクとして保存
+Open Scripts Folder	スクリプトフォルダを開く
+Open ~/.config/switchblade/scripts in Finder	Finder で ~/.config/switchblade/scripts を開く
+Open ~/.config/switchblade/scripts	~/.config/switchblade/scripts を開く
+Reload Scripts	スクリプトを再読み込み
+Rescan ~/.config/switchblade/scripts	~/.config/switchblade/scripts を再スキャン
+Switch Summon Hotkey	呼び出しホットキーを切り替え
+Toggle between ⌘Space and ⌥Space	⌘Space と ⌥Space を切り替え
+Restore Spotlight ⌘Space	Spotlight の ⌘Space を復元
+Re-enable macOS Spotlight on ⌘Space and switch Switchblade to ⌥Space	macOS の Spotlight を ⌘Space で再び有効にし、Switchblade を ⌥Space に切り替え
+Toggle Dock Icon	Dock アイコンを切り替え
+Show or hide Switchblade in the macOS Dock	macOS の Dock で Switchblade の表示／非表示を切り替え
+Toggle Menu Bar Icon	メニューバーアイコンを切り替え
+Show or hide Switchblade in the macOS menu bar	macOS のメニューバーで Switchblade の表示／非表示を切り替え
+Choose the Vamp or Velvet app icon	Vamp または Velvet のアプリアイコンを選択
+Copy Latest Download	最新のダウンロードをコピー
+Copy the newest file from ~/Downloads	~/Downloads の最新ファイルをコピー
+Open Latest Download	最新のダウンロードを開く
+Open the newest file in ~/Downloads	~/Downloads の最新ファイルを開く
+Switchblade Settings	Switchblade 設定
+Accent, glass, privacy and permissions	アクセント、ガラス、プライバシー、権限
+Accent, clipboard, updates and labs	アクセント、クリップボード、アップデート、ラボ
+Welcome Tour	ウェルカムツアー
+Replay the interactive first-run walkthrough	初回起動時のインタラクティブなガイドを再生
+Confetti	紙吹雪
+Flood the screen with blood from the top, then let it drain	画面上部から血をあふれ出させ、そのまま流れ落とす
+Open the GitHub issue form with version details	バージョン情報付きで GitHub の Issue フォームを開く
+Quit Switchblade	Switchblade を終了
+Exit Switchblade	Switchblade を終了
+Restart	再起動
+Restart your Mac	Mac を再起動
+Restart your computer	コンピューターを再起動
+Shut Down	シャットダウン
+Shut down your Mac	Mac をシャットダウン
+Power off your computer	コンピューターの電源を切る
+Log Out	ログアウト
+Log out of your current user account	現在のユーザーアカウントからログアウト
+End your current desktop session	現在のデスクトップセッションを終了
+Sleep	スリープ
+Put your Mac to sleep	Mac をスリープ
+Suspend your computer	コンピューターをスリープ
+Eject All Disks	すべてのディスクを取り出す
+Unmount and eject external drives & disk images	外付けドライブとディスクイメージをマウント解除して取り出す
+Toggle Microphone Mute	マイクのミュートを切り替え
+Mute or unmute default microphone	デフォルトのマイクをミュート／解除
+Keep Awake	スリープを防ぐ
+Toggle Hidden Files	隠しファイルの表示を切り替え
+Show or hide hidden files in Finder	Finder で隠しファイルの表示／非表示を切り替え
+Show Desktop	デスクトップを表示
+Reveal desktop via Mission Control	Mission Control でデスクトップを表示
+Hide All Apps Except Frontmost	最前面以外のアプリをすべて隠す
+Hide every open app except the current one	現在のアプリ以外の開いているアプリをすべて隠す
+Unhide All Apps	すべてのアプリを再表示
+Show windows for all hidden applications	非表示のアプリすべてのウィンドウを表示
+Restart Frontmost App	最前面のアプリを再起動
+Quit and relaunch the active application	アクティブなアプリケーションを終了して再起動
+Dismiss Notifications	通知を閉じる
+Clear active Notification Center banners	表示中の通知センターバナーを消去
+Open Trash	ゴミ箱を開く
+Open Trash in Finder	Finder でゴミ箱を開く
+Open Trash folder	ゴミ箱フォルダを開く
+Search Menu Items	メニュー項目を検索
+Search & press menu bar items of the frontmost app	最前面のアプリのメニューバー項目を検索して実行
+Join Next Meeting	次の会議に参加
+Open the next calendar video call in Meet, Zoom, Teams or FaceTime	次のカレンダー予定のビデオ通話を Meet、Zoom、Teams、FaceTime で開く
+Create Event	予定を作成
+Add a calendar event with natural language	自然言語でカレンダー予定を追加
+Calculator History	電卓の履歴
+Browse, copy and paste recent calculations & conversions	最近の計算と変換を閲覧、コピー、貼り付け
+Left Half	左半分
+Tile frontmost window to left half (cycles ½ → ⅔ → ⅓)	最前面のウィンドウを左半分にタイル（½ → ⅔ → ⅓ を巡回）
+Right Half	右半分
+Tile frontmost window to right half (cycles ½ → ⅔ → ⅓)	最前面のウィンドウを右半分にタイル（½ → ⅔ → ⅓ を巡回）
+Top Half	上半分
+Tile frontmost window to top half (cycles ½ → ⅔ → ⅓)	最前面のウィンドウを上半分にタイル（½ → ⅔ → ⅓ を巡回）
+Bottom Half	下半分
+Tile frontmost window to bottom half (cycles ½ → ⅔ → ⅓)	最前面のウィンドウを下半分にタイル（½ → ⅔ → ⅓ を巡回）
+First Third	左の 1/3
+Tile frontmost window to leftmost third	最前面のウィンドウを左端の 1/3 にタイル
+Center Third	中央の 1/3
+Tile frontmost window to middle third	最前面のウィンドウを中央の 1/3 にタイル
+Last Third	右の 1/3
+Tile frontmost window to rightmost third	最前面のウィンドウを右端の 1/3 にタイル
+First Two Thirds	左の 2/3
+Tile frontmost window across left two thirds	最前面のウィンドウを左側の 2/3 にタイル
+Last Two Thirds	右の 2/3
+Tile frontmost window across right two thirds	最前面のウィンドウを右側の 2/3 にタイル
+Top-Left Quarter	左上 1/4
+Tile frontmost window to top-left corner	最前面のウィンドウを左上隅にタイル
+Top-Right Quarter	右上 1/4
+Tile frontmost window to top-right corner	最前面のウィンドウを右上隅にタイル
+Bottom-Left Quarter	左下 1/4
+Tile frontmost window to bottom-left corner	最前面のウィンドウを左下隅にタイル
+Bottom-Right Quarter	右下 1/4
+Tile frontmost window to bottom-right corner	最前面のウィンドウを右下隅にタイル
+Maximize	最大化
+Fill usable display area with frontmost window	最前面のウィンドウを使用可能な表示領域いっぱいに広げる
+Almost Maximize	ほぼ最大化
+Resize frontmost window to 90% centered	最前面のウィンドウを 90% のサイズにして中央に配置
+Maximize Width	幅を最大化
+Stretch frontmost window horizontally across display	最前面のウィンドウを画面の横幅いっぱいに広げる
+Maximize Height	高さを最大化
+Stretch frontmost window vertically across display	最前面のウィンドウを画面の高さいっぱいに広げる
+Center	中央に配置
+Center frontmost window on its display without resizing	サイズを変えずに最前面のウィンドウを画面中央に配置
+Reasonable Size	適正サイズ
+Resize and center frontmost window to comfortable dimensions	最前面のウィンドウを使いやすいサイズに変更して中央に配置
+Restore	復元
+Restore frontmost window to its previous frame	最前面のウィンドウを元のサイズと位置に戻す
+Next Display	次のディスプレイ
+Move frontmost window to next display	最前面のウィンドウを次のディスプレイへ移動
+Previous Display	前のディスプレイ
+Move frontmost window to previous display	最前面のウィンドウを前のディスプレイへ移動
+Make Larger	大きくする
+Grow frontmost window symmetrically	最前面のウィンドウを左右対称に拡大
+Make Smaller	小さくする
+Shrink frontmost window symmetrically	最前面のウィンドウを左右対称に縮小
+Move Up	上へ移動
+Nudge frontmost window upward	最前面のウィンドウを少し上へ移動
+Move Down	下へ移動
+Nudge frontmost window downward	最前面のウィンドウを少し下へ移動
+Move Left	左へ移動
+Nudge frontmost window left	最前面のウィンドウを少し左へ移動
+Move Right	右へ移動
+Nudge frontmost window right	最前面のウィンドウを少し右へ移動
+Toggle Fullscreen	フルスクリーンを切り替え
+Enter or exit native fullscreen on frontmost window	最前面のウィンドウのネイティブフルスクリーンを開始／終了
+Enter or exit fullscreen on frontmost window	最前面のウィンドウのフルスクリーンを開始／終了
+Search contacts, birthdays & quick actions	連絡先、誕生日、クイックアクションを検索
+System Monitor	システムモニター
+CPU, memory, disk, battery & network	CPU、メモリ、ディスク、バッテリー、ネットワーク
+Translate	翻訳
+Translate text side by side	テキストを並べて翻訳
+Set Default AI Command Model	デフォルトの AI コマンドモデルを設定
+Edit or reset the default in OpenCode settings	OpenCode の設定でデフォルトを編集またはリセット
+GIF	GIF
+Search your GIFs or turn a link into one	GIF を検索、またはリンクを GIF に変換
+Search Screenshots	スクリーンショットを検索
+Find screenshots on disk by name or text	名前またはテキストでディスク上のスクリーンショットを検索
+Quit All Apps	すべてのアプリを終了
+Gracefully quit all open applications	開いているすべてのアプリケーションを正常に終了
+Quit All Apps Except Frontmost	最前面以外のアプリをすべて終了
+Gracefully quit every app except the current one	現在のアプリ以外のすべてのアプリを正常に終了
+Start with Windows	Windows と同時に起動
+Show Tray Icon	トレイアイコンを表示
+Replace Alt+Tab Switcher	Alt+Tab スイッチャーを置き換える
+Enter Key	Enter キー
+Backdrop	背景
+Search for a city…	都市を検索…
+Search City	都市を検索
+Select City	都市を選択
+Fetching forecast…	予報を取得中…
+Weather unavailable	天気情報は利用できません
+Checking current conditions and hourly outlook	現在の状況と 1 時間ごとの予報を確認中
+Current Location	現在地
+Feels like	体感温度
+Precipitation	降水確率
+Humidity	湿度
+Wind	風
+Sunny	晴れ
+Clear	消去
+Mostly Sunny	おおむね晴れ
+Mostly Clear	おおむね快晴
+Partly Cloudy	晴れ時々曇り
+Overcast	曇り
+Fog	霧
+Drizzle	霧雨
+Freezing Rain	着氷性の雨
+Rain	雨
+Snow	雪
+Showers	にわか雨
+Thunderstorm	雷雨
+Today	今日
+Tomorrow	明日
+Yesterday	昨日
+Now	現在
+Mon	月
+Tue	火
+Wed	水
+Thu	木
+Fri	金
+Sat	土
+Sun	日
+Color	色
+Quicklink	クイックリンク
+Search Web	ウェブを検索
+Process	プロセス
+Calculator	電卓
+Convert	変換
+Currency	通貨
+Date	日付
+Time	時刻
+Timestamp	タイムスタンプ
+Duration	期間
+Time Zone	タイムゾーン
+World Clock	世界時計
+Timer	タイマー
+New Event	新しい予定
+App Setting	アプリ設定
+Setting	設定
+Snippet	スニペット
+Script	スクリプト
+Extension	拡張機能
+Transform	変換
+Font	フォント
+Screenshot	スクリーンショット
+Text match	テキスト一致
+Password	パスワード
+Folder	フォルダ
+File	ファイル
+Text	テキスト
+Log	ログ
+Executable	実行可能ファイル
+Installer	インストーラー
+Shortcut	ショートカット
+Library	ライブラリ
+Archive	アーカイブ
+Registry	レジストリ
+Config	設定ファイル
+Undo	元に戻す
+Change Hotkey	ホットキーを変更
+Choose	選択
+Choose App	アプリを選択
+Complete	補完
+Confirm	確認
+Connect	接続
+Continue in Chat	チャットで続ける
+Copy All	すべてコピー
+Copy Def	定義をコピー
+Copy Email	メールをコピー
+Copy Field	フィールドをコピー
+Copy GIF	GIF をコピー
+Copy Origin	語源をコピー
+Copy Phone	電話番号をコピー
+Copy URL	URL をコピー
+Deck	デッキ
+Define	定義
+Delete Alias	エイリアスを削除
+Delete Hotkey	ホットキーを削除
+Dictionary	辞書
+Disconnect	切断
+Dismiss	閉じる
+Drop	外す
+Edit Alias	エイリアスを編集
+Enter Password	パスワードを入力
+Etymology	語源
+Explore	探索
+Finish	仕上げ
+Focus	フォーカス
+Follow	追跡
+Force Quit	強制終了
+Get OpenCode	OpenCode を入手
+Inspect	検査
+Join	参加
+List	一覧
+Look Up	調べる
+Make a Combo…	組み合わせを作成…
+Mark	マーク
+Minimize	最小化
+Move	移動
+Move to Trash	ゴミ箱へ移動
+Move to Recycle Bin	ごみ箱へ移動
+New Line	改行
+Next	次へ
+Next Field	次のフィールド
+Open Settings	設定を開く
+Open OpenCode	OpenCode を開く
+Open in OpenCode	OpenCode で開く
+Paste Next	次を貼り付け
+Play	再生
+Play / Pause	再生／一時停止
+Presets	プリセット
+Press	押す
+Preview	プレビュー
+Quick Look	Quick Look
+Queue 1 Match	一致を 1 件キューに追加
+Quit & Deep Clean	終了して完全にクリーンアップ
+Quit & Move to Trash	終了してゴミ箱へ移動
+Quit & Move to Recycle Bin	終了してごみ箱へ移動
+Quit & Uninstall Cask	終了して Cask をアンインストール
+Release to Switch	離して切り替え
+Reload	再読み込み
+Remove Last	最後を削除
+Reorder	並べ替え
+Resume	再開
+Retry	再試行
+Reveal	表示
+Review Event	予定を確認
+Run	実行
+Run Again	もう一度実行
+Run Test	テストを実行
+Save…	保存…
+Save Combo	組み合わせを保存
+Save Event	予定を保存
+Scan Again	再スキャン
+Send	送信
+Sink	一番下へ
+Sort by CPU	CPU 順に並べ替え
+Sort by Memory	メモリ順に並べ替え
+Stack	重ねる
+Start OpenCode	OpenCode を開始
+Start Preset	プリセットを開始
+Start Timer	タイマーを開始
+Steer	指示
+Swap	入れ替え
+Switch	切り替え
+Tab	タブ
+Thesaurus	類語辞典
+Thread	糸
+Toggle	切り替え
+Turn Off	オフにする
+Turn On	オンにする
+Uninstall	アンインストール
+Uninstall Cask	Cask をアンインストール
+Uninstall & Deep Clean	アンインストールして完全にクリーンアップ
+Unmark	マーク解除
+Audio	オーディオ
+Emoji Combo	絵文字の組み合わせ
+Open With	別のアプリで開く
+Network	ネットワーク
+Tabs	タブ
+Root Widgets	ホームのウィジェット
+Window Layout	ウィンドウレイアウト
+Search audio devices…	オーディオデバイスを検索…
+Search calculator history…	電卓の履歴を検索…
+Ask anything…	何でも質問…
+Ask a follow-up…	追加の質問をする…
+Working…	処理中…
+Search contacts…	連絡先を検索…
+Look up a word…	単語を検索…
+Search GIFs or paste a link…	GIF を検索、またはリンクを貼り付け…
+Search screenshots…	スクリーンショットを検索…
+Search menu items…	メニュー項目を検索…
+Search…	検索…
+Search applications…	アプリケーションを検索…
+Search quicklinks…	クイックリンクを検索…
+Search currencies…	通貨を検索…
+Search snippets…	スニペットを検索…
+Filter files and folders…	ファイルとフォルダを絞り込み…
+Search Bluetooth devices…	Bluetooth デバイスを検索…
+Search open browser tabs…	開いているブラウザタブを検索…
+Translating…	翻訳中…
+Filter apps…	アプリを絞り込み…
+Checking for updates…	アップデートを確認中…
+Filter processes or :port…	プロセスまたは :port を絞り込み…
+Search emoji…	絵文字を検索…
+Filter upcoming events…	今後の予定を絞り込み…
+Search open windows…	開いているウィンドウを検索…
+Search clipboard…	クリップボードを検索…
+No results	結果なし
+No items	項目なし
+No matching clips	一致するクリップはありません
+No matching contacts	一致する連絡先はありません
+No matching applications	一致するアプリケーションはありません
+No matching quicklinks	一致するクイックリンクはありません
+No matching snippets	一致するスニペットはありません
+No matching tabs	一致するタブはありません
+No matching emoji	一致する絵文字はありません
+No matching events	一致する予定はありません
+No matching windows	一致するウィンドウはありません
+No active timers	アクティブなタイマーはありません
+No matching calculations	一致する計算はありません
+No calculations yet	計算履歴はまだありません
+No matching processes	一致するプロセスはありません
+No matching devices	一致するデバイスはありません
+No upcoming events	今後の予定はありません
+No entry found	エントリが見つかりません
+No custom hotkeys	カスタムホットキーはありません
+No clipboard text available	クリップボードにテキストがありません
+No screenshots found	スクリーンショットが見つかりません
+Results	結果
+Answer	回答
+Answers	回答
+Clear sky	快晴
+Search {name} for "{q}"	{name} で「{q}」を検索
+@weather	*の天気|* 天気|天気 *|*天気
+@to	を|から
+@convert	変換
+@decimal	.
+@m	メートル
+@km	キロメートル
+@mi	マイル
+@ft	フィート
+@in	インチ
+@lb	ポンド
+@hr	時間
+@min	分
+@s	秒
