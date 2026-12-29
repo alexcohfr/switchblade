@@ -221,7 +221,7 @@ priv fn app_dev_inspect_copy_selected(mut st: LauncherState, host: HostHandle, n
             host_haptic(host, HapticKind.Alignment)
             toast_msg = tr(st.french, "Copied ${f.label}", "${f.label} copié")
         } else {
-            toast_msg = tr(st.french, "Couldn’t copy to clipboard", "Impossible de copier dans le presse-papiers")
+            toast_msg = st.pack.ui(st.french, "Couldn’t copy to clipboard", "Impossible de copier dans le presse-papiers")
         }
     }
     if new_sy != sy {
@@ -246,7 +246,7 @@ priv fn app_dev_inspect_copy_all(mut st: LauncherState, host: HostHandle, now_ns
             host_haptic(host, HapticKind.Alignment)
             toast_msg = tr(st.french, "Copied ${m.body_title}", "${m.body_title} copié")
         } else {
-            toast_msg = tr(st.french, "Couldn’t copy to clipboard", "Impossible de copier dans le presse-papiers")
+            toast_msg = st.pack.ui(st.french, "Couldn’t copy to clipboard", "Impossible de copier dans le presse-papiers")
         }
     }
     if toast_msg.len() > 0 { app_set_toast(mut st, toast_msg, now_ns) }

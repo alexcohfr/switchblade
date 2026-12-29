@@ -41,7 +41,7 @@ priv fn view_emit_tpl_field(mut vs: LauncherViewState, index: u64, fld: Template
     let text_clip = ui.Rect { x: r.x, y: clip.y, w: r.w, h: clip.h }.inset_xy(QL_FORM_PAD_X - 3.0, 0.0)
     let caret_h: f32 = 17.0
     if inp.text.len() == 0 {
-        let ph = if fld.required { tr(vs.french, "Required", "Obligatoire") } else { tr(vs.french, "Optional", "Facultatif") }
+        let ph = if fld.required { vs.pack.ui(vs.french, "Required", "Obligatoire") } else { vs.pack.ui(vs.french, "Optional", "Facultatif") }
         view_text(mut vs, ui.Rect { x: inner_x, y: r.y + pad_y, w: inner_w, h: 20.0 }, text_clip, ph, size: TYPE_LABEL, ink: Ink.Faint)
         if focused {
             view_fill(mut vs, ui.Rect { x: inner_x - 1.0, y: r.y + pad_y + 1.5, w: 1.5, h: caret_h }, text_clip, 0.75, view_glass_themed(vs.th, GlassTone.Caret))
@@ -105,11 +105,11 @@ priv fn render_template_form_view(mut vs: LauncherViewState, st: LauncherState, 
         view_text(mut vs, note_r, clip, view_fit_text(form.note, note_r.w, TYPE_MICRO, 1), size: TYPE_MICRO, weight: 1, ink: Ink.Warn)
     } else {
         let tip = if form.overflow {
-            tr(vs.french, "Only the first 3 named fields are editable; extras stay as written.", "Seuls les 3 premiers champs nommés sont modifiables ; les autres restent tels quels.")
+            vs.pack.ui(vs.french, "Only the first 3 named fields are editable; extras stay as written.", "Seuls les 3 premiers champs nommés sont modifiables ; les autres restent tels quels.")
         } else if n > 1 {
-            tr(vs.french, "Tab moves between fields. Esc cancels.", "Tab passe d’un champ à l’autre. Échap annule.")
+            vs.pack.ui(vs.french, "Tab moves between fields. Esc cancels.", "Tab passe d’un champ à l’autre. Échap annule.")
         } else {
-            tr(vs.french, "Press Return to continue, or Esc to cancel.", "Appuyez sur Entrée pour continuer, ou sur Échap pour annuler.")
+            vs.pack.ui(vs.french, "Press Return to continue, or Esc to cancel.", "Appuyez sur Entrée pour continuer, ou sur Échap pour annuler.")
         }
         view_text(mut vs, note_r, clip, view_fit_text(tip, note_r.w, TYPE_MICRO, 0), size: TYPE_MICRO, ink: Ink.Faint)
     }
@@ -117,11 +117,11 @@ priv fn render_template_form_view(mut vs: LauncherViewState, st: LauncherState, 
     if TPL_PREVIEW_BOT - prev_y >= 64.0 {
         let card = ui.Rect { x: TPL_INPUT_X, y: prev_y, w: TPL_INPUT_W, h: TPL_PREVIEW_BOT - prev_y }
         view_fill(mut vs, card, clip, RADIUS_INNER, view_glass_themed(vs.th, GlassTone.Card))
-        view_text(mut vs, ui.Rect { x: card.x + 12.0, y: card.y + 10.0, w: card.w - 24.0, h: 15.0 }, clip, tr(vs.french, "PREVIEW", "APERÇU"), size: TYPE_MICRO, weight: 2, ink: Ink.Faint)
+        view_text(mut vs, ui.Rect { x: card.x + 12.0, y: card.y + 10.0, w: card.w - 24.0, h: 15.0 }, clip, vs.pack.ui(vs.french, "PREVIEW", "APERÇU"), size: TYPE_MICRO, weight: 2, ink: Ink.Faint)
         let preview = view_tpl_preview_text(st, form, now_s)
         let inner_w = card.w - 24.0
         if preview.len() == 0 {
-            view_text(mut vs, ui.Rect { x: card.x + 12.0, y: card.y + 30.0, w: inner_w, h: 18.0 }, card, tr(vs.french, "Empty output", "Sortie vide"), size: TYPE_UI, ink: Ink.Faint)
+            view_text(mut vs, ui.Rect { x: card.x + 12.0, y: card.y + 30.0, w: inner_w, h: 18.0 }, card, vs.pack.ui(vs.french, "Empty output", "Sortie vide"), size: TYPE_UI, ink: Ink.Faint)
         } else {
             let max_lines = ((card.h - 38.0) / 18.0).to_u64()
             let lines = clip_preview_lines(preview, max_lines, 56)
@@ -159,7 +159,7 @@ priv fn ui_emit_template_form(st: LauncherState, redact: bool, vs: LauncherViewS
         els.push(UiElement {
             ref_id: "tpl:field:$i",
             role: UiRole.SearchBox,
-            label: if redact { tr(vs.french, "Field", "Champ") } else { form.fields[i].name.clone() },
+            label: if redact { vs.pack.ui(vs.french, "Field", "Champ") } else { form.fields[i].name.clone() },
             value: val,
             rect: r,
             selected: i == form.active,

@@ -27,7 +27,7 @@ priv fn app_reveal_clip_selection(mut st: LauncherState) {
 
 priv fn app_copy_to_clipboard(mut st: LauncherState, host: HostHandle, text: str, msg: str, now_ns: u64) needs { Clipboard } {
     if !host_write_clipboard_as(host, text, ClipboardWriteKind.Standard) {
-        return app_set_toast(mut st, tr(st.french, "Couldn’t copy to clipboard", "Impossible de copier dans le presse-papiers"), now_ns)
+        return app_set_toast(mut st, st.pack.ui(st.french, "Couldn’t copy to clipboard", "Impossible de copier dans le presse-papiers"), now_ns)
     }
     app_set_toast(mut st, msg, now_ns)
 }
@@ -110,7 +110,7 @@ priv fn app_paste_back_secret(mut st: LauncherState, host: HostHandle, text: str
 /// Paste the image at `path` into the previous frontmost app and hide; falls back to copying or the AX primer.
 priv fn app_paste_back_image(mut st: LauncherState, host: HostHandle, path: str, now_ns: u64) -> bool needs { AppServices, std.sys.Clock } {
     if !st.is_live() {
-        app_set_toast(mut st, tr(st.french, "Pasted image", "Image collée"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Pasted image", "Image collée"), now_ns)
         true
     } else if app_ax_primer_if_untrusted_image(mut st, host, path) {
         true
@@ -118,7 +118,7 @@ priv fn app_paste_back_image(mut st: LauncherState, host: HostHandle, path: str,
         app_hide(mut st, host)
         true
     } else if host_write_clipboard_image(host, path) {
-        app_set_toast(mut st, tr(st.french, "Copied image", "Image copiée"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Copied image", "Image copiée"), now_ns)
         true
     } else {
         false
@@ -139,12 +139,12 @@ priv fn app_rebuild_rows(mut st: LauncherState, host: HostHandle) needs { AppSer
         ViewMode.Root => {
             if st.input.active_arg is .Some(StagedRootArg.Quicklink { ql }) {
                 let url = quicklink_url_for(ql, st.query)
-                let title = if std.text.trim(st.query).len() > 0 { quicklink_search_title(ql, st.query, st.french) } else { tr(st.french, "Search ${ql.name}...", "Rechercher ${ql.name}…") }
+                let title = if std.text.trim(st.query).len() > 0 { language_search_title(st.pack, st.french, ql.name, std.text.trim(st.query)) } else { std.text.replace(st.pack.ui(st.french, "Search {name}...", "Rechercher {name}…"), "{name}", ql.name) }
                 st.rows = [DisplayRow {
                     kind: DisplayRowKind.Quicklink,
                     title,
                     subtitle: url.clone(),
-                    kind_label: tr(st.french, "Quicklink", "Lien rapide"),
+                    kind_label: st.pack.ui(st.french, "Quicklink", "Lien rapide"),
                     copy_text: url.clone(),
                     uri_key: quicklink_key(ql),
                     quicklink_id: ql.id,
@@ -170,7 +170,7 @@ priv fn app_rebuild_rows(mut st: LauncherState, host: HostHandle) needs { AppSer
                 app_stock_prepare_root(mut st, host, now_s)
                 app_rates_prepare_root(mut st, host, now_s)
                 let ctx = app_build_root_query_ctx(st, st.query, st.scope, MAX_RESULTS, now_s, st.input.dt_memo)
-                st.rows = build_root_rows_borrowed(st.catalog.cat, st.idx, st.catalog.cmds, st.catalog.emojis, st.catalog.quicklinks, st.catalog.snippets.items, st.catalog.scripts.items, st.live.procs, st.catalog.panes, st.live.oc_sessions, st.catalog.exts.items, st.live.rates.table, st.catalog.usage, st.overrides, st.query, st.scope, ctx)
+                st.rows = build_root_rows_borrowed(st.catalog.cat, st.idx, st.catalog.cmds, st.catalog.emojis, st.catalog.quicklinks, st.catalog.snippets.items, st.catalog.scripts.items, st.live.procs, st.catalog.panes, st.live.oc_sessions, st.catalog.exts.items, st.live.rates.table, st.catalog.usage, st.overrides, st.query, st.scope, ctx, st.pack)
                 if st.scope is SearchScope.Root {
                     inject_root_clipboard_hits_lang(mut st.rows, st.clipboard, st.overrides.clip_in_search, st.query, now_s, MAX_RESULTS, st.french)
                     inject_root_contact_hits(mut st.rows, st.live.contacts, st.overrides.contacts_opened, st.platform, st.query, MAX_RESULTS)
@@ -534,6 +534,7 @@ priv fn app_open_actions(mut st: LauncherState, host: HostHandle) needs { AppSer
         push_list_bindings(mut acts, st, bindings)
         import_actions(st, mut acts)
     }
+    language_actions(mut acts, st.pack)
     ActionsMenuState.open_with(mut st.overlay.actions, acts)
     st.overlay.actions.bindings = bindings
     st.overlay.actions.open_dialog = od_target
@@ -548,7 +549,7 @@ priv fn app_run_system_action(mut st: LauncherState, mut vs: LauncherViewState, 
     let live_io = st.is_live()
     if app_try_arm_system_confirm(mut st, act, now_ns) { return () }
     if !live_io && (act is SystemAction.CopyLatestDownload | SystemAction.OpenLatestDownload) {
-        return app_set_toast(mut st, tr(st.french, "Downloads unavailable in preview", "Téléchargements indisponibles dans l’aperçu"), now_ns)
+        return app_set_toast(mut st, st.pack.ui(st.french, "Downloads unavailable in preview", "Téléchargements indisponibles dans l’aperçu"), now_ns)
     }
     match act {
         SystemAction.OpenClipboard => app_enter_mode(mut st, mut vs, host, ViewMode.Clipboard)
@@ -577,13 +578,13 @@ priv fn app_run_system_action(mut st: LauncherState, mut vs: LauncherViewState, 
         }
         SystemAction.MediaCopyTrack => {
             let txt = NowPlayingState.copy_text(st.live.np)
-            if txt.len() > 0 { app_copy_to_clipboard(mut st, host, txt, tr(st.french, "Copied '$txt'", "Copié : « $txt »"), now_ns) } else { app_set_toast(mut st, tr(st.french, "Nothing playing", "Aucune lecture en cours"), now_ns) }
+            if txt.len() > 0 { app_copy_to_clipboard(mut st, host, txt, tr(st.french, "Copied '$txt'", "Copié : « $txt »"), now_ns) } else { app_set_toast(mut st, st.pack.ui(st.french, "Nothing playing", "Aucune lecture en cours"), now_ns) }
         }
         SystemAction.CopyLatestDownload => {
             let uhome = st_user_home(st)
             let dl_dir = if st.platform.is_windows() { win_downloads_dir(uhome, st.rt.win_env) } else if uhome.len() > 0 { "${trim_trailing_slash(uhome)}/Downloads" } else { "" }
             match latest_download_in_dir(dl_dir) {
-                .None => app_set_toast(mut st, tr(st.french, "No files in Downloads", "Aucun fichier dans Téléchargements"), now_ns)
+                .None => app_set_toast(mut st, st.pack.ui(st.french, "No files in Downloads", "Aucun fichier dans Téléchargements"), now_ns)
                 .Some((full_path, name)) => {
                     if !host_write_clipboard_file(host, full_path) {
                         host_log(mut st.logs, "switchblade: failed to copy latest download $name ($full_path)")
@@ -598,7 +599,7 @@ priv fn app_run_system_action(mut st: LauncherState, mut vs: LauncherViewState, 
             let uhome = st_user_home(st)
             let dl_dir = if st.platform.is_windows() { win_downloads_dir(uhome, st.rt.win_env) } else if uhome.len() > 0 { "${trim_trailing_slash(uhome)}/Downloads" } else { "" }
             match latest_download_in_dir(dl_dir) {
-                .None => app_set_toast(mut st, tr(st.french, "No files in Downloads", "Aucun fichier dans Téléchargements"), now_ns)
+                .None => app_set_toast(mut st, st.pack.ui(st.french, "No files in Downloads", "Aucun fichier dans Téléchargements"), now_ns)
                 .Some((full_path, name)) => {
                     if live_io {
                         if open_path_ok(full_path, false) {
@@ -616,7 +617,7 @@ priv fn app_run_system_action(mut st: LauncherState, mut vs: LauncherViewState, 
         SystemAction.OpenSchedule => app_enter_mode(mut st, mut vs, host, ViewMode.Schedule)
         SystemAction.JoinNextMeeting => app_join_next_meeting(mut st, mut vs, host, now_ns)
         SystemAction.CreateEvent => app_stage_create_event(mut st, mut vs, host, now_ns)
-        SystemAction.OpenContacts => if st.platform.is_linux() { app_set_toast(mut st, tr(st.french, "Unavailable on Linux", "Indisponible sous Linux"), now_ns) } else { app_enter_mode(mut st, mut vs, host, ViewMode.Contacts) }
+        SystemAction.OpenContacts => if st.platform.is_linux() { app_set_toast(mut st, st.pack.ui(st.french, "Unavailable on Linux", "Indisponible sous Linux"), now_ns) } else { app_enter_mode(mut st, mut vs, host, ViewMode.Contacts) }
         SystemAction.OpenChat => app_enter_mode(mut st, mut vs, host, ViewMode.Chat)
         SystemAction.OpenAudio => app_enter_mode(mut st, mut vs, host, ViewMode.Audio)
         SystemAction.OpenBluetooth => app_enter_mode(mut st, mut vs, host, ViewMode.Bluetooth)
@@ -640,7 +641,7 @@ priv fn app_run_system_action(mut st: LauncherState, mut vs: LauncherViewState, 
         SystemAction.Confetti => app_confetti_fire(mut st, host, now_ns)
         SystemAction.ImportLauncher => {
             if snip_editor_open(st) || st.overlay.ql_editor.editing || template_form_open(st) {
-                return app_set_toast(mut st, tr(st.french, "Finish editing before importing", "Terminez la modification avant d’importer"), now_ns)
+                return app_set_toast(mut st, st.pack.ui(st.french, "Finish editing before importing", "Terminez la modification avant d’importer"), now_ns)
             }
             if !(st.mode is ViewMode.Root | ViewMode.Snippets | ViewMode.Quicklinks) {
                 app_enter_mode(mut st, mut vs, host, ViewMode.Root)
@@ -661,7 +662,7 @@ priv fn app_run_system_action(mut st: LauncherState, mut vs: LauncherViewState, 
             }
         }
         SystemAction.ToggleDockIcon => if !st.platform.is_macos() { app_set_toast(mut st, st.platform.unavailable(st.french), now_ns) } else { app_toggle_dock_icon(mut st, host, now_ns) }
-        SystemAction.ToggleMenuBarIcon => if st.platform.is_linux() { app_set_toast(mut st, tr(st.french, "Unavailable on Linux", "Indisponible sous Linux"), now_ns) } else { app_toggle_menu_bar_icon(mut st, host, now_ns) }
+        SystemAction.ToggleMenuBarIcon => if st.platform.is_linux() { app_set_toast(mut st, st.pack.ui(st.french, "Unavailable on Linux", "Indisponible sous Linux"), now_ns) } else { app_toggle_menu_bar_icon(mut st, host, now_ns) }
         SystemAction.SearchFiles => {
             app_enter_mode(mut st, mut vs, host, ViewMode.Root)
             if !(st.mode is ViewMode.Root) { return () }
@@ -674,13 +675,13 @@ priv fn app_run_system_action(mut st: LauncherState, mut vs: LauncherViewState, 
         SystemAction.SearchScreenshots => app_enter_screenshots(mut st, mut vs, host, now_ns)
         SystemAction.PickColor => {
             if st.demo {
-                app_set_toast(mut st, tr(st.french, "Color picker disabled in demo", "Pipette désactivée en mode démo"), now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Color picker disabled in demo", "Pipette désactivée en mode démo"), now_ns)
             } else {
                 app_hide(mut st, host)
                 if !host_pick_color(host) {
                     st.visible = true
                     st.panel.pending_show = true
-                    app_set_toast(mut st, tr(st.french, "Color picker unavailable", "Pipette indisponible"), now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Color picker unavailable", "Pipette indisponible"), now_ns)
                 }
             }
         }
@@ -690,7 +691,7 @@ priv fn app_run_system_action(mut st: LauncherState, mut vs: LauncherViewState, 
         SystemAction.ReloadApps => {
             if live_io && host_apps_request_rescan(host, true) {
                 st.rt.apps_reload_toast = true
-                app_set_toast(mut st, tr(st.french, "Reloading apps…", "Rechargement des applications…"), now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Reloading apps…", "Rechargement des applications…"), now_ns)
             } else {
                 if live_io {
                     host_unlink_file(host_data_path(st.home, "catalog.tsv"))
@@ -706,17 +707,17 @@ priv fn app_run_system_action(mut st: LauncherState, mut vs: LauncherViewState, 
                 UsageStore.reset_all(mut st.catalog.usage)
                 save_usage_store(st.home, st.catalog.usage)
                 app_refresh_results(mut st, mut vs, host)
-                app_set_toast(mut st, tr(st.french, "Reset all learned ranking", "Tout le classement appris a été réinitialisé"), now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Reset all learned ranking", "Tout le classement appris a été réinitialisé"), now_ns)
             } else {
                 st.overlay.reset_all_armed_ns = now_ns + RESET_ARM_TTL_NS
-                app_set_toast(mut st, tr(st.french, "Press ↵ again to reset all ranking", "Appuyez à nouveau sur ↵ pour réinitialiser tout le classement"), now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Press ↵ again to reset all ranking", "Appuyez à nouveau sur ↵ pour réinitialiser tout le classement"), now_ns)
             }
         }
         SystemAction.UnhideItems => {
             let cnt = OverrideStore.unhide_all(mut st.overrides)
             save_override_store(st.home, st.overrides)
             app_refresh_results(mut st, mut vs, host)
-            app_set_toast(mut st, if cnt > 0 { tr(st.french, "Restored $cnt hidden items", "$cnt éléments masqués restaurés") } else { tr(st.french, "No hidden items", "Aucun élément masqué") }, now_ns)
+            app_set_toast(mut st, if cnt > 0 { tr(st.french, "Restored $cnt hidden items", "$cnt éléments masqués restaurés") } else { st.pack.ui(st.french, "No hidden items", "Aucun élément masqué") }, now_ns)
         }
         SystemAction.EjectAllDisks | SystemAction.ToggleMicMute | SystemAction.KeepAwake | SystemAction.ToggleHiddenFiles | SystemAction.HideOtherApps | SystemAction.UnhideAllApps | SystemAction.RestartFrontmostApp | SystemAction.DismissNotifications => app_run_desktop_system_cmd(mut st, mut vs, host, act, now_ns)
         SystemAction.WindowLeftHalf | SystemAction.WindowRightHalf | SystemAction.WindowTopHalf | SystemAction.WindowBottomHalf | SystemAction.WindowFirstThird | SystemAction.WindowCenterThird | SystemAction.WindowLastThird | SystemAction.WindowFirstTwoThirds | SystemAction.WindowLastTwoThirds | SystemAction.WindowTopLeftQuarter | SystemAction.WindowTopRightQuarter | SystemAction.WindowBottomLeftQuarter | SystemAction.WindowBottomRightQuarter | SystemAction.WindowMaximize | SystemAction.WindowAlmostMaximize | SystemAction.WindowMaximizeWidth | SystemAction.WindowMaximizeHeight | SystemAction.WindowCenter | SystemAction.WindowReasonableSize | SystemAction.WindowRestore | SystemAction.WindowNextDisplay | SystemAction.WindowPreviousDisplay | SystemAction.WindowMakeLarger | SystemAction.WindowMakeSmaller | SystemAction.WindowMoveUp | SystemAction.WindowMoveDown | SystemAction.WindowMoveLeft | SystemAction.WindowMoveRight | SystemAction.WindowToggleFullscreen => app_run_window_system_action(mut st, mut vs, host, act, now_ns)

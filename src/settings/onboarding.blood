@@ -111,8 +111,9 @@ priv fn onb_step_label(ix: u64, linux: bool) -> str {
     "Step ${ix + 1} of ${onb_step_count(linux)}"
 }
 
-priv fn onb_step_label_for(ix: u64, linux: bool, french: bool) -> str {
-    tr(french, "Step ${ix + 1} of ${onb_step_count(linux)}", "Étape ${ix + 1} sur ${onb_step_count(linux)}")
+priv fn onb_step_label_for(ix: u64, linux: bool, french: bool, pack: LanguagePack = LanguagePack {}) -> str {
+    let fmt = pack.ui(french, "Step {n} of {total}", "Étape {n} sur {total}")
+    std.text.replace(std.text.replace(fmt, "{n}", "${ix + 1}"), "{total}", "${onb_step_count(linux)}")
 }
 
 @derive(Eq, Copy)
@@ -261,7 +262,7 @@ priv fn app_onboarding_finish(mut st: LauncherState, mut vs: LauncherViewState, 
     }
     if completed {
         let msg = if st.platform.is_linux() || !st.panel.active_hotkey_registered {
-            tr(st.french, "All set", "Tout est prêt")
+            st.pack.ui(st.french, "All set", "Tout est prêt")
         } else {
             tr(st.french, "All set — ${summon_hotkey_display_label(st.platform, st.panel.active_summon_hotkey)} opens Switchblade", "Tout est prêt — ${summon_hotkey_display_label(st.platform, st.panel.active_summon_hotkey)} ouvre Switchblade")
         }
@@ -314,7 +315,7 @@ priv fn onb_on_ax_granted(mut st: LauncherState, now_ns: u64) {
     if st.mode is ViewMode.Onboarding && st.onb_step() is OnbStep.Permissions {
         st.onboarding.haptic_pending = true
         st.onboarding.ix = st.onboarding.ix + 1
-        app_set_toast(mut st, tr(st.french, "Accessibility enabled", "Accessibilité activée"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Accessibility enabled", "Accessibilité activée"), now_ns)
     }
 }
 
@@ -425,7 +426,7 @@ priv fn app_onboarding_click(mut st: LauncherState, mut vs: LauncherViewState, h
 priv fn app_onboarding_personalize_click(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, px: f32, py: f32, now_ns: u64) -> bool needs { AppServices, std.sys.Fs, std.sys.Clock } {
     if st.platform.is_macos() && hit_test_onb_import(px, py) {
         if !st.is_live() {
-            app_set_toast(mut st, tr(st.french, "Import disabled in demo", "Import désactivé en mode démo"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Import disabled in demo", "Import désactivé en mode démo"), now_ns)
         } else {
             app_import(mut st, mut vs, host, false, now_ns)
             if st.mode is ViewMode.Onboarding { app_sync_window_level(st, host) }

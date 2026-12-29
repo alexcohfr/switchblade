@@ -1,0 +1,174 @@
+/// A language pack contains text only. Look up app-owned labels before measuring them;
+/// never send the query, rendered text, paths or clipboard contents to a translation service.
+namespace switchblade
+
+pub struct LanguagePack {
+    pub tag: str = "en"
+    pub words: Map<str, str> = Map.new()
+    pub units: Map<str, str> = Map.new()
+    pub weather: Vec<str> = []
+    pub comma: bool = false
+}
+
+priv const LANGUAGE_MAX_BYTES: u64 = 131_072
+priv const LANGUAGE_PACK_ROOT: str = "https://raw.githubusercontent.com/alexcohfr/switchblade/b23451282c6e8bd4e9ee4f33a471e740d01b9ae2/assets/languages"
+
+/// Pin both the immutable source revision and each pack's SHA-256, including for cached reads.
+priv fn language_digest(tag: str) -> str {
+    match tag {
+        "cs" => "f04725bc389f9404cd157571ed3f51532af9bbfbebdf7b9b6c60740d5c076583"
+        "da" => "52610edf2db7b00e5455ef0422e5d91588d6f32eb7817aa20411e8f102bc973e"
+        "de" => "d65e5f2954576b48a43f31ac9d8ed47c3a38f55dffbc838cb738027b188e7503"
+        "es" => "7fa0ef9cbeea156b2c92030edcb47b5eb261b087b3dd7ae1b300651d92ea75ea"
+        "fi" => "68e40eb946208155d6fa41fa102dcb5672502c9113fe3642f78c5b4930a61365"
+        "fr" => "98348408996fbdb5637855bde689327e7411b6b2b6725613051c9b4ed9a17447"
+        "id" => "271ab92915939aff0405ebf0ee63c3963da0258117509d9e897cb4e40149c0b8"
+        "it" => "0588740ce2da7473319d039b47431362944e014677915725d32763d8624d73db"
+        "ja" => "417996a3235ce3545c40990409811ef737381bc1bd545c2173e784355a93f39c"
+        "ko" => "07765b91b254bccfd3166541348731873fafe3d5be516985110c2bd52706661f"
+        "nb" => "6bbd6c5c101b9967a24ec46dc9417fe4a6de2c00db7c1a6edc1517a158130a1d"
+        "nl" => "1526785264746d4ab742de7ce397de23267b44097a8e46e113b88f58dccd16cc"
+        "pl" => "439e47f4e1fdda9aacfc465f6233ba56572f9b601c8c14487f27cac43c2e2f90"
+        "pt" => "921dd15ee4b296addafb8ea2dbc608bf5bb8fec9bfd5049d6718c300f6310737"
+        "ru" => "c3ade78bda8cf09cdc770865aa41c4122174f1986f33cd1b0e369ef22f02d949"
+        "sv" => "bcdf1635ecb439baf7886b8fe8e36cb8d68b82d2eedb5743b9784826dd1d0f25"
+        "tr" => "38487f49809dc216d2e63fe66a1aa622ba252fa9f7350dfa54ee24f9f2248bbc"
+        "uk" => "cb778ac97180ac9333dc36753544ebc4c1c54ec5d96e3764e96d12955129c199"
+        "zh-Hans" => "6589c46200b33c760e4eac51ef009258f7d4ed54ea3e76de4cacddfb23906024"
+        "zh-Hant" => "34978f37f331c5ef754659f10126ec44b2ba9c8ca33a4957f1b4873d55e6b467"
+        _ => ""
+    }
+}
+
+/// Only return names in the compiled manifest. Locale strings never become paths or URLs.
+priv fn language_code(raw: str) -> str {
+    let tag = std.text.lower(std.text.trim(raw))
+    let end = std.text.skip_bytes(tag, 0, std.text.is_ascii_alpha)
+    if end != 2 { return "en" }
+    if end < tag.len() {
+        let sep = tag.byte(end)
+        if sep != '-' && sep != '_' && sep != '.' && sep != '@' { return "en" }
+    }
+    let base = tag[0..end]
+    if base == "zh" {
+        let parts = std.text.split(std.text.replace(tag, "_", "-"), "-")
+        for part in parts {
+            if part == "hant" { return "zh-Hant" }
+            if part == "hans" { return "zh-Hans" }
+        }
+        if parts.len() > 1 {
+            let country = std.text.split(parts[1], ".")[0]
+            if country == "tw" || country == "hk" || country == "mo" { return "zh-Hant" }
+        }
+        return "zh-Hans"
+    }
+    if base == "no" { return "nb" }
+    if language_digest(base).len() > 0 { base.clone() } else { "en" }
+}
+
+pub fn LanguagePack.label(p: LanguagePack, key: str) -> str {
+    if p.words.len() > 0 && (try p.words.get(key)).ok() is .Some(value) { return value }
+    key.clone()
+}
+
+/// Keep the bundled French copy for offline users and strings outside the shared catalog.
+pub fn LanguagePack.ui(p: LanguagePack, french: bool, key: str, fr: str) -> str {
+    if french { fr.clone() } else { p.label(key) }
+}
+
+priv fn language_decode(tag: str, raw: str) -> Option<LanguagePack> {
+    let expected = language_digest(tag)
+    if expected.len() == 0 || raw.len() == 0 || raw.len() > LANGUAGE_MAX_BYTES { return .None }
+    let digest = std.crypto.sha256(std.bytes.of_str(raw).view_of())
+    if std.enc.hex_str(digest) != expected { return .None }
+    let lines = std.text.split(raw, "\n")
+    if lines.len() < 2 || lines[0] != "switchblade-language-v1\t$tag" { return .None }
+    let words: Map<str, str> = Map.with_capacity(lines.len())
+    for i: u64 in 1..lines.len() {
+        if i + 1 == lines.len() && lines[i].len() == 0 { break () }
+        let pair = (try std.text.split_once(lines[i], "\t")).ok() ?? return .None
+        if pair.before.len() == 0 || pair.after.len() == 0 || pair.after.contains("\t") || words.contains_str(pair.before) { return .None }
+        words.insert(pair.before.clone(), pair.after.clone())
+    }
+    let pack = LanguagePack { tag: tag.clone(), words }
+    pack.weather = std.text.split(pack.label("@weather"), "|")
+    pack.comma = pack.label("@decimal") == ","
+    for symbol in ["m", "km", "mi", "ft", "in", "lb", "hr", "min", "s", "kg", "g", "l"] {
+        if !pack.words.contains_str("@$symbol") { continue }
+        for alias in std.text.split(pack.label("@$symbol"), "|") {
+            pack.units.insert(alias.clone(), symbol.clone())
+        }
+    }
+    .Some(pack)
+}
+
+priv fn language_cached(home: str, tag: str) -> LanguagePack needs { std.sys.Fs } {
+    if home.len() == 0 || language_digest(tag).len() == 0 { return LanguagePack {} }
+    let path = host_data_path(home, "language-$tag.tsv")
+    let meta = std.sys.Fs.stat(path) ?? return LanguagePack {}
+    if !(meta.kind is std.sys.FileKind.File) || meta.len > LANGUAGE_MAX_BYTES { return LanguagePack {} }
+    let raw = std.sys.Fs.read_text(path) ?? return LanguagePack {}
+    language_decode(tag, raw) ?? LanguagePack {}
+}
+
+priv fn app_request_language_pack(mut st: LauncherState, host: HostHandle, tag: str) needs { Http } {
+    if !st.is_live() || language_digest(tag).len() == 0 || st.pack.tag != "en" { return () }
+    let id = HttpRouter.alloc_id(mut st.live.http)
+    let spec = HttpSpec {
+        url: "$LANGUAGE_PACK_ROOT/$tag.tsv", flags: HTTP_NO_REDIRECT | HTTP_PUBLIC_ONLY,
+        timeout_ms: 8_000, max_bytes: LANGUAGE_MAX_BYTES,
+    }
+    if host_http_send(host, id, spec, []) {
+        st.pack.tag = tag.clone()
+        HttpRouter.register(mut st.live.http, id, HttpOwner.LanguagePack)
+    }
+}
+
+priv fn language_commands(mut cmds: Vec<SystemCmd>, pack: LanguagePack) {
+    if pack.words.len() == 0 { return () }
+    for i in 0..cmds.len() {
+        if cmds[i].bt_target is .Some || cmds[i].english_title.len() == 0 { continue }
+        cmds[i].subtitle = pack.label(cmds[i].subtitle)
+        let title = pack.label(cmds[i].english_title)
+        if title == cmds[i].english_title { continue }
+        cmds[i].title = title.clone()
+        cmds[i].title_lower = std.text.lower(title)
+        cmds[i].ws_mask = compute_word_starts(cmds[i].title_lower)
+        let before = cmds[i].kws_lower.len()
+        for kw in split_query_terms(cmds[i].title_lower) {
+            fr_cmd_kw_add(mut cmds[i].kws_lower, french_fold(kw))
+        }
+        for kw in split_query_terms(std.text.lower(cmds[i].english_title)) {
+            fr_cmd_kw_add(mut cmds[i].kws_lower, kw)
+        }
+        for j in before..cmds[i].kws_lower.len() {
+            cmds[i].kws_ws.push(compute_word_starts(cmds[i].kws_lower[j]))
+        }
+        cmds[i].keywords_lower = std.text.join(cmds[i].kws_lower, " ")
+    }
+}
+
+priv fn app_use_language_pack(mut st: LauncherState, mut vs: LauncherViewState, move pack: LanguagePack) {
+    language_commands(mut st.catalog.cmds, pack)
+    st.live.http.wx.language = if pack.tag.starts_with("zh-") { "zh" } else { pack.tag.clone() }
+    vs.pack = pack.clone()
+    st.pack = pack
+    st.dirty = true
+}
+
+priv fn app_language_response(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, ev: HttpEvent) needs { AppServices, std.sys.Clock } {
+    if !(ev.kind is HttpEventKind.Response) || ev.status != 200 || (ev.rflags & HTTP_RFLAG_TRUNCATED) != 0 { return () }
+    if ev.body.len() > LANGUAGE_MAX_BYTES { return () }
+    let raw = std.bytes.to_str(ev.body.view_of()) ?? return ()
+    let pack = language_decode(st.pack.tag, raw) ?? return ()
+    if !host_write_private_data(st.home, "language-${pack.tag}.tsv", raw) {
+        LogRing.push(mut st.logs, "switchblade: could not cache language pack ${pack.tag}")
+    }
+    app_use_language_pack(mut st, mut vs, move pack)
+    app_sync_hotkey_cmds(mut st)
+    // Keep an in-progress selection on its original command while the localized ranking changes.
+    if st.mode is ViewMode.Root && st.input.active_arg is .None && !st.overlay.actions.open {
+        let key = root_selected_uri(st)
+        app_refresh_root_selection(mut st, host, key)
+    }
+}

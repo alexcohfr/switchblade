@@ -183,8 +183,9 @@ pub fn WxPlace.label_lang(p: WxPlace, french: bool) -> str {
 }
 
 /// WMO condition label from `weather_cond_info`, translated to French.
-priv fn weather_cond_info_lang(code: u16, is_day: bool, french: bool) -> (str, str, Ink) {
+priv fn weather_cond_info_lang(code: u16, is_day: bool, french: bool, pack: LanguagePack = LanguagePack {}) -> (str, str, Ink) {
     let (en, sym, ink) = weather_cond_info(code, is_day)
+    if pack.words.len() > 0 { return (pack.label(if en == "Clear" { "Clear sky" } else { en }), sym, ink) }
     if !french { return (en, sym, ink) }
     let fr = match en {
         "Sunny" => "Ensoleillé"
@@ -266,7 +267,11 @@ priv fn weather_hour_label_lang(iso: str, idx: u64, french: bool) -> str {
 }
 
 /// Hour label at draw time, falling back to `wall_hour` if a forecast was parsed in English.
-priv fn weather_hour_label_view(h: WeatherHour, idx: u64, french: bool) -> str {
+priv fn weather_hour_label_view(h: WeatherHour, idx: u64, french: bool, pack: LanguagePack = LanguagePack {}) -> str {
+    if !french && pack.words.len() > 0 {
+        if idx == 0 { return pack.label("Now") }
+        if h.wall_hour >= 0.0 { return "${std.num.clamp(h.wall_hour.to_i64(), 0, 23)}:00" }
+    }
     if !french { return h.label.clone() }
     if idx == 0 || h.label == "Now" || h.label == "Maintenant" { return "Maintenant" }
     if h.wall_hour >= 0.0 {

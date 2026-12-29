@@ -106,13 +106,13 @@ priv fn speed_emit_metrics(mut vs: LauncherViewState, s: SpeedTest, clip: ui.Rec
         let (key, text) = speed_info(s, i, vs.french)
         view_text(mut vs, info.with_h(20.0), clip, key, size: TYPE_LABEL, align: 1, ink: Ink.Quiet)
         view_text(mut vs, info.offset(0.0, 22.0).with_h(22.0), clip, view_fit_text(text, info.w, TYPE_HEADLINE, 1),
-            size: TYPE_HEADLINE, weight: 1, align: 1, ink: if text == "—" || text == tr(vs.french, "Not reported", "Non renseigné") { Ink.Faint } else { Ink.Text })
+            size: TYPE_HEADLINE, weight: 1, align: 1, ink: if text == "—" || text == vs.pack.ui(vs.french, "Not reported", "Non renseigné") { Ink.Faint } else { Ink.Text })
     }
 }
 
 priv fn render_speedtest_view(mut vs: LauncherViewState, s: SpeedTest, toast: str, clip: ui.Rect) needs { TextMeasure } {
     view_emit_back_btn(mut vs, clip)
-    view_text(mut vs, ui.Rect.new(MODE_SEARCH_X, 17.0, 240.0, 22.0), clip, tr(vs.french, "Speed Test", "Test de débit"), size: TYPE_HEADLINE, weight: 1, ink: Ink.Title)
+    view_text(mut vs, ui.Rect.new(MODE_SEARCH_X, 17.0, 240.0, 22.0), clip, vs.pack.ui(vs.french, "Speed Test", "Test de débit"), size: TYPE_HEADLINE, weight: 1, ink: Ink.Title)
     let r = speed_status_rect(s)
     let has = speed_show_metrics(s)
     let tint = match s.phase {
@@ -133,7 +133,7 @@ priv fn render_speedtest_view(mut vs: LauncherViewState, s: SpeedTest, toast: st
     if s.has_results() { hints.push(FooterHint { label: "Copy", keys: ["⌘", "C"] }) }
     if !(s.phase is SpeedPhase.Running) { hints.push(FooterHint { label: speedtest_run_label(s), keys: ["↵"], primary: true }) }
     hints.push(footer_actions_hint())
-    view_emit_footer(mut vs, FooterLeft { symbol: "network", label: tr(vs.french, "Network", "Réseau") }, toast, hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "network", label: vs.pack.ui(vs.french, "Network", "Réseau") }, toast, hints, clip)
 }
 
 priv fn ui_emit_speedtest(s: SpeedTest, vs: LauncherViewState, actions_open: bool, mut els: Vec<UiElement>) {
@@ -150,7 +150,7 @@ priv fn ui_emit_speedtest(s: SpeedTest, vs: LauncherViewState, actions_open: boo
     if !actions_open {
         for h in vs.footer_hits {
             let (id, shortcut) = if h.label == "Actions" { ("chrome:actions_btn", "Cmd+K") } else if h.label == "Copy" { ("speedtest:copy", "Cmd+C") } else { ("speedtest:run", "Return") }
-            els.push(UiElement { ref_id: id, role: UiRole.Button, label: footer_caption(vs.french, h.label), shortcut, rect: h.rect })
+            els.push(UiElement { ref_id: id, role: UiRole.Button, label: vs.pack.label(footer_caption(vs.french, h.label)), shortcut, rect: h.rect })
         }
     }
 }

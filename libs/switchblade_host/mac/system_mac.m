@@ -439,7 +439,6 @@ static uint64_t system_login_item_set(bool enable) {
 }
 
 uint64_t switchblade_mac_system_command(uint64_t op) {
-    if (op == SWITCHBLADE_SYS_OP_FRENCH_UI) return sb_language_is_french() ? 1uLL : 0uLL;
     if (desktop_is_headless()) return 0;
     @autoreleasepool {
         if (op == SWITCHBLADE_SYS_OP_KEEP_AWAKE_STATUS) return system_keep_awake_status() ? 1uLL : 0uLL;

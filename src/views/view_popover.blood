@@ -244,7 +244,7 @@ priv fn view_emit_actions_popover_content(mut vs: LauncherViewState, actions: Ac
     let n = actions.filtered.len()
     let vis = actions_popover_rows(actions)
     if n == 0 {
-        view_text(mut vs, lay.place(POP_SPINE_X, POP_PAD + 6.0, POP_W - POP_SPINE_X * 2.0, 20.0), clip, tr(vs.french, "No matching actions", "Aucune action correspondante"), align: RUN_OV, ink: Ink.Faint)
+        view_text(mut vs, lay.place(POP_SPINE_X, POP_PAD + 6.0, POP_W - POP_SPINE_X * 2.0, 20.0), clip, vs.pack.ui(vs.french, "No matching actions", "Aucune action correspondante"), align: RUN_OV, ink: Ink.Faint)
     } else {
         for i: u64 in 0..vis {
             let ai = actions.scroll + i

@@ -138,6 +138,17 @@ if [ -f "$ROOT/assets/Assets.car" ]; then
 fi
 mkdir -p "$APP/Contents/Resources/fr.lproj"
 copy_if_newer "$ROOT/assets/fr.lproj/InfoPlist.strings" "$APP/Contents/Resources/fr.lproj/InfoPlist.strings"
+# macOS needs the supported languages and native menu titles before the launcher can download a pack.
+localizations='<string>en</string>'
+for pack in "$ROOT"/assets/languages/*.tsv; do
+  lang="$(basename "$pack" .tsv)"
+  localizations+="<string>$lang</string>"
+  dir="$APP/Contents/Resources/$lang.lproj"
+  mkdir -p "$dir"
+  awk -F '\t' '$1 ~ /^(Open Switchblade|Settings|Hide Menu Bar Icon|Quit Switchblade|View|Enter Full Screen|Join)$/ {
+    gsub(/"/, "\\\"", $2); printf "\"%s\" = \"%s\";\n", $1, $2
+  }' "$pack" > "$dir/Menus.strings"
+done
 if [ -d "$ROOT/assets/icons" ]; then
   mkdir -p "$APP/Contents/Resources/icons"
   for ic in "$ROOT/assets/icons/"*.png "$ROOT/assets/icons/"*.icns; do
@@ -175,7 +186,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleShortVersionString</key><string>$BUNDLE_VER</string>
   <key>CFBundleVersion</key><string>$BUNDLE_BUILD</string>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
-  <key>CFBundleLocalizations</key><array><string>en</string><string>fr</string></array>
+  <key>CFBundleLocalizations</key><array>$localizations</array>
   <key>LSMinimumSystemVersion</key><string>15.0</string>
   <key>LSUIElement</key><true/>
   <key>CFBundleURLTypes</key>

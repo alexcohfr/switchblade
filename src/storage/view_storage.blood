@@ -171,7 +171,7 @@ priv fn storage_map(mut vs: LauncherViewState, p: StoragePage, sel: u64, can_go_
 
     let reading = if preview is .Some { preview } else if explicit { selected } else { Option<StorageTarget>.None }
     if hover is .None && can_go_back && vs.ptr_in && !vs.actions_open && !vs.card_open && storage_in_hub(vs.ptr_x, vs.ptr_y) {
-        storage_hub(mut vs, tr(vs.french, "Go back", "Retour"), p.total, clip, "", "")
+        storage_hub(mut vs, vs.pack.ui(vs.french, "Go back", "Retour"), p.total, clip, "", "")
     } else if reading is .Some(t) {
         let row = p.rows[t.row]
         if t.child is .Some(i) {
@@ -383,11 +383,15 @@ pub fn render_storage_view(mut vs: LauncherViewState, st: LauncherState, options
     if vs.ptr_in && !vs.actions_open && !vs.card_open {
         vs.hover_row = vs.storage.hit_row(p, vs.ptr_x, vs.ptr_y, scroll)
     }
-    view_emit_mode_header(mut vs, q, st.input.query_w, tr(vs.french, "Filter files and folders…", "Filtrer fichiers et dossiers…"), storage_header_width(st.storage.cleanup), SearchInputOptions { sel_all: options.query_sel_all, hide_caret: st.overlay.actions.open }, clip)
-    view_emit_storage_root_pill(mut vs, storage_is_disk_path(p.path), clip)
+    let home_label = vs.pack.ui(vs.french, "Home", "Accueil")
+    let disk_label = vs.pack.ui(vs.french, "Disk", "Disque")
+    let widest = std.num.max(view_text_w(home_label, TYPE_CHIP, 1), view_text_w(disk_label, TYPE_CHIP, 1))
+    vs.storage_root_w = std.num.max(STORAGE_ROOT_W, 2.0 * (widest.ceil() + PAD_INNER * 2.0) + 4.0)
+    view_emit_mode_header(mut vs, q, st.input.query_w, vs.pack.ui(vs.french, "Filter files and folders…", "Filtrer fichiers et dossiers…"), storage_header_width(st.storage.cleanup, vs.storage_root_w), SearchInputOptions { sel_all: options.query_sel_all, hide_caret: st.overlay.actions.open }, clip)
+    view_emit_storage_root_pill(mut vs, storage_is_disk_path(p.path), home_label, disk_label, clip)
     let count = st.storage.cleanup.marks.len()
     if count > 0 {
-        view_emit_header_pill(mut vs, storage_review_rect(), HeaderPill { label: tr(vs.french, "Review $count", "Vérifier $count"), shortcut: "⌘L", lead: .Symbol { name: "trash" } }, clip)
+        view_emit_header_pill(mut vs, storage_review_rect(vs.storage_root_w), HeaderPill { label: tr(vs.french, "Review $count", "Vérifier $count"), shortcut: "⌘L", lead: .Symbol { name: "trash" } }, clip)
     }
 
     let lv = storage_viewport(p.visible.len())

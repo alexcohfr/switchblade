@@ -133,7 +133,7 @@ priv fn app_paste_together_set_format(mut st: LauncherState, format: PasteTogeth
 /// Open the Paste Together preview for `format`; blocks explicitly with a toast if any queued entry is non-text or missing.
 priv fn app_paste_together_open(mut st: LauncherState, format: PasteTogetherFormat, now_ns: u64) {
     match paste_together_prepare(st.clipboard, format) {
-        PasteTogetherPrep.Empty => app_set_toast(mut st, tr(st.french, "Paste Deck is empty", "La pile de collage est vide"), now_ns)
+        PasteTogetherPrep.Empty => app_set_toast(mut st, st.pack.ui(st.french, "Paste Deck is empty", "La pile de collage est vide"), now_ns)
         PasteTogetherPrep.Blocked { image_count, missing_count } => {
             app_set_toast(mut st, paste_together_blocked_msg(image_count, missing_count, st.french), now_ns)
         }
@@ -185,9 +185,9 @@ priv fn app_paste_dispatched(mut st: LauncherState, host: HostHandle, receipt: i
     // Partial delivery can also happen for a one-off paste or after the queue changed.
     // Warn without acknowledging an unrelated ticket or consuming any cards.
     if partial || (unchanged && receipt < 0) {
-        let msg = if !partial { tr(st.french, "Paste interrupted · Queue kept", "Collage interrompu · file conservée") }
-            else if unchanged { tr(st.french, "Partial paste · Check the text before retrying · Queue kept", "Collage partiel · Vérifiez le texte avant de réessayer · file conservée") }
-            else { tr(st.french, "Partial paste · Check the text before retrying", "Collage partiel · Vérifiez le texte avant de réessayer") }
+        let msg = if !partial { st.pack.ui(st.french, "Paste interrupted · Queue kept", "Collage interrompu · file conservée") }
+            else if unchanged { st.pack.ui(st.french, "Partial paste · Check the text before retrying · Queue kept", "Collage partiel · Vérifiez le texte avant de réessayer · file conservée") }
+            else { st.pack.ui(st.french, "Partial paste · Check the text before retrying", "Collage partiel · Vérifiez le texte avant de réessayer") }
         if !st.visible { host_ai_toast(host, msg, if partial { 3500 } else { 2000 }) }
         host_announce(host, msg)
         return app_set_toast(mut st, msg, now_ns)
@@ -250,7 +250,7 @@ priv fn app_paste_together_commit(mut st: LauncherState, host: HostHandle, forma
     match paste_together_prepare(st.clipboard, format) {
         PasteTogetherPrep.Empty => {
             app_paste_together_close(mut st)
-            app_set_toast(mut st, tr(st.french, "Paste Deck is empty", "La pile de collage est vide"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Paste Deck is empty", "La pile de collage est vide"), now_ns)
             false
         }
         PasteTogetherPrep.Blocked { image_count, missing_count } => {
@@ -376,7 +376,7 @@ priv fn app_stack_paste_next_apply(
             if st.is_live() {
                 app_hide(mut st, host)
             } else {
-                app_set_toast(mut st, if is_img { tr(st.french, "Pasted image", "Image collée") } else { tr(st.french, "Pasted stack", "Pile collée") }, now_ns)
+                app_set_toast(mut st, if is_img { st.pack.ui(st.french, "Pasted image", "Image collée") } else { st.pack.ui(st.french, "Pasted stack", "Pile collée") }, now_ns)
             }
         }
         _ => app_set_toast(mut st, queued_clip_failure_toast(is_img, outcome, st.french), now_ns)
@@ -400,7 +400,7 @@ priv fn app_exec_deck_action(mut st: LauncherState, host: HostHandle, action: Ro
                     let outcome = app_deliver_queued_clip(mut st, host, entry)
                     app_stack_paste_next_apply(mut st, host, nid, is_img, outcome, now_ns)
                 } else {
-                    app_set_toast(mut st, tr(st.french, "Clip no longer in history", "L’extrait n’est plus dans l’historique"), now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Clip no longer in history", "L’extrait n’est plus dans l’historique"), now_ns)
                 }
             }
             true
@@ -411,7 +411,7 @@ priv fn app_exec_deck_action(mut st: LauncherState, host: HostHandle, action: Ro
                 app_paste_deck_clear(mut st, host, now_ns)
             } else {
                 clip_stack_clear(mut st.clipboard)
-                app_set_toast(mut st, tr(st.french, "Cleared Paste Stack", "File de collage vidée"), now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Cleared Paste Stack", "File de collage vidée"), now_ns)
             }
             true
         }

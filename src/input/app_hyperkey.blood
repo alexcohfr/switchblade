@@ -111,8 +111,8 @@ priv fn hyperkey_settings_summary(st: LauncherState) -> str {
 priv fn hyperkey_page_note(st: LauncherState) -> str {
     let status = hyperkey_display_status(st)
     if !st.overrides.hyperkey.enabled {
-        if status == HyperkeyStatus.Pending { return tr(st.french, "Restoring your previous keyboard mapping", "Restauration de votre correspondance clavier précédente") }
-        if status == HyperkeyStatus.Failed { return tr(st.french, "Couldn’t restore the keyboard mapping. Press ⌘R to retry.", "Impossible de restaurer la correspondance clavier. Appuyez sur ⌘R pour réessayer.") }
+        if status == HyperkeyStatus.Pending { return st.pack.ui(st.french, "Restoring your previous keyboard mapping", "Restauration de votre correspondance clavier précédente") }
+        if status == HyperkeyStatus.Failed { return st.pack.ui(st.french, "Couldn’t restore the keyboard mapping. Press ⌘R to retry.", "Impossible de restaurer la correspondance clavier. Appuyez sur ⌘R pour réessayer.") }
     }
     hyperkey_status_note_for(st.platform, status, st.french)
 }

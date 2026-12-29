@@ -42,7 +42,7 @@ priv fn view_emit_hyperkey_row(mut vs: LauncherViewState, glass: GlassConfig, cf
     view_emit_row_frame(mut vs, glass, ry, clip, row: i, selected: is_sel)
     view_emit_row_symbol_tile(mut vs, row_icon_rect(ry), RowSymbolTile { symbol: row.symbol(), selected: is_sel }, clip, LAYER_BASE)
     let ink = if is_sel { Ink.Title } else if live { Ink.Text } else { Ink.Quiet }
-    view_text(mut vs, ui.Rect { x: ROW_TEXT_X, y: cy - 10.5, w: 320.0, h: 21.0 }, clip, if cancel { tr(vs.french, "Use Hyperkey", "Utiliser Hyperkey") } else { row.title_for(platform, vs.french) }, size: TYPE_ROW, ink: ink, state: if is_sel { State.Selected } else { State.Rest })
+    view_text(mut vs, ui.Rect { x: ROW_TEXT_X, y: cy - 10.5, w: 320.0, h: 21.0 }, clip, if cancel { vs.pack.ui(vs.french, "Use Hyperkey", "Utiliser Hyperkey") } else { row.title_for(platform, vs.french) }, size: TYPE_ROW, ink: ink, state: if is_sel { State.Selected } else { State.Rest })
     if row.cycles() || cancel {
         let right = PANEL_W - SPINE_X
         let val_ink = if is_sel { Ink.Title } else { Ink.Quiet }

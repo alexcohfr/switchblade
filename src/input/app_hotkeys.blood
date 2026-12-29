@@ -283,7 +283,7 @@ priv fn app_clear_hotkey(mut st: LauncherState, mut vs: LauncherViewState, host:
     let cleared = OverrideStore.clear_hotkey(mut st.overrides, key)
     if cleared && !app_save_bindings(st) {
         st.overrides.hotkeys = original
-        let msg = tr(st.french, "Couldn’t save shortcuts", "Impossible d’enregistrer les raccourcis")
+        let msg = st.pack.ui(st.french, "Couldn’t save shortcuts", "Impossible d’enregistrer les raccourcis")
         if st.overlay.actions.recording() { app_set_recorder_note(mut st, msg) }
         else { app_set_toast(mut st, msg, now_ns) }
         return ()
@@ -310,9 +310,9 @@ priv fn app_set_recorder_note(mut st: LauncherState, msg: str) {
 
 priv fn app_recorder_summon_note(mut st: LauncherState) {
     if st.overlay.actions.rec.is_summon() {
-        app_set_recorder_note(mut st, tr(st.french, "Already your summon shortcut", "C’est déjà votre raccourci d’invocation"))
+        app_set_recorder_note(mut st, st.pack.ui(st.french, "Already your summon shortcut", "C’est déjà votre raccourci d’invocation"))
     } else {
-        app_set_recorder_note(mut st, tr(st.french, "Reserved for Summon Switchblade", "Réservé à l’invocation de Switchblade"))
+        app_set_recorder_note(mut st, st.pack.ui(st.french, "Reserved for Summon Switchblade", "Réservé à l’invocation de Switchblade"))
     }
 }
 
@@ -376,11 +376,11 @@ priv fn app_finish_hotkey_registration(mut st: LauncherState, mut vs: LauncherVi
 priv fn app_recorder_bind_summon(mut st: LauncherState, host: HostHandle, kc: u32, mods: u32, label: str, confirm: bool, now_ns: u64) needs { AppServices, std.sys.Fs, std.sys.Clock } {
     let next = summon_hotkey_from_chord(kc, mods)
     if st.panel.active_hotkey_registered && next == st.panel.active_summon_hotkey && st.overrides.summon_hotkey == next {
-        app_set_recorder_note(mut st, tr(st.french, "Already your summon shortcut", "C’est déjà votre raccourci d’invocation"))
+        app_set_recorder_note(mut st, st.pack.ui(st.french, "Already your summon shortcut", "C’est déjà votre raccourci d’invocation"))
         return ()
     }
     if confirm && st.overlay.actions.rec.before != st.overrides.hotkeys {
-        app_set_recorder_note(mut st, tr(st.french, "Shortcuts changed. Press the keys again.", "Les raccourcis ont changé. Appuyez à nouveau sur les touches."))
+        app_set_recorder_note(mut st, st.pack.ui(st.french, "Shortcuts changed. Press the keys again.", "Les raccourcis ont changé. Appuyez à nouveau sur les touches."))
         return ()
     }
     let owners: Vec<str> = []
@@ -388,11 +388,11 @@ priv fn app_recorder_bind_summon(mut st: LauncherState, host: HostHandle, kc: u3
         if h.mac_keycode == kc && h.mods == mods { owners.push(h.key.clone()) }
     }
     if owners.len() > 1 {
-        app_set_recorder_note(mut st, tr(st.french, "Multiple owners. Remove duplicates in Hotkeys.", "Plusieurs propriétaires. Supprimez les doublons dans Raccourcis."))
+        app_set_recorder_note(mut st, st.pack.ui(st.french, "Multiple owners. Remove duplicates in Hotkeys.", "Plusieurs propriétaires. Supprimez les doublons dans Raccourcis."))
         return ()
     }
     if confirm && owners.len() == 0 {
-        app_set_recorder_note(mut st, tr(st.french, "Shortcut changed. Press the keys again.", "Le raccourci a changé. Appuyez à nouveau sur les touches."))
+        app_set_recorder_note(mut st, st.pack.ui(st.french, "Shortcut changed. Press the keys again.", "Le raccourci a changé. Appuyez à nouveau sur les touches."))
         return ()
     }
     if owners.len() == 1 {
@@ -402,7 +402,7 @@ priv fn app_recorder_bind_summon(mut st: LauncherState, host: HostHandle, kc: u3
             return ()
         }
         if !(st.overlay.actions.rec.pending is .Some(owner) && owner.key == owners[0]) {
-            app_set_recorder_note(mut st, tr(st.french, "Shortcut changed. Press the keys again.", "Le raccourci a changé. Appuyez à nouveau sur les touches."))
+            app_set_recorder_note(mut st, st.pack.ui(st.french, "Shortcut changed. Press the keys again.", "Le raccourci a changé. Appuyez à nouveau sur les touches."))
             return ()
         }
     }
@@ -421,7 +421,7 @@ priv fn app_recorder_bind_summon(mut st: LauncherState, host: HostHandle, kc: u3
             if !app_save_bindings(st) {
                 st.overrides.hotkeys = original_hotkeys
                 app_rollback_summon_hotkey(mut st, host, prev_pref, prev_active, prev_reg, prev_sp)
-                app_set_recorder_note(mut st, tr(st.french, "Couldn’t save shortcuts", "Impossible d’enregistrer les raccourcis"))
+                app_set_recorder_note(mut st, st.pack.ui(st.french, "Couldn’t save shortcuts", "Impossible d’enregistrer les raccourcis"))
                 return ()
             }
             app_recorder_close(mut st, host)
@@ -449,7 +449,7 @@ priv fn app_recorder_reset_summon(mut st: LauncherState, host: HostHandle, now_n
         .Ok(msg) => {
             if !app_save_bindings(st) {
                 app_rollback_summon_hotkey(mut st, host, prev_pref, prev_active, prev_reg, prev_sp)
-                app_set_recorder_note(mut st, tr(st.french, "Couldn’t save shortcuts", "Impossible d’enregistrer les raccourcis"))
+                app_set_recorder_note(mut st, st.pack.ui(st.french, "Couldn’t save shortcuts", "Impossible d’enregistrer les raccourcis"))
                 return ()
             }
             app_recorder_close(mut st, host)
@@ -464,7 +464,7 @@ priv fn app_recorder_bind(mut st: LauncherState, mut vs: LauncherViewState, host
     if key == SUMMON_RECORDER_KEY { app_recorder_bind_summon(mut st, host, kc, mods, label, confirm, now_ns); return () }
     if app_recorder_reserved(st, kc, mods) { app_recorder_summon_note(mut st); return () }
     if confirm && st.overlay.actions.rec.before != st.overrides.hotkeys {
-        app_set_recorder_note(mut st, tr(st.french, "Shortcuts changed. Press the keys again.", "Les raccourcis ont changé. Appuyez à nouveau sur les touches."))
+        app_set_recorder_note(mut st, st.pack.ui(st.french, "Shortcuts changed. Press the keys again.", "Les raccourcis ont changé. Appuyez à nouveau sur les touches."))
         return ()
     }
     let owners: Vec<str> = []
@@ -472,17 +472,17 @@ priv fn app_recorder_bind(mut st: LauncherState, mut vs: LauncherViewState, host
         if h.key != key && h.mac_keycode == kc && h.mods == mods { owners.push(h.key.clone()) }
     }
     if owners.len() > 1 {
-        app_set_recorder_note(mut st, tr(st.french, "Multiple owners. Remove duplicates in Hotkeys.", "Plusieurs propriétaires. Supprimez les doublons dans Raccourcis."))
+        app_set_recorder_note(mut st, st.pack.ui(st.french, "Multiple owners. Remove duplicates in Hotkeys.", "Plusieurs propriétaires. Supprimez les doublons dans Raccourcis."))
         return ()
     }
     if confirm && owners.len() == 0 {
-        app_set_recorder_note(mut st, tr(st.french, "Shortcut changed. Press the keys again.", "Le raccourci a changé. Appuyez à nouveau sur les touches."))
+        app_set_recorder_note(mut st, st.pack.ui(st.french, "Shortcut changed. Press the keys again.", "Le raccourci a changé. Appuyez à nouveau sur les touches."))
         return ()
     }
     if owners.len() == 1 {
         app_probe_hotkey_apps(mut st)
         if !app_hotkey_enabled(st, key) {
-            app_set_recorder_note(mut st, tr(st.french, "Enable or reinstall this item first", "Activez ou réinstallez d’abord cet élément"))
+            app_set_recorder_note(mut st, st.pack.ui(st.french, "Enable or reinstall this item first", "Activez ou réinstallez d’abord cet élément"))
             return ()
         }
         if !confirm {
@@ -490,7 +490,7 @@ priv fn app_recorder_bind(mut st: LauncherState, mut vs: LauncherViewState, host
             return ()
         }
         if !(st.overlay.actions.rec.pending is .Some(owner) && owner.key == owners[0]) {
-            app_set_recorder_note(mut st, tr(st.french, "Shortcut changed. Press the keys again.", "Le raccourci a changé. Appuyez à nouveau sur les touches."))
+            app_set_recorder_note(mut st, st.pack.ui(st.french, "Shortcut changed. Press the keys again.", "Le raccourci a changé. Appuyez à nouveau sur les touches."))
             return ()
         }
     }
@@ -500,7 +500,7 @@ priv fn app_recorder_bind(mut st: LauncherState, mut vs: LauncherViewState, host
     if confirm && !app_hotkey_enabled(st, key) {
         st.overrides.hotkeys = original
         app_probe_hotkey_apps(mut st)
-        app_set_recorder_note(mut st, tr(st.french, "Enable or reinstall this item first", "Activez ou réinstallez d’abord cet élément"))
+        app_set_recorder_note(mut st, st.pack.ui(st.french, "Enable or reinstall this item first", "Activez ou réinstallez d’abord cet élément"))
         return ()
     }
     let failed = app_sync_custom_hotkeys(st, host)
@@ -522,14 +522,14 @@ priv fn app_recorder_key(mut st: LauncherState, mut vs: LauncherViewState, host:
     } else if key == KEY_BACKSPACE && bare {
         if st.overlay.actions.rec.is_summon() {
             if st.overlay.actions.rec.can_remove() { app_recorder_reset_summon(mut st, host, now_ns) }
-            else { app_set_recorder_note(mut st, tr(st.french, "Already using default shortcut", "Le raccourci par défaut est déjà utilisé")) }
+            else { app_set_recorder_note(mut st, st.pack.ui(st.french, "Already using default shortcut", "Le raccourci par défaut est déjà utilisé")) }
         } else if st.overlay.actions.rec.can_remove() {
             app_clear_hotkey(mut st, mut vs, host, st.overlay.actions.rec.key.clone(), st.overlay.actions.rec.title.clone(), now_ns)
-        } else { app_set_recorder_note(mut st, tr(st.french, "No shortcut to remove", "Aucun raccourci à supprimer")) }
+        } else { app_set_recorder_note(mut st, st.pack.ui(st.french, "No shortcut to remove", "Aucun raccourci à supprimer")) }
     } else {
         match hotkey_chord(mods, key, mac_keycode) {
             HotkeyChord.NeedsModifier => app_set_recorder_note(mut st, tr(st.french, if st.platform.is_windows() { "Add Ctrl, Alt, or Win" } else if st.platform.is_linux() { "Add Ctrl, Alt, or Super (F-keys work bare)" } else { "Add ⌘, ⌥, or ⌃ (F-keys work bare)" }, if st.platform.is_windows() { "Ajoutez Ctrl, Alt ou Win" } else if st.platform.is_linux() { "Ajoutez Ctrl, Alt ou Super (les touches F fonctionnent seules)" } else { "Ajoutez ⌘, ⌥ ou ⌃ (les touches F fonctionnent seules)" }))
-            HotkeyChord.Unsupported => app_set_recorder_note(mut st, tr(st.french, "Unsupported key for a shortcut", "Touche non prise en charge pour un raccourci"))
+            HotkeyChord.Unsupported => app_set_recorder_note(mut st, st.pack.ui(st.french, "Unsupported key for a shortcut", "Touche non prise en charge pour un raccourci"))
             HotkeyChord.Reserved { label } => {
                 let note = tr(st.french, if st.platform.is_windows() { "${shortcut_text(st.platform, label)} is reserved — try adding Shift or Alt" } else { "$label is reserved — try adding ⇧ or ⌥" }, if st.platform.is_windows() { "${shortcut_text(st.platform, label)} est réservé — essayez d’ajouter Maj ou Alt" } else { "$label est réservé — essayez d’ajouter ⇧ ou ⌥" })
                 app_set_recorder_note(mut st, note)

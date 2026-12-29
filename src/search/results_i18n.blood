@@ -94,11 +94,14 @@ priv fn i18n_dt_subtitle(sub: str) -> str {
 }
 
 /// History and web fallbacks use the original category to decide what to do on Return.
-priv fn row_kind_caption(row: DisplayRow, french: bool) -> str {
-    if french && !(row.kind is DisplayRowKind.PluginInline | DisplayRowKind.Extension | DisplayRowKind.Stock) {
+priv fn row_kind_caption(row: DisplayRow, french: bool, pack: LanguagePack = LanguagePack {}) -> str {
+    if row.kind is DisplayRowKind.PluginInline | DisplayRowKind.Extension | DisplayRowKind.Stock {
+        return row.kind_label.clone()
+    }
+    if french {
         if i18n_row_label(row.kind_label) is .Some(label) { return label }
     }
-    row.kind_label.clone()
+    pack.label(row.kind_label)
 }
 
 priv fn localize_display_row(mut out: DisplayRow) {

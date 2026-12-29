@@ -132,6 +132,7 @@ priv fn res_build_empty_suggestions(
     overrides: OverrideStore,
     scope: SearchScope,
     ctx: RootQueryContext,
+    pack: LanguagePack = LanguagePack {},
 ) -> Vec<DisplayRow> {
     let out: Vec<DisplayRow> = Vec.with_capacity(ctx.limit)
     if scope is SearchScope.Files {
@@ -201,7 +202,7 @@ priv fn res_build_empty_suggestions(
         suggest_root_scripts(mut out, scripts, usage, overrides, ctx)
         suggest_root_extensions(mut out, exts, usage, overrides, ctx)
         suggest_root_panes(mut out, panes, usage, overrides, ctx)
-        suggest_root_settings(mut out, usage, overrides, ctx)
+        suggest_root_settings(mut out, usage, overrides, ctx, pack)
         let has_scripts = scripts.len() > 0
         let groups = usage.stat_keys.values_view()
         for gi: u64 in 0..groups.len() {
@@ -277,6 +278,7 @@ priv fn res_collect_inline_answers(
     rates: RateTable,
     default_currency: str,
     ctx: RootQueryContext,
+    pack: LanguagePack = LanguagePack {},
 ) -> bool {
     if ctx.platform.is_windows() && ctx.direct_path is .Some(dp) {
         pinned_inline.push(win_direct_path_row(dp))
@@ -315,17 +317,18 @@ priv fn res_collect_inline_answers(
             pinned_inline.push(row_inline(DisplayRowKind.CalendarCreate, tr(ctx.french, "Edit Event Draft", "Modifier l’événement"), tr(ctx.french, "New Event", "Nouvel événement"), cal_strip_trigger(query), subtitle: tr(ctx.french, "Check the title, date and time", "Vérifier le titre, la date et l’heure"), uri_key: "calendar:create", sf_symbol: "calendar.badge.plus", prior_cb: 9825))
         }
     }
-    match eval_calc(query, ctx.french) {
+    match eval_calc(query, ctx.french || pack.comma) {
         .Some(ans) => {
             let copy_fmt = ans.formatted.clone()
             pinned_inline.push(row_inline(DisplayRowKind.Calc, ans.formatted, tr(ctx.french, "Calculator", "Calculatrice"), copy_fmt, answer_from: ans.expr, sf_symbol: "equal"))
         }
         .None => ()
     }
-    match eval_convert_with(query, rates, default_currency, ctx.french) {
+    match language_convert_answer(query, rates, default_currency, ctx.french, pack) {
         .Some(cv) => pinned_inline.push(row_inline(DisplayRowKind.Convert, cv.title, cv.category, cv.copy_text, subtitle: cv.note, answer_from: cv.subtitle, sf_symbol: "arrow.left.arrow.right")),
         .None => if eval_convert_crypto_status(query, rates, ctx.crypto_in_flight, default_currency, ctx.french) is .Some((cv, code)) {
-            pinned_inline.push(row_inline(DisplayRowKind.Convert, cv.title, cv.category, cv.copy_text, subtitle: cv.note, answer_from: cv.subtitle, uri_key: "crypto:$code", sf_symbol: "arrow.left.arrow.right"))
+            let note = if pack.words.len() > 0 { std.text.replace(cv.note, " · Refreshing · ", " · ${pack.label("Refreshing")} · ") } else { cv.note.clone() }
+            pinned_inline.push(row_inline(DisplayRowKind.Convert, pack.label(cv.title), cv.category, cv.copy_text, subtitle: note, answer_from: cv.subtitle, uri_key: "crypto:$code", sf_symbol: "arrow.left.arrow.right"))
         }
     }
     match eval_devtools_memo(query, ctx.now_s, ctx.dt_memo, ctx.french) {
@@ -349,22 +352,22 @@ priv fn build_root_rows(
     quicklinks: Vec<Quicklink>, snippets: Vec<Snippet>, scripts: Vec<ScriptCmd>, procs: Vec<ProcessEntry>,
     usage: UsageStore, overrides: OverrideStore, query: str, scope: SearchScope, ctx: RootQueryContext,
 ) -> Vec<DisplayRow> {
-    build_root_rows_borrowed(cat, idx, cmds, emojis, quicklinks, snippets, scripts, procs, ctx.panes, ctx.oc_sessions, ctx.exts, RateTable.offline(), usage, overrides, query, scope, ctx)
+    build_root_rows_borrowed(cat, idx, cmds, emojis, quicklinks, snippets, scripts, procs, ctx.panes, ctx.oc_sessions, ctx.exts, RateTable.offline(), usage, overrides, query, scope, ctx, LanguagePack {})
 }
 
 priv fn build_root_rows_borrowed(
     cat: CatalogIndex, idx: SearchIndex, cmds: Vec<SystemCmd>, emojis: Vec<EmojiEntry>,
     quicklinks: Vec<Quicklink>, snippets: Vec<Snippet>, scripts: Vec<ScriptCmd>, procs: Vec<ProcessEntry>,
     panes: Vec<SettingsPane>, oc_sessions: Vec<OpenCodeSession>, exts: Vec<ExtCmd>, rates: RateTable,
-    usage: UsageStore, overrides: OverrideStore, query: str, scope: SearchScope, ctx: RootQueryContext,
+    usage: UsageStore, overrides: OverrideStore, query: str, scope: SearchScope, ctx: RootQueryContext, pack: LanguagePack = LanguagePack {},
 ) -> Vec<DisplayRow> {
     let limit = ctx.limit
     if limit == 0 { return [] }
     let q_trim = std.text.trim(query)
     if q_trim.len() == 0 {
-        return localized_display_rows(res_build_empty_suggestions(cat, idx, cmds, quicklinks, snippets, scripts, panes, exts, usage, overrides, scope, ctx), ctx.french)
+        return localized_display_rows(res_build_empty_suggestions(cat, idx, cmds, quicklinks, snippets, scripts, panes, exts, usage, overrides, scope, ctx, pack), ctx.french)
     }
-    let q_low = fr_cmd_lower(q_trim)
+    let q_low = if pack.words.len() > 0 { std.text.lower(q_trim) } else { fr_cmd_lower(q_trim) }
     let alias_owner = if scope is SearchScope.Root && overrides.aliases.len() > 0 { OverrideStore.alias_owner(overrides, q_low) } else { "" }
     let has_alias = alias_owner.len() > 0 && !OverrideStore.is_hidden(overrides, alias_owner)
     if scope is SearchScope.Root {
@@ -415,10 +418,10 @@ priv fn build_root_rows_borrowed(
         }
         if match_quicklink_prefix(quicklinks, query) is .Some(qm) {
             emitted_qls.push(qm.id.raw)
-            pinned_inline.push(row_from_quicklink_match(qm, 7, ctx.french))
+            pinned_inline.push(row_from_quicklink_match(qm, 7, ctx.french, pack))
             ql_pin_n = 1
         }
-        if res_collect_inline_answers(mut pinned_inline, query, q_low, procs, sel_hits, rates, overrides.default_currency, ctx) {
+        if res_collect_inline_answers(mut pinned_inline, query, q_low, procs, sel_hits, rates, overrides.default_currency, ctx, pack) {
             non_pin_inline = true
         }
         if parse_app_lifecycle_query(query) is .Some(alq) {
@@ -452,9 +455,9 @@ priv fn build_root_rows_borrowed(
                 catalog_hits = catalog_hits + 1
             }
         }
-        let allow_arg = !single_term && !has_alias && ql_pin_n == 0
-        let weather = if allow_arg { weather_phrase_city(q_trim) } else { Option<str>.None }
-        let translate = allow_arg && (q_low.starts_with("traduire ") || q_low.starts_with("traduis "))
+        let allow_arg = !has_alias && ql_pin_n == 0
+        let weather = if allow_arg && (!single_term || pack.tag == "ja" || pack.tag.starts_with("zh-")) { language_weather_city(pack, q_trim) } else { Option<str>.None }
+        let translate = allow_arg && !single_term && (q_low.starts_with("traduire ") || q_low.starts_with("traduis ") || (pack.words.len() > 0 && q_low.starts_with("${std.text.lower(pack.label("Translate"))} ")))
         for i: u64 in 0..cmds.len() {
             let c = cmds[i]
             if OverrideStore.is_hidden(overrides, c.slug) { continue }
@@ -469,8 +472,9 @@ priv fn build_root_rows_borrowed(
             }
             if c.action is SystemAction.OpenTranslator && translate {
                 let row = row_from_cmd_rc(cmds, CmdId { raw: i.to_u32() }, OverrideStore.is_pinned(overrides, c.slug), RankReceipt {})
-                row.command_arg = std.text.trim(q_trim[terms[0].len()..q_trim.len()])
-                row.subtitle = tr(ctx.french, "Review text and languages before translating", "Vérifier le texte et les langues avant de traduire")
+                let space = find_sub_from(q_trim, " ", 0) ?? continue
+                row.command_arg = std.text.trim(q_trim[space..q_trim.len()])
+                row.subtitle = pack.ui(ctx.french, "Review text and languages before translating", "Vérifier le texte et les langues avant de traduire")
                 pinned_inline.push(row)
                 continue
             }
@@ -526,7 +530,7 @@ priv fn build_root_rows_borrowed(
         catalog_hits = catalog_hits + rank_root_scripts(mut ranked, scripts, usage, overrides, q_low, terms, min_lex, ctx)
         catalog_hits = catalog_hits + rank_root_extensions(mut ranked, exts, usage, overrides, q_low, terms, min_lex, ctx)
         catalog_hits = catalog_hits + rank_root_panes_with(mut ranked, panes, usage, overrides, q_low, terms, min_lex, ctx)
-        catalog_hits = catalog_hits + rank_root_settings(mut ranked, usage, overrides, q_low, terms, min_lex, ctx)
+        catalog_hits = catalog_hits + rank_root_settings(mut ranked, usage, overrides, q_low, terms, min_lex, ctx, pack)
     }
 
     let ranked_limit = if pinned_inline.len() < limit { limit - pinned_inline.len() } else { 0 }
@@ -648,7 +652,7 @@ priv fn build_root_rows_borrowed(
                 out.push(dict_fallback_row(w, ctx.french))
             }
         }
-        for fb in fallback_rows(quicklinks, cmds, OverrideStore.fallback_keys(overrides), query, ctx.french) {
+        for fb in fallback_rows(quicklinks, cmds, OverrideStore.fallback_keys(overrides), query, ctx.french, pack) {
             let dup = fb.kind is DisplayRowKind.Quicklink && res_has_u32(emitted_qls, fb.quicklink_id.raw)
             if !dup && out.len() < limit { out.push(fb.clone()) }
         }

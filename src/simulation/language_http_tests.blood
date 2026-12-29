@@ -1,0 +1,119 @@
+/// Language pack HTTP flow over the simulated `Http` layer: manifest refusals, invalid responses,
+/// applying the real `de.tsv`, private cache in an isolated home, and query/selection preservation.
+namespace switchblade
+
+test "language pack request refuses invalid inputs and responses then applies real de.tsv with private cache" {
+    let host = HostHandle { raw: 0 }
+    provide { std.sys.Host, std.os.Libc, HttpSimStore, AppTest } {
+        provide { Http.Sim, Store.Live, switchblade_host.DesktopHost } {
+            let tmp = std.os.temp_dir(std.sys.temp_dir(), "sb-language-http")?
+            defer { let _ = std.sys.Fs.remove_tree(tmp) ?? () }
+            let home = resolve_store_home(tmp, tmp)
+            let cache_path = host_data_path(home, "language-de.tsv")
+            let de = std.sys.Fs.read_text("assets/languages/de.tsv")?
+
+            // Demo, English, and unknown/path-like tags neither send HTTP nor change the active pack.
+            let demo = test_launcher(ViewMode.Root, true)
+            assert !demo.is_live()
+            app_request_language_pack(mut demo, host, "de")
+            assert demo.pack.tag == "en" && demo.live.http.active.len() == 0
+
+            let st = test_launcher(ViewMode.Root, false)
+            st.home = home.clone()
+            for tag in ["en", "xx", "../de", "DE", ""] {
+                app_request_language_pack(mut st, host, tag)
+            }
+            assert st.pack.tag == "en" && st.live.http.active.len() == 0
+            assert HttpSimControl.requests().len() == 0
+
+            // A live `de` request is one pinned public GET registered as a LanguagePack owner.
+            app_request_language_pack(mut st, host, "de")
+            let reqs = HttpSimControl.requests()
+            assert reqs.len() == 1 && reqs[0].req_id != 0
+            assert reqs[0].method == "GET" && reqs[0].body_len == 0
+            assert reqs[0].url == "$LANGUAGE_PACK_ROOT/de.tsv"
+            assert reqs[0].flags == (HTTP_NO_REDIRECT | HTTP_PUBLIC_ONLY)
+            assert st.pack.tag == "de" && st.live.http.active.len() == 1
+            assert st.live.http.active[0].owner is HttpOwner.LanguagePack
+
+            // Invalid 200 body (wrong digest/format): ignored, no cache, router slot released.
+            let vs_bad = LauncherViewState.new()
+            HttpSimControl.push_event(sim_http_resp(reqs[0].req_id, 200, "switchblade-language-v1\tde\nSettings\tEinstellungen\n", 0), false)
+            app_http_on_ready(mut st, mut vs_bad, host, 1_000)
+            assert st.pack.words.len() == 0 && st.pack.label("Settings") == "Settings"
+            assert vs_bad.pack.words.len() == 0 && st.live.http.active.len() == 0
+            assert !std.sys.Fs.exists(cache_path)?
+            HttpSimControl.reset()
+
+            // Truncated 200 carrying the real file is also rejected without writing the cache.
+            let st_trunc = test_launcher(ViewMode.Root, false)
+            st_trunc.home = home.clone()
+            let vs_trunc = LauncherViewState.new()
+            app_request_language_pack(mut st_trunc, host, "de")
+            let trunc_reqs = HttpSimControl.requests()
+            assert trunc_reqs.len() == 1
+            HttpSimControl.push_event(sim_http_resp(trunc_reqs[0].req_id, 200, de, HTTP_RFLAG_TRUNCATED), false)
+            app_http_on_ready(mut st_trunc, mut vs_trunc, host, 1_500)
+            assert st_trunc.pack.words.len() == 0 && vs_trunc.pack.words.len() == 0
+            assert st_trunc.live.http.active.len() == 0 && !std.sys.Fs.exists(cache_path)?
+            HttpSimControl.reset()
+
+            // Live Root state with an in-progress query and a selected command.
+            let st_ok = test_launcher(ViewMode.Root, false)
+            st_ok.home = home.clone()
+            st_ok.visible = true
+            st_ok.catalog.cmds = builtin_commands_localized(st_ok.platform, false)
+            let vs = LauncherViewState.new()
+            app_set_query_plain(mut st_ok, "switchblade")
+            app_rebuild_rows(mut st_ok, host)
+            let sel_row = root_row_with_key(st_ok.rows, "cmd:settings")
+            assert sel_row is .Some
+            let sel = sel_row ?? 0
+            st_ok.selected = sel
+            let before_key = st_ok.rows[sel].uri_key.clone()
+            assert before_key == "cmd:settings" && st_ok.rows[sel].title == "Switchblade Settings"
+
+            // Real de.tsv 200: apply the pack, cache it, and keep query + selection on the same command.
+            app_request_language_pack(mut st_ok, host, "de")
+            let ok_reqs = HttpSimControl.requests()
+            assert ok_reqs.len() == 1 && ok_reqs[0].req_id != 0
+            let ok_id = ok_reqs[0].req_id
+            assert st_ok.pack.tag == "de" && vs.pack.words.len() == 0
+            st_ok.dirty = false
+            HttpSimControl.push_event(sim_http_resp(ok_id, 200, de, 0), false)
+            app_http_on_ready(mut st_ok, mut vs, host, 2_000)
+            assert st_ok.pack.tag == "de" && st_ok.pack.words.len() > 0 && vs.pack.tag == "de"
+            assert st_ok.pack.label("Settings") == "Einstellungen"
+            assert st_ok.pack.label("Clipboard") == "Zwischenablage"
+            assert st_ok.pack.label("not a key") == "not a key"
+            assert st_ok.pack.ui(false, "Toggle Dark Mode", "Basculer le mode sombre") == "Dunkelmodus umschalten"
+            assert st_ok.pack.ui(true, "Toggle Dark Mode", "Basculer le mode sombre") == "Basculer le mode sombre"
+            assert vs.pack.label("Settings") == "Einstellungen" && vs.pack.ui(false, "Clipboard", "Presse-papiers") == "Zwischenablage"
+            assert vs.pack.ui(true, "Clipboard", "Presse-papiers") == "Presse-papiers"
+            assert st_ok.dirty && st_ok.live.http.active.len() == 0
+            assert st_ok.catalog.cmds.any(|c: SystemCmd| -> bool {
+                c.slug == "cmd:clipboard" && c.english_title == "Clipboard" && c.title == "Zwischenablage"
+                    && c.title_lower == "zwischenablage" && c.keywords_lower.contains("clipboard") && c.keywords_lower.contains("zwischenablage")
+            })
+            assert st_ok.mode is ViewMode.Root && st_ok.query == "switchblade" && st_ok.input.query_cursor == st_ok.query.len()
+            assert st_ok.rows[st_ok.selected].uri_key == before_key
+            assert st_ok.rows[st_ok.selected].title == "Switchblade-Einstellungen"
+            assert weather_suggest_net_request(mut st_ok.live.http, host, "Wetter in Köln", st_ok.pack)
+            let sent = HttpSimControl.requests()
+            assert sent.len() == 2 && sent[1].url == wx_spec_geo_suggest_lang("Köln", false, "de").url
+            assert st_ok.live.http.wx_suggest.query == "Wetter in Köln"
+
+            // Private cache under the isolated home: exact bytes, 0600 file, reloadable by the reader.
+            assert std.sys.Fs.read_text(cache_path)? == de
+            let cache_meta = std.sys.Fs.lstat(cache_path)?
+            assert cache_meta.kind is std.sys.FileKind.File
+            if !std.os.windows() { assert (cache_meta.mode & 511u16) == 384u16 }
+            let cached = language_cached(home, "de")
+            assert cached.tag == "de" && cached.words.len() == st_ok.pack.words.len()
+            assert cached.label("Settings") == "Einstellungen"
+            assert language_cached(home, "es").words.len() == 0
+            assert host_write_private_data(home, "language-de.tsv", "corrupt")
+            assert language_cached(home, "de").words.len() == 0
+        }
+    }
+}

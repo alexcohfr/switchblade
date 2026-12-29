@@ -214,7 +214,6 @@ _Static_assert(offsetof(ConfettiUniforms, field_dv) == 76, "ConfettiUniforms.fie
 #define SWITCHBLADE_SYS_OP_LOGIN_ITEM_STATUS     18u
 #define SWITCHBLADE_SYS_OP_LOGIN_ITEM_ENABLE     19u
 #define SWITCHBLADE_SYS_OP_LOGIN_ITEM_DISABLE    20u
-#define SWITCHBLADE_SYS_OP_FRENCH_UI             21u
 
 // Bluetooth device operations for switchblade_mac_bluetooth_action.
 #define SWITCHBLADE_BT_OP_CONNECT      1u
@@ -376,6 +375,7 @@ uint64_t switchblade_mac_system_command(uint64_t op);
 uint64_t switchblade_mac_open_url(const uint8_t *url, uint64_t url_len);
 
 // Weather locale, shared async HTTP, schedule, TCC permissions.
+uint64_t switchblade_mac_ui_language(uint8_t *buf, uint64_t cap);
 uint64_t switchblade_mac_weather_locale(uint8_t *buf, uint64_t cap);
 // Shared async HTTP client and async 0600 image-to-PNG transcoder (posts SWITCHBLADE_MENU_HTTP_READY).
 // Image completion posts 'R' status 200 (empty meta/body) on success or 'E' with body "image_decode" on failure.

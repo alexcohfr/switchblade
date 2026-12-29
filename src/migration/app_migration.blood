@@ -30,17 +30,17 @@ priv fn app_import(mut st: LauncherState, mut vs: LauncherViewState, host: HostH
         }
         st.catalog.last_import = ImportUndo {}
         app_reload_user_config(mut st, host)
-        return app_set_toast(mut st, tr(st.french, "Import undone", "Import annulé"), now_ns)
+        return app_set_toast(mut st, st.pack.ui(st.french, "Import undone", "Import annulé"), now_ns)
     }
     let raw = host_pick_import(host)
     if raw.len() == 0 { return () }
-    if raw == "ERROR" { return app_set_toast(mut st, tr(st.french, "Couldn't read this export. Check its format and size.", "Impossible de lire cet export. Vérifiez son format et sa taille."), std.sys.Clock.now()) }
+    if raw == "ERROR" { return app_set_toast(mut st, st.pack.ui(st.french, "Couldn't read this export. Check its format and size.", "Impossible de lire cet export. Vérifiez son format et sa taille."), std.sys.Clock.now()) }
     let batch = import_items(raw, st.french)
     if batch.issue.len() > 0 { return app_set_toast(mut st, batch.issue, std.sys.Clock.now()) }
     if batch.items.len() == 0 && batch.rejected == 0 {
-        let hint = if any_kind { tr(st.french, "Choose a Raycast JSON export or an Alfred collection", "Choisissez un export JSON Raycast ou une collection Alfred") }
-            else if snippets { tr(st.french, "Choose a Raycast snippet JSON or an Alfred collection", "Choisissez un JSON d’extraits Raycast ou une collection Alfred") }
-            else { tr(st.french, "Choose a Raycast Quicklinks JSON export", "Choisissez un export JSON de liens rapides Raycast") }
+        let hint = if any_kind { st.pack.ui(st.french, "Choose a Raycast JSON export or an Alfred collection", "Choisissez un export JSON Raycast ou une collection Alfred") }
+            else if snippets { st.pack.ui(st.french, "Choose a Raycast snippet JSON or an Alfred collection", "Choisissez un JSON d’extraits Raycast ou une collection Alfred") }
+            else { st.pack.ui(st.french, "Choose a Raycast Quicklinks JSON export", "Choisissez un export JSON de liens rapides Raycast") }
         return app_set_toast(mut st, hint, std.sys.Clock.now())
     }
     if any_kind && batch.items.len() > 0 {
@@ -85,7 +85,7 @@ priv fn app_import(mut st: LauncherState, mut vs: LauncherViewState, host: HostH
     if !stayed { app_set_query_plain(mut st, "") }
     app_reload_user_config(mut st, host)
     let toast = if stayed {
-        let noun = if snippets { if count == 1 { tr(st.french, "snippet", "extrait") } else { tr(st.french, "snippets", "extraits") } } else if count == 1 { tr(st.french, "quicklink", "lien rapide") } else { tr(st.french, "quicklinks", "liens rapides") }
+        let noun = if snippets { if count == 1 { st.pack.ui(st.french, "snippet", "extrait") } else { st.pack.ui(st.french, "snippets", "extraits") } } else if count == 1 { st.pack.ui(st.french, "quicklink", "lien rapide") } else { st.pack.ui(st.french, "quicklinks", "liens rapides") }
         tr(st.french, "Imported $count $noun", "$count $noun importé(s)")
     } else {
         tr(st.french, "Imported $count · ⌘K to undo", "$count importé(s) · ⌘K pour annuler")

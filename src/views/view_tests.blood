@@ -115,7 +115,7 @@ test "the Root footer's glass and Knobs pills click where they draw, and the gla
 }
 
 test "the Camera view's pills click where they draw: Snap up to the divider, Actions from it, the switcher at its label's width" {
-    let s = cam_snap_rect()
+    let s = CAM_SNAP_RECT
     let live = cam_actions_rect(true)
     let idle = cam_actions_rect(false)
     assert s.x + s.w == live.x && live.x + live.w == PANEL_W - 14.0 && s.w + live.w == 218.0

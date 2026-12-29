@@ -89,7 +89,7 @@ priv fn summon_hotkey_display_label(platform: Platform, hk: SummonHotkey) -> str
 /// Settings › Hotkeys row value for the current launcher state.
 priv fn summon_hotkey_settings_label(st: LauncherState) -> str {
     if st.platform.is_linux() { return "" }
-    if !st.panel.active_hotkey_registered { return tr(st.french, "None (unavailable)", "Aucun (indisponible)") }
+    if !st.panel.active_hotkey_registered { return st.pack.ui(st.french, "None (unavailable)", "Aucun (indisponible)") }
     let hk = st.panel.active_summon_hotkey
     if st.platform.is_macos() && hk is SummonHotkey.Custom { .. } {
         return app_hotkey_label(st, summon_hotkey_raw_label(hk))
@@ -309,7 +309,7 @@ priv fn app_apply_summon_hotkey(mut st: LauncherState, host: HostHandle, next: S
         st.panel.spotlight_owns_cmd_space = host_spotlight_cmd_space_active()
         if open_settings_on_spotlight_fail { host_open_keyboard_shortcuts() }
         app_sync_hotkey_cmds(mut st)
-        return .Err(tr(st.french, "Turn off Spotlight’s ⌘Space shortcut in System Settings", "Désactivez le raccourci ⌘Space de Spotlight dans Réglages Système"))
+        return .Err(st.pack.ui(st.french, "Turn off Spotlight’s ⌘Space shortcut in System Settings", "Désactivez le raccourci ⌘Space de Spotlight dans Réglages Système"))
     }
     if want_cmd { st.panel.spotlight_owns_cmd_space = false }
     host_unregister_summon_hotkey(host)

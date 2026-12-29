@@ -129,7 +129,7 @@ priv fn app_run_audio_device_hotkey(mut st: LauncherState, host: HostHandle, key
             save_usage_store(st.home, st.catalog.usage)
             app_audio_switch_target(mut st, host, target, now_ns)
         }
-        .None => app_audio_notify(mut st, host, tr(st.french, "Audio device unavailable", "Périphérique audio indisponible"), now_ns)
+        .None => app_audio_notify(mut st, host, st.pack.ui(st.french, "Audio device unavailable", "Périphérique audio indisponible"), now_ns)
     }
 }
 
@@ -143,7 +143,7 @@ priv fn app_audio_cycle(mut st: LauncherState, host: HostHandle, dir: AudioDirec
     let next_idx = match audio_next_device_index(st.live.audio.devices, dir, st.overrides.pins) {
         .Some(i) => i
         .None => {
-            app_audio_notify(mut st, host, if dir is AudioDirection.Input { tr(st.french, "No input devices", "Aucune entrée audio") } else { tr(st.french, "No output devices", "Aucune sortie audio") }, now_ns)
+            app_audio_notify(mut st, host, if dir is AudioDirection.Input { st.pack.ui(st.french, "No input devices", "Aucune entrée audio") } else { st.pack.ui(st.french, "No output devices", "Aucune sortie audio") }, now_ns)
             return ()
         }
     }

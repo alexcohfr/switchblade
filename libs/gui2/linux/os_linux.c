@@ -675,6 +675,13 @@ uint64_t switchblade_mac_stdin_readline(uint8_t *b, uint64_t c) {
     return (uint64_t)len + 1u;
 }
 
+// The launcher reads LC_ALL / LC_MESSAGES / LANG through its environment service.
+uint64_t switchblade_mac_ui_language(uint8_t *b, uint64_t c) {
+    (void)b;
+    (void)c;
+    return 0;
+}
+
 // The locale the weather defaults to: LC_ALL, then LC_MEASUREMENT, then LANG (no temperature setting).
 uint64_t switchblade_mac_weather_locale(uint8_t *b, uint64_t c) {
     if (!b || c == 0) return 0;

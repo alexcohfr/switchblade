@@ -166,7 +166,7 @@ priv fn render_translator_view(
         tr_emit_rows(mut vs, t.left, query, false, cursor, anchor, caret, Ink.Title, full_clip)
     }
     if query.len() == 0 && t.marked.len() == 0 {
-        view_text(mut vs, left.with_h(TR_LINE_H), full_clip, tr(vs.french, "Type or paste text", "Saisissez ou collez du texte"), size: TYPE_HEADLINE, ink: Ink.Faint)
+        view_text(mut vs, left.with_h(TR_LINE_H), full_clip, vs.pack.ui(vs.french, "Type or paste text", "Saisissez ou collez du texte"), size: TYPE_HEADLINE, ink: Ink.Faint)
     }
     let ready = tr_return_copies(t, query)
     if ready {
@@ -174,19 +174,19 @@ priv fn render_translator_view(
     } else if t.status == TrStatus.Failed {
         tr_emit_rows(mut vs, tr_layout(t.error, vs.french), t.error, true, 0, 0, .None, Ink.Warn, full_clip)
     } else {
-        let hint = if t.status == TrStatus.Translating { tr(vs.french, "Translating…", "Traduction en cours…") }
-            else if t.due_ns > 0 || t.marked.len() > 0 { tr(vs.french, "Translates when you pause", "Traduit après une pause") }
-            else { tr(vs.french, "Translation", "Traduction") }
+        let hint = if t.status == TrStatus.Translating { vs.pack.ui(vs.french, "Translating…", "Traduction en cours…") }
+            else if t.due_ns > 0 || t.marked.len() > 0 { vs.pack.ui(vs.french, "Translates when you pause", "Traduit après une pause") }
+            else { vs.pack.ui(vs.french, "Translation", "Traduction") }
         view_text(mut vs, right.with_h(TR_LINE_H), full_clip, hint, size: TYPE_HEADLINE, ink: Ink.Faint)
     }
     tr_emit_caption(mut vs, false, tr_source_caption(t, query, vs.french), full_clip)
-    let provider = if (ready || t.status == TrStatus.Translating) && t.engine is TrEngine.Google { tr(vs.french, "Google Translate", "Google Traduction") }
-        else if t.opencode_only { tr(vs.french, "OpenCode only", "OpenCode uniquement") }
+    let provider = if (ready || t.status == TrStatus.Translating) && t.engine is TrEngine.Google { vs.pack.ui(vs.french, "Google Translate", "Google Traduction") }
+        else if t.opencode_only { vs.pack.ui(vs.french, "OpenCode only", "OpenCode uniquement") }
         else if ready { "OpenCode" }
-        else { tr(vs.french, "OpenCode · Google Translate fallback", "OpenCode · Google Traduction en cas d’échec") }
+        else { vs.pack.ui(vs.french, "OpenCode · Google Translate fallback", "OpenCode · Google Traduction en cas d’échec") }
     let right_counts = tr_counts_label(t.right.counts, vs.french)
     tr_emit_caption(mut vs, true, if ready { "$right_counts · $provider" } else { provider }, full_clip)
-    let footer_lbl = tr(vs.french, "Translate", "Traduire")
+    let footer_lbl = vs.pack.ui(vs.french, "Translate", "Traduire")
     view_emit_footer(mut vs, FooterLeft { symbol: "character.bubble", label: footer_lbl }, toast, tr_footer_hints(t, query), full_clip)
 }
 

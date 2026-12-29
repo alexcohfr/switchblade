@@ -184,7 +184,6 @@ static NSImage *switchblade_status_bar_image(void) {
     }
     if (!d->status_item || !d->status_item.button) return;
     NSMenu *menu = [[NSMenu alloc] initWithTitle:@"Switchblade"];
-    bool fr = sb_language_is_french();
 
     if (d->status_meeting[0] != '\0') {
         NSMenuItem *meetingItem = [[NSMenuItem alloc] initWithTitle:[NSString stringWithUTF8String:d->status_meeting] action:@selector(onJoinNextMeeting:) keyEquivalent:@""];
@@ -193,22 +192,22 @@ static NSImage *switchblade_status_bar_image(void) {
         [menu addItem:[NSMenuItem separatorItem]];
     }
 
-    NSMenuItem *openItem = [[NSMenuItem alloc] initWithTitle:(fr ? @"Ouvrir Switchblade" : @"Open Switchblade") action:@selector(onOpenSwitchblade:) keyEquivalent:@""];
+    NSMenuItem *openItem = [[NSMenuItem alloc] initWithTitle:sb_menu_text(@"Open Switchblade") action:@selector(onOpenSwitchblade:) keyEquivalent:@""];
     openItem.target = self;
     [menu addItem:openItem];
 
-    NSMenuItem *settingsItem = [[NSMenuItem alloc] initWithTitle:(fr ? @"Réglages…" : @"Settings") action:@selector(onOpenSettings:) keyEquivalent:@","];
+    NSMenuItem *settingsItem = [[NSMenuItem alloc] initWithTitle:sb_menu_text(@"Settings") action:@selector(onOpenSettings:) keyEquivalent:@","];
     settingsItem.keyEquivalentModifierMask = NSEventModifierFlagCommand;
     settingsItem.target = self;
     [menu addItem:settingsItem];
 
-    NSMenuItem *hideItem = [[NSMenuItem alloc] initWithTitle:(fr ? @"Masquer l’icône de la barre de menus" : @"Hide Menu Bar Icon") action:@selector(onHideMenuBarIcon:) keyEquivalent:@""];
+    NSMenuItem *hideItem = [[NSMenuItem alloc] initWithTitle:sb_menu_text(@"Hide Menu Bar Icon") action:@selector(onHideMenuBarIcon:) keyEquivalent:@""];
     hideItem.target = self;
     [menu addItem:hideItem];
 
     [menu addItem:[NSMenuItem separatorItem]];
 
-    NSMenuItem *quitItem = [[NSMenuItem alloc] initWithTitle:(fr ? @"Quitter Switchblade" : @"Quit Switchblade") action:@selector(onQuitSwitchblade:) keyEquivalent:@"q"];
+    NSMenuItem *quitItem = [[NSMenuItem alloc] initWithTitle:sb_menu_text(@"Quit Switchblade") action:@selector(onQuitSwitchblade:) keyEquivalent:@"q"];
     quitItem.keyEquivalentModifierMask = NSEventModifierFlagCommand;
     quitItem.target = self;
     [menu addItem:quitItem];

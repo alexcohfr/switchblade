@@ -73,17 +73,17 @@ priv fn language_is_french(tag: str) -> bool {
     s == "fr" || s.starts_with("fr-") || s.starts_with("fr_") || s.starts_with("fr.") || s.starts_with("fr@")
 }
 
-priv fn launcher_french(platform: Platform, offscreen: bool) -> bool needs { System, std.sys.Env } {
+priv fn launcher_language(platform: Platform, offscreen: bool) -> str needs { System, std.sys.Env } {
     let forced = std.os.env("SWITCHBLADE_LANGUAGE") ?? ""
-    if forced.len() > 0 { return language_is_french(forced) }
+    if forced.len() > 0 { return language_code(forced) }
     // Screenshots and simulations are reproducible regardless of the developer's desktop.
-    if offscreen { return false }
-    if !platform.is_linux() { return System.french_ui() }
+    if offscreen { return "en" }
+    if !platform.is_linux() { return language_code(System.ui_language()) }
     for key in ["LC_ALL", "LC_MESSAGES", "LANG"] {
         let value = std.os.env(key) ?? ""
-        if value.len() > 0 { return language_is_french(value) }
+        if value.len() > 0 { return language_code(value) }
     }
-    false
+    "en"
 }
 
 /// FooterHint.label doubles as the action identifier. Translate the caption only.

@@ -55,15 +55,12 @@ priv fn cam_device_pill_rect(label_len: u64) -> ui.Rect {
 
 /// The Snap half of the Camera view's bottom-right action pill, shown while the feed is live: it ends
 /// on the pill's divider.
-priv fn cam_snap_rect() -> ui.Rect {
-    ui.Rect { x: PANEL_W - 232.0, y: PANEL_H - 44.0, w: 93.0, h: 30.0 }
-}
+priv const CAM_SNAP_RECT: ui.Rect = ui.Rect { x: PANEL_W - 232.0, y: PANEL_H - 44.0, w: 93.0, h: 30.0 }
 
 /// The Actions half of the bottom-right action pill: from the divider while the feed is live, a
 /// pill of its own otherwise. It ends 14 pt from the panel's right edge either way.
-priv fn cam_actions_rect(is_live: bool) -> ui.Rect {
-    let s = cam_snap_rect()
-    let (_, act) = s.with_w(PANEL_W - 14.0 - s.x).split_left(if is_live { s.w } else { 89.0 }, 0.0)
+priv fn cam_actions_rect(is_live: bool, s: ui.Rect = CAM_SNAP_RECT) -> ui.Rect {
+    let (_, act) = s.with_w(PANEL_W - 14.0 - s.x).split_left(if is_live { s.w } else { s.w - 4.0 }, 0.0)
     act
 }
 
@@ -73,14 +70,13 @@ priv fn hit_test_camera_device_pill(px: f32, py: f32, label_len: u64) -> bool {
 }
 
 /// Hit-test the Snap button plus a 2 pt margin, up to the divider.
-priv fn hit_test_camera_snap_btn(px: f32, py: f32) -> bool {
-    let r = cam_snap_rect()
+priv fn hit_test_camera_snap_btn(px: f32, py: f32, r: ui.Rect = CAM_SNAP_RECT) -> bool {
     px < r.right() && hit_test_rect(r, 2.0, px, py)
 }
 
 /// Hit-test the Actions ⌘K button plus a 2 pt margin.
-priv fn hit_test_camera_actions_btn(px: f32, py: f32, is_live: bool) -> bool {
-    hit_test_rect(cam_actions_rect(is_live), 2.0, px, py)
+priv fn hit_test_camera_actions_btn(px: f32, py: f32, is_live: bool, snap: ui.Rect = CAM_SNAP_RECT) -> bool {
+    hit_test_rect(cam_actions_rect(is_live, snap), 2.0, px, py)
 }
 
 /// Centered viewfinder framing reticle shown over the live Camera feed.
@@ -122,11 +118,11 @@ priv fn render_processes_view(
     toast: str,
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
-    view_emit_mode_header(mut vs, query, query_w_pt, tr(vs.french, "Filter processes or :port…", "Filtrer les processus ou :port…"), 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
+    view_emit_mode_header(mut vs, query, query_w_pt, vs.pack.ui(vs.french, "Filter processes or :port…", "Filtrer les processus ou :port…"), 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
 
     let cnt = proc_indices.len()
     if cnt == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: "cpu", headline: tr(vs.french, "No matching processes", "Aucun processus correspondant"), message: tr(vs.french, "Try a different app name or PID", "Essayez un autre nom d’application ou PID") }, full_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "cpu", headline: vs.pack.ui(vs.french, "No matching processes", "Aucun processus correspondant"), message: vs.pack.ui(vs.french, "Try a different app name or PID", "Essayez un autre nom d’application ou PID") }, full_clip)
     } else {
         let lv = root_list_viewport(cnt)
         let list_clip = lv.clip(scroll_y, 0.0, PANEL_W)
@@ -160,7 +156,7 @@ priv fn render_processes_view(
     if query.len() == 0 && cnt > 1 { hints.push(FooterHint { label: process_sort_label(by_memory), keys: ["⇥"] }) }
     if cnt > 0 { hints.push(FooterHint { label: "Quit", keys: ["↵"], primary: true }) }
     hints.push(footer_actions_hint())
-    view_emit_footer(mut vs, FooterLeft { symbol: "cpu", label: tr(vs.french, "Processes", "Processus") }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "cpu", label: vs.pack.ui(vs.french, "Processes", "Processus") }, toast, hints, full_clip)
 }
 
 /// Render the Emoji grid with an optional active combo-building draft strip above the tiles.
@@ -182,7 +178,7 @@ priv fn render_emoji_view(
 ) needs { TextMeasure } {
     let cnt = hits.len()
     let drafting = draft.active
-    let header_ph = if drafting { tr(vs.french, "Add emoji…", "Ajouter un émoji…") } else { tr(vs.french, "Search emoji…", "Rechercher un émoji…") }
+    let header_ph = if drafting { vs.pack.ui(vs.french, "Add emoji…", "Ajouter un émoji…") } else { vs.pack.ui(vs.french, "Search emoji…", "Rechercher un émoji…") }
     view_emit_mode_header(mut vs, query, query_w_pt, header_ph, 0.0, SearchInputOptions { sel_all: query_sel_all, hide_caret: actions.open }, full_clip)
     if drafting { view_emit_emoji_draft_bar(mut vs, draft, full_clip) }
     let run_len = if cnt == 0 { emoji_only_cluster_count(query) } else { 0 }
@@ -190,7 +186,7 @@ priv fn render_emoji_view(
     let combo_run_fits = run_len > 0 && run_len <= run_cap
     if drafting && run_len > 0 {
         let es = if combo_run_fits {
-            EmptyState { symbol: "plus.square.on.square", headline: tr(vs.french, "Add these emoji to your combo", "Ajoutez ces émojis à votre combo"), message: tr(vs.french, "Press ↵ to append them to the draft above", "Appuyez sur ↵ pour les ajouter au brouillon ci-dessus") }
+            EmptyState { symbol: "plus.square.on.square", headline: vs.pack.ui(vs.french, "Add these emoji to your combo", "Ajoutez ces émojis à votre combo"), message: vs.pack.ui(vs.french, "Press ↵ to append them to the draft above", "Appuyez sur ↵ pour les ajouter au brouillon ci-dessus") }
         } else {
             let rem = EmojiDraftState.remaining(draft)
             let save_key = if vs.linux_keys { "Ctrl+↵" } else { "⌘↵" }
@@ -207,10 +203,10 @@ priv fn render_emoji_view(
         }
         view_emit_empty_state(mut vs, es, full_clip)
     } else if !drafting && combo_run_fits {
-        let es = EmptyState { symbol: "plus.square.on.square", headline: tr(vs.french, "Save these emoji as a combo", "Enregistrer ces émojis en combo"), message: tr(vs.french, "Press ↵ to name it, then search the name to paste it whole", "Appuyez sur ↵ pour la nommer, puis recherchez ce nom pour la coller d’un bloc") }
+        let es = EmptyState { symbol: "plus.square.on.square", headline: vs.pack.ui(vs.french, "Save these emoji as a combo", "Enregistrer ces émojis en combo"), message: vs.pack.ui(vs.french, "Press ↵ to name it, then search the name to paste it whole", "Appuyez sur ↵ pour la nommer, puis recherchez ce nom pour la coller d’un bloc") }
         view_emit_empty_state(mut vs, es, full_clip)
     } else if cnt == 0 {
-        let es = EmptyState { symbol: "face.smiling", headline: tr(vs.french, "No matching emoji", "Aucun émoji correspondant"), message: tr(vs.french, "Try another keyword or clear your filter", "Essayez un autre mot-clé ou effacez votre filtre") }
+        let es = EmptyState { symbol: "face.smiling", headline: vs.pack.ui(vs.french, "No matching emoji", "Aucun émoji correspondant"), message: vs.pack.ui(vs.french, "Try another keyword or clear your filter", "Essayez un autre mot-clé ou effacez votre filtre") }
         view_emit_empty_state(mut vs, es, full_clip)
     } else {
         let fav = std.num.min(fav_count, cnt)
@@ -280,7 +276,7 @@ priv fn render_emoji_view(
             view_ink_text(mut vs, cat_r, cat_r, "·  $cat", TYPE_UI, 0, RUN_OV, Ink.Faint, State.Selected)
         }
     } else {
-        view_emit_footer(mut vs, FooterLeft { symbol: "face.smiling", label: tr(vs.french, "Emoji", "Émoji") }, toast, hints, full_clip)
+        view_emit_footer(mut vs, FooterLeft { symbol: "face.smiling", label: vs.pack.ui(vs.french, "Emoji", "Émoji") }, toast, hints, full_clip)
     }
 }
 
@@ -353,7 +349,7 @@ priv fn render_camera_view(
     toast: str,
     full_clip: ui.Rect,
     platform: Platform,
-) {
+) needs { TextMeasure } {
     let feed_rect = ui.Rect { x: 0.0, y: 0.0, w: PANEL_W, h: PANEL_H }
     // Match the panel glass card's corner radius (22 pt default, 8 pt under Windows DWM backdrops).
     let corner_r: f32 = if vs.buffers.quads.len() > 0 {
@@ -398,35 +394,34 @@ priv fn render_camera_view(
     let dev_txt_pad: f32 = if platform.is_windows() { 42.0 } else { 57.0 }
     view_ink_text(mut vs, dev_r.offset(31.0, 5.0).with_w(dev_r.w - dev_txt_pad).with_h(20.0), full_clip, left_txt, TYPE_UI, 1, RUN_OV, Ink.Title, State.Selected)
     if !actions.open {
-        let snap_r = cam_snap_rect()
-        let act_r = cam_actions_rect(is_live)
-        let right_x = snap_r.x
-        let pill_y = snap_r.y
         let win = platform.is_windows()
+        let ctrl_mod = !platform.is_macos()
+        let snap = vs.pack.ui(vs.french, "Snap", "Photo")
+        let action = vs.pack.label("Actions")
+        let key = if win {
+            if has_scan { vs.pack.ui(vs.french, "Space", "Espace") } else { vs.pack.ui(vs.french, "Enter", "Entrée") }
+        } else if has_scan { "␣" } else { "↵" }
+        let key_w = if win { view_text_w(key, TYPE_MICRO, 1).ceil() + 10.0 } else { 20.0 }
+        let snap_w = std.num.max(CAM_SNAP_RECT.w, view_text_w(snap, TYPE_UI, 1).ceil() + key_w + 27.0)
+        let act_w = std.num.max(cam_actions_rect(true).w, view_text_w(action, TYPE_UI, 1).ceil() + (if ctrl_mod { 79.0 } else { 75.0 }))
+        let snap_r = ui.Rect { x: PANEL_W - 14.0 - act_w - snap_w, w: snap_w, ..CAM_SNAP_RECT }
+        vs.cam_snap = snap_r
+        let act_r = cam_actions_rect(is_live, snap_r)
+        let pill_y = snap_r.y
         if is_live {
             vm_emit_cam_pill(mut vs, snap_r.with_w(snap_r.w + act_r.w), 15.0, full_clip)
-            if win {
-                let snap_lbl = if has_scan { tr(vs.french, "Space", "Espace") } else { tr(vs.french, "Enter", "Entrée") }
-                let snap_kw: f32 = if vs.french { 42.0 } else if has_scan { 38.0 } else { 36.0 }
-                let snap_kx = right_x + snap_r.w - 10.0 - snap_kw
-                view_ink_text(mut vs, ui.Rect { x: right_x + 8.0, y: pill_y + 5.0, w: snap_kx - 6.0 - (right_x + 8.0), h: 20.0 }, full_clip, tr(vs.french, "Snap", "Photo"), TYPE_UI, 1, 2 | RUN_OV, Ink.Title, State.Selected)
-                vm_emit_cam_keycap(mut vs, snap_kx, pill_y + 5.5, snap_kw, snap_lbl, full_clip)
-            } else {
-                view_ink_text(mut vs, snap_r.offset(12.0, 5.0).with_w(46.0).with_h(20.0), full_clip, tr(vs.french, "Snap", "Photo"), TYPE_UI, 1, 2 | RUN_OV, Ink.Title, State.Selected)
-                vm_emit_cam_keycap(mut vs, right_x + 64.0, pill_y + 5.5, 20.0, if has_scan { "␣" } else { "↵" }, full_clip)
-            }
+            view_ink_text(mut vs, snap_r.offset(12.0, 5.0).with_w(snap_w - key_w - 27.0).with_h(20.0), full_clip, snap, TYPE_UI, 1, 2 | RUN_OV, Ink.Title, State.Selected)
+            vm_emit_cam_keycap(mut vs, snap_r.right() - key_w - 9.0, pill_y + 5.5, key_w, key, full_clip)
             view_layer_box(mut vs, act_r.offset(0.0, 8.0).with_w(1.0).with_h(14.0), full_clip, LAYER_OV, 0.0, 0.0, vs.th.border(Border.Strong, State.Rest), ui.Color.clear())
         } else {
             vm_emit_cam_pill(mut vs, act_r, 15.0, full_clip)
         }
-        let ctrl_mod = !platform.is_macos()
         let mod_lbl = if ctrl_mod { "Ctrl" } else { "⌘" }
         let mod_w: f32 = if ctrl_mod { 30.0 } else { 20.0 }
-        let act_tx: f32 = if ctrl_mod { 98.0 } else { 101.0 }
-        let act_kx: f32 = if ctrl_mod { 154.0 } else { 158.0 }
-        view_ink_text(mut vs, snap_r.offset(act_tx, 5.0).with_w(50.0).with_h(20.0), full_clip, "Actions", TYPE_UI, 1, 2 | RUN_OV, Ink.Title, State.Selected)
-        vm_emit_cam_keycap(mut vs, right_x + act_kx, pill_y + 5.5, mod_w, mod_lbl, full_clip)
-        vm_emit_cam_keycap(mut vs, right_x + act_kx + mod_w + 3.0, pill_y + 5.5, 20.0, "K", full_clip)
+        let act_kx = act_r.right() - (if ctrl_mod { 64.0 } else { 60.0 })
+        view_ink_text(mut vs, act_r.offset(8.0, 5.0).with_w(act_kx - act_r.x - 15.0).with_h(20.0), full_clip, action, TYPE_UI, 1, 2 | RUN_OV, Ink.Title, State.Selected)
+        vm_emit_cam_keycap(mut vs, act_kx, pill_y + 5.5, mod_w, mod_lbl, full_clip)
+        vm_emit_cam_keycap(mut vs, act_kx + mod_w + 3.0, pill_y + 5.5, 20.0, "K", full_clip)
     }
     if cam.status is CameraStatus.Live && cam.shutter_flash > 0.001 {
         let fl: f32 = if cam.shutter_flash > 1.0 { 1.0 } else { cam.shutter_flash }
@@ -485,25 +480,27 @@ priv fn render_widgets_view(
     let glass = st.panel.glass
     let actions = st.overlay.actions
     let draft = st.query.len() > 0
-    view_emit_mode_header(mut vs, st.query, st.input.query_w, tr(vs.french, "Follow a stock or crypto symbol, like AAPL or BTC", "Suivez un symbole boursier ou crypto, comme AAPL ou BTC"), WIDGET_HEADER_RESERVED,
+    let limit = vs.pack.ui(vs.french, "Up to 3 on Root", "3 sur l’accueil")
+    let reserved = std.num.max(WIDGET_HEADER_RESERVED, view_text_w(limit, TYPE_CHIP, 0).ceil())
+    view_emit_mode_header(mut vs, st.query, st.input.query_w, vs.pack.ui(vs.french, "Follow a stock or crypto symbol, like AAPL or BTC", "Suivez un symbole boursier ou crypto, comme AAPL ou BTC"), reserved,
         SearchInputOptions { sel_all: st.input.query_sel_all, hide_caret: actions.open }, full_clip)
-    view_text(mut vs, ui.Rect.new(PANEL_W - SPINE_X - WIDGET_HEADER_RESERVED, 19.0, WIDGET_HEADER_RESERVED, 18.0), full_clip,
-        tr(vs.french, "Up to 3 on Root", "3 sur l’accueil"), size: TYPE_CHIP, align: 2, ink: Ink.Faint)
+    view_text(mut vs, ui.Rect.new(PANEL_W - SPINE_X - reserved, 19.0, reserved, 18.0), full_clip,
+        limit, size: TYPE_CHIP, align: 2, ink: Ink.Faint)
 
-    view_ink_text(mut vs, ui.Rect { x: SPINE_X, y: WIDGET_PREVIEW_Y - 20.0, w: 160.0, h: 16.0 }, full_clip, tr(vs.french, "Preview", "Aperçu"), TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
+    view_ink_text(mut vs, ui.Rect { x: SPINE_X, y: WIDGET_PREVIEW_Y - 20.0, w: 160.0, h: 16.0 }, full_clip, vs.pack.ui(vs.french, "Preview", "Aperçu"), TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
     if preview_widgets.len() > 0 {
         view_emit_widget_strip(mut vs, preview_widgets, Option<u64>.None, glass, WidgetStripOptions { y_override: WIDGET_PREVIEW_Y, interactive_hover: false, actions_open: actions.open }, now_s, full_clip)
     } else {
         let empty_r = ui.Rect { x: ROW_PILL_X, y: WIDGET_PREVIEW_Y, w: ROW_PILL_W, h: ROOT_BANNER_H }
         view_box(mut vs, empty_r, full_clip, RADIUS_PILL, RULE_W, view_glass_themed(vs.th, GlassTone.Tile), view_glass_themed(vs.th, GlassTone.Hairline))
-        view_ink_text(mut vs, empty_r.offset(0.0, 8.0).with_h(20.0), full_clip, tr(vs.french, "No widgets on Root", "Aucun widget sur l’accueil"), TYPE_LABEL, 0, 1, Ink.Faint, State.Rest)
+        view_ink_text(mut vs, empty_r.offset(0.0, 8.0).with_h(20.0), full_clip, vs.pack.ui(vs.french, "No widgets on Root", "Aucun widget sur l’accueil"), TYPE_LABEL, 0, 1, Ink.Faint, State.Rest)
     }
 
     let count = widget_row_count(st)
     let lv = widgets_list_viewport(count)
     let list_clip = lv.clip(0.0, 0.0, PANEL_W)
     if count == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: PRICE_ICON, headline: tr(vs.french, "Enter a ticker symbol", "Saisissez un symbole boursier"), message: tr(vs.french, "Try AAPL for Apple or BTC for Bitcoin.", "Essayez AAPL pour Apple ou BTC pour Bitcoin.") }, list_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: PRICE_ICON, headline: vs.pack.ui(vs.french, "Enter a ticker symbol", "Saisissez un symbole boursier"), message: vs.pack.ui(vs.french, "Try AAPL for Apple or BTC for Bitcoin.", "Essayez AAPL pour Apple ou BTC pour Bitcoin.") }, list_clip)
     }
     for i: u64 in 0..count {
         let slot = widget_display_row(st, i)
@@ -533,5 +530,5 @@ priv fn render_widgets_view(
         [FooterHint { label: "Toggle", keys: ["↵"], primary: true },
             FooterHint { label: "Reorder", keys: ["⌥", "↑", "↓"] }, footer_actions_hint()]
     }
-    view_emit_footer(mut vs, FooterLeft { symbol: "square.grid.2x2", label: tr(vs.french, "Root Widgets", "Widgets de l’accueil") }, st.overlay.toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "square.grid.2x2", label: vs.pack.ui(vs.french, "Root Widgets", "Widgets de l’accueil") }, st.overlay.toast, hints, full_clip)
 }

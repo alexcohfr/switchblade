@@ -224,13 +224,13 @@ priv fn app_storage_activate(mut st: LauncherState, mut vs: LauncherViewState, h
     let path = storage_target_path(st.storage.page, target)
     if action is RowActionKind.CopyPath {
         host_write_clipboard(host, path)
-        app_set_toast(mut st, tr(st.french, "Path copied", "Chemin copié"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Path copied", "Chemin copié"), now_ns)
     } else if !st.is_live() {
-        app_set_toast(mut st, tr(st.french, "Reveal in Finder", "Afficher dans le Finder"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Reveal in Finder", "Afficher dans le Finder"), now_ns)
     } else if open_path_ok(path, true) {
         app_hide(mut st, host)
     } else {
-        app_set_toast(mut st, tr(st.french, "Item no longer available", "Élément introuvable"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Item no longer available", "Élément introuvable"), now_ns)
     }
 }
 
@@ -263,10 +263,10 @@ priv fn app_storage_click(mut st: LauncherState, mut vs: LauncherViewState, host
         return ()
     }
     let primary: RowActionKind = if reveal { .RevealInFinder } else { .Open }
-    if hit_test_header_pill(storage_root_rect(), x, y) {
-        let rr = storage_root_rect()
+    let rr = storage_root_rect(vs.storage_root_w)
+    if hit_test_header_pill(rr, x, y) {
         app_storage_switch_root(mut st, mut vs, host, x >= rr.x + rr.w * 0.5, now_epoch_s())
-    } else if st.storage.cleanup.marks.len() > 0 && hit_test_header_pill(storage_review_rect(), x, y) {
+    } else if st.storage.cleanup.marks.len() > 0 && hit_test_header_pill(storage_review_rect(vs.storage_root_w), x, y) {
         app_storage_review(mut st, mut vs, host, now_ns)
     } else if hit_test_footer_actions(x, y) {
         app_open_actions(mut st, host)

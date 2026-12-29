@@ -158,10 +158,10 @@ priv fn app_price_tick(mut st: LauncherState, host: HostHandle, now_s: i64, forc
 }
 
 priv fn app_price_refresh(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { Http, std.sys.Clock } {
-    if !st.is_live() { app_set_toast(mut st, tr(st.french, "Demo prices are fixed", "Les cours de démo sont fixes"), now_ns); return () }
+    if !st.is_live() { app_set_toast(mut st, st.pack.ui(st.french, "Demo prices are fixed", "Les cours de démo sont fixes"), now_ns); return () }
     app_price_tick(mut st, host, now_epoch_s(), true)
     let loading = if widgets_follow_stock(st.live.widgets_cfg) { st.live.price.loading } else { st.live.rates.crypto_in_flight }
-    app_set_toast(mut st, if loading { tr(st.french, "Refreshing price", "Actualisation du cours") } else { tr(st.french, "Price refresh unavailable", "Actualisation du cours impossible") }, now_ns)
+    app_set_toast(mut st, if loading { st.pack.ui(st.french, "Refreshing price", "Actualisation du cours") } else { st.pack.ui(st.french, "Price refresh unavailable", "Actualisation du cours impossible") }, now_ns)
 }
 
 priv fn app_price_accept_stock(mut st: LauncherState, q: StockQuote, now_s: i64) needs { Store } {

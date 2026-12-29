@@ -291,7 +291,7 @@ priv fn act_fold(s: str) -> str {
 }
 
 priv fn act_norm(s: str) -> str {
-    fr_cmd_lower(act_fold(s))
+    std.text.lower(act_fold(s))
 }
 
 /// Localized action searched in both languages: keywords carry the English and French titles.
@@ -299,6 +299,19 @@ priv fn act_bi(french: bool, kind: RowActionKind, titles: (str, str), symbol: st
     let (en, fr) = titles
     let terms = if keywords.len() > 0 { "$keywords $en $fr" } else { "$en $fr" }
     act_make_kw(kind, ActionSpec { title: tr(french, en, fr), symbol: symbol.clone(), shortcut: shortcut.clone(), keywords: act_norm(terms) })
+}
+
+/// Keep title_lower as the control ID and retain the original caption as a search alias.
+priv fn language_actions(mut items: Vec<RowAction>, pack: LanguagePack) {
+    if pack.words.len() == 0 || pack.tag == "fr" { return () }
+    for action in mut items {
+        if action.kind is RowActionKind.PluginAction | RowActionKind.CameraSelectDevice
+            | RowActionKind.WinLayoutApply | RowActionKind.WinLayoutDelete { continue }
+        let title = pack.label(action.title)
+        if title == action.title { continue }
+        action.keywords = "${action.keywords} ${action.title_lower}"
+        action.title = title
+    }
 }
 
 priv fn act_with_divider(move a: RowAction) -> RowAction {
@@ -314,11 +327,11 @@ priv fn act_mark_group(mut out: Vec<RowAction>, start: u64) {
 /// lexical scores, else 0.
 priv fn act_score_text(raw: str, terms: Vec<str>) -> u64 {
     let folded = act_fold(raw)
-    let norm = fr_cmd_lower(folded)
-    let ws = compute_word_starts(folded)
+    let norm = std.text.lower(folded)
+    let ws = compute_word_starts(norm)
     let total: i64 = 0
     let final_tot: i64 = for term in terms {
-        let mr = match_sw_full(folded, norm, ws, term, false)
+        let mr = match_sw_full(norm, norm, ws, term, false)
         if mr.lexical_cb > 0 {
             total = total + mr.lexical_cb
         } else {

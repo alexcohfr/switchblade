@@ -57,7 +57,7 @@ priv fn app_leave_screenshots(mut st: LauncherState, host: HostHandle) needs { L
 /// Enter the Search Screenshots scope from an explicit user command.
 priv fn app_enter_screenshots(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !st.platform.is_macos() {
-        app_set_toast(mut st, tr(st.french, "Search Screenshots is macOS-only", "La recherche de captures d’écran est réservée à macOS"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Search Screenshots is macOS-only", "La recherche de captures d’écran est réservée à macOS"), now_ns)
         return ()
     }
     app_enter_mode(mut st, mut vs, host, ViewMode.Root)
@@ -86,7 +86,7 @@ priv fn app_refresh_screenshots(mut st: LauncherState, mut vs: LauncherViewState
         st.screenshots.remote = []
         st.screenshots.remote_query = ""
         app_refresh_results(mut st, mut vs, host)
-        app_set_toast(mut st, tr(st.french, "Refreshed screenshots", "Captures d’écran actualisées"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Refreshed screenshots", "Captures d’écran actualisées"), now_ns)
         return ()
     }
     let q_trim = std.text.trim(st.query).clone()

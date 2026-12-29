@@ -86,7 +86,7 @@ priv fn app_windows_on_ready(mut st: LauncherState, host: HostHandle, now_s: i64
         st.live.windows.cmd_tab_hold = false
         if windows_selected_win(st.live.windows) is .Some(target)
             && !host_window_focus(host, target.wid, target.pid) {
-            app_notify_hud(mut st, host, tr(st.french, "Couldn't focus window", "Impossible d’activer la fenêtre"), AUDIO_TOAST_TTL_MS, std.sys.Clock.now())
+            app_notify_hud(mut st, host, st.pack.ui(st.french, "Couldn't focus window", "Impossible d’activer la fenêtre"), AUDIO_TOAST_TTL_MS, std.sys.Clock.now())
         } else {
             st.panel.reset_to_root_on_show = true
             app_hide(mut st, host)
@@ -175,7 +175,7 @@ priv fn app_cmd_tab_commit(mut st: LauncherState, host: HostHandle) needs { AppS
     st.live.windows.commit_on_ready = false
     if windows_selected_win(st.live.windows) is .Some(win) {
         if !host_window_focus(host, win.wid, win.pid) {
-            app_notify_hud(mut st, host, tr(st.french, "Couldn't focus window", "Impossible d’activer la fenêtre"), AUDIO_TOAST_TTL_MS, std.sys.Clock.now())
+            app_notify_hud(mut st, host, st.pack.ui(st.french, "Couldn't focus window", "Impossible d’activer la fenêtre"), AUDIO_TOAST_TTL_MS, std.sys.Clock.now())
             return ()
         }
     }
@@ -225,7 +225,7 @@ priv fn app_exec_window_action(mut st: LauncherState, host: HostHandle, act: Row
             RowActionKind.WinFocus => {
                 st.live.windows.cmd_tab_hold = false
                 if !host_window_focus(host, win.wid, win.pid) {
-                    app_notify_hud(mut st, host, tr(st.french, "Couldn't focus window", "Impossible d’activer la fenêtre"), AUDIO_TOAST_TTL_MS, now_ns)
+                    app_notify_hud(mut st, host, st.pack.ui(st.french, "Couldn't focus window", "Impossible d’activer la fenêtre"), AUDIO_TOAST_TTL_MS, now_ns)
                 } else {
                     app_hide(mut st, host)
                 }
@@ -233,7 +233,7 @@ priv fn app_exec_window_action(mut st: LauncherState, host: HostHandle, act: Row
             RowActionKind.WinPairCurrent => app_windows_pair_with_current(mut st, host, win, now_ns)
             RowActionKind.WinClose => {
                 if !host_window_close(host, win.wid, win.pid) {
-                    app_set_toast(mut st, tr(st.french, "Couldn't close window", "Impossible de fermer la fenêtre"), now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Couldn't close window", "Impossible de fermer la fenêtre"), now_ns)
                 } else {
                     WindowsState.remove_window(mut st.live.windows, win.wid, win.pid)
                     st.live.windows.filtered = windows_filter(st.live.windows.items, st.query, st.live.windows.same_app_pid)
@@ -241,15 +241,15 @@ priv fn app_exec_window_action(mut st: LauncherState, host: HostHandle, act: Row
                         st.live.windows.selected = st.live.windows.filtered.len() - 1
                     }
                     st.selected = st.live.windows.selected
-                    app_set_toast(mut st, tr(st.french, "Closed window", "Fenêtre fermée"), now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Closed window", "Fenêtre fermée"), now_ns)
                 }
             }
             RowActionKind.WinMinimize => {
                 if !host_window_minimize(host, win.wid, win.pid) {
-                    app_set_toast(mut st, tr(st.french, "Couldn't update window", "Impossible de mettre à jour la fenêtre"), now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Couldn't update window", "Impossible de mettre à jour la fenêtre"), now_ns)
                 } else {
                     WindowsState.toggle_minimized(mut st.live.windows, win.wid, win.pid)
-                    app_set_toast(mut st, if win.minimized { tr(st.french, "Restored window", "Fenêtre restaurée") } else { tr(st.french, "Minimized window", "Fenêtre réduite") }, now_ns)
+                    app_set_toast(mut st, if win.minimized { st.pack.ui(st.french, "Restored window", "Fenêtre restaurée") } else { st.pack.ui(st.french, "Minimized window", "Fenêtre réduite") }, now_ns)
                 }
             }
             RowActionKind.WinQuitApp => {
@@ -353,8 +353,8 @@ priv fn app_run_window_system_action(mut st: LauncherState, mut vs: LauncherView
         if (cmd is WinCommand.Restore) && app_try_restore_window_group_demo(mut st, now_ns) { return () }
         let plan = win_plan_command(mut st.live.win_layout, cmd, WinGeometry.demo(), gap, now_ns)
         match plan {
-            WinPlan.NoTarget => app_set_toast(mut st, tr(st.french, "No active window to resize", "Aucune fenêtre active à redimensionner"), now_ns)
-            WinPlan.NoRestoreHistory => app_set_toast(mut st, tr(st.french, "No previous frame to restore", "Aucune position précédente à restaurer"), now_ns)
+            WinPlan.NoTarget => app_set_toast(mut st, st.pack.ui(st.french, "No active window to resize", "Aucune fenêtre active à redimensionner"), now_ns)
+            WinPlan.NoRestoreHistory => app_set_toast(mut st, st.pack.ui(st.french, "No previous frame to restore", "Aucune position précédente à restaurer"), now_ns)
             WinPlan.SetFrame { .. } => {
                 let t = cmd.title(st.french)
                 app_set_toast(mut st, tr(st.french, "Window: $t", "Fenêtre : $t"), now_ns)
@@ -374,7 +374,7 @@ priv fn app_run_window_system_action(mut st: LauncherState, mut vs: LauncherView
         }
         match win_linux_geometry(snap) {
             .Some(g) => app_apply_window_plan(mut st, host, cmd, g, gap, now_ns)
-            .None => app_notify_hud(mut st, host, tr(st.french, "No active window to resize", "Aucune fenêtre active à redimensionner"), AUDIO_TOAST_TTL_MS, now_ns)
+            .None => app_notify_hud(mut st, host, st.pack.ui(st.french, "No active window to resize", "Aucune fenêtre active à redimensionner"), AUDIO_TOAST_TTL_MS, now_ns)
         }
         return ()
     }
@@ -392,7 +392,7 @@ priv fn app_run_window_system_action(mut st: LauncherState, mut vs: LauncherView
                 app_apply_window_plan(mut st, host, cmd, g, gap, now_ns)
             }
         }
-        .None => app_notify_hud(mut st, host, tr(st.french, "No active window to resize", "Aucune fenêtre active à redimensionner"), AUDIO_TOAST_TTL_MS, now_ns)
+        .None => app_notify_hud(mut st, host, st.pack.ui(st.french, "No active window to resize", "Aucune fenêtre active à redimensionner"), AUDIO_TOAST_TTL_MS, now_ns)
     }
 }
 
@@ -408,14 +408,14 @@ priv fn app_apply_window_plan(mut st: LauncherState, host: HostHandle, cmd: WinC
     let next_layout = st.live.win_layout.clone()
     let plan = win_plan_command_units(mut next_layout, cmd, geom, gap, now_ns, st.platform.is_windows())
     match plan {
-        WinPlan.NoTarget => app_notify_hud(mut st, host, tr(st.french, "No active window to resize", "Aucune fenêtre active à redimensionner"), AUDIO_TOAST_TTL_MS, now_ns)
-        WinPlan.NoRestoreHistory => app_notify_hud(mut st, host, tr(st.french, "No previous frame to restore", "Aucune position précédente à restaurer"), AUDIO_TOAST_TTL_MS, now_ns)
+        WinPlan.NoTarget => app_notify_hud(mut st, host, st.pack.ui(st.french, "No active window to resize", "Aucune fenêtre active à redimensionner"), AUDIO_TOAST_TTL_MS, now_ns)
+        WinPlan.NoRestoreHistory => app_notify_hud(mut st, host, st.pack.ui(st.french, "No previous frame to restore", "Aucune position précédente à restaurer"), AUDIO_TOAST_TTL_MS, now_ns)
         WinPlan.SetFrame { rect, .. } => {
             if host_window_set_frame(host, set_wid, set_pid, rect) {
                 st.live.win_layout = next_layout
                 if st.visible { st.panel.reset_to_root_on_show = true; app_hide(mut st, host) }
             } else {
-                app_notify_hud(mut st, host, tr(st.french, "Couldn't move window", "Impossible de déplacer la fenêtre"), AUDIO_TOAST_TTL_MS, now_ns)
+                app_notify_hud(mut st, host, st.pack.ui(st.french, "Couldn't move window", "Impossible de déplacer la fenêtre"), AUDIO_TOAST_TTL_MS, now_ns)
             }
         }
         WinPlan.ToggleFullscreen { enter } => {
@@ -423,7 +423,7 @@ priv fn app_apply_window_plan(mut st: LauncherState, host: HostHandle, cmd: WinC
                 st.live.win_layout = next_layout
                 if st.visible { st.panel.reset_to_root_on_show = true; app_hide(mut st, host) }
             } else {
-                app_notify_hud(mut st, host, tr(st.french, "Couldn't update window", "Impossible de mettre à jour la fenêtre"), AUDIO_TOAST_TTL_MS, now_ns)
+                app_notify_hud(mut st, host, st.pack.ui(st.french, "Couldn't update window", "Impossible de mettre à jour la fenêtre"), AUDIO_TOAST_TTL_MS, now_ns)
             }
         }
     }

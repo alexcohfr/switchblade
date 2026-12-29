@@ -76,7 +76,7 @@ priv fn hit_test_dict_back_pill(px: f32, py: f32, has_hist: bool) -> bool {
 /// pronunciation (soft accent), and the parts of speech in quiet italic, right-aligned when they fit.
 priv fn dict_emit_hero(mut vs: LauncherViewState, st: DictState, clip: ui.Rect) needs { TextMeasure } {
     let e = st.entry
-    let hw = if e.headword.len() > 0 { e.headword.clone() } else if st.query.len() > 0 { st.query.clone() } else { tr(vs.french, "Dictionary", "Dictionnaire") }
+    let hw = if e.headword.len() > 0 { e.headword.clone() } else if st.query.len() > 0 { st.query.clone() } else { vs.pack.ui(vs.french, "Dictionary", "Dictionnaire") }
     let hw_w = view_text_w(hw, DICT_HEAD_SIZE, WEIGHT_SERIF_BOLD.to_u64())
     dict_text(mut vs, SPINE_X, DICT_HERO_BASE, hw_w + 6.0, clip, hw, size: DICT_HEAD_SIZE, weight: WEIGHT_SERIF_BOLD, ink: Ink.Title, state: State.Selected)
     let x: f32 = snap_half_pt(SPINE_X + hw_w + 12.0)
@@ -210,35 +210,35 @@ priv fn render_dictionary_view(
 ) needs { TextMeasure } {
     let has_hist = dict.history.len() > 0
     let hdr_pill_w: f32 = if has_hist { DICT_BACK_PILL_W } else { 0.0 }
-    view_emit_mode_header(mut vs, query, query_w_pt, tr(vs.french, "Look up a word…", "Rechercher un mot…"), hdr_pill_w, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
+    view_emit_mode_header(mut vs, query, query_w_pt, vs.pack.ui(vs.french, "Look up a word…", "Rechercher un mot…"), hdr_pill_w, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
     if has_hist {
-        view_emit_header_pill(mut vs, dict_back_pill_rect(), HeaderPill { label: tr(vs.french, "Back", "Retour"), lead: PillLead.Symbol { name: "arrow.left" }, shortcut: "⌘[", quiet: true }, full_clip)
+        view_emit_header_pill(mut vs, dict_back_pill_rect(), HeaderPill { label: vs.pack.ui(vs.french, "Back", "Retour"), lead: PillLead.Symbol { name: "arrow.left" }, shortcut: "⌘[", quiet: true }, full_clip)
     }
 
     let overflows: bool = dict_cached_max_scroll(mut vs, dict) > 0.0
     let body_clip = scroll_region_clip(DICT_BODY_TOP, DICT_BODY_TOP + DICT_BODY_H, scroll_y, overflows, 0.0, PANEL_W)
     match dict.entry.status {
         DictStatus.Idle => {
-            let meaning = tr(vs.french, "Definitions, synonyms, and word origins", "Définitions, synonymes et origines des mots")
+            let meaning = vs.pack.ui(vs.french, "Definitions, synonyms, and word origins", "Définitions, synonymes et origines des mots")
             if dict.query.len() > 0 {
-                let enter = if std.os.windows() { tr(vs.french, "Enter", "Entrée") } else { "↵" }
+                let enter = if std.os.windows() { vs.pack.ui(vs.french, "Enter", "Entrée") } else { "↵" }
                 view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: tr(vs.french, "Press $enter to look up “${dict.query}”", "Appuyez sur $enter pour rechercher « ${dict.query} »"), message: meaning, top_y: 146.0 }, full_clip)
                 dict_emit_suggestions(mut vs, dict.entry, body_clip)
             } else {
-                view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: tr(vs.french, "Look up any word", "Recherchez n’importe quel mot"), message: meaning }, full_clip)
+                view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: vs.pack.ui(vs.french, "Look up any word", "Recherchez n’importe quel mot"), message: meaning }, full_clip)
             }
         }
         DictStatus.Loading => {
             dict_emit_hero(mut vs, dict, full_clip)
-            view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: tr(vs.french, "Looking up “${dict.query}”…", "Recherche de « ${dict.query} »…"), message: tr(vs.french, "Searching definitions and thesaurus", "Recherche dans les définitions et les synonymes") }, body_clip)
+            view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: tr(vs.french, "Looking up “${dict.query}”…", "Recherche de « ${dict.query} »…"), message: vs.pack.ui(vs.french, "Searching definitions and thesaurus", "Recherche dans les définitions et les synonymes") }, body_clip)
         }
         DictStatus.Miss => {
             dict_emit_hero(mut vs, dict, full_clip)
             if dict.entry.suggestions.len() > 0 {
-                view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: tr(vs.french, "No exact match", "Aucune correspondance exacte"), message: tr(vs.french, "No exact entry for '${dict.query}' — try a suggestion below", "Aucune entrée exacte pour « ${dict.query} » — essayez une suggestion ci-dessous"), top_y: 146.0 }, body_clip)
+                view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: vs.pack.ui(vs.french, "No exact match", "Aucune correspondance exacte"), message: tr(vs.french, "No exact entry for '${dict.query}' — try a suggestion below", "Aucune entrée exacte pour « ${dict.query} » — essayez une suggestion ci-dessous"), top_y: 146.0 }, body_clip)
                 dict_emit_suggestions(mut vs, dict.entry, body_clip)
             } else {
-                view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: tr(vs.french, "No entry found", "Aucune entrée trouvée"), message: tr(vs.french, "No entry found for '${dict.query}'", "Aucune entrée trouvée pour « ${dict.query} »") }, body_clip)
+                view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: vs.pack.ui(vs.french, "No entry found", "Aucune entrée trouvée"), message: tr(vs.french, "No entry found for '${dict.query}'", "Aucune entrée trouvée pour « ${dict.query} »") }, body_clip)
             }
         }
         DictStatus.Ready => {
@@ -251,6 +251,6 @@ priv fn render_dictionary_view(
         }
     }
 
-    let src = if dict.entry.source.len() > 0 { dict.entry.source.clone() } else { tr(vs.french, "Dictionary", "Dictionnaire") }
+    let src = if dict.entry.source.len() > 0 { dict.entry.source.clone() } else { vs.pack.ui(vs.french, "Dictionary", "Dictionnaire") }
     view_emit_footer(mut vs, FooterLeft { symbol: "book.closed.fill", label: src }, toast, dict_footer_hints(dict), full_clip)
 }

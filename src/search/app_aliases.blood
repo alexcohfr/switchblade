@@ -161,7 +161,7 @@ priv fn app_write_alias(mut st: LauncherState, key: str, alias: str, now_ns: u64
     OverrideStore.set_alias(mut st.overrides, alias, key)
     if app_save_bindings(st) { return true }
     st.overrides.aliases = original
-    let message = tr(st.french, "Couldn’t save aliases", "Impossible d’enregistrer les alias")
+    let message = st.pack.ui(st.french, "Couldn’t save aliases", "Impossible d’enregistrer les alias")
     if alias_editor_open(st) { st.overlay.actions.alias_ed.note = message }
     else { app_set_toast(mut st, message, now_ns) }
     false
@@ -213,7 +213,7 @@ priv fn app_alias_commit(mut st: LauncherState, mut vs: LauncherViewState, host:
             st.overlay.actions.alias_ed.draft = ""
             st.overlay.actions.alias_ed.cursor = 0
             st.overlay.actions.alias_ed.anchor = 0
-            st.overlay.actions.alias_ed.note = tr(st.french, "Type an alias first", "Saisissez un alias")
+            st.overlay.actions.alias_ed.note = st.pack.ui(st.french, "Type an alias first", "Saisissez un alias")
         }
         AliasVerdict.Unchanged => app_close_alias_editor(mut st)
         AliasVerdict.Taken { owner } => {

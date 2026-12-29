@@ -197,26 +197,26 @@ priv fn ui_emit_chrome(
     mut els: Vec<UiElement>,
 ) needs { TextMeasure } {
     if st.mode is ViewMode.Camera {
-        els.push(UiElement { ref_id: "chrome:back", role: UiRole.Button, label: tr(st.french, "Back", "Retour"), shortcut: "Escape", rect: BACK_BTN_RECT })
+        els.push(UiElement { ref_id: "chrome:back", role: UiRole.Button, label: st.pack.ui(st.french, "Back", "Retour"), shortcut: "Escape", rect: BACK_BTN_RECT })
         let is_live = st.live.cam.status is CameraStatus.Live
         if !st.overlay.actions.open {
-            els.push(UiElement { ref_id: "chrome:actions_btn", role: UiRole.Button, label: "Actions", shortcut: if st.platform.is_macos() { "Cmd+K" } else { "Ctrl+K" }, rect: cam_actions_rect(is_live) })
+            els.push(UiElement { ref_id: "chrome:actions_btn", role: UiRole.Button, label: st.pack.label("Actions"), shortcut: if st.platform.is_macos() { "Cmd+K" } else { "Ctrl+K" }, rect: cam_actions_rect(is_live, vs.cam_snap) })
         }
         return ()
     }
     if template_form_open(st) || emoji_combo_editor_open(st) || snip_editor_open(st) || win_layout_editor_open(st) {
-        els.push(UiElement { ref_id: "chrome:back", role: UiRole.Button, label: tr(st.french, "Back", "Retour"), shortcut: "Escape", rect: BACK_BTN_RECT })
+        els.push(UiElement { ref_id: "chrome:back", role: UiRole.Button, label: st.pack.ui(st.french, "Back", "Retour"), shortcut: "Escape", rect: BACK_BTN_RECT })
         return ()
     }
     if st.mode is ViewMode.Uninstall { return () }
     if !(st.mode is ViewMode.Root) {
-        els.push(UiElement { ref_id: "chrome:back", role: UiRole.Button, label: tr(st.french, "Back", "Retour"), shortcut: "Escape", rect: BACK_BTN_RECT })
+        els.push(UiElement { ref_id: "chrome:back", role: UiRole.Button, label: st.pack.ui(st.french, "Back", "Retour"), shortcut: "Escape", rect: BACK_BTN_RECT })
     }
     if st.mode is ViewMode.Speedtest { return () }
     if st.mode is ViewMode.Root {
         let x0 = if vs.scope_pill_w > 0.0 {
             let pr = SCOPE_PILL_RECT.with_w(vs.scope_pill_w)
-            els.push(UiElement { ref_id: "chrome:scope_pill", role: UiRole.Pill, label: if root_has_staged_create_event(st) { tr(st.french, "Create Event", "Créer un événement") } else { tr(st.french, "Scope", "Périmètre") }, rect: pr, hovered: view_hovered(vs, pr) })
+            els.push(UiElement { ref_id: "chrome:scope_pill", role: UiRole.Pill, label: if root_has_staged_create_event(st) { st.pack.ui(st.french, "Create Event", "Créer un événement") } else { st.pack.ui(st.french, "Scope", "Périmètre") }, rect: pr, hovered: view_hovered(vs, pr) })
             pr.right() + 10.0
         } else {
             SPINE_X
@@ -225,9 +225,9 @@ priv fn ui_emit_chrome(
         let top_is_ans = st.rows.len() > 0 && row_is_answer(st.rows[0])
         let ask_on = !st.overlay.dev_inspect.open && (tab_t == RootTabTarget.AskStage || tab_t == RootTabTarget.AskSubmit) && !top_is_ans && !st.overlay.actions.open && (st.overlay.card is PanelCard.None) && (st.scope is SearchScope.Root) && should_show_ask_hint(st.query, st.rows.len())
         let right = if ask_on {
-            let aw = view_ask_hint_w_for_lang(vs.linux_keys, vs.french)
+            let aw = view_ask_hint_w_for_lang(vs.linux_keys, vs.french, vs.pack)
             let ar = ui.Rect.new(PANEL_W - SPINE_X - aw, 16.0, aw, 24.0)
-            els.push(UiElement { ref_id: "chrome:ask_hint", role: UiRole.Pill, label: tr(st.french, "Ask", "Demander"), shortcut: "Tab", rect: ar, interactive_override: Option<bool>.Some(false) })
+            els.push(UiElement { ref_id: "chrome:ask_hint", role: UiRole.Pill, label: st.pack.ui(st.french, "Ask", "Demander"), shortcut: "Tab", rect: ar, interactive_override: Option<bool>.Some(false) })
             ar.x - 12.0
         } else {
             PANEL_W - SPINE_X
@@ -235,42 +235,42 @@ priv fn ui_emit_chrome(
         let event = root_has_staged_create_event(st)
         let input = if event { calendar_input_rect(vs) } else { ui.Rect.new(x0, 11.0, std.num.max(right - x0, 40.0), 34.0) }
         els.push(UiElement { ref_id: "chrome:search", role: UiRole.SearchBox,
-            label: if event { tr(st.french, "Event description", "Description de l’événement") } else { tr(st.french, "Search", "Rechercher") }, value: ui_redacted_query(st, st.redacts_private()), rect: input })
+            label: if event { st.pack.ui(st.french, "Event description", "Description de l’événement") } else { st.pack.ui(st.french, "Search", "Rechercher") }, value: ui_redacted_query(st, st.redacts_private()), rect: input })
         if !event && st.panel.knobs_open && !st.overlay.actions.open {
-            els.push(UiElement { ref_id: "chrome:glass_pill", role: UiRole.Pill, label: tr(st.french, "Glass Preset", "Préréglage du verre"), value: glass_preset_name(st.panel.glass.preset), rect: footer_glass_pill_rect() })
-            els.push(UiElement { ref_id: "chrome:knobs_btn", role: UiRole.Button, label: tr(st.french, "Glass Knobs", "Réglages du verre"), rect: footer_knobs_pill_rect() })
+            els.push(UiElement { ref_id: "chrome:glass_pill", role: UiRole.Pill, label: st.pack.ui(st.french, "Glass Preset", "Préréglage du verre"), value: glass_preset_name(st.panel.glass.preset), rect: footer_glass_pill_rect() })
+            els.push(UiElement { ref_id: "chrome:knobs_btn", role: UiRole.Button, label: st.pack.ui(st.french, "Glass Knobs", "Réglages du verre"), rect: footer_knobs_pill_rect() })
         }
     } else if vs.mode_search is .Some(input) {
         let qv = ui_redacted_query(st, st.redacts_private())
         let picker = ql_picker_open(st)
-        let label = if picker { tr(st.french, "Search applications", "Rechercher des applications") } else if st.mode is ViewMode.Widgets { tr(st.french, "Price symbol", "Symbole boursier") } else if st.mode is ViewMode.Weather { tr(st.french, "Search for a city", "Rechercher une ville") } else { tr(st.french, "Search", "Rechercher") }
+        let label = if picker { st.pack.ui(st.french, "Search applications", "Rechercher des applications") } else if st.mode is ViewMode.Widgets { st.pack.ui(st.french, "Price symbol", "Symbole boursier") } else if st.mode is ViewMode.Weather { st.pack.ui(st.french, "Search for a city", "Rechercher une ville") } else { st.pack.ui(st.french, "Search", "Rechercher") }
         let value = if picker { st.overlay.ql_editor.picker.query.clone() } else if settings_has_page(st) { settings_page_query(st.panel.settings.page) ?? qv } else { qv }
         els.push(UiElement { ref_id: "chrome:search", role: UiRole.SearchBox, label, value, rect: input })
     }
     if !st.overlay.actions.open {
         if weather_scene_enabled(st) && st.weather.query_city.len() > 0 && st.overlay.card is PanelCard.None {
-            els.push(UiElement { ref_id: "weather:location", role: UiRole.Button, label: tr(st.french, "Use Current Location", "Utiliser la position actuelle"), shortcut: if st.platform.is_macos() { "Cmd+L" } else { "Ctrl+L" }, rect: weather_location_btn_rect() })
+            els.push(UiElement { ref_id: "weather:location", role: UiRole.Button, label: st.pack.ui(st.french, "Use Current Location", "Utiliser la position actuelle"), shortcut: if st.platform.is_macos() { "Cmd+L" } else { "Ctrl+L" }, rect: weather_location_btn_rect() })
         }
         for h in vs.footer_hits {
             if h.label == "Actions" {
-                els.push(UiElement { ref_id: "chrome:actions_btn", role: UiRole.Button, label: footer_caption(st.french, "Actions"), shortcut: if st.platform.is_macos() { "Cmd+K" } else { "Ctrl+K" }, rect: h.rect })
+                els.push(UiElement { ref_id: "chrome:actions_btn", role: UiRole.Button, label: st.pack.label("Actions"), shortcut: if st.platform.is_macos() { "Cmd+K" } else { "Ctrl+K" }, rect: h.rect })
             } else if st.mode is ViewMode.AppIcon {
                 let finish = h.label == "Finish"
-                els.push(UiElement { ref_id: if finish { "studio3d:finish" } else { "studio3d:thread" }, role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: if finish { "← →" } else { "B" }, rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: if finish { "studio3d:finish" } else { "studio3d:thread" }, role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut: if finish { "← →" } else { "B" }, rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if st.mode is ViewMode.SystemMonitor && h.label == "Processes" {
-                els.push(UiElement { ref_id: "sysmon:all_processes", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: if st.platform.is_macos() { "Cmd+O" } else { "Ctrl+O" }, rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "sysmon:all_processes", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut: if st.platform.is_macos() { "Cmd+O" } else { "Ctrl+O" }, rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if st.mode is ViewMode.Processes && h.key == "⇥" {
-                els.push(UiElement { ref_id: "processes:sort", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: "Tab", rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "processes:sort", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut: "Tab", rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if st.mode is ViewMode.Schedule && h.label == "Create Event" {
-                els.push(UiElement { ref_id: "schedule:create", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: if st.platform.is_macos() { "Cmd+N" } else { "Ctrl+N" }, rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "schedule:create", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut: if st.platform.is_macos() { "Cmd+N" } else { "Ctrl+N" }, rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if st.mode is ViewMode.Root && h.label == "Cancel" && root_has_staged_create_event(st) {
-                els.push(UiElement { ref_id: "schedule:back", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: "Escape", rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "schedule:back", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut: "Escape", rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if st.mode is ViewMode.Root && root_has_staged_create_event(st) && h.label == "Save Event" {
-                els.push(UiElement { ref_id: "event:save", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: "Return", rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "event:save", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut: "Return", rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if st.mode is ViewMode.Root && h.label == "Review Event" && st.selected < st.rows.len() && st.rows[st.selected].kind is DisplayRowKind.CalendarCreate {
-                els.push(UiElement { ref_id: "event:review", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: "Return", rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "event:review", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut: "Return", rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if st.mode is ViewMode.Root && h.key == "↵" && st.selected < st.rows.len() && st.rows[st.selected].run_label == h.label {
-                els.push(UiElement { ref_id: "chrome:command_btn", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: "Return", rect: h.rect })
+                els.push(UiElement { ref_id: "chrome:command_btn", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut: "Return", rect: h.rect })
             }
         }
     }
@@ -278,18 +278,18 @@ priv fn ui_emit_chrome(
     if !weather_scene_enabled(st) && vs.sb_alpha > 0.01 && max_scroll > 0.0 {
         let sb_x = if in_dev_inspect { CLIP_SPLIT_X - SCROLLBAR_X_INSET } else { app_scrollbar_x(st) }
         let sb_top = if in_dev_inspect { DEV_INSPECT_TOP + 4.0 } else if settings_has_page(st) && settings_page_list(st.panel.settings.page) is .Some((lv, _)) { lv.top + 4.0 } else if st.mode is ViewMode.Settings { SETTINGS_LIST_TOP + 4.0 } else if emoji_draft_active(st) { EMOJI_DRAFT_LIST_TOP + 4.0 } else { LIST_TOP + 4.0 }
-        els.push(UiElement { ref_id: "chrome:scrollbar", role: UiRole.Scrollbar, label: tr(st.french, "Scrollbar", "Barre de défilement"), rect: ui.Rect.new(sb_x, sb_top, SCROLLBAR_W, LIST_BOTTOM - sb_top - 4.0) })
+        els.push(UiElement { ref_id: "chrome:scrollbar", role: UiRole.Scrollbar, label: st.pack.ui(st.french, "Scrollbar", "Barre de défilement"), rect: ui.Rect.new(sb_x, sb_top, SCROLLBAR_W, LIST_BOTTOM - sb_top - 4.0) })
     }
 }
 
-priv fn ui_emit_sections(lv: ListViewport, scroll_y: f32, mut els: Vec<UiElement>) {
+priv fn ui_emit_sections(lv: ListViewport, scroll_y: f32, mut els: Vec<UiElement>, pack: LanguagePack = LanguagePack {}) {
     for s: u64 in 0..lv.sections.len() {
         let hy = lv.header_y(scroll_y, s)
         if hy + SECTION_HEADER_H > lv.top - SCROLL_FADE_TOP && hy < lv.top + lv.h {
             els.push(UiElement {
                 ref_id: "section:$s",
                 role: UiRole.SectionHeader,
-                label: lv.sections[s].title.clone(),
+                label: pack.label(lv.sections[s].title),
                 rect: ui.Rect.new(SPINE_X, hy, PANEL_W - SPINE_X * 2.0, SECTION_HEADER_H),
             })
         }
@@ -299,7 +299,7 @@ priv fn ui_emit_sections(lv: ListViewport, scroll_y: f32, mut els: Vec<UiElement
 /// The recorder exposes its target, live chord, inline warning and just the controls drawn this frame.
 priv fn ui_emit_hotkey_recorder(rec: HotkeyRecorderState, redact: bool, pop_r: ui.Rect, vs: LauncherViewState, mut els: Vec<UiElement>) {
     let lbl = if redact && rec.key.starts_with("snip:") { REDACTED_CLIP } else { rec.title.clone() }
-    els.push(UiElement { ref_id: "popover:hotkey", role: UiRole.Popover, label: lbl, subtitle: if rec.note.len() == 0 && rec.chord().len() == 0 { tr(vs.french, "Press a shortcut", "Appuyez sur un raccourci") } else { rec.note.clone() }, value: rec.chord(), rect: pop_r, layer: 1 })
+    els.push(UiElement { ref_id: "popover:hotkey", role: UiRole.Popover, label: lbl, subtitle: if rec.note.len() == 0 && rec.chord().len() == 0 { vs.pack.ui(vs.french, "Press a shortcut", "Appuyez sur un raccourci") } else { rec.note.clone() }, value: rec.chord(), rect: pop_r, layer: 1 })
     for h in vs.footer_hits {
         if h.label != "Cancel" && !(h.label == "Replace" && rec.pending is .Some) && !(h.label == rec.remove_label() && rec.can_remove()) { continue }
         els.push(UiElement { ref_id: "hotkey:${std.text.lower(h.label)}", parent_ref: "popover:hotkey", role: UiRole.Button, label: tr(vs.french, h.label, rec_caption_fr(h.label)), shortcut: h.key.clone(), rect: h.rect, hovered: vs.ptr_in && hit_test_rect(h.rect, 0.0, vs.ptr_x, vs.ptr_y), layer: 1 })
@@ -313,7 +313,7 @@ priv fn ui_emit_overlays(st: LauncherState, vs: LauncherViewState, mut els: Vec<
         let pop = actions_popover_rect(st.overlay.actions)
         let redact_ed = redact && ed.key.starts_with("snip:")
         els.push(UiElement { ref_id: "popover:alias", role: UiRole.Popover, uri_key: if redact_ed { "" } else { ed.key.clone() }, label: if redact_ed { REDACTED_CLIP } else { ed.title.clone() }, rect: pop, layer: 1 })
-        els.push(UiElement { ref_id: "alias:input", parent_ref: "popover:alias", role: UiRole.SearchBox, label: tr(st.french, "Alias", "Alias"), subtitle: ed.note.clone(), value: ed.draft.clone(), rect: alias_input_rect(PopLayout.of(pop)), layer: 1 })
+        els.push(UiElement { ref_id: "alias:input", parent_ref: "popover:alias", role: UiRole.SearchBox, label: st.pack.label("Alias"), subtitle: ed.note.clone(), value: ed.draft.clone(), rect: alias_input_rect(PopLayout.of(pop)), layer: 1 })
         for h in vs.footer_hits {
             let key = if h.label == "Remove" && !st.platform.is_macos() { "Ctrl+⌫" } else { h.key.clone() }
             els.push(UiElement { ref_id: "alias:${std.text.lower(h.label)}", parent_ref: "popover:alias", role: UiRole.Button, label: tr(st.french, h.label, rec_caption_fr(h.label)), shortcut: key, rect: h.rect, hovered: vs.ptr_in && hit_test_rect(h.rect, 0.0, vs.ptr_x, vs.ptr_y), layer: 1 })
@@ -322,7 +322,7 @@ priv fn ui_emit_overlays(st: LauncherState, vs: LauncherViewState, mut els: Vec<
         ui_emit_hotkey_recorder(st.overlay.actions.rec, redact, actions_popover_rect(st.overlay.actions), vs, mut els)
     } else if st.overlay.actions.open {
         let pop_r = actions_popover_rect(st.overlay.actions)
-        els.push(UiElement { ref_id: "popover:actions", role: UiRole.Popover, label: tr(st.french, "Actions", "Actions"), rect: pop_r, layer: 1 })
+        els.push(UiElement { ref_id: "popover:actions", role: UiRole.Popover, label: st.pack.ui(st.french, "Actions", "Actions"), rect: pop_r, layer: 1 })
         let n = st.overlay.actions.filtered.len()
         let vis = actions_popover_rows(st.overlay.actions)
         let hovered: Option<u64> = if vs.ptr_in { hit_test_actions_popover(vs.ptr_x, vs.ptr_y, st.overlay.actions) } else { .None }
@@ -356,7 +356,7 @@ priv fn ui_emit_overlays(st: LauncherState, vs: LauncherViewState, mut els: Vec<
             ref_id: "action:search",
             parent_ref: "popover:actions",
             role: UiRole.SearchBox,
-            label: tr(st.french, "Filter actions", "Filtrer les actions"),
+            label: st.pack.ui(st.french, "Filter actions", "Filtrer les actions"),
             value: st.overlay.actions.query.clone(),
             rect: actions_search_rect(st.overlay.actions),
             layer: 1,
@@ -365,9 +365,9 @@ priv fn ui_emit_overlays(st: LauncherState, vs: LauncherViewState, mut els: Vec<
     match st.overlay.card {
         PanelCard.None => ()
         PanelCard.AxPrimer { .. } => {
-            els.push(UiElement { ref_id: "card:ax_primer", role: UiRole.ModalCard, label: tr(st.french, "Accessibility Required", "Autorisation d’accessibilité requise"), rect: panel_card_rect(st.overlay.card), layer: 2 })
-            els.push(UiElement { ref_id: "card:cancel", parent_ref: "card:ax_primer", role: UiRole.Button, label: tr(st.french, "Not Now", "Plus tard"), shortcut: "Escape", rect: ax_primer_cancel_rect(), layer: 2 })
-            els.push(UiElement { ref_id: "card:primary", parent_ref: "card:ax_primer", role: UiRole.Button, label: tr(st.french, "Open Settings", "Ouvrir les réglages"), shortcut: "Enter", rect: ax_primer_btn_rect(), layer: 2 })
+            els.push(UiElement { ref_id: "card:ax_primer", role: UiRole.ModalCard, label: st.pack.ui(st.french, "Accessibility Required", "Autorisation d’accessibilité requise"), rect: panel_card_rect(st.overlay.card), layer: 2 })
+            els.push(UiElement { ref_id: "card:cancel", parent_ref: "card:ax_primer", role: UiRole.Button, label: st.pack.ui(st.french, "Not Now", "Plus tard"), shortcut: "Escape", rect: ax_primer_cancel_rect(), layer: 2 })
+            els.push(UiElement { ref_id: "card:primary", parent_ref: "card:ax_primer", role: UiRole.Button, label: st.pack.ui(st.french, "Open Settings", "Ouvrir les réglages"), shortcut: "Enter", rect: ax_primer_btn_rect(), layer: 2 })
         }
         PanelCard.OpenWith { shown } => ui_emit_open_with(mut els, st.overlay.open_with, shown, panel_card_rect(st.overlay.card), st.french)
     }

@@ -56,10 +56,10 @@ priv fn build_sysmon_actions(ready: bool, french: bool = false) -> Vec<RowAction
 priv fn app_exec_sysmon_action(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, act_kind: RowActionKind, now_ns: u64) needs { AppServices, std.sys.Clock } {
     match act_kind {
         RowActionKind.SysMonOpenProcesses => app_enter_mode(mut st, mut vs, host, ViewMode.Processes)
-        RowActionKind.SysMonCopySummary => app_copy_to_clipboard(mut st, host, sysmon_summary(st.live.sysmon, st.french), tr(st.french, "Copied system summary", "Résumé système copié"), now_ns)
+        RowActionKind.SysMonCopySummary => app_copy_to_clipboard(mut st, host, sysmon_summary(st.live.sysmon, st.french), st.pack.ui(st.french, "Copied system summary", "Résumé système copié"), now_ns)
         RowActionKind.SysMonRefresh => {
             app_sysmon_refresh(mut st, host, now_ns)
-            app_set_toast(mut st, tr(st.french, "Refreshed", "Actualisé"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Refreshed", "Actualisé"), now_ns)
         }
         _ => ()
     }

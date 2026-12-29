@@ -166,7 +166,7 @@ priv fn render_uninstall_view(mut vs: LauncherViewState, st: LauncherState, sy: 
         hints.push(FooterHint { label: "Scan Again", keys: ["⌘", "R"], primary: true })
     }
     hints.push(footer_actions_hint())
-    view_emit_footer(mut vs, FooterLeft { symbol: "trash", label: tr(vs.french, "Uninstall", "Désinstaller") }, st.overlay.toast, hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "trash", label: vs.pack.ui(vs.french, "Uninstall", "Désinstaller") }, st.overlay.toast, hints, clip)
 }
 
 priv fn ui_emit_uninstall(st: LauncherState, vs: LauncherViewState, crisp: ui.Rect, mut els: Vec<UiElement>) {
@@ -188,7 +188,7 @@ priv fn ui_emit_uninstall(st: LauncherState, vs: LauncherViewState, crisp: ui.Re
         els.push(UiElement { ref_id: "uninstall:status", role: UiRole.EmptyState, label: uninstall_empty_title(u, st.french), subtitle: uninstall_note(u, st.french), rect: ui.Rect.new(SPINE_X, lv.top, PANEL_W - SPINE_X * 2.0, lv.h) })
     }
     if !st.overlay.actions.open {
-        els.push(UiElement { ref_id: "chrome:back", role: UiRole.Button, label: tr(st.french, "Back", "Retour"), shortcut: "Escape", rect: BACK_BTN_RECT.inset(-6.0) })
+        els.push(UiElement { ref_id: "chrome:back", role: UiRole.Button, label: st.pack.ui(st.french, "Back", "Retour"), shortcut: "Escape", rect: BACK_BTN_RECT.inset(-6.0) })
         for h in vs.footer_hits {
             let (id, shortcut) = match h.label {
                 "Actions" => ("chrome:actions_btn", "Cmd+K")
@@ -196,7 +196,7 @@ priv fn ui_emit_uninstall(st: LauncherState, vs: LauncherViewState, crisp: ui.Re
                 "Scan Again" => ("uninstall:scan", "Cmd+R")
                 _ => ("uninstall:confirm", "Cmd+Enter")
             }
-            els.push(UiElement { ref_id: id, role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut, rect: h.rect })
+            els.push(UiElement { ref_id: id, role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut, rect: h.rect })
         }
     }
 }

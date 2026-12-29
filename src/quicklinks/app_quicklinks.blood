@@ -66,7 +66,7 @@ priv fn app_open_quicklink_from_page(
 
 /// Capture the active browser tab and open the focused full-panel New Quicklink form pre-filled with it.
 priv fn app_save_current_page_as_quicklink(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
-    if st.overlay.ql_editor.editing { return app_set_toast(mut st, tr(st.french, "Finish editing this Quicklink first", "Terminez d’abord de modifier ce lien rapide"), now_ns) }
+    if st.overlay.ql_editor.editing { return app_set_toast(mut st, st.pack.ui(st.french, "Finish editing this Quicklink first", "Terminez d’abord de modifier ce lien rapide"), now_ns) }
     app_close_stale_actions(mut st, host)
     let from_mode = st.mode
     let tab = host_read_active_browser_tab(host, st.run_mode())
@@ -78,7 +78,7 @@ priv fn app_save_current_page_as_quicklink(mut st: LauncherState, mut vs: Launch
             }
             QuicklinkEditorState.open_new(mut st.overlay.ql_editor)
             st.overlay.ql_editor.return_mode = from_mode
-            app_set_toast(mut st, tr(st.french, "No active browser tab found", "Aucun onglet de navigateur actif trouvé"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "No active browser tab found", "Aucun onglet de navigateur actif trouvé"), now_ns)
             st.dirty = true
         }
     }
@@ -87,7 +87,7 @@ priv fn app_save_current_page_as_quicklink(mut st: LauncherState, mut vs: Launch
 /// Pre-fill the New Quicklink form from the highlighted Browser Tabs row, never the frontmost tab.
 priv fn app_save_tab_as_quicklink(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, tab: BrowserTab, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if tabs_host_from_url(tab.url).len() == 0 {
-        app_set_toast(mut st, tr(st.french, "This tab has no supported URL", "Cet onglet n’a pas d’URL prise en charge"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "This tab has no supported URL", "Cet onglet n’a pas d’URL prise en charge"), now_ns)
         return ()
     }
     let from_mode = st.mode
@@ -104,7 +104,7 @@ priv fn app_edit_quicklink_from_root(mut st: LauncherState, mut vs: LauncherView
         st.overlay.ql_editor.return_mode = ViewMode.Root
         st.dirty = true
     } else {
-        app_set_toast(mut st, tr(st.french, "Quicklink not found", "Lien rapide introuvable"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Quicklink not found", "Lien rapide introuvable"), now_ns)
     }
 }
 
@@ -114,7 +114,7 @@ priv fn app_delete_quicklink_from_root(mut st: LauncherState, mut vs: LauncherVi
     if idx < st.catalog.quicklinks.len() {
         let kw = st.catalog.quicklinks[idx].keyword.clone()
         let next = quicklinks_delete(st.catalog.quicklinks, kw)
-        if !app_commit_quicklinks(mut st, next) { return app_set_toast(mut st, tr(st.french, "Couldn't save. Check quicklinks.tsv", "Impossible d’enregistrer. Vérifiez quicklinks.tsv"), now_ns) }
+        if !app_commit_quicklinks(mut st, next) { return app_set_toast(mut st, st.pack.ui(st.french, "Couldn't save. Check quicklinks.tsv", "Impossible d’enregistrer. Vérifiez quicklinks.tsv"), now_ns) }
         app_refresh_results(mut st, mut vs, host)
         app_set_toast(mut st, tr(st.french, "Deleted quicklink \"$kw\"", "Lien rapide supprimé : « $kw »"), now_ns)
     }
@@ -126,7 +126,7 @@ priv fn app_quicklinks_start_new(mut st: LauncherState) {
 }
 
 priv fn app_quicklinks_start_edit(mut st: LauncherState, now_ns: u64) {
-    let link = app_selected_quicklink(st) ?? return app_set_toast(mut st, tr(st.french, "No quicklink selected", "Aucun lien rapide sélectionné"), now_ns)
+    let link = app_selected_quicklink(st) ?? return app_set_toast(mut st, st.pack.ui(st.french, "No quicklink selected", "Aucun lien rapide sélectionné"), now_ns)
     QuicklinkEditorState.open_edit(mut st.overlay.ql_editor, link)
     st.dirty = true
 }
@@ -155,7 +155,7 @@ priv fn app_quicklinks_save_editor(mut st: LauncherState, mut vs: LauncherViewSt
     if st.overlay.ql_editor.original is .Some(original) {
         let found = for link in st.catalog.quicklinks { if same_quicklink(link, original) { break true } } else { false }
         if !found {
-            st.overlay.ql_editor.error = tr(st.french, "This link changed elsewhere. Reopen it to edit the latest version.", "Ce lien a été modifié ailleurs. Rouvrez-le pour modifier la dernière version.")
+            st.overlay.ql_editor.error = st.pack.ui(st.french, "This link changed elsewhere. Reopen it to edit the latest version.", "Ce lien a été modifié ailleurs. Rouvrez-le pour modifier la dernière version.")
             st.dirty = true
             return ()
         }
@@ -169,7 +169,7 @@ priv fn app_quicklinks_save_editor(mut st: LauncherState, mut vs: LauncherViewSt
         let renamed = quicklink_rename_pair(st.overlay.ql_editor.orig_keyword, saved_kw)
         let ret_mode = st.overlay.ql_editor.return_mode
         if !app_commit_quicklinks(mut st, next_links) {
-            st.overlay.ql_editor.error = tr(st.french, "Couldn't save. Check for changes to quicklinks.tsv", "Impossible d’enregistrer. Vérifiez les modifications de quicklinks.tsv")
+            st.overlay.ql_editor.error = st.pack.ui(st.french, "Couldn't save. Check for changes to quicklinks.tsv", "Impossible d’enregistrer. Vérifiez les modifications de quicklinks.tsv")
             st.dirty = true
             return ()
         }
@@ -208,7 +208,7 @@ priv fn app_quicklinks_delete_selected(mut st: LauncherState, now_ns: u64) needs
     let link = app_selected_quicklink(st) ?? return ()
     let kw = link.keyword.clone()
     let next = quicklinks_delete(st.catalog.quicklinks, kw)
-    if !app_commit_quicklinks(mut st, next) { return app_set_toast(mut st, tr(st.french, "Couldn't save. Check quicklinks.tsv", "Impossible d’enregistrer. Vérifiez quicklinks.tsv"), now_ns) }
+    if !app_commit_quicklinks(mut st, next) { return app_set_toast(mut st, st.pack.ui(st.french, "Couldn't save. Check quicklinks.tsv", "Impossible d’enregistrer. Vérifiez quicklinks.tsv"), now_ns) }
     QuicklinkEditorState.cancel(mut st.overlay.ql_editor)
     app_refilter_quicklinks(mut st, "")
     app_set_toast(mut st, tr(st.french, "Deleted quicklink \"$kw\"", "Lien rapide supprimé : « $kw »"), now_ns)
@@ -332,7 +332,7 @@ priv fn app_quicklinks_editor_key(mut st: LauncherState, mut vs: LauncherViewSta
     } else if mods.cmd && key == 'c' {
         let txt = QuicklinkEditorState.selected_text(st.overlay.ql_editor)
         if txt.len() > 0 { host_write_clipboard(host, txt) }
-        app_set_toast(mut st, tr(st.french, "Copied", "Copié"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Copied", "Copié"), now_ns)
         true
     } else if mods.cmd && key == 'v' && !st.demo {
         let pasted = host_read_paste_line(host)
