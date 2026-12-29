@@ -41,6 +41,8 @@ Dans la barre de recherche, essayez `météo à La Rochelle`, `72 °F en °C`, `
 
 Validez une recherche météo avec Entrée pour consulter une ville sans remplacer votre lieu habituel. Pour changer le lieu enregistré, choisissez une ville dans Météo. Essayez aussi `:café` pour un émoji, `$AAPL` pour un cours boursier ou `traduire Bonjour en anglais` pour préparer une traduction à confirmer. Les commandes anglaises et les identifiants `switchblade ctl` restent disponibles.
 
+Pour `définir bonjour`, macOS consulte en priorité le Multidictionnaire de la langue française s’il est installé, puis les dictionnaires anglais. Sous Windows et Linux, la saisie en français consulte uniquement le cache local. Validez avec Entrée pour chercher le mot dans le [Wiktionnaire](https://fr.wiktionary.org/) et afficher un aperçu de la première définition, avec les synonymes et l’étymologie disponibles.
+
 ## Build
 
 ```sh

@@ -47,7 +47,7 @@ pub struct DictLookupOptions {
     pub search: bool = false
 }
 
-/// On Windows, resolve a query from the host cache by default. Typing never reaches the network:
+/// On Windows and for French Wiktionnaire lookups, typing only reads the local cache:
 /// only an explicit search opts into an async lookup, and a cache miss while typing shows the
 /// quiet Idle prompt plus prefix suggestions from this session's hits.
 priv fn app_dict_lookup(mut st: LauncherState, host: HostHandle, raw_word: str, options: DictLookupOptions) needs { Lookup } {
@@ -62,7 +62,7 @@ priv fn app_dict_lookup(mut st: LauncherState, host: HostHandle, raw_word: str, 
         return ()
     }
     if !st.is_live() {
-        st.dict.entry = dict_demo_lookup(w)
+        st.dict.entry = dict_demo_lookup(w, st.french)
         if st.dict.entry.status is DictStatus.Ready {
             let hw = st.dict.entry.headword.clone()
             DictState.remember(mut st.dict, hw)
@@ -80,7 +80,7 @@ priv fn app_dict_lookup(mut st: LauncherState, host: HostHandle, raw_word: str, 
         st.dirty = true
         return ()
     }
-    if st.platform.is_windows() && !options.search {
+    if !options.search && (st.platform.is_windows() || (st.platform.is_linux() && st.french)) {
         st.dict.entry = DictEntry { status: DictStatus.Idle, headword: w.clone(), suggestions: cached }
         st.dirty = true
         return ()
@@ -95,7 +95,7 @@ priv fn app_dict_lookup(mut st: LauncherState, host: HostHandle, raw_word: str, 
 }
 
 /// Resolve the Root instant preview for define/syn/etym queries before build_root_rows runs.
-/// On Windows this is a cache-only preview: typing never starts a network lookup; Enter on the row opens
+/// On Windows and for French Wiktionnaire lookups this is a cache-only preview; Enter on the row opens
 /// Dictionary mode with an explicit search.
 priv fn app_dict_prepare_root(mut st: LauncherState, host: HostHandle) needs { Lookup } {
     if !(st.mode is ViewMode.Root) || !(st.scope is SearchScope.Root) { return () }
@@ -106,7 +106,7 @@ priv fn app_dict_prepare_root(mut st: LauncherState, host: HostHandle) needs { L
         }
         st.dict.root_query = wl
         if !st.is_live() {
-            st.dict.root_entry = dict_demo_lookup(trig.word)
+            st.dict.root_entry = dict_demo_lookup(trig.word, st.french)
             st.dict.root_loading = false
             return ()
         }
@@ -114,7 +114,7 @@ priv fn app_dict_prepare_root(mut st: LauncherState, host: HostHandle) needs { L
         if sync_tsv.len() > 0 {
             st.dict.root_entry = dict_parse_tsv(sync_tsv)
             st.dict.root_loading = false
-        } else if st.platform.is_windows() {
+        } else if st.platform.is_windows() || (st.platform.is_linux() && st.french) {
             st.dict.root_entry = DictEntry { status: DictStatus.Idle, headword: trig.word.clone() }
             st.dict.root_loading = false
         } else if host_dict_request(host, trig.word) {
@@ -166,10 +166,10 @@ priv fn app_enter_dictionary(mut st: LauncherState, mut vs: LauncherViewState, h
         app_sync_query_metrics(mut st, host)
         app_dict_lookup(mut st, host, w, search: true)
     } else if !st.is_live() {
-        app_set_query_plain(mut st, "ephemeral")
+        st.dict = DictState.demo(st.french)
+        app_set_query_plain(mut st, st.dict.query.clone())
         st.input.query_sel_all = true
         app_sync_query_metrics(mut st, host)
-        st.dict = DictState.demo()
         st.dict.tab = tab
         st.dirty = true
     }

@@ -221,7 +221,7 @@ priv fn render_dictionary_view(
         DictStatus.Idle => {
             let meaning = tr(vs.french, "Definitions, synonyms, and word origins", "Définitions, synonymes et origines des mots")
             if dict.query.len() > 0 {
-                let enter = if std.os.windows() { "Enter" } else { "↵" }
+                let enter = if std.os.windows() { tr(vs.french, "Enter", "Entrée") } else { "↵" }
                 view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: tr(vs.french, "Press $enter to look up “${dict.query}”", "Appuyez sur $enter pour rechercher « ${dict.query} »"), message: meaning, top_y: 146.0 }, full_clip)
                 dict_emit_suggestions(mut vs, dict.entry, body_clip)
             } else {

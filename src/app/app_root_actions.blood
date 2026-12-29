@@ -568,7 +568,7 @@ priv fn app_build_root_query_ctx(
             if st.dict.root_query == wl && (st.dict.root_entry.status is DictStatus.Ready || st.dict.root_entry.status is DictStatus.Miss || st.dict.root_loading) {
                 (st.dict.root_entry.clone(), st.dict.root_loading)
             } else if !st.is_live() {
-                (dict_demo_lookup(trig.word), false)
+                (dict_demo_lookup(trig.word, st.french), false)
             } else {
                 let tsv = host_dict_lookup(trig.word)
                 if tsv.len() > 0 {

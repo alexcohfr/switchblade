@@ -1,7 +1,6 @@
 // macOS Offline Dictionary + Thesaurus + Etymology engine via CoreServices DictionaryServices.
-// Queries New Oxford American Dictionary (NOAD) + Oxford American Writer's Thesaurus (OAWT)
-// in <1 ms offline, parses minimal v0 XHTML via NSXMLParser with nested-tag-safe capture stack,
-// and emits DICT_V1 TSV.
+// Prefer the installed Multidictionnaire in French. Fall back to the Oxford dictionary
+// and thesaurus. Both dictionaries use the same v0 XHTML format.
 #import <Cocoa/Cocoa.h>
 #import <CoreServices/CoreServices.h>
 #include <pthread.h>
@@ -23,6 +22,7 @@ static atomic_bool     g_dict_ready = false;
 static atomic_bool     g_dict_warming = false;
 static DCSDictionaryRef g_noad = NULL;
 static DCSDictionaryRef g_oawt = NULL;
+static DCSDictionaryRef g_multi = NULL;
 static char             g_dict_source[64] = "Oxford American";
 
 static char      g_dict_async_buf[65536];
@@ -130,6 +130,7 @@ static void dict_ensure_init(void) {
             CFSetRef set = DCSCopyAvailableDictionaries();
             DCSDictionaryRef cand_noad = NULL, cand_ode = NULL;
             DCSDictionaryRef cand_oawt = NULL, cand_ote = NULL;
+            bool fr = sb_language_is_french();
             if (set) {
                 NSArray *arr = [(__bridge NSSet *)set allObjects];
                 for (id item in arr) {
@@ -140,6 +141,8 @@ static void dict_ensure_init(void) {
                     else if ([ident isEqualToString:@"com.apple.dictionary.ODE"]) cand_ode = dr;
                     else if ([ident isEqualToString:@"com.apple.dictionary.OAWT"]) cand_oawt = dr;
                     else if ([ident isEqualToString:@"com.apple.dictionary.OTE"]) cand_ote = dr;
+                    else if (fr && [ident isEqualToString:@"com.apple.dictionary.fr.Multi"] &&
+                             dict_has_word(dr, CFSTR("bonjour"))) g_multi = (DCSDictionaryRef)CFRetain(dr);
                 }
                 if (cand_noad && dict_has_word(cand_noad, CFSTR("time"))) {
                     g_noad = (DCSDictionaryRef)CFRetain(cand_noad);
@@ -537,11 +540,14 @@ static NSString *dict_lookup_sync_ns(NSString *rawQuery) {
     if (cached) return cached;
 
     dict_ensure_init();
-    DCSDictionaryRef noad = g_noad;
-    DCSDictionaryRef oawt = g_oawt;
-
-    CFArrayRef dRecs = noad ? DCSCopyRecordsForSearchString(noad, (__bridge CFStringRef)q, 0, 6) : NULL;
-    CFArrayRef tRecs = oawt ? DCSCopyRecordsForSearchString(oawt, (__bridge CFStringRef)q, 0, 4) : NULL;
+    CFArrayRef dRecs = g_multi ? DCSCopyRecordsForSearchString(g_multi, (__bridge CFStringRef)q, 0, 6) : NULL;
+    bool french = dRecs && CFArrayGetCount(dRecs) > 0;
+    if (!french && g_noad) {
+        if (dRecs) CFRelease(dRecs);
+        dRecs = DCSCopyRecordsForSearchString(g_noad, (__bridge CFStringRef)q, 0, 6);
+    }
+    // Homographs such as "pain" must not mix French definitions with English synonyms.
+    CFArrayRef tRecs = !french && g_oawt ? DCSCopyRecordsForSearchString(g_oawt, (__bridge CFStringRef)q, 0, 4) : NULL;
 
     DCSRecordRef dBest = dict_pick_best_record(dRecs, q);
     DCSRecordRef tBest = dict_pick_best_record(tRecs, q);
@@ -549,8 +555,9 @@ static NSString *dict_lookup_sync_ns(NSString *rawQuery) {
     if (!dBest && !tBest) {
         if (dRecs) CFRelease(dRecs);
         if (tRecs) CFRelease(tRecs);
-        NSMutableString *miss = [NSMutableString stringWithFormat:@"DICT_V1\tMISS\t%s\n", g_dict_source];
-        CFArrayRef sRecs = noad ? DCSCopyRecordsForSearchString(noad, (__bridge CFStringRef)q, 1, 6) : NULL;
+        DCSDictionaryRef preferred = g_multi ?: g_noad;
+        NSMutableString *miss = [NSMutableString stringWithFormat:@"DICT_V1\tMISS\t%s\n", g_multi ? "Multidictionnaire" : g_dict_source];
+        CFArrayRef sRecs = preferred ? DCSCopyRecordsForSearchString(preferred, (__bridge CFStringRef)q, 1, 6) : NULL;
         if (sRecs && CFArrayGetCount(sRecs) > 0) {
             NSMutableArray<NSString *> *sugs = [NSMutableArray array];
             CFIndex sn = CFArrayGetCount(sRecs);
@@ -602,14 +609,14 @@ static NSString *dict_lookup_sync_ns(NSString *rawQuery) {
     if (tRecs) CFRelease(tRecs);
 
     NSMutableString *out = [NSMutableString stringWithCapacity:4096];
-    [out appendFormat:@"DICT_V1\tOK\t%s\n", g_dict_source];
+    [out appendFormat:@"DICT_V1\tOK\t%s\n", french ? "Multidictionnaire" : g_dict_source];
     [out appendFormat:@"HEAD\t%@\t%@\t%@\t%@\n",
         dict_clean_tsv(head),
         dict_clean_tsv(np.syllables ?: @""),
         dict_clean_tsv(np.pronunciation ?: @""),
         dict_clean_tsv(matchedPhrase)];
     if (matchedPhrase.length > 0 && np.matchedPhraseDef.length > 0) {
-        [out appendFormat:@"POS\tphrase\tunder %@\n", dict_clean_tsv(head)];
+        [out appendFormat:(french ? @"POS\tlocution\tà l’entrée %@\n" : @"POS\tphrase\tunder %@\n"), dict_clean_tsv(head)];
         [out appendFormat:@"DEF\t1\t0\tphrase\t%@\t%@\t\n", np.matchedPhraseDef, np.matchedPhraseEx ?: @""];
     }
     for (NSString *r in np.rows)       [out appendFormat:@"%@\n", r];

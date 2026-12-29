@@ -1,4 +1,4 @@
-/// Offline --demo fixtures for Dictionary, Thesaurus & Etymology (zero network, hand-verified Oxford data).
+/// Offline --demo fixtures for Dictionary, Thesaurus & Etymology.
 namespace switchblade
 
 priv fn dict_demo_source() -> str {
@@ -318,8 +318,37 @@ priv fn dict_demo_anomaly() -> DictEntry {
     }
 }
 
-priv fn dict_demo_lookup(word: str) -> DictEntry {
+priv fn dict_demo_lookup(word: str, french: bool = false) -> DictEntry {
     let w = std.text.lower(std.text.trim(word))
+    if french {
+        let folded = french_fold(w)
+        if folded == "bonjour" {
+            return DictEntry {
+                status: .Ready, source: "Démo", headword: "bonjour", pronunciation: "bɔ̃.ʒuʁ",
+                pos_groups: [DictPosGroup { pos: "interjection", senses: [DictSense {
+                    num: "1", definition: "Formule employée pour saluer quelqu’un dans la journée.",
+                    example1: "Bonjour, comment allez-vous ?",
+                }] }],
+                thes_groups: [DictSynGroup { pos: "interjection", num: "1", syns: [
+                    DictSynItem { word: "salut", is_core: true }, DictSynItem { word: "coucou", is_core: false },
+                ], ants: ["au revoir"] }],
+                etym_text: "Issu de la formule de souhait « bon jour ».",
+            }
+        }
+        if folded == "ephemere" || folded == "" {
+            return DictEntry {
+                status: .Ready, source: "Démo", headword: "éphémère", pronunciation: "e.fe.mɛʁ",
+                pos_groups: [DictPosGroup { pos: "adjectif", senses: [DictSense {
+                    num: "1", definition: "Qui ne dure qu’un temps très court.",
+                    example1: "La lumière du crépuscule est éphémère.",
+                }] }],
+                thes_groups: [DictSynGroup { pos: "adjectif", num: "1", syns: [
+                    DictSynItem { word: "fugace", is_core: true }, DictSynItem { word: "passager", is_core: true },
+                ], ants: ["durable", "permanent"] }],
+                etym_text: "Du grec ephếmeros, « qui ne dure qu’un jour ».",
+            }
+        }
+    }
     if w == "serendipity" || w == "serendipitous" { dict_demo_serendipity() }
     else if w == "perspicacious" || w == "perspicacity" { dict_demo_perspicacious() }
     else if w == "pansy" || w == "pansies" { dict_demo_pansy() }
@@ -330,17 +359,18 @@ priv fn dict_demo_lookup(word: str) -> DictEntry {
     else {
         DictEntry {
             status: DictStatus.Miss,
-            source: "Demo",
+            source: tr(french, "Demo", "Démo"),
             headword: std.text.trim(word),
-            suggestions: ["ephemeral", "serendipity", "perspicacious"],
+            suggestions: if french { ["éphémère", "bonjour"] } else { ["ephemeral", "serendipity", "perspicacious"] },
         }
     }
 }
 
-pub fn DictState.demo() -> DictState {
+pub fn DictState.demo(french: bool = false) -> DictState {
+    let entry = dict_demo_lookup("", french)
     DictState {
-        query: "ephemeral",
+        query: entry.headword.clone(),
         tab: DictTab.Definitions,
-        entry: dict_demo_ephemeral(),
+        entry,
     }
 }
