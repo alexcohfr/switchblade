@@ -112,7 +112,7 @@ Type anything…	Введіть будь-що…
 Paste & expand anywhere.	Вставляйте й розгортайте будь-де.
 Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	Доступ до спеціальних можливостей дає Switchblade змогу вставляти вміст буфера обміну й автоматично розгортати фрагменти в інших програмах.
 Not granted yet	Ще не надано
-Open Accessibility Settings	Відкрити налаштування спеціальних можливостей
+Open Accessibility Settings	Відкрити «Доступність»
 Switchblade can paste and expand snippets now.	Тепер Switchblade може вставляти й розгортати фрагменти.
 Optional. You can grant it later in Settings.	Необов’язково. Дозвіл можна надати пізніше в Налаштуваннях.
 Set your feel.	Налаштуйте відчуття.
@@ -652,3 +652,876 @@ Search {name} for "{q}"	Шукати «{q}» у {name}
 @hr	год|година|години|годин
 @min	хв|хвилина|хвилини|хвилин
 @s	сек|секунда|секунди|секунд
+Couldn’t copy to clipboard	Не вдалося скопіювати до буфера обміну
+Pasted image	Зображення вставлено
+Copied image	Зображення скопійовано
+Show in File Explorer	Показати в Проводнику
+Show in Folder	Показати в папці
+Switch Output & Input	Поміняти вихід і вхід
+Customize Root Widgets	Налаштувати віджети на головному екрані
+Refresh Menu Items	Оновити пункти меню
+Downloads unavailable in preview	Завантаження недоступні в попередньому перегляді
+Nothing playing	Нічого не відтворюється
+No files in Downloads	Немає файлів у «Завантаженнях»
+Unavailable on Linux	Недоступно в Linux
+Finish editing before importing	Завершіть редагування перед імпортом
+Color picker disabled in demo	Вибір кольору вимкнено у деморежимі
+Color picker unavailable	Вибір кольору недоступний
+Reloading apps…	Перезавантаження застосунків…
+Reset all learned ranking	Скинути весь вивчений рейтинг
+Press ↵ again to reset all ranking	Натисніть ↵ ще раз, щоб скинути весь рейтинг
+No hidden items	Немає прихованих елементів
+Open In… is unavailable on Linux	«Відкрити в…» недоступно в Linux
+Reset timer	Скинути таймер
+Removed timer	Таймер видалено
+Cleared finished timers	Завершені таймери очищено
+Browser does not expose this action	Браузер не надає цієї дії
+Tab unavailable · Refresh the list	Вкладка недоступна · Оновіть список
+Closed tab	Вкладку закрито
+Copied tab URL	URL вкладки скопійовано
+Cleared unpinned	Незакріплені елементи очищено
+plain text	звичайний текст
+clip	фрагмент
+Image file missing	Файл зображення відсутній
+Copied clip	Фрагмент скопійовано
+Copied image text	Текст із зображення скопійовано
+No text found in image	Тексту на зображенні не знайдено
+Copied Markdown link	Markdown-посилання скопійовано
+Copied preview text	Текст попереднього перегляду скопійовано
+Unpinned	Відкріплено
+Deleted	Видалено
+transform	перетворення
+Nothing to transform	Немає що перетворювати
+Protected system process	Захищений системний процес
+Refresh Processes	Оновити процеси
+Camera disabled in demo	Камеру вимкнено у деморежимі
+Photo saved & copied	Фото збережено й скопійовано
+Photo copied	Фото скопійовано
+Waiting for frame…	Очікування кадру…
+Opened scanned URL	Відкрито відсканований URL
+Switched camera	Камеру змінено
+Switched to °F	Перемкнено на °F
+Switched to °C	Перемкнено на °C
+Using current location…	Використання поточного місцеположення…
+Refreshing forecast…	Оновлення прогнозу…
+Copied weather summary	Зведення погоди скопійовано
+Couldn't open calendar	Не вдалося відкрити календар
+Copied meeting link	Посилання на зустріч скопійовано
+Copied message	Повідомлення скопійовано
+Copied event details	Деталі події скопійовано
+Refreshing schedule…	Оновлення розкладу…
+App changed — select it again	Застосунок змінився — виберіть його знову
+Force quit	Примусово завершити
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	Не вдалося безпечно скопіювати пароль (потрібен wl-clipboard 2.3+ у Wayland)
+Couldn't copy password safely	Не вдалося безпечно скопіювати пароль
+Quicklinks changed. Choose a link again.	Швидкі посилання змінено. Виберіть посилання знову.
+Run as Administrator (demo)	Запустити від імені адміністратора (демо)
+Quick Look disabled in demo	Quick Look вимкнено у деморежимі
+Quick Look unavailable	Quick Look недоступний
+Packaged apps can't be shown in File Explorer	Запаковані застосунки не можна показати в Проводнику
+Couldn't open terminal	Не вдалося відкрити термінал
+Type a search query first	Спершу введіть пошуковий запит
+Copied URL	URL скопійовано
+Copied path	Шлях скопійовано
+Copied password	Пароль скопійовано
+Demo prices are fixed	Демоціни фіксовані
+Price refresh unavailable	Оновлення ціни недоступне
+password	пароль
+answer	відповідь
+Could not change Keep Awake	Не вдалося змінити режим «Не засинати»
+Could not change hidden files	Не вдалося змінити показ прихованих файлів
+Explorer	Проводник
+Finder	Finder
+No microphone volume control	Немає регулювання гучності мікрофона
+Microphone muted	Мікрофон вимкнено
+Microphone unmuted	Мікрофон увімкнено
+No frontmost app detected	Застосунок на передньому плані не виявлено
+Couldn't open Recycle Bin	Не вдалося відкрити Кошик
+Windows couldn't complete that action	Windows не вдалося виконати цю дію
+Copied system summary	Зведення системи скопійовано
+Refreshed	Оновлено
+This output has no volume control	Цей вихід не має регулювання гучності
+Muted	Звук вимкнено
+Unmuted	Звук увімкнено
+Refreshed audio devices	Аудіопристрої оновлено
+Screen OCR ready	OCR екрана готовий
+Screen OCR is already running	OCR екрана вже виконується
+Screen capture or text recognition failed	Не вдалося зняти екран або розпізнати текст
+No text found in selection	Тексту у виділенні не знайдено
+Audio device unavailable	Аудіопристрій недоступний
+No input devices	Немає пристроїв введення звуку
+No output devices	Немає пристроїв виведення звуку
+Fixed	Фіксовано
+Loading audio devices…	Завантаження аудіопристроїв…
+Waiting for system audio	Очікування системного звуку
+No audio devices	Немає аудіопристроїв
+Connect speakers, headphones, or a microphone	Підключіть динаміки, навушники або мікрофон
+Try another device name or clear your filter	Спробуйте іншу назву пристрою або очистіть фільтр
+Couldn't schedule meeting reminders	Не вдалося запланувати нагадування про зустрічі
+Checking Calendar…	Перевірка календаря…
+Meetings overlap · Choose one to join	Зустрічі збігаються · Виберіть, до якої приєднатися
+No upcoming meetings with a link	Немає майбутніх зустрічей із посиланням
+Copy Event Details	Копіювати деталі події
+Couldn't create event	Не вдалося створити подію
+Allow Calendar access in Settings to save the event	Дозвольте доступ до Календаря в Налаштуваннях, щоб зберегти подію
+No writable default calendar	Немає доступного для запису календаря за замовчуванням
+Check the event date and local time	Перевірте дату події та місцевий час
+Meeting reminders on	Нагадування про зустрічі увімкнено
+Meeting reminders off	Нагадування про зустрічі вимкнено
+Saving event	Збереження події
+Tab to edit details	Tab для редагування деталей
+Event draft	Чернетка події
+Can't start selection capture — reopen Switchblade	Не вдалося почати захоплення виділення — знову відкрийте Switchblade
+Focus changed — select the text again	Фокус змінився — виділіть текст знову
+Allow Accessibility to read the selection	Дозвольте доступ «Доступність», щоб читати виділення
+Secure field excluded	Захищене поле виключено
+App didn't respond — wait until it's ready	Застосунок не відповідає — зачекайте, доки він буде готовий
+Couldn't confirm the editor — nothing was sent	Не вдалося підтвердити редактор — нічого не надіслано
+Selection unavailable — use another editor	Виділення недоступне — скористайтеся іншим редактором
+Selection changed — select the text again	Виділення змінилося — виділіть текст знову
+Incomplete selection — select one block of text	Неповне виділення — виділіть один блок тексту
+Selection too large — select less text	Виділення завелике — виділіть менше тексту
+Select some text first	Спершу виділіть текст
+Can't paste into this app	Неможливо вставити в цей застосунок
+OpenCode server isn't reachable	Сервер OpenCode недоступний
+Continued in Chat	Продовжено в чаті
+Wait for answer to finish	Зачекайте завершення відповіді
+No answer to paste	Немає відповіді для вставлення
+No answer from OpenCode	Немає відповіді від OpenCode
+OpenCode request failed	Запит OpenCode не вдався
+Default changed via CLI. Save to replace it or press Esc to keep it.	Типове значення змінено через CLI. Збережіть, щоб замінити, або натисніть Esc, щоб лишити.
+AI command model reset to server default	Типову модель для AI-команд скинуто до серверної
+Default AI command model saved	Типову модель для AI-команд збережено
+Copied model	Модель скопійовано
+OpenCode URL reset to auto-discovery	URL OpenCode скинуто на автовиявлення
+Use Server Password instead of user:pass@ in URL	Використайте пароль сервера замість user:pass@ в URL
+Enter a valid http:// or https:// URL without query or fragment	Введіть дійсний URL http:// або https:// без параметрів і фрагмента
+Free	Безкоштовно
+Detached clipboard	Буфер обміну від’єднано
+Attached clipboard	Буфер обміну приєднано
+Copied answer	Відповідь скопійовано
+No answer to copy	Немає відповіді для копіювання
+Couldn't open session in OpenCode	Не вдалося відкрити сеанс в OpenCode
+Send a message first to open in OpenCode	Надішліть повідомлення, щоб відкрити в OpenCode
+No OpenCode session to open yet	Ще немає сеансу OpenCode для відкриття
+Starting OpenCode…	Запуск OpenCode…
+Opening OpenCode…	Відкриття OpenCode…
+Approved permission	Дозвіл надано
+Denied permission	У дозволі відмовлено
+New thread	Новий чат
+Interrupted session	Сеанс перервано
+Steer session…	Спрямувати сеанс…
+Steer follow-up…	Спрямувати продовження…
+Copied	Скопійовано
+Press ↵ to retry	Натисніть ↵, щоб повторити
+Enter	Ввести
+No models available	Немає доступних моделей
+Open OpenCode to add a provider or enable a model	Відкрийте OpenCode, щоб додати постачальника або ввімкнути модель
+Password required	Потрібен пароль
+Enter your OpenCode server password in Settings	Введіть пароль сервера OpenCode у Налаштуваннях
+OpenCode isn’t running	OpenCode не запущено
+Start OpenCode to chat and run AI commands	Запустіть OpenCode, щоб спілкуватися й виконувати AI-команди
+Free models included, no account needed · ⌘, for a remote server	Безкоштовні моделі включено, обліковий запис не потрібен · ⌘, для віддаленого сервера
+Ask OpenCode	Запитати OpenCode
+Filter models or variants…	Фільтрувати моделі або варіанти…
+No matching models	Немає відповідних моделей
+Loading models from OpenCode…	Завантаження моделей з OpenCode…
+↓ Latest	↓ Новіші
+No text to save as a snippet	Немає тексту для збереження як фрагмент
+No text to ask about	Немає тексту для запитання
+Attached the clip · ask anything	Фрагмент приєднано · питайте будь-що
+last card	остання картка
+Clip no longer in history	Фрагмента більше немає в історії
+Paste Deck empty	Колода вставлення порожня
+Cycled card to bottom	Картку переміщено в кінець
+Cleared Paste Deck	Колоду вставлення очищено
+Paste Deck is empty	Колода вставлення порожня
+Paste interrupted · Queue kept	Вставлення перервано · Чергу збережено
+Partial paste · Check the text before retrying · Queue kept	Вставлено частково · Перевірте текст перед повторенням · Чергу збережено
+Partial paste · Check the text before retrying	Вставлено частково · Перевірте текст перед повторенням
+Pasted stack	Стек вставлено
+Cleared Paste Stack	Стек вставлення очищено
+Search Screenshots is macOS-only	Пошук знімків екрана доступний лише в macOS
+Refreshed screenshots	Знімки екрана оновлено
+0 queued	0 у черзі
+Link	Посилання
++1 more line	+1 рядок
+Paste Together	Вставити разом
+Newlines	Переноси рядків
+Markdown list	Список Markdown
+Tab to switch	Tab для перемикання
+Drop non-text clips to combine. Queue stays unchanged.	Приберіть нетекстові фрагменти, щоб об’єднати. Черга не змінюється.
+Queue stays kept if paste fails	Черга зберігається, якщо вставлення не вдалося
+Copied email	Ел. адресу скопійовано
+Copied phone number	Номер телефону скопійовано
+Couldn't open contact	Не вдалося відкрити контакт
+Refreshing contacts…	Оновлення контактів…
+Birthday	День народження
+Email	Ел. пошта
+Phone	Телефон
+Address	Адреса
+No Windows Contacts folder	Немає папки «Контакти Windows»
+Contacts unavailable	Контакти недоступні
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	Додайте картки .vcf або .contact до папки «Контакти Windows», щоб шукати їх тут
+Contacts integration is not supported on this platform	Інтеграція контактів не підтримується на цій платформі
+Loading contacts…	Завантаження контактів…
+Reading your Windows Contacts folder	Читання папки «Контакти Windows»
+Reading cards from Contacts	Читання карток із «Контактів»
+Allow Contacts Access	Дозволити доступ до контактів
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade шукає у ваших контактах і показує найближчі дні народження локально.
+Contacts Access Denied	Доступ до контактів заборонено
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Windows не вдалося прочитати папку «Контакти». Перевірте доступ до папки та оновіть.
+Enable Switchblade in Privacy & Security → Contacts, then return here.	Увімкніть Switchblade у «Конфіденційність і безпека» → «Контакти», потім поверніться сюди.
+Contacts Access Restricted	Доступ до контактів обмежено
+Check Screen Time restrictions or ask your administrator to allow access.	Перевірте обмеження «Час екрана» або попросіть адміністратора надати доступ.
+Couldn’t Load Contacts	Не вдалося завантажити контакти
+Check that you can open your Contacts folder in File Explorer.	Перевірте, чи відкривається папка «Контакти» у Проводнику.
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	Перевірте доступ Switchblade у «Налаштування системи» › «Конфіденційність і безпека» › «Контакти».
+Try another name, company, email or phone	Спробуйте інше ім’я, компанію, ел. пошту або телефон
+No shared contacts	Немає спільних контактів
+Only contacts you share with Switchblade appear here	Тут з’являються лише контакти, якими ви поділилися зі Switchblade
+No contacts	Немає контактів
+Your Windows Contacts folder is empty	Папка «Контакти Windows» порожня
+Your contacts will appear here	Тут з’являться ваші контакти
+Contacts · Limited Access	Контакти · обмежений доступ
+OpenCode password saved	Пароль OpenCode збережено
+OpenCode password cleared	Пароль OpenCode очищено
+Open Dictionary	Відкрити словник
+Copy Answer	Копіювати відповідь
+Look Up Selected Word	Знайти виділене слово
+Copy Selected Synonym	Копіювати виділений синонім
+Copy Definition	Копіювати визначення
+Copy Etymology	Копіювати етимологію
+Copy Headword	Копіювати слово
+Looking up…	Пошук…
+Copied definition	Визначення скопійовано
+Copied etymology	Етимологію скопійовано
+Definitions, synonyms, and word origins	Визначення, синоніми та походження слів
+Look up any word	Знайдіть будь-яке слово
+Searching definitions and thesaurus	Пошук визначень і синонімів
+No exact match	Точних збігів немає
+DERIVATIVES	ПОХІДНІ
+No synonyms found	Синонімів не знайдено
+synonyms	синоніми
+ANTONYMS	АНТОНІМИ
+No origin recorded	Походження не записано
+ORIGIN	ПОХОДЖЕННЯ
+Add to Combo	Додати до комбінації
+Save Combo…	Зберегти комбінацію…
+Remove Last Emoji	Вилучити останній емодзі
+Cancel Combo	Скасувати комбінацію
+Rename Combo…	Перейменувати комбінацію…
+Remove Combo	Видалити комбінацію
+Unpin Favorite	Прибрати з обраного
+Pin to Favorites	Додати до обраного
+Save Emoji Combo…	Зберегти комбінацію емодзі…
+Pick at least one emoji first	Спершу виберіть принаймні один емодзі
+Paste or copy a few emoji first	Спершу вставте або скопіюйте кілька емодзі
+Couldn’t remove combo. Check emoji-combos.tsv.	Не вдалося видалити комбінацію. Перевірте emoji-combos.tsv.
+Couldn’t save. Check emoji-combos.tsv for changes.	Не вдалося зберегти. Перевірте зміни в emoji-combos.tsv.
+Give the combo a name first	Спершу дайте комбінації назву
+Couldn’t save. Check emoji-favorites.tsv.	Не вдалося зберегти. Перевірте emoji-favorites.tsv.
+Rename Combo	Перейменувати комбінацію
+Save Emoji Combo	Зберегти комбінацію емодзі
+New combo	Нова комбінація
+Name, e.g. always has been	Назва, напр. always has been
+Search the name in Emoji to paste the whole combo	Знайдіть цю назву в «Емодзі», щоб вставити всю комбінацію
+Pick emoji to build a combo	Виберіть емодзі, щоб створити комбінацію
+an argument	аргумент
+Editing disabled in demo	Редагування вимкнено у деморежимі
+Bundled extension has no local manifest file	Вбудоване розширення не має локального маніфесту
+Extensions folder disabled in demo	Папку розширень вимкнено у деморежимі
+Couldn't open extensions folder	Не вдалося відкрити папку розширень
+Still converting the last one…	Ще триває перетворення попереднього…
+Couldn’t create a scratch folder	Не вдалося створити тимчасову папку
+Copy Path	Копіювати шлях
+Copy Source Link	Копіювати посилання на джерело
+Reload Library	Перезавантажити бібліотеку
+Edit GIF Settings	Змінити налаштування GIF
+Copied source link	Посилання на джерело скопійовано
+Couldn’t open the folder	Не вдалося відкрити папку
+Couldn't start OpenCode	Не вдалося запустити OpenCode
+Approve Permission	Надати дозвіл
+Deny Permission	Відхилити дозвіл
+Paste Answer	Вставити відповідь
+Switch Model	Змінити модель
+Copy Session ID	Копіювати ID сеансу
+Interrupt Session	Перервати сеанс
+New Thread	Новий чат
+Quick-Steer in Chat	Швидко спрямувати в чаті
+Use Current Location	Використати поточне місцеположення
+Switch to Celsius (°C)	Перемкнути на Цельсій (°C)
+Switch to Fahrenheit (°F)	Перемкнути на Фаренгейт (°F)
+Refresh Forecast	Оновити прогноз
+Copy Weather Summary	Копіювати зведення погоди
+Paste Snippet	Вставити фрагмент
+Copy Expanded	Копіювати розгорнутий текст
+Edit Snippet	Редагувати фрагмент
+Enter Argument	Ввести аргумент
+Run on Selection & Paste Back	Виконати для виділення й вставити назад
+Run on Clipboard & Copy	Виконати для буфера обміну й скопіювати
+Open in Editor	Відкрити в редакторі
+Open Manifest in Editor	Відкрити маніфест у редакторі
+Copy Command Title	Копіювати назву команди
+New from Clipboard	Новий фрагмент із буфера обміну
+Delete Snippet	Видалити фрагмент
+Save Current Browser Tab	Зберегти поточну вкладку браузера
+Open Quicklink	Відкрити швидке посилання
+Edit Quicklink	Редагувати швидке посилання
+New Quicklink	Нове швидке посилання
+Edit quicklinks.tsv	Редагувати quicklinks.tsv
+Delete Quicklink	Видалити швидке посилання
+Copy Meeting Link	Копіювати посилання на зустріч
+Copy Running Late Message	Копіювати повідомлення про запізнення
+Refresh Schedule	Оновити розклад
+Uninstall App	Видалити застосунок
+Run as Administrator	Запустити від імені адміністратора
+Copy Name	Копіювати назву
+Open Folder	Відкрити папку
+Open In…	Відкрити в…
+Open in Terminal	Відкрити в терміналі
+Copy File	Копіювати файл
+Copy Result	Копіювати результат
+Copy Contrast Ratio	Копіювати коефіцієнт контрастності
+Copy HEX	Копіювати HEX
+Copy RGB	Копіювати RGB
+Copy HSL	Копіювати HSL
+Copy OKLCH	Копіювати OKLCH
+Focus Search	Сфокусувати пошук
+Open in Browser	Відкрити в браузері
+Quit Process (SIGTERM)	Завершити процес (SIGTERM)
+Force Kill (SIGKILL)	Примусово завершити (SIGKILL)
+Copy PID	Копіювати PID
+Open Setting	Відкрити налаштування
+Copy Settings URL	Копіювати URL налаштувань
+Paste Back	Вставити назад
+Copy Transformed	Копіювати перетворений текст
+Paste Emoji	Вставити емодзі
+Copy Emoji	Копіювати емодзі
+Copy Emoji Name	Копіювати назву емодзі
+Run Command	Запустити команду
+Open Scanned URL	Відкрити відсканований URL
+Copy Scanned URL	Копіювати відсканований URL
+Copy Photo	Копіювати фото
+Save Photo	Зберегти фото
+Couldn’t save shortcuts	Не вдалося зберегти комбінації клавіш
+Already your summon shortcut	Це вже ваша комбінація виклику
+Reserved for Summon Switchblade	Зарезервовано для виклику Switchblade
+Shortcuts changed. Press the keys again.	Комбінації клавіш змінилися. Натисніть клавіші ще раз.
+Multiple owners. Remove duplicates in Hotkeys.	Кілька власників. Видаліть дублікати в «Комбінаціях клавіш».
+Shortcut changed. Press the keys again.	Комбінацію клавіш змінено. Натисніть клавіші ще раз.
+Enable or reinstall this item first	Спершу ввімкніть або перевстановіть цей елемент
+Already using default shortcut	Типову комбінацію вже використано
+No shortcut to remove	Немає комбінації для видалення
+Unsupported key for a shortcut	Непідтримувана клавіша для комбінації
+Restoring your previous keyboard mapping	Відновлення попередньої розкладки клавіатури
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	Не вдалося відновити розкладку клавіатури. Натисніть ⌘R, щоб повторити.
+Copied query	Запит скопійовано
+Refreshed processes	Процеси оновлено
+Stopped	Зупинено
+Stopped steering	Спрямування зупинено
+Copied code	Код скопійовано
+Copied glass values	Значення скла скопійовано
+Move Up in Favorites	Перемістити вгору в обраному
+Move Down in Favorites	Перемістити вниз в обраному
+None (unavailable)	Немає (недоступно)
+Turn off Spotlight’s ⌘Space shortcut in System Settings	Вимкніть комбінацію Spotlight ⌘Space у «Налаштуваннях системи»
+Record Hotkey	Записати комбінацію клавіш
+Use Alt+Space	Використати Alt+Space
+Use Ctrl+Space	Використати Ctrl+Space
+Use ⌥Space	Використати ⌥Space
+Use ⌃Space	Використати ⌃Space
+Reset to Default	Скинути до типового
+Cut	Вирізати
+Enter argument…	Введіть аргумент…
+Describe your event	Опишіть подію
+Couldn't read menu items	Не вдалося прочитати пункти меню
+Menu access unavailable	Доступ до меню недоступний
+Menu item unavailable	Пункт меню недоступний
+Import Snippets…	Імпортувати фрагменти…
+Import Quicklinks…	Імпортувати швидкі посилання…
+Undo Last Import	Скасувати останній імпорт
+Import undone	Імпорт скасовано
+Couldn't read this export. Check its format and size.	Не вдалося прочитати цей експорт. Перевірте його формат і розмір.
+Choose a Raycast JSON export or an Alfred collection	Виберіть експорт JSON із Raycast або колекцію Alfred
+Choose a Raycast snippet JSON or an Alfred collection	Виберіть JSON фрагментів із Raycast або колекцію Alfred
+Choose a Raycast Quicklinks JSON export	Виберіть експорт JSON швидких посилань Raycast
+snippet	фрагмент
+snippets	фрагменти
+quicklink	швидке посилання
+quicklinks	швидкі посилання
+Plugin pack not found	Пакет плагіна не знайдено
+Plugin has no resolved .wasm module path	Плагін не має визначеного шляху до модуля .wasm
+Could not read plugin module (missing, symlink, or over 16 MiB)	Не вдалося прочитати модуль плагіна (відсутній, симлінк або понад 16 MiB)
+Copied secret	Секрет скопійовано
+plugin text	текст плагіна
+No plugin module to reload	Немає модуля плагіна для перезавантаження
+Could not read plugin module	Не вдалося прочитати модуль плагіна
+Plugin data cleared	Дані плагіна очищено
+Plugin error	Помилка плагіна
+Waiting for plugin results	Очікування результатів плагіна
+Try a different search	Спробуйте інший пошук
+Nothing to show	Нічого показати
+Plugin	Плагін
+Form	Форма
+Plugin stopped	Плагін зупинено
+Couldn't load plugin	Не вдалося завантажити плагін
+Submit	Надіслати
+No plugin open	Немає відкритого плагіна
+Run a plugin command from Search.	Запустіть команду плагіна з пошуку.
+Detail	Деталі
+Finish editing this Quicklink first	Спершу завершіть редагування цього швидкого посилання
+No active browser tab found	Активної вкладки браузера не знайдено
+This tab has no supported URL	Ця вкладка не має підтримуваного URL
+Quicklink not found	Швидке посилання не знайдено
+Couldn't save. Check quicklinks.tsv	Не вдалося зберегти. Перевірте quicklinks.tsv
+No quicklink selected	Швидке посилання не вибрано
+This link changed elsewhere. Reopen it to edit the latest version.	Це посилання змінено в іншому місці. Відкрийте його знову, щоб редагувати останню версію.
+Couldn't save. Check for changes to quicklinks.tsv	Не вдалося зберегти. Перевірте зміни в quicklinks.tsv
+Not installed	Не встановлено
+System Default	Типово для системи
+Try another name or clear the search	Спробуйте іншу назву або очистіть пошук
+Search ({query})	Пошук ({query})
+Direct URL	Прямий URL
+Built-in	Вбудовано
+Custom	Власне
+Trigger	Тригер
+Opens In	Відкриває в
+Keyword	Ключове слово
+Name	Назва
+Switchblade docs	Документація Switchblade
+https://example.com or …?q={query}	https://example.com або …?q={query}
+Add {query} to the link to create a search shortcut.	Додайте {query} до посилання, щоб створити швидкий пошук.
+Try another keyword or name	Спробуйте інше ключове слово або назву
+No quicklinks yet	Ще немає швидких посилань
+Save search URLs or active browser tabs for instant launch	Зберігайте пошукові URL або активні вкладки для миттєвого відкриття
+New quicklink	Нове швидке посилання
+Couldn’t save aliases	Не вдалося зберегти псевдоніми
+Type an alias first	Спершу введіть псевдонім
+Analyze Storage	Проаналізувати сховище
+Reset Ranking	Скинути рейтинг
+Bluetooth Device	Пристрій Bluetooth
+Type a bundle ID or app name	Введіть ідентифікатор пакета або назву застосунку
+Type a pattern to ignore	Введіть шаблон для ігнорування
+Already ignored, or not a valid ID	Уже ігнорується або недійсний ID
+Already ignored, or empty pattern	Уже ігнорується або порожній шаблон
+Couldn't clear the password	Не вдалося очистити пароль
+Couldn't save that password	Не вдалося зберегти цей пароль
+Type a password first	Спершу введіть пароль
+No matching currencies	Немає відповідних валют
+Try a code or a name, like IDR or Rupiah	Спробуйте код або назву, наприклад IDR або Rupiah
+Accessibility enabled	Доступність увімкнено
+Import disabled in demo	Імпорт вимкнено у деморежимі
+Tray icon	Значок у треї
+Menu bar icon	Значок у рядку меню
+Clipboard History on	Історія буфера обміну ввімкнена
+Clipboard History off	Історія буфера обміну вимкнена
+Clipboard items shown in search	Елементи буфера обміну показуються в пошуку
+Clipboard items hidden from search	Елементи буфера обміну приховані з пошуку
+Files shown in search	Файли показуються в пошуку
+Files hidden from search	Файли приховані з пошуку
+Ignore API Keys & Secrets on	API-ключі й секрети ігноруються: увімкнено
+Ignore API Keys & Secrets off	API-ключі й секрети ігноруються: вимкнено
+Link Previews on	Попередній перегляд посилань увімкнено
+Link Previews off	Попередній перегляд посилань вимкнено
+Hidden from screen share	Приховано під час демонстрації екрана
+Visible in screen share	Видимо під час демонстрації екрана
+Panel starts compact	Панель відкривається згорнутою
+Panel starts expanded	Панель відкривається розгорнутою
+Alt+Tab window switcher on	Перемикач вікон Alt+Tab увімкнено
+Alt+Tab switcher on (shortcut hook unavailable)	Перемикач Alt+Tab увімкнено (перехоплення комбінації недоступне)
+⌘Tab window switcher on	Перемикач вікон ⌘Tab увімкнено
+⌘Tab switcher on (grant Accessibility in Permissions)	Перемикач ⌘Tab увімкнено (надайте доступ «Доступність» у «Дозволах»)
+Alt+Tab window switcher off	Перемикач вікон Alt+Tab вимкнено
+⌘Tab window switcher off	Перемикач вікон ⌘Tab вимкнено
+Copied CLI command	CLI-команду скопійовано
+Row types hidden	Типи рядків приховано
+Row types shown	Типи рядків показано
+Inline autocomplete on	Вбудоване автодоповнення ввімкнено
+Inline autocomplete off	Вбудоване автодоповнення вимкнено
+GIF Mode on: search GIF in Root	Режим GIF увімкнено: шукайте GIF на головному екрані
+GIF Mode off	Режим GIF вимкнено
+Reading Windows Contacts…	Читання «Контактів Windows»…
+Check Screen Time or ask your administrator	Перевірте «Час екрана» або попросіть адміністратора
+Can’t verify access. Check Privacy & Security › Contacts.	Не вдалося підтвердити доступ. Перевірте «Конфіденційність і безпека» › «Контакти».
+Restored Spotlight ⌘Space (⌥Space unavailable)	Відновлено Spotlight ⌘Space (⌥Space недоступно)
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space недоступно — знову ввімкніть Spotlight у «Налаштуваннях системи»
+Dock icon shown	Значок Dock показано
+Dock icon hidden	Значок Dock приховано
+Start with Windows enabled	Запуск разом із Windows увімкнено
+Launch at login enabled	Запуск під час входу ввімкнено
+Start with Windows disabled	Запуск разом із Windows вимкнено
+Launch at login disabled	Запуск під час входу вимкнено
+Approve Switchblade in System Settings › Login Items	Дозвольте Switchblade у «Налаштуваннях системи» › «Об’єкти входу»
+Couldn't update startup setting	Не вдалося оновити налаштування запуску
+Couldn't update login item — install in Applications first	Не вдалося оновити об’єкт входу — спершу встановіть у «Програми»
+Feedback link disabled in demo	Посилання на відгук вимкнено у деморежимі
+Couldn't open feedback page	Не вдалося відкрити сторінку відгуку
+1 match	1 збіг
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	Використовує X11 або GlobalShortcuts; інакше прив’яжіть switchblade --show.
+Add from an item	Додати з елемента
+Hidden	Приховано
+Try another name or an alias	Спробуйте іншу назву або псевдонім
+No applications yet	Ще немає застосунків
+They appear here once Switchblade has found them	Вони з’являться тут, щойно Switchblade їх знайде
+Custom URL	Власний URL
+Auto-discovery	Автовиявлення
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374 (порожньо = авто)
+Leave empty to auto-discover via service.json (49374, fallback 4096).	Залиште порожнім для автовиявлення через service.json (49374, запасний 4096).
+Remote servers	Віддалені сервери
+Enter an http:// or https:// base URL. Put credentials in Server Password.	Введіть базовий URL http:// або https://. Покладіть облікові дані в «Пароль сервера».
+Custom default	Власна типова
+Filter models or type provider/model#variant	Фільтруйте моделі або введіть provider/model#variant
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	Використовується для Ask AI та AI-команд. ↑↓ щоб вибрати, ↵ щоб зберегти.
+The variant is optional. For example: provider/model#variant	Варіант необов’язковий. Наприклад: provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	Немає відповідних моделей. Натисніть ↵, щоб зберегти власну provider/model.
+How Switchblade chooses a model	Як Switchblade вибирає модель
+A command’s own model takes priority. Otherwise it uses this default.	Власна модель команди має пріоритет. Інакше використовується ця типова.
+Without a default	Без типової моделі
+Ask AI and AI commands use the OpenCode server’s default model.	Ask AI та AI-команди використовують типову модель сервера OpenCode.
+A password is stored for OpenCode	Для OpenCode збережено пароль
+No password is stored	Пароль не збережено
+Server password	Пароль сервера
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	Надсилається як HTTP Basic auth (user: opencode). Зберігається локально, доступний лише вашому обліковому запису.
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	Надсилається як HTTP Basic auth (user: opencode). Зберігається локально (0600).
+Nothing is ignored yet	Ще нічого не ігнорується
+No ignored apps	Немає ігнорованих застосунків
+1 app skipped while recording	1 застосунок пропущено під час запису
+apps	застосунки
+Clips copied from the apps you add here are never recorded	Фрагменти, скопійовані із застосунків, доданих тут, ніколи не записуються
+App name or .exe	Назва застосунку або .exe
+App ID or window class	ID застосунку або клас вікна
+Bundle ID or app name	Ідентифікатор пакета або назва застосунку
+Matches active app on X11, Hyprland, and Sway	Відповідає активному застосунку в X11, Hyprland і Sway
+Ignore clips copied from an app	Ігнорувати фрагменти, скопійовані із застосунку
+No patterns are ignored yet	Ще немає ігнорованих шаблонів
+No ignored patterns	Немає ігнорованих шаблонів
+1 pattern skipped while recording	1 шаблон пропущено під час запису
+patterns	шаблони
+Clips matching the patterns you add here are never recorded	Фрагменти, що відповідають доданим тут шаблонам, ніколи не записуються
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	Використовуйте шаблони *, напр. sk-*, ghp_*, Bearer *
+This snippet changed. Reopen it before editing.	Цей фрагмент змінено. Відкрийте його знову перед редагуванням.
+Couldn't save. Check whether snippets.tsv changed or is read-only.	Не вдалося зберегти. Перевірте, чи snippets.tsv змінено або захищено від запису.
+Snippet auto-expand on	Авторозгортання фрагментів увімкнено
+Snippet auto-expand off	Авторозгортання фрагментів вимкнено
+Clipboard trimmed to 256 KB	Буфер обміну обрізано до 256 КБ
+Copy some text first	Спершу скопіюйте текст
+Couldn't save snippets.tsv	Не вдалося зберегти snippets.tsv
+No selection captured	Виділення не захоплено
+Scripts folder disabled in demo	Папку скриптів вимкнено у деморежимі
+Couldn't open scripts folder	Не вдалося відкрити папку скриптів
+Loaded 1 script	Завантажено 1 скрипт
+Template changed. Open it again.	Шаблон змінено. Відкрийте його знову.
+URL must start with https:// or http://	URL має починатися з https:// або http://
+Save as Snippet	Зберегти як фрагмент
+Standup update	Оновлення стендапу
+Optional, e.g. ;standup	Необов’язково, напр. ;standup
+Type your snippet or insert a placeholder below	Введіть фрагмент або вставте заповнювач нижче
+Symbol	Символ
+Optional, e.g. text.quote	Необов’язково, напр. text.quote
+Tokens	Змінні
+Length	Довжина
+1 char	1 символ
+Try another keyword or phrase	Спробуйте інше ключове слово або фразу
+No snippets yet	Ще немає фрагментів
+Save reusable text with {date}, {time}, or {clipboard} placeholders	Зберігайте повторно використовуваний текст із заповнювачами {date}, {time} або {clipboard}
+Optional	Необов’язково
+Only the first 3 named fields are editable; extras stay as written.	Редагувати можна лише перші 3 іменовані поля; решта лишається як написано.
+Tab moves between fields. Esc cancels.	Tab перемикає поля. Esc скасовує.
+Press Return to continue, or Esc to cancel.	Натисніть Return, щоб продовжити, або Esc, щоб скасувати.
+PREVIEW	ПОПЕРЕДНІЙ ПЕРЕГЛЯД
+Empty output	Порожній результат
+Field	Поле
+Speedtest is off. Turn it on in Settings › Extensions.	Тест швидкості вимкнено. Увімкніть його в «Налаштування» › «Розширення».
+Copy Results	Копіювати результати
+Back to Search	Назад до пошуку
+Results copied	Результати скопійовано
+Not reported	Не вказано
+Speed Test	Тест швидкості
+Explore Folder	Відкрити папку
+Reveal in Finder	Показати у Finder
+Mark for Trash	Позначити для кошика
+Review Marked Items	Переглянути позначені
+Rescan	Повторне сканування
+Scan Home Folder	Сканувати домашню папку
+Scan Data Volume	Сканувати том даних
+Path copied	Шлях скопійовано
+Item no longer available	Елемент більше недоступний
+Wait for the scan to finish	Зачекайте завершення сканування
+This item is protected	Цей елемент захищено
+Mark an item with ⌘D first	Спершу позначте елемент через ⌘D
+Can’t start the move. Rescan and try again.	Не вдалося почати переміщення. Повторіть сканування й спробуйте знову.
+Press ⌘↵ to move the marked items to Trash	Натисніть ⌘↵, щоб перемістити позначені елементи в кошик
+This app can’t be uninstalled here	Цей застосунок не можна видалити тут
+An uninstall is already in progress	Видалення вже виконується
+Couldn’t start the scan.	Не вдалося почати сканування.
+Demo · No changes made	Демо · Змін не внесено
+Couldn’t start uninstall	Не вдалося почати видалення
+Couldn’t open Login Items	Не вдалося відкрити «Об’єкти входу»
+Go back	Назад
+Home	Головна
+Disk	Диск
+Moving to Trash…	Переміщення в кошик…
+Couldn’t move these items	Не вдалося перемістити ці елементи
+Review marked items	Переглянути позначені елементи
+Check permissions or rescan changed items	Перевірте дозволи або повторіть сканування змінених елементів
+Space is freed when you empty Trash	Місце звільниться після очищення кошика
+Manage Bluetooth devices in Settings	Керуйте пристроями Bluetooth у налаштуваннях
+Bluetooth Settings	Налаштування Bluetooth
+Battery	Батарея
+Start a timer, e.g. 12m pasta	Запустіть таймер, напр. 12m pasta
+New Timer	Новий таймер
+Timers	Таймери
+1 timer	1 таймер
+Translate prefs unreadable · OpenCode only	Налаштування перекладу нечитабельні · лише OpenCode
+Press Return to translate · OpenCode only	Натисніть Return, щоб перекласти · лише OpenCode
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode не зміг перекласти. Налаштування перекладу нечитабельні, тож резервний Google Translate вимкнено. Натисніть Return, щоб повторити.
+OpenCode isn't reachable, so Google Translate opened in the browser	OpenCode недоступний, тож Google Translate відкрито в браузері
+Translation unavailable. Press Return to retry.	Переклад недоступний. Натисніть Return, щоб повторити.
+Couldn’t save · Applies until you quit	Не вдалося зберегти · діє до виходу
+OpenCode only	Лише OpenCode
+Google Translate fallback enabled	Резервний Google Translate увімкнено
+Copied translation	Переклад скопійовано
+Nothing to copy yet	Поки нічого копіювати
+Nothing to paste yet	Поки нічого вставляти
+Type or paste text	Введіть або вставте текст
+Translates when you pause	Перекладає після паузи
+Translation	Переклад
+Google Translate	Google Translate
+OpenCode · Google Translate fallback	OpenCode · резервний Google Translate
+Scope	Область
+Event description	Опис події
+Glass Preset	Пресет скла
+Search applications	Пошук застосунків
+Price symbol	Символ ціни
+Search for a city	Пошук міста
+Scrollbar	Смуга прокручування
+Press a shortcut	Натисніть комбінацію клавіш
+Filter actions	Фільтрувати дії
+Accessibility Required	Потрібен доступ «Доступність»
+Not Now	Не зараз
+Combo draft	Чернетка комбінації
+Bundle ID	Ідентифікатор пакета
+Pattern	Шаблон
+Use Hyperkey	Використовувати Hyperkey
+Type a duration above, or start a quick preset	Введіть тривалість вище або запустіть швидкий пресет
+Minimized	Згорнуто
+Open Bluetooth Settings	Відкрити налаштування Bluetooth
+Open Privacy Settings	Відкрити налаштування конфіденційності
+Allow Bluetooth	Дозволити Bluetooth
+Weather hero	Погодний блок
+Units	Одиниці виміру
+City suggestions	Підказки міст
+Allow Calendar	Дозволити доступ до Календаря
+Allow Camera	Дозволити доступ до камери
+Snap	Фото
+Dismiss Context	Прибрати контекст
+Latest	Останнє повідомлення
+Copy Code	Копіювати код
+Item	Елемент
+Root	Корінь
+Scan failed	Сканування не вдалося
+Partial scan	Часткове сканування
+Restart Switchblade to install update	Перезапустіть Switchblade, щоб встановити оновлення
+Automatic updates on	Автооновлення увімкнено
+Automatic updates off	Автооновлення вимкнено
+Try another port or open Processes to inspect live sockets	Спробуйте інший порт або відкрийте «Процеси», щоб переглянути активні сокети
+Set Alias	Задати псевдонім
+No aliases yet	Ще немає псевдонімів
+· Needed to paste into other apps	· Потрібно для вставлення в інші застосунки
+Copied · Enable Switchblade in Privacy → Accessibility	Скопійовано · Увімкніть Switchblade у «Конфіденційність» → «Доступність»
+No matching apps	Немає відповідних застосунків
+Allow Accessibility for Windows	Дозволити «Доступність» для вікон
+Allow Accessibility to Paste	Дозволити «Доступність» для вставлення
+Enable Switchblade in Privacy → Accessibility	Увімкніть Switchblade у «Конфіденційність» → «Доступність»
+Try a different app name or PID	Спробуйте іншу назву застосунку або PID
+Add emoji…	Додати емодзі…
+Add these emoji to your combo	Додайте ці емодзі до комбінації
+Press ↵ to append them to the draft above	Натисніть ↵, щоб додати їх до чернетки вище
+Save these emoji as a combo	Зберегти ці емодзі як комбінацію
+Press ↵ to name it, then search the name to paste it whole	Натисніть ↵, щоб назвати її, потім знайдіть назву, щоб вставити цілком
+Try another keyword or clear your filter	Спробуйте інше ключове слово або очистіть фільтр
+Follow a stock or crypto symbol, like AAPL or BTC	Стежте за біржовим або криптосимволом, як-от AAPL чи BTC
+Up to 3 on Root	До 3 на головному екрані
+No widgets on Root	Немає віджетів на головному екрані
+Enter a ticker symbol	Введіть тікерний символ
+Try AAPL for Apple or BTC for Bitcoin.	Спробуйте AAPL для Apple або BTC для Bitcoin.
+… +1 more line	… +1 рядок
+Loading Calendar events…	Завантаження подій календаря…
+Reading upcoming meetings from Calendar	Читання майбутніх зустрічей із Календаря
+Try another title or calendar name	Спробуйте іншу назву або назву календаря
+Looking further ahead…	Пошук далі…
+Scanning upcoming calendar events	Сканування майбутніх подій календаря
+Clear schedule	Подій немає
+Refreshing price	Оновлення ціни
+Copy Price	Копіювати ціну
+Open on Yahoo Finance	Відкрити на Yahoo Finance
+Quote unavailable	Котирування недоступне
+Loading chart…	Завантаження графіка…
+DAY RANGE	ДІАПАЗОН ЗА ДЕНЬ
+PREV CLOSE	ПОПЕРЕДНЄ ЗАКРИТТЯ
+52W RANGE	ДІАПАЗОН 52 ТИЖНІ
+Save Window Layout…	Зберегти розташування вікон…
+Refresh Windows	Оновити вікна
+Couldn't read saved layouts	Не вдалося прочитати збережені розташування
+Couldn't read open window frames	Не вдалося прочитати межі відкритих вікон
+Skipped ambiguous windows; nothing to save	Неоднозначні вікна пропущено; нічого зберігати
+No resizable windows on this desktop	На цьому робочому столі немає вікон, які можна змінити в розмірі
+Couldn't save. Reopen layouts to refresh.	Не вдалося зберегти. Відкрийте розташування знову, щоб оновити.
+Give the layout a name first	Спершу дайте розташуванню назву
+Couldn't save layout	Не вдалося зберегти розташування
+Couldn't focus window	Не вдалося активувати вікно
+Couldn’t read the window list. Try Restore again.	Не вдалося прочитати список вікон. Спробуйте «Відновити» ще раз.
+Couldn’t verify both windows. Try Restore again.	Не вдалося перевірити обидва вікна. Спробуйте «Відновити» ще раз.
+Window: Restored pair	Вікно: відновлена пара
+Switch to Window	Перейти до вікна
+Pair with Current	Поєднати з поточним
+Restore Window	Відновити вікно
+Minimize Window	Згорнути вікно
+Close Window	Закрити вікно
+Couldn't close window	Не вдалося закрити вікно
+Closed window	Вікно закрито
+Couldn't update window	Не вдалося оновити вікно
+Restored window	Вікно відновлено
+Minimized window	Вікно згорнуто
+No active window to resize	Немає активного вікна для зміни розміру
+No previous frame to restore	Немає попередніх меж для відновлення
+Couldn't move window	Не вдалося перемістити вікно
+Use in Open Dialog	Використати в діалозі відкриття
+Copy for Open Dialog	Копіювати для діалогу відкриття
+Reference rate	Довідковий курс
+Rate	Курс
+Review text and languages before translating	Перевірте текст і мови перед перекладом
+Open Browser Tabs	Відкрити вкладки браузера
+Switch to Tab	Перейти до вкладки
+Close Tab	Закрити вкладку
+Copy Tab URL	Копіювати URL вкладки
+Save as Quicklink	Зберегти як Quicklink
+Refresh Tabs	Оновити вкладки
+Open Processes	Відкрити процеси
+Copy Summary	Копіювати зведення
+Refresh	Оновити
+Set as Default Input	Зробити мовою введення типовою
+Set as Default Output	Зробити мовою виведення типовою
+Set as Default Output & Input	Зробити мовою виведення й введення типовою
+Unpin from Favorites	Прибрати з обраного
+Add to Favorites	Додати до обраного
+Unmute	Увімкнути звук
+Mute	Вимкнути звук
+Bluetooth Devices	Пристрої Bluetooth
+Refresh Devices	Оновити пристрої
+Copy Expression & Answer	Копіювати вираз і відповідь
+Delete Entry	Видалити запис
+Clear Calculator History	Очистити історію калькулятора
+Paste Result	Вставити результат
+Paste Together (Newlines)	Вставити разом (через переноси рядків)
+Paste Together (Markdown List)	Вставити разом (списком Markdown)
+Unpin Entry	Відкріпити запис
+Pin Entry	Закріпити запис
+Copy to Clipboard	Копіювати в буфер обміну
+Preview Image	Попередній перегляд зображення
+Quick Look Image	Швидкий перегляд зображення
+Copy Image Text	Копіювати текст із зображення
+Copy Markdown Link	Копіювати посилання Markdown
+Copy Body Text	Копіювати основний текст
+Clear Unpinned	Очистити незакріплені
+Paste as Plain Text	Вставити як звичайний текст
+Paste Clean URL (Strip Tracking)	Вставити чистий URL (без трекерів)
+Paste Pretty JSON	Вставити форматований JSON
+Paste as Single Line	Вставити одним рядком
+Paste Trimmed	Вставити без зайвих пробілів
+Paste Title Case	Вставити з великими літерами
+Paste UPPERCASE	Вставити ВЕЛИКИМИ ЛІТЕРАМИ
+Paste lowercase	Вставити малими літерами
+Ask AI About This Clip	Запитати AI про цей фрагмент
+Add to Paste Stack	Додати до стеку вставлення
+Open Paste Deck	Відкрити колоду вставлення
+Clear Paste Stack	Очистити стек вставлення
+Paste Combined Text	Вставити об’єднаний текст
+Switch to Markdown List	Перемкнути на список Markdown
+Switch to Newlines	Перемкнути на переноси рядків
+Cancel Preview	Скасувати попередній перегляд
+Return to Clipboard List	Повернутися до списку буфера обміну
+Paste Top Card	Вставити верхню карту
+Sink Card to Bottom	Опустити карту вниз
+Drop Top Card from Deck	Прибрати верхню карту з колоди
+Clear Paste Deck	Очистити колоду вставлення
+Show Contact	Показати контакт
+Open Contact	Відкрити контакт
+Open in Contacts	Відкрити в Контактах
+Compose Email	Написати листа
+FaceTime Video	Відео FaceTime
+FaceTime Audio	Аудіо FaceTime
+Refresh Contacts	Оновити контакти
+JSON Web Token	Вебтокен JSON
+Text replacement	Заміна тексту
+Reload Plugin	Перезавантажити плагін
+Reset Plugin Data	Скинути дані плагіна
+Browse open browser tabs	Переглянути відкриті вкладки браузера
+Refresh Price	Оновити ціну
+Press ↵ again to restart	Натисніть ↵ ще раз для перезапуску
+Press ↵ again to shut down	Натисніть ↵ ще раз для вимкнення
+Press ↵ again to sign out	Натисніть ↵ ще раз для виходу з облікового запису
+Press ↵ again to log out	Натисніть ↵ ще раз для виходу з системи
+Press ↵ again to empty Recycle Bin	Натисніть ↵ ще раз для спорожнення кошика
+Press ↵ again to empty trash	Натисніть ↵ ще раз для спорожнення кошика
+Press ↵ again to confirm	Натисніть ↵ ще раз для підтвердження
+Allow Sleep	Дозволити сон
+Prevent Sleep	Не давати заснути
+Your PC stays awake when idle	ПК не засинає у простої
+Your Mac stays awake when idle	Mac не засинає у простої
+Showing hidden files in Finder	У Finder показано приховані файли
+Showing hidden files in Explorer	У Проводнику показано приховані файли
+Show or hide hidden files in Explorer	Показати або сховати приховані файли у Проводнику
+Muted · Default microphone is muted	Звук вимкнено · Типовий мікрофон вимкнено
+Unmuted · Mute or unmute default microphone	Звук увімкнено · Вимкнути або увімкнути звук типового мікрофона
+No other apps to hide	Немає інших програм для приховування
+Hid 1 other app	Сховано ще 1 програму
+No open apps to unhide	Немає відкритих програм для показу
+Unhid 1 app	Показано 1 програму
+No ejectable disks	Немає дисків для вилучення
+Ejecting 1 disk…	Вилучення 1 диска…
+Grant Accessibility to dismiss notifications	Надайте доступ «Доступність», щоб закривати сповіщення
+No notifications to dismiss	Немає сповіщень для закриття
+Dismissed 1 notification	Закрито 1 сповіщення
+Toggle Selected Item	Перемкнути вибраний елемент
+Toggle App and Files	Перемкнути програму й файли
+Review Login Items in System Settings	Перевірити об’єкти входу в «Налаштуваннях системи»
+Memory	Пам’ять
+Disk Available	Вільно на диску
+Retry Translation	Повторити переклад
+Translate Now	Перекласти зараз
+Copy Translation	Копіювати переклад
+Paste Translation	Вставити переклад
+Swap Languages	Поміняти мови місцями
+Change Target Language	Змінити мову перекладу
+Change Source Language	Змінити мову оригіналу
+Allow Google Translate Fallback	Дозволити резервний Google Translate
+Use OpenCode Only	Використовувати лише OpenCode
+Change Price Symbol	Змінити символ ціни
+Set Price Symbol	Задати символ ціни
+No summon hotkey active · select to retry	Сполучення виклику неактивне · виберіть, щоб повторити
+Currently ⌘Space · switch to ⌥Space	Зараз ⌘Space · перемкнутися на ⌥Space
+Currently {key} · switch to ⌘Space	Зараз {key} · перемкнутися на ⌘Space
+Disable macOS Spotlight ⌘Space and switch from {key}	Вимкнути Spotlight macOS на ⌘Space і перемкнутися з {key}
+{n} matches	Збігів: {n}
+Local	Моє місцезнаходження
+Type	Тип
+Source	Джерело
+Alias	Псевдонім
+Search {name}...	Пошук у {name}…
+Switch to {name}	Перейти до {name}
+Fetching USD price	Завантаження ціни в USD
+USD price unavailable	Ціна в USD недоступна
+Refreshing	Оновлення
+Open Calendar Settings  ↵	Відкрити налаштування календаря  ↵
+Continue  ↵	Продовжити  ↵
+Section	Розділ
+H	Макс.
+L	Мін.
+@kg	кг|кілограм|кілограми|кілограмів
+@g	г|грам|грами|грамів
+@l	л|літр|літри|літрів
+Check Again	Перевірити ще раз
+Checking Accessibility…	Перевірка доступності…
+Checking automatically while you enable it.	Автоматична перевірка під час увімкнення.

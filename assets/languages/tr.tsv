@@ -652,3 +652,876 @@ Search {name} for "{q}"	{name} içinde “{q}” ara
 @hr	saat
 @min	dakika
 @s	saniye
+Couldn’t copy to clipboard	Panoya kopyalanamadı
+Pasted image	Görsel yapıştırıldı
+Copied image	Görsel kopyalandı
+Show in File Explorer	Dosya Gezgini'nde Göster
+Show in Folder	Klasörde Göster
+Switch Output & Input	Çıkışı ve Girişi Değiştir
+Customize Root Widgets	Kök Bileşenleri Özelleştir
+Refresh Menu Items	Menü Öğelerini Yenile
+Downloads unavailable in preview	Önizlemede indirmeler kullanılamıyor
+Nothing playing	Çalan bir şey yok
+No files in Downloads	İndirilenler'de dosya yok
+Unavailable on Linux	Linux'ta kullanılamıyor
+Finish editing before importing	İçe aktarmadan önce düzenlemeyi bitirin
+Color picker disabled in demo	Renk seçici demoda devre dışı
+Color picker unavailable	Renk seçici kullanılamıyor
+Reloading apps…	Uygulamalar yeniden yükleniyor…
+Reset all learned ranking	Öğrenilen tüm sıralamayı sıfırla
+Press ↵ again to reset all ranking	Tüm sıralamayı sıfırlamak için ↵ tuşuna tekrar basın
+No hidden items	Gizli öğe yok
+Open In… is unavailable on Linux	"Şununla Aç…" Linux'ta kullanılamıyor
+Reset timer	Zamanlayıcıyı sıfırla
+Removed timer	Zamanlayıcı kaldırıldı
+Cleared finished timers	Biten zamanlayıcılar temizlendi
+Browser does not expose this action	Tarayıcı bu işlemi sunmuyor
+Tab unavailable · Refresh the list	Sekme kullanılamıyor · Listeyi yenileyin
+Closed tab	Sekme kapatıldı
+Copied tab URL	Sekme URL'si kopyalandı
+Cleared unpinned	Sabitlenmemişler temizlendi
+plain text	düz metin
+clip	pano öğesi
+Image file missing	Görsel dosyası eksik
+Copied clip	Pano öğesi kopyalandı
+Copied image text	Görseldeki metin kopyalandı
+No text found in image	Görselde metin bulunamadı
+Copied Markdown link	Markdown bağlantısı kopyalandı
+Copied preview text	Önizleme metni kopyalandı
+Unpinned	Sabitleme kaldırıldı
+Deleted	Silindi
+transform	dönüştür
+Nothing to transform	Dönüştürülecek bir şey yok
+Protected system process	Korumalı sistem işlemi
+Refresh Processes	İşlemleri Yenile
+Camera disabled in demo	Kamera demoda devre dışı
+Photo saved & copied	Fotoğraf kaydedildi ve kopyalandı
+Photo copied	Fotoğraf kopyalandı
+Waiting for frame…	Kare bekleniyor…
+Opened scanned URL	Taranan URL açıldı
+Switched camera	Kamera değiştirildi
+Switched to °F	°F'ye geçildi
+Switched to °C	°C'ye geçildi
+Using current location…	Geçerli konum kullanılıyor…
+Refreshing forecast…	Tahmin yenileniyor…
+Copied weather summary	Hava durumu özeti kopyalandı
+Couldn't open calendar	Takvim açılamadı
+Copied meeting link	Toplantı bağlantısı kopyalandı
+Copied message	Mesaj kopyalandı
+Copied event details	Etkinlik ayrıntıları kopyalandı
+Refreshing schedule…	Program yenileniyor…
+App changed — select it again	Uygulama değişti — yeniden seçin
+Force quit	Zorla çık
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	Parola güvenle kopyalanamadı (Wayland'da wl-clipboard 2.3+ gerekir)
+Couldn't copy password safely	Parola güvenle kopyalanamadı
+Quicklinks changed. Choose a link again.	Hızlı bağlantılar değişti. Bir bağlantıyı yeniden seçin.
+Run as Administrator (demo)	Yönetici Olarak Çalıştır (demo)
+Quick Look disabled in demo	Hızlı Bakış demoda devre dışı
+Quick Look unavailable	Hızlı Bakış kullanılamıyor
+Packaged apps can't be shown in File Explorer	Paketlenmiş uygulamalar Dosya Gezgini'nde gösterilemez
+Couldn't open terminal	Terminal açılamadı
+Type a search query first	Önce bir arama sorgusu yazın
+Copied URL	URL kopyalandı
+Copied path	Yol kopyalandı
+Copied password	Parola kopyalandı
+Demo prices are fixed	Demo fiyatları sabittir
+Price refresh unavailable	Fiyat yenileme kullanılamıyor
+password	parola
+answer	yanıt
+Could not change Keep Awake	Uyanık Tut değiştirilemedi
+Could not change hidden files	Gizli dosyalar değiştirilemedi
+Explorer	Explorer
+Finder	Finder
+No microphone volume control	Mikrofon ses denetimi yok
+Microphone muted	Mikrofon sessize alındı
+Microphone unmuted	Mikrofonun sessizi açıldı
+No frontmost app detected	Ön plandaki uygulama algılanmadı
+Couldn't open Recycle Bin	Geri Dönüşüm Kutusu açılamadı
+Windows couldn't complete that action	Windows bu işlemi tamamlayamadı
+Copied system summary	Sistem özeti kopyalandı
+Refreshed	Yenilendi
+This output has no volume control	Bu çıkışın ses denetimi yok
+Muted	Sessize alındı
+Unmuted	Sessizden çıkarıldı
+Refreshed audio devices	Ses cihazları yenilendi
+Screen OCR ready	Ekran OCR hazır
+Screen OCR is already running	Ekran OCR zaten çalışıyor
+Screen capture or text recognition failed	Ekran yakalama veya metin tanıma başarısız
+No text found in selection	Seçimde metin bulunamadı
+Audio device unavailable	Ses cihazı kullanılamıyor
+No input devices	Giriş cihazı yok
+No output devices	Çıkış cihazı yok
+Fixed	Sabit
+Loading audio devices…	Ses cihazları yükleniyor…
+Waiting for system audio	Sistem sesi bekleniyor
+No audio devices	Ses cihazı yok
+Connect speakers, headphones, or a microphone	Hoparlör, kulaklık veya mikrofon bağlayın
+Try another device name or clear your filter	Başka bir cihaz adı deneyin veya filtrenizi temizleyin
+Couldn't schedule meeting reminders	Toplantı anımsatıcıları planlanamadı
+Checking Calendar…	Takvim denetleniyor…
+Meetings overlap · Choose one to join	Toplantılar çakışıyor · Katılmak için birini seçin
+No upcoming meetings with a link	Bağlantısı olan yaklaşan toplantı yok
+Copy Event Details	Etkinlik Ayrıntılarını Kopyala
+Couldn't create event	Etkinlik oluşturulamadı
+Allow Calendar access in Settings to save the event	Etkinliği kaydetmek için Ayarlar'da Takvim erişimine izin verin
+No writable default calendar	Yazılabilir varsayılan takvim yok
+Check the event date and local time	Etkinlik tarihini ve yerel saati denetleyin
+Meeting reminders on	Toplantı anımsatıcıları açık
+Meeting reminders off	Toplantı anımsatıcıları kapalı
+Saving event	Etkinlik kaydediliyor
+Tab to edit details	Ayrıntıları düzenlemek için Tab
+Event draft	Etkinlik taslağı
+Can't start selection capture — reopen Switchblade	Seçim yakalama başlatılamıyor — Switchblade'i yeniden açın
+Focus changed — select the text again	Odak değişti — metni yeniden seçin
+Allow Accessibility to read the selection	Seçimi okumak için Erişilebilirlik'e izin verin
+Secure field excluded	Güvenli alan hariç tutuldu
+App didn't respond — wait until it's ready	Uygulama yanıt vermedi — hazır olana kadar bekleyin
+Couldn't confirm the editor — nothing was sent	Düzenleyici doğrulanamadı — hiçbir şey gönderilmedi
+Selection unavailable — use another editor	Seçim kullanılamıyor — başka bir düzenleyici kullanın
+Selection changed — select the text again	Seçim değişti — metni yeniden seçin
+Incomplete selection — select one block of text	Eksik seçim — tek bir metin bloğu seçin
+Selection too large — select less text	Seçim çok büyük — daha az metin seçin
+Select some text first	Önce biraz metin seçin
+Can't paste into this app	Bu uygulamaya yapıştırılamıyor
+OpenCode server isn't reachable	OpenCode sunucusuna ulaşılamıyor
+Continued in Chat	Sohbette devam edildi
+Wait for answer to finish	Yanıtın bitmesini bekleyin
+No answer to paste	Yapıştırılacak yanıt yok
+No answer from OpenCode	OpenCode'dan yanıt yok
+OpenCode request failed	OpenCode isteği başarısız
+Default changed via CLI. Save to replace it or press Esc to keep it.	Varsayılan CLI üzerinden değiştirildi. Değiştirmek için kaydedin veya korumak için Esc'ye basın.
+AI command model reset to server default	AI komut modeli sunucu varsayılanına sıfırlandı
+Default AI command model saved	Varsayılan AI komut modeli kaydedildi
+Copied model	Model kopyalandı
+OpenCode URL reset to auto-discovery	OpenCode URL'si otomatik keşfe sıfırlandı
+Use Server Password instead of user:pass@ in URL	URL'deki user:pass@ yerine Sunucu Parolası'nı kullanın
+Enter a valid http:// or https:// URL without query or fragment	Sorgu veya parça içermeyen geçerli bir http:// veya https:// URL'si girin
+Free	Ücretsiz
+Detached clipboard	Pano ayrıldı
+Attached clipboard	Pano eklendi
+Copied answer	Yanıt kopyalandı
+No answer to copy	Kopyalanacak yanıt yok
+Couldn't open session in OpenCode	OpenCode'da oturum açılamadı
+Send a message first to open in OpenCode	OpenCode'da açmak için önce bir mesaj gönderin
+No OpenCode session to open yet	Henüz açılacak OpenCode oturumu yok
+Starting OpenCode…	OpenCode başlatılıyor…
+Opening OpenCode…	OpenCode açılıyor…
+Approved permission	İzin onaylandı
+Denied permission	İzin reddedildi
+New thread	Yeni konu
+Interrupted session	Oturum kesildi
+Steer session…	Oturumu yönlendir…
+Steer follow-up…	Takip isteğini yönlendir…
+Copied	Kopyalandı
+Press ↵ to retry	Yeniden denemek için ↵ tuşuna basın
+Enter	Gir
+No models available	Kullanılabilir model yok
+Open OpenCode to add a provider or enable a model	Sağlayıcı eklemek veya bir modeli etkinleştirmek için OpenCode'u açın
+Password required	Parola gerekli
+Enter your OpenCode server password in Settings	OpenCode sunucu parolanızı Ayarlar'a girin
+OpenCode isn’t running	OpenCode çalışmıyor
+Start OpenCode to chat and run AI commands	Sohbet etmek ve AI komutlarını çalıştırmak için OpenCode'u başlatın
+Free models included, no account needed · ⌘, for a remote server	Ücretsiz modeller dahil, hesap gerekmez · Uzak sunucu için ⌘,
+Ask OpenCode	OpenCode'a Sor
+Filter models or variants…	Modelleri veya varyantları filtrele…
+No matching models	Eşleşen model yok
+Loading models from OpenCode…	OpenCode'dan modeller yükleniyor…
+↓ Latest	↓ En yeni
+No text to save as a snippet	Parça olarak kaydedilecek metin yok
+No text to ask about	Hakkında sorulacak metin yok
+Attached the clip · ask anything	Pano öğesi eklendi · her şeyi sorun
+last card	son kart
+Clip no longer in history	Pano öğesi artık geçmişte değil
+Paste Deck empty	Yapıştırma Destesi boş
+Cycled card to bottom	Kart en alta döndürüldü
+Cleared Paste Deck	Yapıştırma Destesi temizlendi
+Paste Deck is empty	Yapıştırma Destesi boş
+Paste interrupted · Queue kept	Yapıştırma kesildi · Kuyruk korundu
+Partial paste · Check the text before retrying · Queue kept	Kısmi yapıştırma · Yeniden denemeden önce metni denetleyin · Kuyruk korundu
+Partial paste · Check the text before retrying	Kısmi yapıştırma · Yeniden denemeden önce metni denetleyin
+Pasted stack	Yığın yapıştırıldı
+Cleared Paste Stack	Yapıştırma Yığını temizlendi
+Search Screenshots is macOS-only	Ekran Görüntüsü Arama yalnızca macOS'ta kullanılabilir
+Refreshed screenshots	Ekran görüntüleri yenilendi
+0 queued	0 sırada
+Link	Bağlantı
++1 more line	+1 satır daha
+Paste Together	Birlikte Yapıştır
+Newlines	Satır sonları
+Markdown list	Markdown listesi
+Tab to switch	Geçiş için Tab
+Drop non-text clips to combine. Queue stays unchanged.	Birleştirmek için metin dışı pano öğelerini bırakın. Kuyruk değişmez.
+Queue stays kept if paste fails	Yapıştırma başarısız olursa kuyruk korunur
+Copied email	E-posta kopyalandı
+Copied phone number	Telefon numarası kopyalandı
+Couldn't open contact	Kişi açılamadı
+Refreshing contacts…	Kişiler yenileniyor…
+Birthday	Doğum günü
+Email	E-posta
+Phone	Telefon
+Address	Adres
+No Windows Contacts folder	Windows Kişiler klasörü yok
+Contacts unavailable	Kişiler kullanılamıyor
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	Burada aramak için Windows Kişiler klasörüne .vcf veya .contact kartları ekleyin
+Contacts integration is not supported on this platform	Kişiler tümleştirmesi bu platformda desteklenmiyor
+Loading contacts…	Kişiler yükleniyor…
+Reading your Windows Contacts folder	Windows Kişiler klasörünüz okunuyor
+Reading cards from Contacts	Kişiler'den kartlar okunuyor
+Allow Contacts Access	Kişiler Erişimine İzin Ver
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade kişilerinizi arar ve yaklaşan doğum günlerini yerel olarak gösterir.
+Contacts Access Denied	Kişiler Erişimi Reddedildi
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Windows Kişiler klasörünüzü okuyamadı. Klasörün erişimini denetleyin, ardından yenileyin.
+Enable Switchblade in Privacy & Security → Contacts, then return here.	Switchblade'i Gizlilik ve Güvenlik → Kişiler'de etkinleştirin, ardından buraya dönün.
+Contacts Access Restricted	Kişiler Erişimi Kısıtlandı
+Check Screen Time restrictions or ask your administrator to allow access.	Ekran Süresi kısıtlamalarını denetleyin veya erişime izin vermesi için yöneticinize sorun.
+Couldn’t Load Contacts	Kişiler Yüklenemedi
+Check that you can open your Contacts folder in File Explorer.	Kişiler klasörünüzü Dosya Gezgini'nde açabildiğinizi denetleyin.
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	Sistem Ayarları › Gizlilik ve Güvenlik › Kişiler'de Switchblade'in erişimini denetleyin.
+Try another name, company, email or phone	Başka bir ad, şirket, e-posta veya telefon deneyin
+No shared contacts	Paylaşılan kişi yok
+Only contacts you share with Switchblade appear here	Burada yalnızca Switchblade ile paylaştığınız kişiler görünür
+No contacts	Kişi yok
+Your Windows Contacts folder is empty	Windows Kişiler klasörünüz boş
+Your contacts will appear here	Kişileriniz burada görünecek
+Contacts · Limited Access	Kişiler · Sınırlı Erişim
+OpenCode password saved	OpenCode parolası kaydedildi
+OpenCode password cleared	OpenCode parolası temizlendi
+Open Dictionary	Sözlüğü Aç
+Copy Answer	Yanıtı Kopyala
+Look Up Selected Word	Seçili Sözcüğü Ara
+Copy Selected Synonym	Seçili Eş Anlamlıyı Kopyala
+Copy Definition	Tanımı Kopyala
+Copy Etymology	Köken Bilgisini Kopyala
+Copy Headword	Sözcük Başını Kopyala
+Looking up…	Aranıyor…
+Copied definition	Tanım kopyalandı
+Copied etymology	Köken bilgisi kopyalandı
+Definitions, synonyms, and word origins	Tanımlar, eş anlamlılar ve sözcük kökenleri
+Look up any word	Herhangi bir sözcüğü ara
+Searching definitions and thesaurus	Tanımlar ve eş anlamlılar sözlüğü aranıyor
+No exact match	Tam eşleşme yok
+DERIVATIVES	TÜREVLER
+No synonyms found	Eş anlamlı bulunamadı
+synonyms	eş anlamlılar
+ANTONYMS	ZIT ANLAMLILAR
+No origin recorded	Köken kaydı yok
+ORIGIN	KÖKEN
+Add to Combo	Kombinasyona Ekle
+Save Combo…	Kombinasyonu Kaydet…
+Remove Last Emoji	Son Emojiyi Kaldır
+Cancel Combo	Kombinasyonu İptal Et
+Rename Combo…	Kombinasyonu Yeniden Adlandır…
+Remove Combo	Kombinasyonu Kaldır
+Unpin Favorite	Favorilerden Sabitlemeyi Kaldır
+Pin to Favorites	Favorilere Sabitle
+Save Emoji Combo…	Emoji Kombinasyonunu Kaydet…
+Pick at least one emoji first	Önce en az bir emoji seçin
+Paste or copy a few emoji first	Önce birkaç emoji yapıştırın veya kopyalayın
+Couldn’t remove combo. Check emoji-combos.tsv.	Kombinasyon kaldırılamadı. emoji-combos.tsv dosyasını denetleyin.
+Couldn’t save. Check emoji-combos.tsv for changes.	Kaydedilemedi. Değişiklikler için emoji-combos.tsv dosyasını denetleyin.
+Give the combo a name first	Önce kombinasyona bir ad verin
+Couldn’t save. Check emoji-favorites.tsv.	Kaydedilemedi. emoji-favorites.tsv dosyasını denetleyin.
+Rename Combo	Kombinasyonu Yeniden Adlandır
+Save Emoji Combo	Emoji Kombinasyonunu Kaydet
+New combo	Yeni kombinasyon
+Name, e.g. always has been	Ad, örn. always has been
+Search the name in Emoji to paste the whole combo	Tüm kombinasyonu yapıştırmak için adı Emoji'de arayın
+Pick emoji to build a combo	Kombinasyon oluşturmak için emoji seçin
+an argument	bir bağımsız değişken
+Editing disabled in demo	Düzenleme demoda devre dışı
+Bundled extension has no local manifest file	Paketlenmiş uzantının yerel bildirim dosyası yok
+Extensions folder disabled in demo	Uzantılar klasörü demoda devre dışı
+Couldn't open extensions folder	Uzantılar klasörü açılamadı
+Still converting the last one…	Son öğe hâlâ dönüştürülüyor…
+Couldn’t create a scratch folder	Geçici klasör oluşturulamadı
+Copy Path	Yolu Kopyala
+Copy Source Link	Kaynak Bağlantısını Kopyala
+Reload Library	Kitaplığı Yeniden Yükle
+Edit GIF Settings	GIF Ayarlarını Düzenle
+Copied source link	Kaynak bağlantısı kopyalandı
+Couldn’t open the folder	Klasör açılamadı
+Couldn't start OpenCode	OpenCode başlatılamadı
+Approve Permission	İzni Onayla
+Deny Permission	İzni Reddet
+Paste Answer	Yanıtı Yapıştır
+Switch Model	Modeli Değiştir
+Copy Session ID	Oturum Kimliğini Kopyala
+Interrupt Session	Oturumu Kes
+New Thread	Yeni Konu
+Quick-Steer in Chat	Sohbette Hızlı Yönlendir
+Use Current Location	Geçerli Konumu Kullan
+Switch to Celsius (°C)	Celsius'a Geç (°C)
+Switch to Fahrenheit (°F)	Fahrenheit'a Geç (°F)
+Refresh Forecast	Tahmini Yenile
+Copy Weather Summary	Hava Durumu Özetini Kopyala
+Paste Snippet	Parçayı Yapıştır
+Copy Expanded	Genişletilmişi Kopyala
+Edit Snippet	Parçayı Düzenle
+Enter Argument	Bağımsız Değişken Gir
+Run on Selection & Paste Back	Seçimde Çalıştır ve Geri Yapıştır
+Run on Clipboard & Copy	Panoda Çalıştır ve Kopyala
+Open in Editor	Düzenleyicide Aç
+Open Manifest in Editor	Bildirimi Düzenleyicide Aç
+Copy Command Title	Komut Başlığını Kopyala
+New from Clipboard	Panodan Yeni
+Delete Snippet	Parçayı Sil
+Save Current Browser Tab	Geçerli Tarayıcı Sekmesini Kaydet
+Open Quicklink	Hızlı Bağlantıyı Aç
+Edit Quicklink	Hızlı Bağlantıyı Düzenle
+New Quicklink	Yeni Hızlı Bağlantı
+Edit quicklinks.tsv	quicklinks.tsv dosyasını düzenle
+Delete Quicklink	Hızlı Bağlantıyı Sil
+Copy Meeting Link	Toplantı Bağlantısını Kopyala
+Copy Running Late Message	Gecikeceğim Mesajını Kopyala
+Refresh Schedule	Programı Yenile
+Uninstall App	Uygulamayı Kaldır
+Run as Administrator	Yönetici Olarak Çalıştır
+Copy Name	Adı Kopyala
+Open Folder	Klasörü Aç
+Open In…	Şununla Aç…
+Open in Terminal	Terminalde Aç
+Copy File	Dosyayı Kopyala
+Copy Result	Sonucu Kopyala
+Copy Contrast Ratio	Karşıtlık Oranını Kopyala
+Copy HEX	HEX'i Kopyala
+Copy RGB	RGB'yi Kopyala
+Copy HSL	HSL'yi Kopyala
+Copy OKLCH	OKLCH'yi Kopyala
+Focus Search	Aramaya Odaklan
+Open in Browser	Tarayıcıda Aç
+Quit Process (SIGTERM)	İşlemi Sonlandır (SIGTERM)
+Force Kill (SIGKILL)	Zorla Öldür (SIGKILL)
+Copy PID	PID'yi Kopyala
+Open Setting	Ayarı Aç
+Copy Settings URL	Ayarlar URL'sini Kopyala
+Paste Back	Geri Yapıştır
+Copy Transformed	Dönüştürülmüşü Kopyala
+Paste Emoji	Emoji Yapıştır
+Copy Emoji	Emojiyi Kopyala
+Copy Emoji Name	Emoji Adını Kopyala
+Run Command	Komutu Çalıştır
+Open Scanned URL	Taranan URL'yi Aç
+Copy Scanned URL	Taranan URL'yi Kopyala
+Copy Photo	Fotoğrafı Kopyala
+Save Photo	Fotoğrafı Kaydet
+Couldn’t save shortcuts	Kısayollar kaydedilemedi
+Already your summon shortcut	Zaten çağırma kısayolunuz
+Reserved for Summon Switchblade	Switchblade'i Çağırma için ayrıldı
+Shortcuts changed. Press the keys again.	Kısayollar değişti. Tuşlara yeniden basın.
+Multiple owners. Remove duplicates in Hotkeys.	Birden çok sahip. Kısayollar'daki yinelenenleri kaldırın.
+Shortcut changed. Press the keys again.	Kısayol değişti. Tuşlara yeniden basın.
+Enable or reinstall this item first	Önce bu öğeyi etkinleştirin veya yeniden yükleyin
+Already using default shortcut	Zaten varsayılan kısayol kullanılıyor
+No shortcut to remove	Kaldırılacak kısayol yok
+Unsupported key for a shortcut	Kısayol için desteklenmeyen tuş
+Restoring your previous keyboard mapping	Önceki klavye eşlemeniz geri yükleniyor
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	Klavye eşlemesi geri yüklenemedi. Yeniden denemek için ⌘R tuşuna basın.
+Copied query	Sorgu kopyalandı
+Refreshed processes	İşlemler yenilendi
+Stopped	Durduruldu
+Stopped steering	Yönlendirme durduruldu
+Copied code	Kod kopyalandı
+Copied glass values	Cam değerleri kopyalandı
+Move Up in Favorites	Favorilerde Yukarı Taşı
+Move Down in Favorites	Favorilerde Aşağı Taşı
+None (unavailable)	Yok (kullanılamıyor)
+Turn off Spotlight’s ⌘Space shortcut in System Settings	Spotlight'ın ⌘Space kısayolunu Sistem Ayarları'nda kapatın
+Record Hotkey	Kısayol Tuşunu Kaydet
+Use Alt+Space	Alt+Space kullan
+Use Ctrl+Space	Ctrl+Space kullan
+Use ⌥Space	⌥Space kullan
+Use ⌃Space	⌃Space kullan
+Reset to Default	Varsayılanlara Sıfırla
+Cut	Kes
+Enter argument…	Bağımsız değişken girin…
+Describe your event	Etkinliğinizi açıklayın
+Couldn't read menu items	Menü öğeleri okunamadı
+Menu access unavailable	Menü erişimi kullanılamıyor
+Menu item unavailable	Menü öğesi kullanılamıyor
+Import Snippets…	Parçaları İçe Aktar…
+Import Quicklinks…	Hızlı Bağlantıları İçe Aktar…
+Undo Last Import	Son İçe Aktarmayı Geri Al
+Import undone	İçe aktarma geri alındı
+Couldn't read this export. Check its format and size.	Bu dışa aktarma okunamadı. Biçimini ve boyutunu denetleyin.
+Choose a Raycast JSON export or an Alfred collection	Bir Raycast JSON dışa aktarımı veya Alfred koleksiyonu seçin
+Choose a Raycast snippet JSON or an Alfred collection	Bir Raycast parça JSON'u veya Alfred koleksiyonu seçin
+Choose a Raycast Quicklinks JSON export	Bir Raycast Quicklinks JSON dışa aktarımı seçin
+snippet	parça
+snippets	parçalar
+quicklink	hızlı bağlantı
+quicklinks	hızlı bağlantılar
+Plugin pack not found	Eklenti paketi bulunamadı
+Plugin has no resolved .wasm module path	Eklentinin çözümlenmiş .wasm modül yolu yok
+Could not read plugin module (missing, symlink, or over 16 MiB)	Eklenti modülü okunamadı (eksik, sembolik bağlantı veya 16 MiB'den büyük)
+Copied secret	Gizli bilgi kopyalandı
+plugin text	eklenti metni
+No plugin module to reload	Yeniden yüklenecek eklenti modülü yok
+Could not read plugin module	Eklenti modülü okunamadı
+Plugin data cleared	Eklenti verileri temizlendi
+Plugin error	Eklenti hatası
+Waiting for plugin results	Eklenti sonuçları bekleniyor
+Try a different search	Başka bir arama deneyin
+Nothing to show	Gösterilecek bir şey yok
+Plugin	Eklenti
+Form	Form
+Plugin stopped	Eklenti durduruldu
+Couldn't load plugin	Eklenti yüklenemedi
+Submit	Gönder
+No plugin open	Açık eklenti yok
+Run a plugin command from Search.	Aramadan bir eklenti komutu çalıştırın.
+Detail	Ayrıntı
+Finish editing this Quicklink first	Önce bu Hızlı Bağlantıyı düzenlemeyi bitirin
+No active browser tab found	Etkin tarayıcı sekmesi bulunamadı
+This tab has no supported URL	Bu sekmenin desteklenen bir URL'si yok
+Quicklink not found	Hızlı bağlantı bulunamadı
+Couldn't save. Check quicklinks.tsv	Kaydedilemedi. quicklinks.tsv dosyasını denetleyin
+No quicklink selected	Hızlı bağlantı seçilmedi
+This link changed elsewhere. Reopen it to edit the latest version.	Bu bağlantı başka yerde değişti. En son sürümü düzenlemek için yeniden açın.
+Couldn't save. Check for changes to quicklinks.tsv	Kaydedilemedi. quicklinks.tsv dosyasındaki değişiklikleri denetleyin
+Not installed	Yüklü değil
+System Default	Sistem Varsayılanı
+Try another name or clear the search	Başka bir ad deneyin veya aramayı temizleyin
+Search ({query})	Ara ({query})
+Direct URL	Doğrudan URL
+Built-in	Yerleşik
+Custom	Özel
+Trigger	Tetikleyici
+Opens In	Açıldığı Yer
+Keyword	Anahtar sözcük
+Name	Ad
+Switchblade docs	Switchblade belgeleri
+https://example.com or …?q={query}	https://example.com veya …?q={query}
+Add {query} to the link to create a search shortcut.	Arama kısayolu oluşturmak için bağlantıya {query} ekleyin.
+Try another keyword or name	Başka bir anahtar sözcük veya ad deneyin
+No quicklinks yet	Henüz hızlı bağlantı yok
+Save search URLs or active browser tabs for instant launch	Anında başlatma için arama URL'lerini veya etkin tarayıcı sekmelerini kaydedin
+New quicklink	Yeni hızlı bağlantı
+Couldn’t save aliases	Diğer adlar kaydedilemedi
+Type an alias first	Önce bir diğer ad yazın
+Analyze Storage	Depolamayı Çözümle
+Reset Ranking	Sıralamayı Sıfırla
+Bluetooth Device	Bluetooth Cihazı
+Type a bundle ID or app name	Bir paket kimliği veya uygulama adı yazın
+Type a pattern to ignore	Yoksayılacak bir desen yazın
+Already ignored, or not a valid ID	Zaten yoksayılıyor veya geçerli bir kimlik değil
+Already ignored, or empty pattern	Zaten yoksayılıyor veya desen boş
+Couldn't clear the password	Parola temizlenemedi
+Couldn't save that password	Bu parola kaydedilemedi
+Type a password first	Önce bir parola yazın
+No matching currencies	Eşleşen para birimi yok
+Try a code or a name, like IDR or Rupiah	Bir kod veya ad deneyin, örn. IDR veya Rupiah
+Accessibility enabled	Erişilebilirlik etkinleştirildi
+Import disabled in demo	İçe aktarma demoda devre dışı
+Tray icon	Sistem tepsisi simgesi
+Menu bar icon	Menü çubuğu simgesi
+Clipboard History on	Pano Geçmişi açık
+Clipboard History off	Pano Geçmişi kapalı
+Clipboard items shown in search	Pano öğeleri aramada gösteriliyor
+Clipboard items hidden from search	Pano öğeleri aramada gizlendi
+Files shown in search	Dosyalar aramada gösteriliyor
+Files hidden from search	Dosyalar aramada gizlendi
+Ignore API Keys & Secrets on	API Anahtarlarını ve Gizli Bilgileri Yoksay açık
+Ignore API Keys & Secrets off	API Anahtarlarını ve Gizli Bilgileri Yoksay kapalı
+Link Previews on	Bağlantı Önizlemeleri açık
+Link Previews off	Bağlantı Önizlemeleri kapalı
+Hidden from screen share	Ekran paylaşımından gizli
+Visible in screen share	Ekran paylaşımında görünür
+Panel starts compact	Panel sıkışık başlar
+Panel starts expanded	Panel genişletilmiş başlar
+Alt+Tab window switcher on	Alt+Tab pencere değiştirici açık
+Alt+Tab switcher on (shortcut hook unavailable)	Alt+Tab değiştirici açık (kısayol kancası kullanılamıyor)
+⌘Tab window switcher on	⌘Tab pencere değiştirici açık
+⌘Tab switcher on (grant Accessibility in Permissions)	⌘Tab değiştirici açık (İzinler'de Erişilebilirlik verin)
+Alt+Tab window switcher off	Alt+Tab pencere değiştirici kapalı
+⌘Tab window switcher off	⌘Tab pencere değiştirici kapalı
+Copied CLI command	CLI komutu kopyalandı
+Row types hidden	Satır türleri gizlendi
+Row types shown	Satır türleri gösteriliyor
+Inline autocomplete on	Satır içi otomatik tamamlama açık
+Inline autocomplete off	Satır içi otomatik tamamlama kapalı
+GIF Mode on: search GIF in Root	GIF Modu açık: Kök'te GIF arayın
+GIF Mode off	GIF Modu kapalı
+Reading Windows Contacts…	Windows Kişiler okunuyor…
+Check Screen Time or ask your administrator	Ekran Süresi'ni denetleyin veya yöneticinize sorun
+Can’t verify access. Check Privacy & Security › Contacts.	Erişim doğrulanamıyor. Gizlilik ve Güvenlik › Kişiler'i denetleyin.
+Restored Spotlight ⌘Space (⌥Space unavailable)	Spotlight ⌘Space geri yüklendi (⌥Space kullanılamıyor)
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space kullanılamıyor — Spotlight'ı Sistem Ayarları'nda yeniden etkinleştirin
+Dock icon shown	Dock simgesi gösteriliyor
+Dock icon hidden	Dock simgesi gizlendi
+Start with Windows enabled	Windows ile başlatma etkin
+Launch at login enabled	Oturum açılışında başlatma etkin
+Start with Windows disabled	Windows ile başlatma devre dışı
+Launch at login disabled	Oturum açılışında başlatma devre dışı
+Approve Switchblade in System Settings › Login Items	Sistem Ayarları › Oturum Açma Öğeleri'nde Switchblade'i onaylayın
+Couldn't update startup setting	Başlangıç ayarı güncellenemedi
+Couldn't update login item — install in Applications first	Oturum açma öğesi güncellenemedi — önce Uygulamalar'a yükleyin
+Feedback link disabled in demo	Geri bildirim bağlantısı demoda devre dışı
+Couldn't open feedback page	Geri bildirim sayfası açılamadı
+1 match	1 eşleşme
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	X11 veya GlobalShortcuts kullanır; aksi halde switchblade --show bağlayın.
+Add from an item	Bir öğeden ekle
+Hidden	Gizli
+Try another name or an alias	Başka bir ad veya diğer ad deneyin
+No applications yet	Henüz uygulama yok
+They appear here once Switchblade has found them	Switchblade onları bulduğunda burada görünürler
+Custom URL	Özel URL
+Auto-discovery	Otomatik keşif
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374 (otomatik için boş bırakın)
+Leave empty to auto-discover via service.json (49374, fallback 4096).	service.json üzerinden otomatik keşif için boş bırakın (49374, yedek 4096).
+Remote servers	Uzak sunucular
+Enter an http:// or https:// base URL. Put credentials in Server Password.	Bir http:// veya https:// temel URL'si girin. Kimlik bilgilerini Sunucu Parolası'na koyun.
+Custom default	Özel varsayılan
+Filter models or type provider/model#variant	Modelleri filtreleyin veya provider/model#variant yazın
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	Ask AI ve AI komutları için kullanılır. Seçmek için ↑↓, kaydetmek için ↵.
+The variant is optional. For example: provider/model#variant	Varyant isteğe bağlıdır. Örneğin: provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	Eşleşen model yok. Özel bir provider/model kaydetmek için ↵ tuşuna basın.
+How Switchblade chooses a model	Switchblade bir modeli nasıl seçer
+A command’s own model takes priority. Otherwise it uses this default.	Bir komutun kendi modeli önceliklidir. Aksi halde bu varsayılan kullanılır.
+Without a default	Varsayılan olmadan
+Ask AI and AI commands use the OpenCode server’s default model.	Ask AI ve AI komutları OpenCode sunucusunun varsayılan modelini kullanır.
+A password is stored for OpenCode	OpenCode için bir parola saklanıyor
+No password is stored	Saklanan parola yok
+Server password	Sunucu parolası
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	HTTP Basic kimlik doğrulaması olarak gönderilir (user: opencode). Yerel olarak saklanır, yalnızca hesabınız okuyabilir.
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	HTTP Basic kimlik doğrulaması olarak gönderilir (user: opencode). Yerel olarak saklanır (0600).
+Nothing is ignored yet	Henüz hiçbir şey yoksayılmıyor
+No ignored apps	Yoksayılan uygulama yok
+1 app skipped while recording	Kayıt sırasında 1 uygulama atlandı
+apps	uygulama
+Clips copied from the apps you add here are never recorded	Buraya eklediğiniz uygulamalardan kopyalanan pano öğeleri asla kaydedilmez
+App name or .exe	Uygulama adı veya .exe
+App ID or window class	Uygulama kimliği veya pencere sınıfı
+Bundle ID or app name	Paket kimliği veya uygulama adı
+Matches active app on X11, Hyprland, and Sway	X11, Hyprland ve Sway'de etkin uygulamayla eşleşir
+Ignore clips copied from an app	Bir uygulamadan kopyalanan pano öğelerini yoksay
+No patterns are ignored yet	Henüz hiçbir desen yoksayılmıyor
+No ignored patterns	Yoksayılan desen yok
+1 pattern skipped while recording	Kayıt sırasında 1 desen atlandı
+patterns	desenler
+Clips matching the patterns you add here are never recorded	Buraya eklediğiniz desenlerle eşleşen pano öğeleri asla kaydedilmez
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	* joker karakterlerini kullanın, örn. sk-*, ghp_*, Bearer *
+This snippet changed. Reopen it before editing.	Bu parça değişti. Düzenlemeden önce yeniden açın.
+Couldn't save. Check whether snippets.tsv changed or is read-only.	Kaydedilemedi. snippets.tsv dosyasının değişip değişmediğini veya salt okunur olup olmadığını denetleyin.
+Snippet auto-expand on	Parça otomatik genişletme açık
+Snippet auto-expand off	Parça otomatik genişletme kapalı
+Clipboard trimmed to 256 KB	Pano 256 KB'a kırpıldı
+Copy some text first	Önce biraz metin kopyalayın
+Couldn't save snippets.tsv	snippets.tsv kaydedilemedi
+No selection captured	Seçim yakalanmadı
+Scripts folder disabled in demo	Betikler klasörü demoda devre dışı
+Couldn't open scripts folder	Betikler klasörü açılamadı
+Loaded 1 script	1 betik yüklendi
+Template changed. Open it again.	Şablon değişti. Yeniden açın.
+URL must start with https:// or http://	URL https:// veya http:// ile başlamalıdır
+Save as Snippet	Parça Olarak Kaydet
+Standup update	Standup güncellemesi
+Optional, e.g. ;standup	İsteğe bağlı, örn. ;standup
+Type your snippet or insert a placeholder below	Parçanızı yazın veya aşağıya bir yer tutucu ekleyin
+Symbol	Simge
+Optional, e.g. text.quote	İsteğe bağlı, örn. text.quote
+Tokens	Belirteçler
+Length	Uzunluk
+1 char	1 karakter
+Try another keyword or phrase	Başka bir anahtar sözcük veya ifade deneyin
+No snippets yet	Henüz parça yok
+Save reusable text with {date}, {time}, or {clipboard} placeholders	{date}, {time} veya {clipboard} yer tutucularıyla yeniden kullanılabilir metin kaydedin
+Optional	İsteğe bağlı
+Only the first 3 named fields are editable; extras stay as written.	Yalnızca ilk 3 adlandırılmış alan düzenlenebilir; fazlalıklar yazıldığı gibi kalır.
+Tab moves between fields. Esc cancels.	Tab alanlar arasında geçer. Esc iptal eder.
+Press Return to continue, or Esc to cancel.	Devam etmek için Return, iptal etmek için Esc tuşuna basın.
+PREVIEW	ÖNİZLEME
+Empty output	Çıktı boş
+Field	Alan
+Speedtest is off. Turn it on in Settings › Extensions.	Speedtest kapalı. Ayarlar › Uzantılar'dan açın.
+Copy Results	Sonuçları Kopyala
+Back to Search	Aramaya Dön
+Results copied	Sonuçlar kopyalandı
+Not reported	Bildirilmedi
+Speed Test	Hız Testi
+Explore Folder	Klasörü Keşfet
+Reveal in Finder	Finder'da Göster
+Mark for Trash	Çöp için İşaretle
+Review Marked Items	İşaretli Öğeleri İncele
+Rescan	Yeniden Tara
+Scan Home Folder	Ana Klasörü Tara
+Scan Data Volume	Veri Birimini Tara
+Path copied	Yol kopyalandı
+Item no longer available	Öğe artık kullanılamıyor
+Wait for the scan to finish	Taramanın bitmesini bekleyin
+This item is protected	Bu öğe korumalı
+Mark an item with ⌘D first	Önce ⌘D ile bir öğeyi işaretleyin
+Can’t start the move. Rescan and try again.	Taşıma başlatılamıyor. Yeniden tarayıp tekrar deneyin.
+Press ⌘↵ to move the marked items to Trash	İşaretli öğeleri Çöp'e taşımak için ⌘↵ tuşuna basın
+This app can’t be uninstalled here	Bu uygulama buradan kaldırılamaz
+An uninstall is already in progress	Zaten bir kaldırma işlemi sürüyor
+Couldn’t start the scan.	Tarama başlatılamadı.
+Demo · No changes made	Demo · Değişiklik yapılmadı
+Couldn’t start uninstall	Kaldırma başlatılamadı
+Couldn’t open Login Items	Oturum Açma Öğeleri açılamadı
+Go back	Geri dön
+Home	Ana Klasör
+Disk	Disk
+Moving to Trash…	Çöp'e taşınıyor…
+Couldn’t move these items	Bu öğeler taşınamadı
+Review marked items	İşaretli öğeleri incele
+Check permissions or rescan changed items	İzinleri denetleyin veya değişen öğeleri yeniden tarayın
+Space is freed when you empty Trash	Çöp boşaltıldığında alan serbest kalır
+Manage Bluetooth devices in Settings	Bluetooth cihazlarını Ayarlar'dan yönetin
+Bluetooth Settings	Bluetooth Ayarları
+Battery	Pil
+Start a timer, e.g. 12m pasta	Bir zamanlayıcı başlatın, örn. 12m pasta
+New Timer	Yeni Zamanlayıcı
+Timers	Zamanlayıcılar
+1 timer	1 zamanlayıcı
+Translate prefs unreadable · OpenCode only	Çeviri tercihleri okunamıyor · Yalnızca OpenCode
+Press Return to translate · OpenCode only	Çevirmek için Return tuşuna basın · Yalnızca OpenCode
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode bunu çeviremedi. Çeviri tercihleri okunamadığından Google Translate yedeği kapalı. Yeniden denemek için Return tuşuna basın.
+OpenCode isn't reachable, so Google Translate opened in the browser	OpenCode'a ulaşılamadı, bu nedenle Google Translate tarayıcıda açıldı
+Translation unavailable. Press Return to retry.	Çeviri kullanılamıyor. Yeniden denemek için Return tuşuna basın.
+Couldn’t save · Applies until you quit	Kaydedilemedi · Çıkış yapana kadar geçerli
+OpenCode only	Yalnızca OpenCode
+Google Translate fallback enabled	Google Translate yedeği etkinleştirildi
+Copied translation	Çeviri kopyalandı
+Nothing to copy yet	Henüz kopyalanacak bir şey yok
+Nothing to paste yet	Henüz yapıştırılacak bir şey yok
+Type or paste text	Metin yazın veya yapıştırın
+Translates when you pause	Durakladığınızda çevirir
+Translation	Çeviri
+Google Translate	Google Translate
+OpenCode · Google Translate fallback	OpenCode · Google Translate yedeği
+Scope	Kapsam
+Event description	Etkinlik açıklaması
+Glass Preset	Cam Ön Ayarı
+Search applications	Uygulama ara
+Price symbol	Fiyat simgesi
+Search for a city	Şehir ara
+Scrollbar	Kaydırma çubuğu
+Press a shortcut	Bir kısayol tuşuna basın
+Filter actions	İşlemleri filtrele
+Accessibility Required	Erişilebilirlik Gerekli
+Not Now	Şimdi Değil
+Combo draft	Kombinasyon taslağı
+Bundle ID	Paket kimliği
+Pattern	Desen
+Use Hyperkey	Hyperkey kullan
+Type a duration above, or start a quick preset	Yukarıya bir süre yazın veya hızlı bir ön ayar başlatın
+Minimized	Küçültüldü
+Open Bluetooth Settings	Bluetooth Ayarlarını Aç
+Open Privacy Settings	Gizlilik Ayarlarını Aç
+Allow Bluetooth	Bluetooth'a İzin Ver
+Weather hero	Hava durumu vitrini
+Units	Birimler
+City suggestions	Şehir önerileri
+Allow Calendar	Takvim'e İzin Ver
+Allow Camera	Kameraya İzin Ver
+Snap	Yakala
+Dismiss Context	Bağlamı Kapat
+Latest	En yeni
+Copy Code	Kodu Kopyala
+Item	Öğe
+Root	Kök
+Scan failed	Tarama başarısız
+Partial scan	Kısmi tarama
+Restart Switchblade to install update	Güncellemeyi yüklemek için Switchblade'i yeniden başlatın
+Automatic updates on	Otomatik güncellemeler açık
+Automatic updates off	Otomatik güncellemeler kapalı
+Try another port or open Processes to inspect live sockets	Başka bir bağlantı noktası deneyin veya etkin yuvaları incelemek için İşlemler'i açın
+Set Alias	Diğer Ad Belirle
+No aliases yet	Henüz diğer ad yok
+· Needed to paste into other apps	· Diğer uygulamalara yapıştırmak için gerekli
+Copied · Enable Switchblade in Privacy → Accessibility	Kopyalandı · Switchblade'i Gizlilik → Erişilebilirlik'te etkinleştirin
+No matching apps	Eşleşen uygulama yok
+Allow Accessibility for Windows	Windows için Erişilebilirliğe İzin Ver
+Allow Accessibility to Paste	Yapıştırmak için Erişilebilirliğe İzin Ver
+Enable Switchblade in Privacy → Accessibility	Switchblade'i Gizlilik → Erişilebilirlik'te etkinleştirin
+Try a different app name or PID	Farklı bir uygulama adı veya PID deneyin
+Add emoji…	Emoji ekle…
+Add these emoji to your combo	Bu emojileri kombinasyonunuza ekleyin
+Press ↵ to append them to the draft above	Bunları yukarıdaki taslağa eklemek için ↵ tuşuna basın
+Save these emoji as a combo	Bu emojileri bir kombinasyon olarak kaydedin
+Press ↵ to name it, then search the name to paste it whole	Adlandırmak için ↵ tuşuna basın, ardından tamamını yapıştırmak için adı arayın
+Try another keyword or clear your filter	Başka bir anahtar sözcük deneyin veya filtrenizi temizleyin
+Follow a stock or crypto symbol, like AAPL or BTC	AAPL veya BTC gibi bir hisse veya kripto simgesi takip edin
+Up to 3 on Root	Kök'te en fazla 3
+No widgets on Root	Kök'te bileşen yok
+Enter a ticker symbol	Bir sembol kodu girin
+Try AAPL for Apple or BTC for Bitcoin.	Apple için AAPL veya Bitcoin için BTC deneyin.
+… +1 more line	… +1 satır daha
+Loading Calendar events…	Takvim etkinlikleri yükleniyor…
+Reading upcoming meetings from Calendar	Yaklaşan toplantılar Takvim'den okunuyor
+Try another title or calendar name	Başka bir başlık veya takvim adı deneyin
+Looking further ahead…	Daha ileriye bakılıyor…
+Scanning upcoming calendar events	Yaklaşan takvim etkinlikleri taranıyor
+Clear schedule	Etkinlik yok
+Refreshing price	Fiyat yenileniyor
+Copy Price	Fiyatı Kopyala
+Open on Yahoo Finance	Yahoo Finance'te Aç
+Quote unavailable	Fiyat teklifi kullanılamıyor
+Loading chart…	Grafik yükleniyor…
+DAY RANGE	GÜN ARALIĞI
+PREV CLOSE	ÖNCEKİ KAPANIŞ
+52W RANGE	52 HAFTALIK ARALIK
+Save Window Layout…	Pencere Düzenini Kaydet…
+Refresh Windows	Pencereleri Yenile
+Couldn't read saved layouts	Kayıtlı düzenler okunamadı
+Couldn't read open window frames	Açık pencere çerçeveleri okunamadı
+Skipped ambiguous windows; nothing to save	Belirsiz pencereler atlandı; kaydedilecek bir şey yok
+No resizable windows on this desktop	Bu masaüstünde yeniden boyutlandırılabilir pencere yok
+Couldn't save. Reopen layouts to refresh.	Kaydedilemedi. Yenilemek için düzenleri yeniden açın.
+Give the layout a name first	Önce düzene bir ad verin
+Couldn't save layout	Düzen kaydedilemedi
+Couldn't focus window	Pencereye odaklanılamadı
+Couldn’t read the window list. Try Restore again.	Pencere listesi okunamadı. Geri Yükle'yi yeniden deneyin.
+Couldn’t verify both windows. Try Restore again.	Her iki pencere de doğrulanamadı. Geri Yükle'yi yeniden deneyin.
+Window: Restored pair	Pencere: Çift geri yüklendi
+Switch to Window	Pencereye Geç
+Pair with Current	Geçerliyle Eşleştir
+Restore Window	Pencereyi Geri Yükle
+Minimize Window	Pencereyi Küçült
+Close Window	Pencereyi Kapat
+Couldn't close window	Pencere kapatılamadı
+Closed window	Pencere kapatıldı
+Couldn't update window	Pencere güncellenemedi
+Restored window	Pencere geri yüklendi
+Minimized window	Pencere küçültüldü
+No active window to resize	Yeniden boyutlandırılacak etkin pencere yok
+No previous frame to restore	Geri yüklenecek önceki çerçeve yok
+Couldn't move window	Pencere taşınamadı
+Use in Open Dialog	Açma İletişim Kutusunda Kullan
+Copy for Open Dialog	Açma İletişim Kutusu için Kopyala
+Reference rate	Referans oranı
+Rate	Oran
+Review text and languages before translating	Çevirmeden önce metni ve dilleri gözden geçirin
+Open Browser Tabs	Tarayıcı Sekmelerini Aç
+Switch to Tab	Sekmeye Geç
+Close Tab	Sekmeyi Kapat
+Copy Tab URL	Sekme URL'sini Kopyala
+Save as Quicklink	Hızlı Bağlantı Olarak Kaydet
+Refresh Tabs	Sekmeleri Yenile
+Open Processes	Süreçleri Aç
+Copy Summary	Özeti Kopyala
+Refresh	Yenile
+Set as Default Input	Varsayılan Giriş Olarak Ayarla
+Set as Default Output	Varsayılan Çıkış Olarak Ayarla
+Set as Default Output & Input	Varsayılan Çıkış ve Giriş Olarak Ayarla
+Unpin from Favorites	Favorilerden Sabitlemeyi Kaldır
+Add to Favorites	Favorilere Ekle
+Unmute	Sessizi Aç
+Mute	Sessize Al
+Bluetooth Devices	Bluetooth Cihazları
+Refresh Devices	Cihazları Yenile
+Copy Expression & Answer	İfadeyi ve Yanıtı Kopyala
+Delete Entry	Öğeyi Sil
+Clear Calculator History	Hesap Makinesi Geçmişini Temizle
+Paste Result	Sonucu Yapıştır
+Paste Together (Newlines)	Birlikte Yapıştır (Satır Sonları)
+Paste Together (Markdown List)	Birlikte Yapıştır (Markdown Listesi)
+Unpin Entry	Öğenin Sabitlemesini Kaldır
+Pin Entry	Öğeyi Sabitle
+Copy to Clipboard	Panoya Kopyala
+Preview Image	Görüntüyü Önizle
+Quick Look Image	Görüntüye Hızlı Bakış
+Copy Image Text	Görüntüdeki Metni Kopyala
+Copy Markdown Link	Markdown Bağlantısını Kopyala
+Copy Body Text	Gövde Metnini Kopyala
+Clear Unpinned	Sabitlenmemişleri Temizle
+Paste as Plain Text	Düz Metin Olarak Yapıştır
+Paste Clean URL (Strip Tracking)	Temiz URL'yi Yapıştır (İzlemeyi Kaldır)
+Paste Pretty JSON	Biçimlendirilmiş JSON Yapıştır
+Paste as Single Line	Tek Satır Olarak Yapıştır
+Paste Trimmed	Kırparak Yapıştır
+Paste Title Case	İlk Harfleri Büyük Yapıştır
+Paste UPPERCASE	Tamamı Büyük Harf Yapıştır
+Paste lowercase	Tamamı Küçük Harf Yapıştır
+Ask AI About This Clip	Bu Klip Hakkında Yapay Zekâya Sor
+Add to Paste Stack	Yapıştırma Yığınına Ekle
+Open Paste Deck	Yapıştırma Destesini Aç
+Clear Paste Stack	Yapıştırma Yığınını Temizle
+Paste Combined Text	Birleştirilmiş Metni Yapıştır
+Switch to Markdown List	Markdown Listesine Geç
+Switch to Newlines	Satır Sonlarına Geç
+Cancel Preview	Önizlemeyi İptal Et
+Return to Clipboard List	Pano Listesine Dön
+Paste Top Card	Üst Kartı Yapıştır
+Sink Card to Bottom	Kartı En Alta İndir
+Drop Top Card from Deck	Üst Kartı Desteden Çıkar
+Clear Paste Deck	Yapıştırma Destesini Temizle
+Show Contact	Kişiyi Göster
+Open Contact	Kişiyi Aç
+Open in Contacts	Kişiler'de Aç
+Compose Email	E-posta Oluştur
+FaceTime Video	FaceTime Görüntülü
+FaceTime Audio	FaceTime Sesli
+Refresh Contacts	Kişileri Yenile
+JSON Web Token	JSON Web Jetonu
+Text replacement	Metin değiştirme
+Reload Plugin	Eklentiyi Yeniden Yükle
+Reset Plugin Data	Eklenti Verilerini Sıfırla
+Browse open browser tabs	Açık tarayıcı sekmelerine göz atın
+Refresh Price	Fiyatı Yenile
+Press ↵ again to restart	Yeniden başlatmak için ↵ tuşuna tekrar basın
+Press ↵ again to shut down	Kapatmak için ↵ tuşuna tekrar basın
+Press ↵ again to sign out	Oturumu kapatmak için ↵ tuşuna tekrar basın
+Press ↵ again to log out	Oturumu kapatmak için ↵ tuşuna tekrar basın
+Press ↵ again to empty Recycle Bin	Geri Dönüşüm Kutusunu boşaltmak için ↵ tuşuna tekrar basın
+Press ↵ again to empty trash	Çöp Sepetini boşaltmak için ↵ tuşuna tekrar basın
+Press ↵ again to confirm	Onaylamak için ↵ tuşuna tekrar basın
+Allow Sleep	Uykuya İzin Ver
+Prevent Sleep	Uykuyu Engelle
+Your PC stays awake when idle	Bilgisayarınız boştayken uyanık kalır
+Your Mac stays awake when idle	Mac'iniz boştayken uyanık kalır
+Showing hidden files in Finder	Finder'da gizli dosyalar gösteriliyor
+Showing hidden files in Explorer	Explorer'da gizli dosyalar gösteriliyor
+Show or hide hidden files in Explorer	Explorer'da gizli dosyaları göster veya gizle
+Muted · Default microphone is muted	Sessiz · Varsayılan mikrofon sessize alındı
+Unmuted · Mute or unmute default microphone	Sessiz değil · Varsayılan mikrofonu sessize al veya aç
+No other apps to hide	Gizlenecek başka uygulama yok
+Hid 1 other app	1 başka uygulama gizlendi
+No open apps to unhide	Gösterilecek açık uygulama yok
+Unhid 1 app	1 uygulama gösterildi
+No ejectable disks	Çıkarılabilir disk yok
+Ejecting 1 disk…	1 disk çıkarılıyor…
+Grant Accessibility to dismiss notifications	Bildirimleri kapatmak için Erişilebilirlik izni verin
+No notifications to dismiss	Kapatılacak bildirim yok
+Dismissed 1 notification	1 bildirim kapatıldı
+Toggle Selected Item	Seçili Öğeyi Aç/Kapat
+Toggle App and Files	Uygulama ve Dosyaları Aç/Kapat
+Review Login Items in System Settings	Oturum Açma Öğelerini Sistem Ayarları'nda İncele
+Memory	Bellek
+Disk Available	Kullanılabilir Disk
+Retry Translation	Çeviriyi Yeniden Dene
+Translate Now	Şimdi Çevir
+Copy Translation	Çeviriyi Kopyala
+Paste Translation	Çeviriyi Yapıştır
+Swap Languages	Dilleri Değiştir
+Change Target Language	Hedef Dili Değiştir
+Change Source Language	Kaynak Dili Değiştir
+Allow Google Translate Fallback	Google Çeviri Yedeğine İzin Ver
+Use OpenCode Only	Yalnızca OpenCode Kullan
+Change Price Symbol	Fiyat Sembolünü Değiştir
+Set Price Symbol	Fiyat Sembolünü Ayarla
+No summon hotkey active · select to retry	Etkin çağırma kısayolu yok · yeniden denemek için seçin
+Currently ⌘Space · switch to ⌥Space	Şu anda ⌘Space · ⌥Space'e geç
+Currently {key} · switch to ⌘Space	Şu anda {key} · ⌘Space'e geç
+Disable macOS Spotlight ⌘Space and switch from {key}	macOS Spotlight ⌘Space'yi devre dışı bırak ve {key} kısayolundan vazgeç
+{n} matches	{n} eşleşme
+Local	Konumum
+Type	Tür
+Source	Kaynak
+Alias	Takma Ad
+Search {name}...	{name} ara…
+Switch to {name}	{name} öğesine geç
+Fetching USD price	USD fiyatı alınıyor
+USD price unavailable	USD fiyatı kullanılamıyor
+Refreshing	Yenileniyor
+Open Calendar Settings  ↵	Takvim Ayarlarını Aç  ↵
+Continue  ↵	Devam  ↵
+Section	Bölüm
+H	En yüksek
+L	En düşük
+@kg	kilo|kilogram
+@g	gram
+@l	litre
+Check Again	Yeniden denetle
+Checking Accessibility…	Erişilebilirlik denetleniyor…
+Checking automatically while you enable it.	Etkinleştirirken otomatik olarak denetlenir.

@@ -652,3 +652,876 @@ Search {name} for "{q}"	Zoek naar ‘{q}’ op {name}
 @hr	uur|uren
 @min	minuut|minuten
 @s	seconde|seconden
+Couldn’t copy to clipboard	Kon niet naar klembord kopiëren
+Pasted image	Afbeelding geplakt
+Copied image	Afbeelding gekopieerd
+Show in File Explorer	Weergeven in Bestandsverkenner
+Show in Folder	Weergeven in map
+Switch Output & Input	Uitvoer en invoer wisselen
+Customize Root Widgets	Hoofdwidgets aanpassen
+Refresh Menu Items	Menu-items vernieuwen
+Downloads unavailable in preview	Downloads niet beschikbaar in voorbeeld
+Nothing playing	Niets wordt afgespeeld
+No files in Downloads	Geen bestanden in Downloads
+Unavailable on Linux	Niet beschikbaar op Linux
+Finish editing before importing	Voltooi het bewerken voordat je importeert
+Color picker disabled in demo	Kleurkiezer uitgeschakeld in demo
+Color picker unavailable	Kleurkiezer niet beschikbaar
+Reloading apps…	Apps herladen…
+Reset all learned ranking	Alle geleerde rangschikking resetten
+Press ↵ again to reset all ranking	Druk nogmaals op ↵ om de hele rangschikking te resetten
+No hidden items	Geen verborgen items
+Open In… is unavailable on Linux	Openen in… is niet beschikbaar op Linux
+Reset timer	Timer resetten
+Removed timer	Timer verwijderd
+Cleared finished timers	Afgelopen timers gewist
+Browser does not expose this action	Browser biedt deze actie niet aan
+Tab unavailable · Refresh the list	Tabblad niet beschikbaar · Vernieuw de lijst
+Closed tab	Tabblad gesloten
+Copied tab URL	Tabblad-URL gekopieerd
+Cleared unpinned	Niet-vastgezette items gewist
+plain text	platte tekst
+clip	clip
+Image file missing	Afbeeldingsbestand ontbreekt
+Copied clip	Clip gekopieerd
+Copied image text	Afbeeldingstekst gekopieerd
+No text found in image	Geen tekst gevonden in afbeelding
+Copied Markdown link	Markdown-link gekopieerd
+Copied preview text	Voorbeeldtekst gekopieerd
+Unpinned	Niet vastgezet
+Deleted	Verwijderd
+transform	transformeren
+Nothing to transform	Niets om te transformeren
+Protected system process	Beveiligd systeemproces
+Refresh Processes	Processen vernieuwen
+Camera disabled in demo	Camera uitgeschakeld in demo
+Photo saved & copied	Foto opgeslagen en gekopieerd
+Photo copied	Foto gekopieerd
+Waiting for frame…	Wachten op beeld…
+Opened scanned URL	Gescande URL geopend
+Switched camera	Camera gewisseld
+Switched to °F	Overgeschakeld naar °F
+Switched to °C	Overgeschakeld naar °C
+Using current location…	Huidige locatie gebruiken…
+Refreshing forecast…	Voorspelling vernieuwen…
+Copied weather summary	Weeroverzicht gekopieerd
+Couldn't open calendar	Kon agenda niet openen
+Copied meeting link	Vergaderlink gekopieerd
+Copied message	Bericht gekopieerd
+Copied event details	Afspraakdetails gekopieerd
+Refreshing schedule…	Planning vernieuwen…
+App changed — select it again	App gewijzigd — selecteer hem opnieuw
+Force quit	Geforceerd afsluiten
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	Kon wachtwoord niet veilig kopiëren (vereist wl-clipboard 2.3+ op Wayland)
+Couldn't copy password safely	Kon wachtwoord niet veilig kopiëren
+Quicklinks changed. Choose a link again.	Snelkoppelingen gewijzigd. Kies opnieuw een link.
+Run as Administrator (demo)	Uitvoeren als administrator (demo)
+Quick Look disabled in demo	Snelle weergave uitgeschakeld in demo
+Quick Look unavailable	Snelle weergave niet beschikbaar
+Packaged apps can't be shown in File Explorer	Verpakte apps kunnen niet worden weergegeven in Bestandsverkenner
+Couldn't open terminal	Kon terminal niet openen
+Type a search query first	Typ eerst een zoekopdracht
+Copied URL	URL gekopieerd
+Copied path	Pad gekopieerd
+Copied password	Wachtwoord gekopieerd
+Demo prices are fixed	Demoprijzen zijn vast
+Price refresh unavailable	Prijs vernieuwen niet beschikbaar
+password	wachtwoord
+answer	antwoord
+Could not change Keep Awake	Kon Wakker houden niet wijzigen
+Could not change hidden files	Kon verborgen bestanden niet wijzigen
+Explorer	Verkenner
+Finder	Finder
+No microphone volume control	Geen volumeregeling voor microfoon
+Microphone muted	Microfoon gedempt
+Microphone unmuted	Microfoon niet gedempt
+No frontmost app detected	Geen actieve app gedetecteerd
+Couldn't open Recycle Bin	Kon prullenbak niet openen
+Windows couldn't complete that action	Windows kon die actie niet voltooien
+Copied system summary	Systeemoverzicht gekopieerd
+Refreshed	Vernieuwd
+This output has no volume control	Deze uitvoer heeft geen volumeregeling
+Muted	Gedempt
+Unmuted	Niet gedempt
+Refreshed audio devices	Audioapparaten vernieuwd
+Screen OCR ready	Scherm-OCR gereed
+Screen OCR is already running	Scherm-OCR is al bezig
+Screen capture or text recognition failed	Schermopname of tekstherkenning mislukt
+No text found in selection	Geen tekst gevonden in selectie
+Audio device unavailable	Audioapparaat niet beschikbaar
+No input devices	Geen invoerapparaten
+No output devices	Geen uitvoerapparaten
+Fixed	Vast
+Loading audio devices…	Audioapparaten laden…
+Waiting for system audio	Wachten op systeemaudio
+No audio devices	Geen audioapparaten
+Connect speakers, headphones, or a microphone	Sluit luidsprekers, koptelefoon of een microfoon aan
+Try another device name or clear your filter	Probeer een andere apparaatnaam of wis je filter
+Couldn't schedule meeting reminders	Kon geen vergaderherinneringen plannen
+Checking Calendar…	Agenda controleren…
+Meetings overlap · Choose one to join	Vergaderingen overlappen · Kies er een om aan deel te nemen
+No upcoming meetings with a link	Geen aankomende vergaderingen met een link
+Copy Event Details	Afspraakdetails kopiëren
+Couldn't create event	Kon afspraak niet aanmaken
+Allow Calendar access in Settings to save the event	Sta agendatoegang toe in Instellingen om de afspraak op te slaan
+No writable default calendar	Geen beschrijfbare standaardagenda
+Check the event date and local time	Controleer de afspraakdatum en lokale tijd
+Meeting reminders on	Vergaderherinneringen aan
+Meeting reminders off	Vergaderherinneringen uit
+Saving event	Afspraak opslaan
+Tab to edit details	Tab om details te bewerken
+Event draft	Afspraakconcept
+Can't start selection capture — reopen Switchblade	Kan selectieopname niet starten — open Switchblade opnieuw
+Focus changed — select the text again	Focus gewijzigd — selecteer de tekst opnieuw
+Allow Accessibility to read the selection	Sta toegankelijkheidshulp toe om de selectie te lezen
+Secure field excluded	Beveiligd veld uitgesloten
+App didn't respond — wait until it's ready	App reageerde niet — wacht tot hij klaar is
+Couldn't confirm the editor — nothing was sent	Kon de editor niet bevestigen — er is niets verzonden
+Selection unavailable — use another editor	Selectie niet beschikbaar — gebruik een andere editor
+Selection changed — select the text again	Selectie gewijzigd — selecteer de tekst opnieuw
+Incomplete selection — select one block of text	Onvolledige selectie — selecteer één tekstblok
+Selection too large — select less text	Selectie te groot — selecteer minder tekst
+Select some text first	Selecteer eerst wat tekst
+Can't paste into this app	Kan niet in deze app plakken
+OpenCode server isn't reachable	OpenCode-server is niet bereikbaar
+Continued in Chat	Verdergegaan in Chat
+Wait for answer to finish	Wacht tot het antwoord klaar is
+No answer to paste	Geen antwoord om te plakken
+No answer from OpenCode	Geen antwoord van OpenCode
+OpenCode request failed	OpenCode-verzoek mislukt
+Default changed via CLI. Save to replace it or press Esc to keep it.	Standaard gewijzigd via CLI. Sla op om die te vervangen of druk op Esc om die te behouden.
+AI command model reset to server default	AI-opdrachtmodel teruggezet naar serverstandaard
+Default AI command model saved	Standaard AI-opdrachtmodel opgeslagen
+Copied model	Model gekopieerd
+OpenCode URL reset to auto-discovery	OpenCode-URL teruggezet naar automatische detectie
+Use Server Password instead of user:pass@ in URL	Gebruik Serverwachtwoord in plaats van user:pass@ in de URL
+Enter a valid http:// or https:// URL without query or fragment	Voer een geldige URL in met http:// of https://, zonder query of fragment
+Free	Gratis
+Detached clipboard	Klembord losgekoppeld
+Attached clipboard	Klembord gekoppeld
+Copied answer	Antwoord gekopieerd
+No answer to copy	Geen antwoord om te kopiëren
+Couldn't open session in OpenCode	Kon sessie niet openen in OpenCode
+Send a message first to open in OpenCode	Stuur eerst een bericht om te openen in OpenCode
+No OpenCode session to open yet	Nog geen OpenCode-sessie om te openen
+Starting OpenCode…	OpenCode starten…
+Opening OpenCode…	OpenCode openen…
+Approved permission	Toestemming goedgekeurd
+Denied permission	Toestemming geweigerd
+New thread	Nieuwe thread
+Interrupted session	Sessie onderbroken
+Steer session…	Sessie bijsturen…
+Steer follow-up…	Vervolg bijsturen…
+Copied	Gekopieerd
+Press ↵ to retry	Druk op ↵ om opnieuw te proberen
+Enter	Enter
+No models available	Geen modellen beschikbaar
+Open OpenCode to add a provider or enable a model	Open OpenCode om een provider toe te voegen of een model in te schakelen
+Password required	Wachtwoord vereist
+Enter your OpenCode server password in Settings	Voer je OpenCode-serverwachtwoord in bij Instellingen
+OpenCode isn’t running	OpenCode draait niet
+Start OpenCode to chat and run AI commands	Start OpenCode om te chatten en AI-opdrachten uit te voeren
+Free models included, no account needed · ⌘, for a remote server	Gratis modellen inbegrepen, geen account nodig · ⌘, voor een externe server
+Ask OpenCode	Vraag OpenCode
+Filter models or variants…	Modellen of varianten filteren…
+No matching models	Geen overeenkomende modellen
+Loading models from OpenCode…	Modellen laden van OpenCode…
+↓ Latest	↓ Nieuwste
+No text to save as a snippet	Geen tekst om als snippet op te slaan
+No text to ask about	Geen tekst om naar te vragen
+Attached the clip · ask anything	Clip gekoppeld · vraag maar raak
+last card	laatste kaart
+Clip no longer in history	Clip staat niet meer in geschiedenis
+Paste Deck empty	Plakdek leeg
+Cycled card to bottom	Kaart naar onderen verplaatst
+Cleared Paste Deck	Plakdek gewist
+Paste Deck is empty	Plakdek is leeg
+Paste interrupted · Queue kept	Plakken onderbroken · Wachtrij behouden
+Partial paste · Check the text before retrying · Queue kept	Gedeeltelijk geplakt · Controleer de tekst voordat je het opnieuw probeert · Wachtrij behouden
+Partial paste · Check the text before retrying	Gedeeltelijk geplakt · Controleer de tekst voordat je het opnieuw probeert
+Pasted stack	Stapel geplakt
+Cleared Paste Stack	Plakstapel gewist
+Search Screenshots is macOS-only	Zoeken in schermafbeeldingen is alleen beschikbaar op macOS
+Refreshed screenshots	Schermafbeeldingen vernieuwd
+0 queued	0 in wachtrij
+Link	Link
++1 more line	+1 regel meer
+Paste Together	Samen plakken
+Newlines	Regeleinden
+Markdown list	Markdown-lijst
+Tab to switch	Tab om te wisselen
+Drop non-text clips to combine. Queue stays unchanged.	Zet niet-tekstclips neer om te combineren. Wachtrij blijft ongewijzigd.
+Queue stays kept if paste fails	Wachtrij blijft behouden als plakken mislukt
+Copied email	E-mailadres gekopieerd
+Copied phone number	Telefoonnummer gekopieerd
+Couldn't open contact	Kon contact niet openen
+Refreshing contacts…	Contacten vernieuwen…
+Birthday	Verjaardag
+Email	E-mail
+Phone	Telefoon
+Address	Adres
+No Windows Contacts folder	Geen map Windows Contacten
+Contacts unavailable	Contacten niet beschikbaar
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	Voeg .vcf- of .contact-kaarten toe aan je map Windows Contacten om ze hier te zoeken
+Contacts integration is not supported on this platform	Contactintegratie wordt niet ondersteund op dit platform
+Loading contacts…	Contacten laden…
+Reading your Windows Contacts folder	Je map Windows Contacten wordt gelezen
+Reading cards from Contacts	Kaarten uit Contacten lezen
+Allow Contacts Access	Sta toegang tot contacten toe
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade doorzoekt je contacten en toont aankomende verjaardagen lokaal.
+Contacts Access Denied	Toegang tot contacten geweigerd
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Windows kon je map Contacten niet lezen. Controleer de toegang tot de map en vernieuw daarna.
+Enable Switchblade in Privacy & Security → Contacts, then return here.	Schakel Switchblade in bij Privacy en beveiliging → Contacten en kom dan hier terug.
+Contacts Access Restricted	Toegang tot contacten beperkt
+Check Screen Time restrictions or ask your administrator to allow access.	Controleer de Schermtijdbeperkingen of vraag je beheerder om toegang toe te staan.
+Couldn’t Load Contacts	Kon contacten niet laden
+Check that you can open your Contacts folder in File Explorer.	Controleer of je je map Contacten kunt openen in Bestandsverkenner.
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	Controleer de toegang van Switchblade in Systeeminstellingen › Privacy en beveiliging › Contacten.
+Try another name, company, email or phone	Probeer een andere naam, een ander bedrijf, e-mailadres of telefoonnummer
+No shared contacts	Geen gedeelde contacten
+Only contacts you share with Switchblade appear here	Alleen contacten die je met Switchblade deelt, verschijnen hier
+No contacts	Geen contacten
+Your Windows Contacts folder is empty	Je map Windows Contacten is leeg
+Your contacts will appear here	Je contacten verschijnen hier
+Contacts · Limited Access	Contacten · Beperkte toegang
+OpenCode password saved	OpenCode-wachtwoord opgeslagen
+OpenCode password cleared	OpenCode-wachtwoord gewist
+Open Dictionary	Woordenboek openen
+Copy Answer	Antwoord kopiëren
+Look Up Selected Word	Geselecteerd woord opzoeken
+Copy Selected Synonym	Geselecteerd synoniem kopiëren
+Copy Definition	Definitie kopiëren
+Copy Etymology	Etymologie kopiëren
+Copy Headword	Trefwoord kopiëren
+Looking up…	Opzoeken…
+Copied definition	Definitie gekopieerd
+Copied etymology	Etymologie gekopieerd
+Definitions, synonyms, and word origins	Definities, synoniemen en woordherkomsten
+Look up any word	Zoek een willekeurig woord op
+Searching definitions and thesaurus	Definities en synoniemenboek doorzoeken
+No exact match	Geen exacte overeenkomst
+DERIVATIVES	AFLEIDINGEN
+No synonyms found	Geen synoniemen gevonden
+synonyms	synoniemen
+ANTONYMS	ANTONIEMEN
+No origin recorded	Geen herkomst vastgelegd
+ORIGIN	HERKOMST
+Add to Combo	Aan combo toevoegen
+Save Combo…	Combo opslaan…
+Remove Last Emoji	Laatste emoji verwijderen
+Cancel Combo	Combo annuleren
+Rename Combo…	Combo hernoemen…
+Remove Combo	Combo verwijderen
+Unpin Favorite	Favoriet losmaken
+Pin to Favorites	Aan favorieten vastzetten
+Save Emoji Combo…	Emoji-combo opslaan…
+Pick at least one emoji first	Kies eerst minstens één emoji
+Paste or copy a few emoji first	Plak of kopieer eerst een paar emoji's
+Couldn’t remove combo. Check emoji-combos.tsv.	Kon combo niet verwijderen. Controleer emoji-combos.tsv.
+Couldn’t save. Check emoji-combos.tsv for changes.	Kon niet opslaan. Controleer emoji-combos.tsv op wijzigingen.
+Give the combo a name first	Geef de combo eerst een naam
+Couldn’t save. Check emoji-favorites.tsv.	Kon niet opslaan. Controleer emoji-favorites.tsv.
+Rename Combo	Combo hernoemen
+Save Emoji Combo	Emoji-combo opslaan
+New combo	Nieuwe combo
+Name, e.g. always has been	Naam, bijv. always has been
+Search the name in Emoji to paste the whole combo	Zoek de naam in Emoji om de hele combo te plakken
+Pick emoji to build a combo	Kies emoji om een combo samen te stellen
+an argument	een argument
+Editing disabled in demo	Bewerken uitgeschakeld in demo
+Bundled extension has no local manifest file	Ingebouwde extensie heeft geen lokaal manifestbestand
+Extensions folder disabled in demo	Extensiemap uitgeschakeld in demo
+Couldn't open extensions folder	Kon extensiemap niet openen
+Still converting the last one…	De vorige wordt nog geconverteerd…
+Couldn’t create a scratch folder	Kon geen tijdelijke map aanmaken
+Copy Path	Pad kopiëren
+Copy Source Link	Bronlink kopiëren
+Reload Library	Bibliotheek herladen
+Edit GIF Settings	GIF-instellingen bewerken
+Copied source link	Bronlink gekopieerd
+Couldn’t open the folder	Kon de map niet openen
+Couldn't start OpenCode	Kon OpenCode niet starten
+Approve Permission	Toestemming goedkeuren
+Deny Permission	Toestemming weigeren
+Paste Answer	Antwoord plakken
+Switch Model	Model wisselen
+Copy Session ID	Sessie-ID kopiëren
+Interrupt Session	Sessie onderbreken
+New Thread	Nieuwe thread
+Quick-Steer in Chat	Snel bijsturen in Chat
+Use Current Location	Huidige locatie gebruiken
+Switch to Celsius (°C)	Overschakelen naar Celsius (°C)
+Switch to Fahrenheit (°F)	Overschakelen naar Fahrenheit (°F)
+Refresh Forecast	Voorspelling vernieuwen
+Copy Weather Summary	Weeroverzicht kopiëren
+Paste Snippet	Snippet plakken
+Copy Expanded	Uitgevouwen kopiëren
+Edit Snippet	Snippet bewerken
+Enter Argument	Argument invoeren
+Run on Selection & Paste Back	Uitvoeren op selectie en terugplakken
+Run on Clipboard & Copy	Uitvoeren op klembord en kopiëren
+Open in Editor	Openen in editor
+Open Manifest in Editor	Manifest openen in editor
+Copy Command Title	Opdrachttitel kopiëren
+New from Clipboard	Nieuw vanaf klembord
+Delete Snippet	Snippet verwijderen
+Save Current Browser Tab	Huidig browsertabblad opslaan
+Open Quicklink	Quicklink openen
+Edit Quicklink	Quicklink bewerken
+New Quicklink	Nieuwe quicklink
+Edit quicklinks.tsv	quicklinks.tsv bewerken
+Delete Quicklink	Quicklink verwijderen
+Copy Meeting Link	Vergaderlink kopiëren
+Copy Running Late Message	Bericht bij vertraging kopiëren
+Refresh Schedule	Planning vernieuwen
+Uninstall App	App verwijderen
+Run as Administrator	Uitvoeren als administrator
+Copy Name	Naam kopiëren
+Open Folder	Map openen
+Open In…	Openen in…
+Open in Terminal	Openen in terminal
+Copy File	Bestand kopiëren
+Copy Result	Resultaat kopiëren
+Copy Contrast Ratio	Contrastratio kopiëren
+Copy HEX	HEX kopiëren
+Copy RGB	RGB kopiëren
+Copy HSL	HSL kopiëren
+Copy OKLCH	OKLCH kopiëren
+Focus Search	Zoeken focussen
+Open in Browser	Openen in browser
+Quit Process (SIGTERM)	Proces afsluiten (SIGTERM)
+Force Kill (SIGKILL)	Geforceerd beëindigen (SIGKILL)
+Copy PID	PID kopiëren
+Open Setting	Instelling openen
+Copy Settings URL	Instellingen-URL kopiëren
+Paste Back	Terugplakken
+Copy Transformed	Getransformeerde kopiëren
+Paste Emoji	Emoji plakken
+Copy Emoji	Emoji kopiëren
+Copy Emoji Name	Emojinaam kopiëren
+Run Command	Opdracht uitvoeren
+Open Scanned URL	Gescande URL openen
+Copy Scanned URL	Gescande URL kopiëren
+Copy Photo	Foto kopiëren
+Save Photo	Foto opslaan
+Couldn’t save shortcuts	Kon sneltoetsen niet opslaan
+Already your summon shortcut	Is al je sneltoets om Switchblade op te roepen
+Reserved for Summon Switchblade	Gereserveerd voor Switchblade oproepen
+Shortcuts changed. Press the keys again.	Sneltoetsen gewijzigd. Druk opnieuw op de toetsen.
+Multiple owners. Remove duplicates in Hotkeys.	Meerdere eigenaren. Verwijder duplicaten in Sneltoetsen.
+Shortcut changed. Press the keys again.	Sneltoets gewijzigd. Druk opnieuw op de toetsen.
+Enable or reinstall this item first	Schakel dit item eerst in of installeer het opnieuw
+Already using default shortcut	Gebruikt al de standaardsneltoets
+No shortcut to remove	Geen sneltoets om te verwijderen
+Unsupported key for a shortcut	Niet-ondersteunde toets voor een sneltoets
+Restoring your previous keyboard mapping	Je vorige toetsenbordindeling wordt hersteld
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	Kon de toetsenbordindeling niet herstellen. Druk op ⌘R om opnieuw te proberen.
+Copied query	Zoekopdracht gekopieerd
+Refreshed processes	Processen vernieuwd
+Stopped	Gestopt
+Stopped steering	Bijsturen gestopt
+Copied code	Code gekopieerd
+Copied glass values	Glaswaarden gekopieerd
+Move Up in Favorites	Omhoog verplaatsen in favorieten
+Move Down in Favorites	Omlaag verplaatsen in favorieten
+None (unavailable)	Geen (niet beschikbaar)
+Turn off Spotlight’s ⌘Space shortcut in System Settings	Schakel de ⌘Space-sneltoets van Spotlight uit in Systeeminstellingen
+Record Hotkey	Sneltoets opnemen
+Use Alt+Space	Alt+Space gebruiken
+Use Ctrl+Space	Ctrl+Space gebruiken
+Use ⌥Space	⌥Space gebruiken
+Use ⌃Space	⌃Space gebruiken
+Reset to Default	Terugzetten naar standaard
+Cut	Knippen
+Enter argument…	Argument invoeren…
+Describe your event	Beschrijf je afspraak
+Couldn't read menu items	Kon menu-items niet lezen
+Menu access unavailable	Menutoegang niet beschikbaar
+Menu item unavailable	Menu-item niet beschikbaar
+Import Snippets…	Snippets importeren…
+Import Quicklinks…	Quicklinks importeren…
+Undo Last Import	Laatste import ongedaan maken
+Import undone	Import ongedaan gemaakt
+Couldn't read this export. Check its format and size.	Kon deze export niet lezen. Controleer het formaat en de grootte.
+Choose a Raycast JSON export or an Alfred collection	Kies een Raycast JSON-export of een Alfred-collectie
+Choose a Raycast snippet JSON or an Alfred collection	Kies een Raycast-snippet-JSON of een Alfred-collectie
+Choose a Raycast Quicklinks JSON export	Kies een Raycast Quicklinks JSON-export
+snippet	snippet
+snippets	snippets
+quicklink	quicklink
+quicklinks	quicklinks
+Plugin pack not found	Pluginpakket niet gevonden
+Plugin has no resolved .wasm module path	Plugin heeft geen opgelost .wasm-modulepad
+Could not read plugin module (missing, symlink, or over 16 MiB)	Kon pluginmodule niet lezen (ontbreekt, symlink of groter dan 16 MiB)
+Copied secret	Geheim gekopieerd
+plugin text	plugintekst
+No plugin module to reload	Geen pluginmodule om te herladen
+Could not read plugin module	Kon pluginmodule niet lezen
+Plugin data cleared	Plugingegevens gewist
+Plugin error	Plugin-fout
+Waiting for plugin results	Wachten op pluginresultaten
+Try a different search	Probeer een andere zoekopdracht
+Nothing to show	Niets om weer te geven
+Plugin	Plugin
+Form	Formulier
+Plugin stopped	Plugin gestopt
+Couldn't load plugin	Kon plugin niet laden
+Submit	Verzenden
+No plugin open	Geen plugin geopend
+Run a plugin command from Search.	Voer een pluginopdracht uit vanuit Zoeken.
+Detail	Detail
+Finish editing this Quicklink first	Voltooi eerst het bewerken van deze quicklink
+No active browser tab found	Geen actief browsertabblad gevonden
+This tab has no supported URL	Dit tabblad heeft geen ondersteunde URL
+Quicklink not found	Quicklink niet gevonden
+Couldn't save. Check quicklinks.tsv	Kon niet opslaan. Controleer quicklinks.tsv
+No quicklink selected	Geen quicklink geselecteerd
+This link changed elsewhere. Reopen it to edit the latest version.	Deze link is elders gewijzigd. Open hem opnieuw om de nieuwste versie te bewerken.
+Couldn't save. Check for changes to quicklinks.tsv	Kon niet opslaan. Controleer quicklinks.tsv op wijzigingen
+Not installed	Niet geïnstalleerd
+System Default	Systeemstandaard
+Try another name or clear the search	Probeer een andere naam of wis de zoekopdracht
+Search ({query})	Zoeken ({query})
+Direct URL	Directe URL
+Built-in	Ingebouwd
+Custom	Aangepast
+Trigger	Trigger
+Opens In	Opent in
+Keyword	Trefwoord
+Name	Naam
+Switchblade docs	Switchblade-documentatie
+https://example.com or …?q={query}	https://example.com of …?q={query}
+Add {query} to the link to create a search shortcut.	Voeg {query} toe aan de link om een zoeksnelkoppeling te maken.
+Try another keyword or name	Probeer een ander trefwoord of een andere naam
+No quicklinks yet	Nog geen quicklinks
+Save search URLs or active browser tabs for instant launch	Sla zoek-URL's of actieve browsertabbladen op om ze direct te starten
+New quicklink	Nieuwe quicklink
+Couldn’t save aliases	Kon aliassen niet opslaan
+Type an alias first	Typ eerst een alias
+Analyze Storage	Opslag analyseren
+Reset Ranking	Rangschikking resetten
+Bluetooth Device	Bluetooth-apparaat
+Type a bundle ID or app name	Typ een bundle-ID of appnaam
+Type a pattern to ignore	Typ een patroon om te negeren
+Already ignored, or not a valid ID	Al genegeerd of geen geldige ID
+Already ignored, or empty pattern	Al genegeerd of leeg patroon
+Couldn't clear the password	Kon het wachtwoord niet wissen
+Couldn't save that password	Kon dat wachtwoord niet opslaan
+Type a password first	Typ eerst een wachtwoord
+No matching currencies	Geen overeenkomende valuta's
+Try a code or a name, like IDR or Rupiah	Probeer een code of een naam, zoals IDR of Rupiah
+Accessibility enabled	Toegankelijkheid ingeschakeld
+Import disabled in demo	Importeren uitgeschakeld in demo
+Tray icon	Systeemvakpictogram
+Menu bar icon	Menubalkpictogram
+Clipboard History on	Klembordgeschiedenis aan
+Clipboard History off	Klembordgeschiedenis uit
+Clipboard items shown in search	Klemborditems weergegeven in zoeken
+Clipboard items hidden from search	Klemborditems verborgen in zoeken
+Files shown in search	Bestanden weergegeven in zoeken
+Files hidden from search	Bestanden verborgen in zoeken
+Ignore API Keys & Secrets on	API-sleutels en geheimen negeren aan
+Ignore API Keys & Secrets off	API-sleutels en geheimen negeren uit
+Link Previews on	Linkvoorbeelden aan
+Link Previews off	Linkvoorbeelden uit
+Hidden from screen share	Verborgen in scherm delen
+Visible in screen share	Zichtbaar in scherm delen
+Panel starts compact	Paneel start compact
+Panel starts expanded	Paneel start uitgevouwen
+Alt+Tab window switcher on	Alt+Tab-vensterwisselaar aan
+Alt+Tab switcher on (shortcut hook unavailable)	Alt+Tab-wisselaar aan (sneltoetshook niet beschikbaar)
+⌘Tab window switcher on	⌘Tab-vensterwisselaar aan
+⌘Tab switcher on (grant Accessibility in Permissions)	⌘Tab-wisselaar aan (verleen Toegankelijkheid bij Machtigingen)
+Alt+Tab window switcher off	Alt+Tab-vensterwisselaar uit
+⌘Tab window switcher off	⌘Tab-vensterwisselaar uit
+Copied CLI command	CLI-opdracht gekopieerd
+Row types hidden	Rijtypen verborgen
+Row types shown	Rijtypen weergegeven
+Inline autocomplete on	Inline automatisch aanvullen aan
+Inline autocomplete off	Inline automatisch aanvullen uit
+GIF Mode on: search GIF in Root	GIF-modus aan: zoek GIF in Root
+GIF Mode off	GIF-modus uit
+Reading Windows Contacts…	Windows Contacten lezen…
+Check Screen Time or ask your administrator	Controleer Schermtijd of vraag het je beheerder
+Can’t verify access. Check Privacy & Security › Contacts.	Kan toegang niet verifiëren. Controleer Privacy en beveiliging › Contacten.
+Restored Spotlight ⌘Space (⌥Space unavailable)	Spotlight ⌘Space hersteld (⌥Space niet beschikbaar)
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space niet beschikbaar — schakel Spotlight opnieuw in bij Systeeminstellingen
+Dock icon shown	Dock-pictogram weergegeven
+Dock icon hidden	Dock-pictogram verborgen
+Start with Windows enabled	Meestarten met Windows ingeschakeld
+Launch at login enabled	Starten bij aanmelding ingeschakeld
+Start with Windows disabled	Meestarten met Windows uitgeschakeld
+Launch at login disabled	Starten bij aanmelding uitgeschakeld
+Approve Switchblade in System Settings › Login Items	Keur Switchblade goed in Systeeminstellingen › Inlogitems
+Couldn't update startup setting	Kon opstartinstelling niet bijwerken
+Couldn't update login item — install in Applications first	Kon inlogitem niet bijwerken — installeer eerst in Programma's
+Feedback link disabled in demo	Feedbacklink uitgeschakeld in demo
+Couldn't open feedback page	Kon feedbackpagina niet openen
+1 match	1 overeenkomst
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	Gebruikt X11 of GlobalShortcuts; bind anders switchblade --show.
+Add from an item	Toevoegen vanuit een item
+Hidden	Verborgen
+Try another name or an alias	Probeer een andere naam of een alias
+No applications yet	Nog geen applicaties
+They appear here once Switchblade has found them	Ze verschijnen hier zodra Switchblade ze heeft gevonden
+Custom URL	Aangepaste URL
+Auto-discovery	Automatische detectie
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374 (leeg laten voor automatisch)
+Leave empty to auto-discover via service.json (49374, fallback 4096).	Laat leeg om automatisch te detecteren via service.json (49374, fallback 4096).
+Remote servers	Externe servers
+Enter an http:// or https:// base URL. Put credentials in Server Password.	Voer een basis-URL in met http:// of https://. Zet inloggegevens in Serverwachtwoord.
+Custom default	Aangepaste standaard
+Filter models or type provider/model#variant	Filter modellen of typ provider/model#variant
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	Gebruikt voor Vraag AI en AI-opdrachten. ↑↓ om te kiezen, ↵ om op te slaan.
+The variant is optional. For example: provider/model#variant	De variant is optioneel. Bijvoorbeeld: provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	Geen overeenkomende modellen. Druk op ↵ om een aangepast provider/model op te slaan.
+How Switchblade chooses a model	Hoe Switchblade een model kiest
+A command’s own model takes priority. Otherwise it uses this default.	Het eigen model van een opdracht krijgt voorrang. Anders wordt deze standaard gebruikt.
+Without a default	Zonder standaard
+Ask AI and AI commands use the OpenCode server’s default model.	Vraag AI en AI-opdrachten gebruiken het standaardmodel van de OpenCode-server.
+A password is stored for OpenCode	Er is een wachtwoord opgeslagen voor OpenCode
+No password is stored	Er is geen wachtwoord opgeslagen
+Server password	Serverwachtwoord
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	Verzonden als HTTP Basic-auth (user: opencode). Lokaal opgeslagen, alleen leesbaar voor je account.
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	Verzonden als HTTP Basic-auth (user: opencode). Lokaal opgeslagen (0600).
+Nothing is ignored yet	Er wordt nog niets genegeerd
+No ignored apps	Geen genegeerde apps
+1 app skipped while recording	1 app overgeslagen tijdens opnemen
+apps	apps
+Clips copied from the apps you add here are never recorded	Clips gekopieerd uit de apps die je hier toevoegt, worden nooit vastgelegd
+App name or .exe	Appnaam of .exe
+App ID or window class	App-ID of vensterklasse
+Bundle ID or app name	Bundle-ID of appnaam
+Matches active app on X11, Hyprland, and Sway	Komt overeen met de actieve app op X11, Hyprland en Sway
+Ignore clips copied from an app	Clips negeren die uit een app zijn gekopieerd
+No patterns are ignored yet	Er worden nog geen patronen genegeerd
+No ignored patterns	Geen genegeerde patronen
+1 pattern skipped while recording	1 patroon overgeslagen tijdens opnemen
+patterns	patronen
+Clips matching the patterns you add here are never recorded	Clips die overeenkomen met de patronen die je hier toevoegt, worden nooit vastgelegd
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	Gebruik *-wildcards, bijv. sk-*, ghp_*, Bearer *
+This snippet changed. Reopen it before editing.	Deze snippet is gewijzigd. Open hem opnieuw voordat je hem bewerkt.
+Couldn't save. Check whether snippets.tsv changed or is read-only.	Kon niet opslaan. Controleer of snippets.tsv is gewijzigd of alleen-lezen is.
+Snippet auto-expand on	Snippets automatisch uitvouwen aan
+Snippet auto-expand off	Snippets automatisch uitvouwen uit
+Clipboard trimmed to 256 KB	Klembord ingekort tot 256 KB
+Copy some text first	Kopieer eerst wat tekst
+Couldn't save snippets.tsv	Kon snippets.tsv niet opslaan
+No selection captured	Geen selectie vastgelegd
+Scripts folder disabled in demo	Scripts-map uitgeschakeld in demo
+Couldn't open scripts folder	Kon scripts-map niet openen
+Loaded 1 script	1 script geladen
+Template changed. Open it again.	Sjabloon gewijzigd. Open het opnieuw.
+URL must start with https:// or http://	URL moet beginnen met https:// of http://
+Save as Snippet	Opslaan als snippet
+Standup update	Stand-upupdate
+Optional, e.g. ;standup	Optioneel, bijv. ;standup
+Type your snippet or insert a placeholder below	Typ je snippet of voeg hieronder een placeholder in
+Symbol	Symbool
+Optional, e.g. text.quote	Optioneel, bijv. text.quote
+Tokens	Tokens
+Length	Lengte
+1 char	1 teken
+Try another keyword or phrase	Probeer een ander trefwoord of een andere zin
+No snippets yet	Nog geen snippets
+Save reusable text with {date}, {time}, or {clipboard} placeholders	Sla herbruikbare tekst op met de placeholders {date}, {time} of {clipboard}
+Optional	Optioneel
+Only the first 3 named fields are editable; extras stay as written.	Alleen de eerste 3 benoemde velden kunnen worden bewerkt; extra's blijven zoals geschreven.
+Tab moves between fields. Esc cancels.	Tab verplaatst tussen velden. Esc annuleert.
+Press Return to continue, or Esc to cancel.	Druk op Return om door te gaan of op Esc om te annuleren.
+PREVIEW	VOORBEELD
+Empty output	Lege uitvoer
+Field	Veld
+Speedtest is off. Turn it on in Settings › Extensions.	Speedtest staat uit. Schakel het in bij Instellingen › Extensies.
+Copy Results	Resultaten kopiëren
+Back to Search	Terug naar zoeken
+Results copied	Resultaten gekopieerd
+Not reported	Niet gemeld
+Speed Test	Snelheidstest
+Explore Folder	Map verkennen
+Reveal in Finder	Weergeven in Finder
+Mark for Trash	Markeren voor prullenbak
+Review Marked Items	Gemarkeerde items controleren
+Rescan	Opnieuw scannen
+Scan Home Folder	Persoonlijke map scannen
+Scan Data Volume	Datavolume scannen
+Path copied	Pad gekopieerd
+Item no longer available	Item niet meer beschikbaar
+Wait for the scan to finish	Wacht tot de scan klaar is
+This item is protected	Dit item is beveiligd
+Mark an item with ⌘D first	Markeer eerst een item met ⌘D
+Can’t start the move. Rescan and try again.	Kan het verplaatsen niet starten. Scan opnieuw en probeer het nog eens.
+Press ⌘↵ to move the marked items to Trash	Druk op ⌘↵ om de gemarkeerde items naar de prullenbak te verplaatsen
+This app can’t be uninstalled here	Deze app kan hier niet worden verwijderd
+An uninstall is already in progress	Er wordt al een verwijdering uitgevoerd
+Couldn’t start the scan.	Kon de scan niet starten.
+Demo · No changes made	Demo · Geen wijzigingen aangebracht
+Couldn’t start uninstall	Kon verwijderen niet starten
+Couldn’t open Login Items	Kon Inlogitems niet openen
+Go back	Terug
+Home	Persoonlijke map
+Disk	Schijf
+Moving to Trash…	Naar prullenbak verplaatsen…
+Couldn’t move these items	Kon deze items niet verplaatsen
+Review marked items	Gemarkeerde items controleren
+Check permissions or rescan changed items	Controleer machtigingen of scan gewijzigde items opnieuw
+Space is freed when you empty Trash	Ruimte wordt vrijgemaakt wanneer je de prullenbak leegt
+Manage Bluetooth devices in Settings	Beheer Bluetooth-apparaten in Instellingen
+Bluetooth Settings	Bluetooth-instellingen
+Battery	Accu
+Start a timer, e.g. 12m pasta	Start een timer, bijv. 12m pasta
+New Timer	Nieuwe timer
+Timers	Timers
+1 timer	1 timer
+Translate prefs unreadable · OpenCode only	Vertaalvoorkeuren onleesbaar · Alleen OpenCode
+Press Return to translate · OpenCode only	Druk op Return om te vertalen · Alleen OpenCode
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode kon dit niet vertalen. De vertaalvoorkeuren zijn onleesbaar, dus de terugvaloptie Google Translate staat uit. Druk op Return om het opnieuw te proberen.
+OpenCode isn't reachable, so Google Translate opened in the browser	OpenCode is niet bereikbaar, dus Google Translate is geopend in de browser
+Translation unavailable. Press Return to retry.	Vertaling niet beschikbaar. Druk op Return om het opnieuw te proberen.
+Couldn’t save · Applies until you quit	Kon niet opslaan · Geldt totdat je afsluit
+OpenCode only	Alleen OpenCode
+Google Translate fallback enabled	Terugvaloptie Google Translate ingeschakeld
+Copied translation	Vertaling gekopieerd
+Nothing to copy yet	Nog niets om te kopiëren
+Nothing to paste yet	Nog niets om te plakken
+Type or paste text	Typ of plak tekst
+Translates when you pause	Vertaalt wanneer je pauzeert
+Translation	Vertaling
+Google Translate	Google Translate
+OpenCode · Google Translate fallback	OpenCode · Terugvaloptie Google Translate
+Scope	Bereik
+Event description	Afspraakbeschrijving
+Glass Preset	Glasvoorinstelling
+Search applications	Applicaties zoeken
+Price symbol	Prijssymbool
+Search for a city	Zoek een stad
+Scrollbar	Schuifbalk
+Press a shortcut	Druk op een sneltoets
+Filter actions	Acties filteren
+Accessibility Required	Toegankelijkheid vereist
+Not Now	Niet nu
+Combo draft	Combo-concept
+Bundle ID	Bundle-ID
+Pattern	Patroon
+Use Hyperkey	Hyperkey gebruiken
+Type a duration above, or start a quick preset	Typ hierboven een duur of start een snelle voorinstelling
+Minimized	Geminimaliseerd
+Open Bluetooth Settings	Bluetooth-instellingen openen
+Open Privacy Settings	Privacy-instellingen openen
+Allow Bluetooth	Bluetooth toestaan
+Weather hero	Weerhoofdblok
+Units	Eenheden
+City suggestions	Stadsuggesties
+Allow Calendar	Agenda toestaan
+Allow Camera	Camera toestaan
+Snap	Snappen
+Dismiss Context	Context sluiten
+Latest	Nieuwste
+Copy Code	Code kopiëren
+Item	Item
+Root	Root
+Scan failed	Scan mislukt
+Partial scan	Gedeeltelijke scan
+Restart Switchblade to install update	Herstart Switchblade om de update te installeren
+Automatic updates on	Automatische updates aan
+Automatic updates off	Automatische updates uit
+Try another port or open Processes to inspect live sockets	Probeer een andere poort of open Processen om actieve sockets te bekijken
+Set Alias	Alias instellen
+No aliases yet	Nog geen aliassen
+· Needed to paste into other apps	· Nodig om in andere apps te plakken
+Copied · Enable Switchblade in Privacy → Accessibility	Gekopieerd · Schakel Switchblade in bij Privacy → Toegankelijkheid
+No matching apps	Geen overeenkomende apps
+Allow Accessibility for Windows	Toegankelijkheid toestaan voor Windows
+Allow Accessibility to Paste	Toegankelijkheid toestaan om te plakken
+Enable Switchblade in Privacy → Accessibility	Schakel Switchblade in bij Privacy → Toegankelijkheid
+Try a different app name or PID	Probeer een andere appnaam of PID
+Add emoji…	Emoji toevoegen…
+Add these emoji to your combo	Voeg deze emoji toe aan je combo
+Press ↵ to append them to the draft above	Druk op ↵ om ze aan het concept hierboven toe te voegen
+Save these emoji as a combo	Sla deze emoji op als een combo
+Press ↵ to name it, then search the name to paste it whole	Druk op ↵ om er een naam aan te geven en zoek die naam om de hele combo te plakken
+Try another keyword or clear your filter	Probeer een ander trefwoord of wis je filter
+Follow a stock or crypto symbol, like AAPL or BTC	Volg een aandeel- of cryptosymbool, zoals AAPL of BTC
+Up to 3 on Root	Maximaal 3 op Root
+No widgets on Root	Geen widgets op Root
+Enter a ticker symbol	Voer een tickersymbool in
+Try AAPL for Apple or BTC for Bitcoin.	Probeer AAPL voor Apple of BTC voor Bitcoin.
+… +1 more line	… +1 regel meer
+Loading Calendar events…	Agenda-afspraken laden…
+Reading upcoming meetings from Calendar	Aankomende vergaderingen uit Agenda lezen
+Try another title or calendar name	Probeer een andere titel of agendanaam
+Looking further ahead…	Verder vooruitkijken…
+Scanning upcoming calendar events	Aankomende agenda-afspraken scannen
+Clear schedule	Geen afspraken
+Refreshing price	Prijs vernieuwen
+Copy Price	Prijs kopiëren
+Open on Yahoo Finance	Openen op Yahoo Finance
+Quote unavailable	Koers niet beschikbaar
+Loading chart…	Grafiek laden…
+DAY RANGE	DAGBEREIK
+PREV CLOSE	VORIGE SLUITKOERS
+52W RANGE	52W-BEREIK
+Save Window Layout…	Vensterindeling opslaan…
+Refresh Windows	Vensters vernieuwen
+Couldn't read saved layouts	Kon opgeslagen indelingen niet lezen
+Couldn't read open window frames	Kon frames van geopende vensters niet lezen
+Skipped ambiguous windows; nothing to save	Onduidelijke vensters overgeslagen; niets om op te slaan
+No resizable windows on this desktop	Geen aanpasbare vensters op dit bureaublad
+Couldn't save. Reopen layouts to refresh.	Kon niet opslaan. Open indelingen opnieuw om te vernieuwen.
+Give the layout a name first	Geef de indeling eerst een naam
+Couldn't save layout	Kon indeling niet opslaan
+Couldn't focus window	Kon venster niet focussen
+Couldn’t read the window list. Try Restore again.	Kon de vensterlijst niet lezen. Probeer Herstellen opnieuw.
+Couldn’t verify both windows. Try Restore again.	Kon beide vensters niet verifiëren. Probeer Herstellen opnieuw.
+Window: Restored pair	Venster: Hersteld paar
+Switch to Window	Naar venster wisselen
+Pair with Current	Koppelen aan huidige
+Restore Window	Venster herstellen
+Minimize Window	Venster minimaliseren
+Close Window	Venster sluiten
+Couldn't close window	Kon venster niet sluiten
+Closed window	Venster gesloten
+Couldn't update window	Kon venster niet bijwerken
+Restored window	Venster hersteld
+Minimized window	Venster geminimaliseerd
+No active window to resize	Geen actief venster om aan te passen
+No previous frame to restore	Geen vorig frame om te herstellen
+Couldn't move window	Kon venster niet verplaatsen
+Use in Open Dialog	Gebruiken in Openen-dialoogvenster
+Copy for Open Dialog	Kopiëren voor Openen-dialoogvenster
+Reference rate	Referentiekoers
+Rate	Koers
+Review text and languages before translating	Controleer tekst en talen voordat je vertaalt
+Open Browser Tabs	Browsertabbladen openen
+Switch to Tab	Naar tabblad wisselen
+Close Tab	Tabblad sluiten
+Copy Tab URL	Tabblad-URL kopiëren
+Save as Quicklink	Als Quicklink opslaan
+Refresh Tabs	Tabbladen vernieuwen
+Open Processes	Processen openen
+Copy Summary	Samenvatting kopiëren
+Refresh	Vernieuwen
+Set as Default Input	Als standaardinvoer instellen
+Set as Default Output	Als standaarduitvoer instellen
+Set as Default Output & Input	Als standaarduitvoer en standaardinvoer instellen
+Unpin from Favorites	Uit favorieten verwijderen
+Add to Favorites	Aan favorieten toevoegen
+Unmute	Geluid aan
+Mute	Geluid uit
+Bluetooth Devices	Bluetooth-apparaten
+Refresh Devices	Apparaten vernieuwen
+Copy Expression & Answer	Berekening en antwoord kopiëren
+Delete Entry	Item verwijderen
+Clear Calculator History	Rekengeschiedenis wissen
+Paste Result	Resultaat plakken
+Paste Together (Newlines)	Samen plakken (regeleinden)
+Paste Together (Markdown List)	Samen plakken (Markdown-lijst)
+Unpin Entry	Item losmaken
+Pin Entry	Item vastzetten
+Copy to Clipboard	Naar klembord kopiëren
+Preview Image	Afbeeldingsvoorbeeld
+Quick Look Image	Snelle weergave
+Copy Image Text	Tekst uit afbeelding kopiëren
+Copy Markdown Link	Markdown-link kopiëren
+Copy Body Text	Hoofdtekst kopiëren
+Clear Unpinned	Niet-vastgezette wissen
+Paste as Plain Text	Als platte tekst plakken
+Paste Clean URL (Strip Tracking)	Opgeschoonde URL plakken (tracking verwijderen)
+Paste Pretty JSON	Geformatteerde JSON plakken
+Paste as Single Line	Als één regel plakken
+Paste Trimmed	Zonder overbodige spaties plakken
+Paste Title Case	Met beginhoofdletters plakken
+Paste UPPERCASE	In HOOFDLETTERS plakken
+Paste lowercase	In kleine letters plakken
+Ask AI About This Clip	AI over deze clip vragen
+Add to Paste Stack	Aan de plakstapel toevoegen
+Open Paste Deck	Plakdek openen
+Clear Paste Stack	Plakstapel wissen
+Paste Combined Text	Gecombineerde tekst plakken
+Switch to Markdown List	Naar Markdown-lijst wisselen
+Switch to Newlines	Naar regeleinden wisselen
+Cancel Preview	Voorbeeld annuleren
+Return to Clipboard List	Terug naar de klembordlijst
+Paste Top Card	Bovenste kaart plakken
+Sink Card to Bottom	Kaart naar onderen verplaatsen
+Drop Top Card from Deck	Bovenste kaart uit het plakdek verwijderen
+Clear Paste Deck	Plakdek wissen
+Show Contact	Contact tonen
+Open Contact	Contact openen
+Open in Contacts	In Contacten openen
+Compose Email	E-mail opstellen
+FaceTime Video	FaceTime-video
+FaceTime Audio	FaceTime-audio
+Refresh Contacts	Contacten vernieuwen
+JSON Web Token	JSON Web Token
+Text replacement	Tekstvervanging
+Reload Plugin	Plugin herladen
+Reset Plugin Data	Plugingegevens resetten
+Browse open browser tabs	Open browsertabbladen doorbladeren
+Refresh Price	Prijs vernieuwen
+Press ↵ again to restart	Druk nogmaals op ↵ om opnieuw te starten
+Press ↵ again to shut down	Druk nogmaals op ↵ om af te sluiten
+Press ↵ again to sign out	Druk nogmaals op ↵ om af te melden
+Press ↵ again to log out	Druk nogmaals op ↵ om af te melden
+Press ↵ again to empty Recycle Bin	Druk nogmaals op ↵ om de prullenbak te legen
+Press ↵ again to empty trash	Druk nogmaals op ↵ om de prullenmand te legen
+Press ↵ again to confirm	Druk nogmaals op ↵ om te bevestigen
+Allow Sleep	Slaapstand toestaan
+Prevent Sleep	Slaapstand voorkomen
+Your PC stays awake when idle	Je pc blijft wakker bij inactiviteit
+Your Mac stays awake when idle	Je Mac blijft wakker bij inactiviteit
+Showing hidden files in Finder	Verborgen bestanden weergegeven in Finder
+Showing hidden files in Explorer	Verborgen bestanden weergegeven in Verkenner
+Show or hide hidden files in Explorer	Verborgen bestanden in Verkenner tonen of verbergen
+Muted · Default microphone is muted	Gedempt · Standaardmicrofoon gedempt
+Unmuted · Mute or unmute default microphone	Niet gedempt · Standaardmicrofoon dempen of undempen
+No other apps to hide	Geen andere apps om te verbergen
+Hid 1 other app	1 andere app verborgen
+No open apps to unhide	Geen open apps om zichtbaar te maken
+Unhid 1 app	1 app zichtbaar gemaakt
+No ejectable disks	Geen uitwerpbare schijven
+Ejecting 1 disk…	1 schijf wordt uitgeworpen…
+Grant Accessibility to dismiss notifications	Sta Toegankelijkheid toe om meldingen te sluiten
+No notifications to dismiss	Geen meldingen om te sluiten
+Dismissed 1 notification	1 melding gesloten
+Toggle Selected Item	Geselecteerd item omschakelen
+Toggle App and Files	App en bestanden omschakelen
+Review Login Items in System Settings	Controleer inlogitems in Systeeminstellingen
+Memory	Geheugen
+Disk Available	Vrije schijfruimte
+Retry Translation	Vertaling opnieuw proberen
+Translate Now	Nu vertalen
+Copy Translation	Vertaling kopiëren
+Paste Translation	Vertaling plakken
+Swap Languages	Talen omwisselen
+Change Target Language	Doeltaal wijzigen
+Change Source Language	Brontaal wijzigen
+Allow Google Translate Fallback	Terugvaloptie Google Translate inschakelen
+Use OpenCode Only	Alleen OpenCode gebruiken
+Change Price Symbol	Prijssymbool wijzigen
+Set Price Symbol	Prijssymbool instellen
+No summon hotkey active · select to retry	Geen oproepsneltoets actief · selecteer om opnieuw te proberen
+Currently ⌘Space · switch to ⌥Space	Momenteel ⌘Space · wisselen naar ⌥Space
+Currently {key} · switch to ⌘Space	Momenteel {key} · wisselen naar ⌘Space
+Disable macOS Spotlight ⌘Space and switch from {key}	macOS Spotlight ⌘Space uitschakelen en wisselen van {key}
+{n} matches	{n} resultaten
+Local	Mijn locatie
+Type	Type
+Source	Bron
+Alias	Alias
+Search {name}...	{name} zoeken…
+Switch to {name}	Naar {name} wisselen
+Fetching USD price	USD-koers wordt geladen
+USD price unavailable	USD-koers niet beschikbaar
+Refreshing	Vernieuwen
+Open Calendar Settings  ↵	Agenda-instellingen openen  ↵
+Continue  ↵	Doorgaan  ↵
+Section	Sectie
+H	Max.
+L	Min.
+@kg	kilo|kilogram
+@g	gram
+@l	liter
+Check Again	Opnieuw controleren
+Checking Accessibility…	Toegankelijkheid controleren…
+Checking automatically while you enable it.	Automatische controle tijdens het inschakelen.
