@@ -652,3 +652,876 @@ Search {name} for "{q}"	Hledat „{q}“ na {name}
 @hr	hodina|hodiny|hodin
 @min	minuta|minuty|minut
 @s	sekunda|sekundy|sekund
+Couldn’t copy to clipboard	Nepodařilo se zkopírovat do schránky
+Pasted image	Vložený obrázek
+Copied image	Zkopírován obrázek
+Show in File Explorer	Zobrazit v Průzkumníku souborů
+Show in Folder	Zobrazit ve složce
+Switch Output & Input	Prohodit výstup a vstup
+Customize Root Widgets	Přizpůsobit widgety Root
+Refresh Menu Items	Obnovit položky nabídky
+Downloads unavailable in preview	Stahování není v náhledu dostupné
+Nothing playing	Nic se nepřehrává
+No files in Downloads	Ve složce Stahování nejsou žádné soubory
+Unavailable on Linux	Není dostupné na Linuxu
+Finish editing before importing	Před importem dokončete úpravy
+Color picker disabled in demo	Výběr barev je v demu vypnutý
+Color picker unavailable	Výběr barev není dostupný
+Reloading apps…	Načítání aplikací…
+Reset all learned ranking	Obnovit celý naučený žebříček
+Press ↵ again to reset all ranking	Stiskněte znovu ↵ pro obnovení celého žebříčku
+No hidden items	Žádné skryté položky
+Open In… is unavailable on Linux	Otevřít v… není na Linuxu dostupné
+Reset timer	Resetovat časovač
+Removed timer	Časovač odstraněn
+Cleared finished timers	Dokončené časovače vymazány
+Browser does not expose this action	Prohlížeč tuto akci nepodporuje
+Tab unavailable · Refresh the list	Záložka nedostupná · Aktualizujte seznam
+Closed tab	Záložka zavřena
+Copied tab URL	Zkopírována URL záložky
+Cleared unpinned	Nepřipnuté položky vymazány
+plain text	prostý text
+clip	úryvek
+Image file missing	Soubor obrázku chybí
+Copied clip	Úryvek zkopírován
+Copied image text	Text z obrázku zkopírován
+No text found in image	V obrázku nebyl nalezen žádný text
+Copied Markdown link	Odkaz Markdown zkopírován
+Copied preview text	Text náhledu zkopírován
+Unpinned	Odepnuto
+Deleted	Smazáno
+transform	převod
+Nothing to transform	Nic k převodu
+Protected system process	Chráněný systémový proces
+Refresh Processes	Obnovit procesy
+Camera disabled in demo	Kamera je v demu vypnutá
+Photo saved & copied	Fotografie uložena a zkopírována
+Photo copied	Fotografie zkopírována
+Waiting for frame…	Čekání na snímek…
+Opened scanned URL	Naskenovaná URL otevřena
+Switched camera	Kamera přepnuta
+Switched to °F	Přepnuto na °F
+Switched to °C	Přepnuto na °C
+Using current location…	Používá se aktuální poloha…
+Refreshing forecast…	Aktualizace předpovědi…
+Copied weather summary	Přehled počasí zkopírován
+Couldn't open calendar	Kalendář se nepodařilo otevřít
+Copied meeting link	Odkaz na schůzku zkopírován
+Copied message	Zpráva zkopírována
+Copied event details	Podrobnosti události zkopírovány
+Refreshing schedule…	Aktualizace harmonogramu…
+App changed — select it again	Aplikace se změnila – vyberte ji znovu
+Force quit	Vynutit ukončení
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	Heslo se nepodařilo bezpečně zkopírovat (na Waylandu vyžaduje wl-clipboard 2.3+)
+Couldn't copy password safely	Heslo se nepodařilo bezpečně zkopírovat
+Quicklinks changed. Choose a link again.	Rychlé odkazy se změnily. Vyberte odkaz znovu.
+Run as Administrator (demo)	Spustit jako správce (demo)
+Quick Look disabled in demo	Quick Look je v demu vypnutý
+Quick Look unavailable	Quick Look není dostupný
+Packaged apps can't be shown in File Explorer	Balíčkové aplikace nelze zobrazit v Průzkumníku souborů
+Couldn't open terminal	Terminál se nepodařilo otevřít
+Type a search query first	Nejprve zadejte hledaný výraz
+Copied URL	URL zkopírována
+Copied path	Cesta zkopírována
+Copied password	Heslo zkopírováno
+Demo prices are fixed	Ceny v demu jsou pevně dané
+Price refresh unavailable	Aktualizace cen není dostupná
+password	heslo
+answer	odpověď
+Could not change Keep Awake	Nepodařilo se změnit Keep Awake
+Could not change hidden files	Nepodařilo se změnit skryté soubory
+Explorer	Průzkumník
+Finder	Finder
+No microphone volume control	Žádné ovládání hlasitosti mikrofonu
+Microphone muted	Mikrofon ztlumen
+Microphone unmuted	Mikrofon odtlumen
+No frontmost app detected	Nebyla rozpoznána žádná aplikace v popředí
+Couldn't open Recycle Bin	Koš se nepodařilo otevřít
+Windows couldn't complete that action	Windows nemohl tuto akci dokončit
+Copied system summary	Přehled systému zkopírován
+Refreshed	Aktualizováno
+This output has no volume control	Tento výstup nemá ovládání hlasitosti
+Muted	Ztlumeno
+Unmuted	Odtlumeno
+Refreshed audio devices	Zvuková zařízení aktualizována
+Screen OCR ready	OCR obrazovky připraveno
+Screen OCR is already running	OCR obrazovky již běží
+Screen capture or text recognition failed	Zachycení obrazovky nebo rozpoznání textu se nezdařilo
+No text found in selection	Ve výběru nebyl nalezen žádný text
+Audio device unavailable	Zvukové zařízení není dostupné
+No input devices	Žádná vstupní zařízení
+No output devices	Žádná výstupní zařízení
+Fixed	Opraveno
+Loading audio devices…	Načítání zvukových zařízení…
+Waiting for system audio	Čekání na systémový zvuk
+No audio devices	Žádná zvuková zařízení
+Connect speakers, headphones, or a microphone	Připojte reproduktory, sluchátka nebo mikrofon
+Try another device name or clear your filter	Zkuste jiný název zařízení nebo zrušte filtr
+Couldn't schedule meeting reminders	Nepodařilo se naplánovat připomínky schůzek
+Checking Calendar…	Kontrola Kalendáře…
+Meetings overlap · Choose one to join	Schůzky se překrývají · Vyberte, ke které se připojit
+No upcoming meetings with a link	Žádné nadcházející schůzky s odkazem
+Copy Event Details	Kopírovat podrobnosti události
+Couldn't create event	Událost se nepodařilo vytvořit
+Allow Calendar access in Settings to save the event	Pro uložení události povolte přístup ke Kalendáři v Nastavení
+No writable default calendar	Žádný zapisovatelný výchozí kalendář
+Check the event date and local time	Zkontrolujte datum události a místní čas
+Meeting reminders on	Připomínky schůzek zapnuty
+Meeting reminders off	Připomínky schůzek vypnuty
+Saving event	Ukládání události
+Tab to edit details	Stisknutím Tab upravíte podrobnosti
+Event draft	Koncept události
+Can't start selection capture — reopen Switchblade	Zachycení výběru nelze spustit – znovu otevřete Switchblade
+Focus changed — select the text again	Fokus se změnil – vyberte text znovu
+Allow Accessibility to read the selection	Povolte Zpřístupnění pro čtení výběru
+Secure field excluded	Zabezpečené pole vyloučeno
+App didn't respond — wait until it's ready	Aplikace neodpověděla – počkejte, až bude připravena
+Couldn't confirm the editor — nothing was sent	Editor se nepodařilo potvrdit – nic nebylo odesláno
+Selection unavailable — use another editor	Výběr není dostupný – použijte jiný editor
+Selection changed — select the text again	Výběr se změnil – vyberte text znovu
+Incomplete selection — select one block of text	Neúplný výběr – vyberte jeden blok textu
+Selection too large — select less text	Výběr je příliš velký – vyberte méně textu
+Select some text first	Nejprve vyberte nějaký text
+Can't paste into this app	Do této aplikace nelze vložit
+OpenCode server isn't reachable	Server OpenCode není dosažitelný
+Continued in Chat	Pokračováno v Chatu
+Wait for answer to finish	Počkejte na dokončení odpovědi
+No answer to paste	Žádná odpověď ke vložení
+No answer from OpenCode	Od OpenCode nepřišla žádná odpověď
+OpenCode request failed	Požadavek na OpenCode selhal
+Default changed via CLI. Save to replace it or press Esc to keep it.	Výchozí hodnota byla změněna přes CLI. Uložením ji nahradíte, nebo stiskněte Esc pro její ponechání.
+AI command model reset to server default	Model AI příkazů obnoven na výchozí hodnotu serveru
+Default AI command model saved	Výchozí model AI příkazů uložen
+Copied model	Model zkopírován
+OpenCode URL reset to auto-discovery	URL OpenCode obnovena na automatické zjišťování
+Use Server Password instead of user:pass@ in URL	Použijte Heslo serveru místo user:pass@ v URL
+Enter a valid http:// or https:// URL without query or fragment	Zadejte platnou URL http:// nebo https:// bez dotazu a fragmentu
+Free	Zdarma
+Detached clipboard	Schránka odpojena
+Attached clipboard	Schránka připojena
+Copied answer	Odpověď zkopírována
+No answer to copy	Žádná odpověď ke zkopírování
+Couldn't open session in OpenCode	Relaci se v OpenCode nepodařilo otevřít
+Send a message first to open in OpenCode	Pro otevření v OpenCode nejprve odešlete zprávu
+No OpenCode session to open yet	Zatím žádná relace OpenCode k otevření
+Starting OpenCode…	Spouštění OpenCode…
+Opening OpenCode…	Otevírání OpenCode…
+Approved permission	Oprávnění schváleno
+Denied permission	Oprávnění zamítnuto
+New thread	Nové vlákno
+Interrupted session	Relace přerušena
+Steer session…	Nasměrovat relaci…
+Steer follow-up…	Nasměrovat navazující zprávu…
+Copied	Zkopírováno
+Press ↵ to retry	Stiskněte ↵ pro opakování
+Enter	Vstoupit
+No models available	Žádné dostupné modely
+Open OpenCode to add a provider or enable a model	Otevřete OpenCode pro přidání poskytovatele nebo povolení modelu
+Password required	Vyžadováno heslo
+Enter your OpenCode server password in Settings	Zadejte heslo serveru OpenCode v Nastavení
+OpenCode isn’t running	OpenCode neběží
+Start OpenCode to chat and run AI commands	Spusťte OpenCode pro chat a spouštění AI příkazů
+Free models included, no account needed · ⌘, for a remote server	Zahrnuty modely zdarma, bez účtu · ⌘, pro vzdálený server
+Ask OpenCode	Zeptat se OpenCode
+Filter models or variants…	Filtrovat modely nebo varianty…
+No matching models	Žádné odpovídající modely
+Loading models from OpenCode…	Načítání modelů z OpenCode…
+↓ Latest	↓ Nejnovější
+No text to save as a snippet	Žádný text k uložení jako úryvek
+No text to ask about	Žádný text k dotazu
+Attached the clip · ask anything	Úryvek připojen · zeptejte se na cokoli
+last card	poslední karta
+Clip no longer in history	Úryvek již není v historii
+Paste Deck empty	Balíček vkládání je prázdný
+Cycled card to bottom	Karta přesunuta na konec
+Cleared Paste Deck	Balíček vkládání vymazán
+Paste Deck is empty	Balíček vkládání je prázdný
+Paste interrupted · Queue kept	Vkládání přerušeno · Fronta zachována
+Partial paste · Check the text before retrying · Queue kept	Částečné vložení · Před opakováním zkontrolujte text · Fronta zachována
+Partial paste · Check the text before retrying	Částečné vložení · Před opakováním zkontrolujte text
+Pasted stack	Zásobník vložen
+Cleared Paste Stack	Zásobník vkládání vymazán
+Search Screenshots is macOS-only	Hledání snímků obrazovky je pouze pro macOS
+Refreshed screenshots	Snímky obrazovky aktualizovány
+0 queued	0 ve frontě
+Link	Odkaz
++1 more line	+1 další řádek
+Paste Together	Vložit dohromady
+Newlines	Zalomení řádků
+Markdown list	Seznam Markdown
+Tab to switch	Stisknutím Tab přepnete
+Drop non-text clips to combine. Queue stays unchanged.	Přetáhněte netextové úryvky ke sloučení. Fronta zůstane nezměněna.
+Queue stays kept if paste fails	Při selhání vložení zůstane fronta zachována
+Copied email	E-mail zkopírován
+Copied phone number	Telefonní číslo zkopírováno
+Couldn't open contact	Kontakt se nepodařilo otevřít
+Refreshing contacts…	Aktualizace kontaktů…
+Birthday	Narozeniny
+Email	E-mail
+Phone	Telefon
+Address	Adresa
+No Windows Contacts folder	Žádná složka Kontakty systému Windows
+Contacts unavailable	Kontakty nejsou dostupné
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	Pro jejich vyhledávání zde přidejte karty .vcf nebo .contact do složky Kontakty systému Windows
+Contacts integration is not supported on this platform	Integrace kontaktů není na této platformě podporována
+Loading contacts…	Načítání kontaktů…
+Reading your Windows Contacts folder	Čtení složky Kontakty systému Windows
+Reading cards from Contacts	Čtení karet z Kontaktů
+Allow Contacts Access	Povolit přístup ke kontaktům
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade vyhledává ve vašich kontaktech a místně zobrazuje nadcházející narozeniny.
+Contacts Access Denied	Přístup ke kontaktům zamítnut
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Systém Windows nemohl přečíst vaši složku Kontakty. Zkontrolujte přístup ke složce a poté aktualizujte.
+Enable Switchblade in Privacy & Security → Contacts, then return here.	Povolte Switchblade v Soukromí a zabezpečení → Kontakty a poté se sem vraťte.
+Contacts Access Restricted	Přístup ke kontaktům omezen
+Check Screen Time restrictions or ask your administrator to allow access.	Zkontrolujte omezení Času u obrazovky nebo požádejte správce o povolení přístupu.
+Couldn’t Load Contacts	Kontakty se nepodařilo načíst
+Check that you can open your Contacts folder in File Explorer.	Ověřte, že můžete otevřít složku Kontakty v Průzkumníku souborů.
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	Zkontrolujte přístup Switchblade v Nastavení systému › Soukromí a zabezpečení › Kontakty.
+Try another name, company, email or phone	Zkuste jiné jméno, společnost, e-mail nebo telefon
+No shared contacts	Žádné sdílené kontakty
+Only contacts you share with Switchblade appear here	Zde se zobrazí pouze kontakty, které sdílíte se Switchblade
+No contacts	Žádné kontakty
+Your Windows Contacts folder is empty	Vaše složka Kontakty systému Windows je prázdná
+Your contacts will appear here	Vaše kontakty se zobrazí zde
+Contacts · Limited Access	Kontakty · Omezený přístup
+OpenCode password saved	Heslo OpenCode uloženo
+OpenCode password cleared	Heslo OpenCode vymazáno
+Open Dictionary	Otevřít slovník
+Copy Answer	Kopírovat odpověď
+Look Up Selected Word	Vyhledat vybrané slovo
+Copy Selected Synonym	Kopírovat vybrané synonymum
+Copy Definition	Kopírovat definici
+Copy Etymology	Kopírovat etymologii
+Copy Headword	Kopírovat heslo
+Looking up…	Vyhledávání…
+Copied definition	Definice zkopírována
+Copied etymology	Etymologie zkopírována
+Definitions, synonyms, and word origins	Definice, synonyma a původ slov
+Look up any word	Vyhledejte libovolné slovo
+Searching definitions and thesaurus	Hledání definic a slovníku synonym
+No exact match	Žádná přesná shoda
+DERIVATIVES	ODVOZENINY
+No synonyms found	Nebyla nalezena žádná synonyma
+synonyms	synonyma
+ANTONYMS	ANTONYMA
+No origin recorded	Původ není zaznamenán
+ORIGIN	PŮVOD
+Add to Combo	Přidat do kombinace
+Save Combo…	Uložit kombinaci…
+Remove Last Emoji	Odebrat poslední emoji
+Cancel Combo	Zrušit kombinaci
+Rename Combo…	Přejmenovat kombinaci…
+Remove Combo	Odebrat kombinaci
+Unpin Favorite	Odepnout z oblíbených
+Pin to Favorites	Připnout do oblíbených
+Save Emoji Combo…	Uložit kombinaci emoji…
+Pick at least one emoji first	Nejprve vyberte alespoň jedno emoji
+Paste or copy a few emoji first	Nejprve vložte nebo zkopírujte několik emoji
+Couldn’t remove combo. Check emoji-combos.tsv.	Kombinaci se nepodařilo odebrat. Zkontrolujte emoji-combos.tsv.
+Couldn’t save. Check emoji-combos.tsv for changes.	Nepodařilo se uložit. Zkontrolujte změny v emoji-combos.tsv.
+Give the combo a name first	Nejprve kombinaci pojmenujte
+Couldn’t save. Check emoji-favorites.tsv.	Nepodařilo se uložit. Zkontrolujte emoji-favorites.tsv.
+Rename Combo	Přejmenovat kombinaci
+Save Emoji Combo	Uložit kombinaci emoji
+New combo	Nová kombinace
+Name, e.g. always has been	Název, např. always has been
+Search the name in Emoji to paste the whole combo	Vyhledejte název v Emoji pro vložení celé kombinace
+Pick emoji to build a combo	Vyberte emoji pro sestavení kombinace
+an argument	argument
+Editing disabled in demo	Úpravy jsou v demu vypnuté
+Bundled extension has no local manifest file	Přibalené rozšíření nemá místní soubor manifestu
+Extensions folder disabled in demo	Složka rozšíření je v demu vypnutá
+Couldn't open extensions folder	Složku rozšíření se nepodařilo otevřít
+Still converting the last one…	Stále se převádí poslední položka…
+Couldn’t create a scratch folder	Nepodařilo se vytvořit dočasnou složku
+Copy Path	Kopírovat cestu
+Copy Source Link	Kopírovat odkaz na zdroj
+Reload Library	Znovu načíst knihovnu
+Edit GIF Settings	Upravit nastavení GIF
+Copied source link	Odkaz na zdroj zkopírován
+Couldn’t open the folder	Složku se nepodařilo otevřít
+Couldn't start OpenCode	OpenCode se nepodařilo spustit
+Approve Permission	Schválit oprávnění
+Deny Permission	Zamítnout oprávnění
+Paste Answer	Vložit odpověď
+Switch Model	Přepnout model
+Copy Session ID	Kopírovat ID relace
+Interrupt Session	Přerušit relaci
+New Thread	Nové vlákno
+Quick-Steer in Chat	Rychlé nasměrování v Chatu
+Use Current Location	Použít aktuální polohu
+Switch to Celsius (°C)	Přepnout na Celsia (°C)
+Switch to Fahrenheit (°F)	Přepnout na Fahrenheita (°F)
+Refresh Forecast	Obnovit předpověď
+Copy Weather Summary	Kopírovat přehled počasí
+Paste Snippet	Vložit úryvek
+Copy Expanded	Kopírovat rozbalené
+Edit Snippet	Upravit úryvek
+Enter Argument	Zadat argument
+Run on Selection & Paste Back	Spustit na výběru a vložit zpět
+Run on Clipboard & Copy	Spustit na schránce a zkopírovat
+Open in Editor	Otevřít v editoru
+Open Manifest in Editor	Otevřít manifest v editoru
+Copy Command Title	Kopírovat název příkazu
+New from Clipboard	Nový ze schránky
+Delete Snippet	Smazat úryvek
+Save Current Browser Tab	Uložit aktuální záložku prohlížeče
+Open Quicklink	Otevřít rychlý odkaz
+Edit Quicklink	Upravit rychlý odkaz
+New Quicklink	Nový rychlý odkaz
+Edit quicklinks.tsv	Upravit quicklinks.tsv
+Delete Quicklink	Smazat rychlý odkaz
+Copy Meeting Link	Kopírovat odkaz na schůzku
+Copy Running Late Message	Kopírovat zprávu o zpoždění
+Refresh Schedule	Obnovit harmonogram
+Uninstall App	Odinstalovat aplikaci
+Run as Administrator	Spustit jako správce
+Copy Name	Kopírovat název
+Open Folder	Otevřít složku
+Open In…	Otevřít v…
+Open in Terminal	Otevřít v terminálu
+Copy File	Kopírovat soubor
+Copy Result	Kopírovat výsledek
+Copy Contrast Ratio	Kopírovat kontrastní poměr
+Copy HEX	Kopírovat HEX
+Copy RGB	Kopírovat RGB
+Copy HSL	Kopírovat HSL
+Copy OKLCH	Kopírovat OKLCH
+Focus Search	Zaměřit hledání
+Open in Browser	Otevřít v prohlížeči
+Quit Process (SIGTERM)	Ukončit proces (SIGTERM)
+Force Kill (SIGKILL)	Vynuceně ukončit (SIGKILL)
+Copy PID	Kopírovat PID
+Open Setting	Otevřít nastavení
+Copy Settings URL	Kopírovat URL nastavení
+Paste Back	Vložit zpět
+Copy Transformed	Kopírovat převedené
+Paste Emoji	Vložit emoji
+Copy Emoji	Kopírovat emoji
+Copy Emoji Name	Kopírovat název emoji
+Run Command	Spustit příkaz
+Open Scanned URL	Otevřít naskenovanou URL
+Copy Scanned URL	Kopírovat naskenovanou URL
+Copy Photo	Kopírovat fotografii
+Save Photo	Uložit fotografii
+Couldn’t save shortcuts	Zkratky se nepodařilo uložit
+Already your summon shortcut	Již je vaší zkratkou pro přivolání
+Reserved for Summon Switchblade	Vyhrazeno pro Summon Switchblade
+Shortcuts changed. Press the keys again.	Zkratky se změnily. Stiskněte klávesy znovu.
+Multiple owners. Remove duplicates in Hotkeys.	Více vlastníků. Odstraňte duplicity v Klávesových zkratkách.
+Shortcut changed. Press the keys again.	Zkratka se změnila. Stiskněte klávesy znovu.
+Enable or reinstall this item first	Nejprve tuto položku povolte nebo přeinstalujte
+Already using default shortcut	Již se používá výchozí zkratka
+No shortcut to remove	Žádná zkratka k odebrání
+Unsupported key for a shortcut	Nepodporovaná klávesa pro zkratku
+Restoring your previous keyboard mapping	Obnovení předchozího mapování klávesnice
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	Mapování klávesnice se nepodařilo obnovit. Stiskněte ⌘R pro opakování.
+Copied query	Dotaz zkopírován
+Refreshed processes	Procesy aktualizovány
+Stopped	Zastaveno
+Stopped steering	Nasměrování zastaveno
+Copied code	Kód zkopírován
+Copied glass values	Hodnoty skla zkopírovány
+Move Up in Favorites	Posunout výše v oblíbených
+Move Down in Favorites	Posunout níže v oblíbených
+None (unavailable)	Žádné (nedostupné)
+Turn off Spotlight’s ⌘Space shortcut in System Settings	Vypněte zkratku Spotlight ⌘Space v Nastavení systému
+Record Hotkey	Nahrát klávesovou zkratku
+Use Alt+Space	Použít Alt+Space
+Use Ctrl+Space	Použít Ctrl+Space
+Use ⌥Space	Použít ⌥Space
+Use ⌃Space	Použít ⌃Space
+Reset to Default	Obnovit výchozí
+Cut	Vyjmout
+Enter argument…	Zadejte argument…
+Describe your event	Popište svou událost
+Couldn't read menu items	Položky nabídky se nepodařilo přečíst
+Menu access unavailable	Přístup k nabídce není dostupný
+Menu item unavailable	Položka nabídky není dostupná
+Import Snippets…	Importovat úryvky…
+Import Quicklinks…	Importovat rychlé odkazy…
+Undo Last Import	Zrušit poslední import
+Import undone	Import zrušen
+Couldn't read this export. Check its format and size.	Tento export se nepodařilo přečíst. Zkontrolujte jeho formát a velikost.
+Choose a Raycast JSON export or an Alfred collection	Vyberte export JSON z Raycastu nebo kolekci Alfreda
+Choose a Raycast snippet JSON or an Alfred collection	Vyberte JSON úryvků Raycastu nebo kolekci Alfreda
+Choose a Raycast Quicklinks JSON export	Vyberte export JSON rychlých odkazů Raycastu
+snippet	úryvek
+snippets	úryvky
+quicklink	rychlý odkaz
+quicklinks	rychlé odkazy
+Plugin pack not found	Balíček pluginů nenalezen
+Plugin has no resolved .wasm module path	Plugin nemá vyřešenou cestu k modulu .wasm
+Could not read plugin module (missing, symlink, or over 16 MiB)	Modul pluginu se nepodařilo přečíst (chybí, je to symlink nebo má více než 16 MiB)
+Copied secret	Tajný údaj zkopírován
+plugin text	text pluginu
+No plugin module to reload	Žádný modul pluginu k opětovnému načtení
+Could not read plugin module	Modul pluginu se nepodařilo přečíst
+Plugin data cleared	Data pluginu vymazána
+Plugin error	Chyba pluginu
+Waiting for plugin results	Čekání na výsledky pluginu
+Try a different search	Zkuste jiné hledání
+Nothing to show	Nic k zobrazení
+Plugin	Plugin
+Form	Formulář
+Plugin stopped	Plugin zastaven
+Couldn't load plugin	Plugin se nepodařilo načíst
+Submit	Odeslat
+No plugin open	Žádný plugin není otevřen
+Run a plugin command from Search.	Spusťte příkaz pluginu z Hledání.
+Detail	Detail
+Finish editing this Quicklink first	Nejprve dokončete úpravy tohoto rychlého odkazu
+No active browser tab found	Nebyla nalezena žádná aktivní záložka prohlížeče
+This tab has no supported URL	Tato záložka nemá podporovanou URL
+Quicklink not found	Rychlý odkaz nenalezen
+Couldn't save. Check quicklinks.tsv	Nepodařilo se uložit. Zkontrolujte quicklinks.tsv
+No quicklink selected	Není vybrán žádný rychlý odkaz
+This link changed elsewhere. Reopen it to edit the latest version.	Tento odkaz byl změněn jinde. Znovu jej otevřete pro úpravu nejnovější verze.
+Couldn't save. Check for changes to quicklinks.tsv	Nepodařilo se uložit. Zkontrolujte změny v quicklinks.tsv
+Not installed	Není nainstalováno
+System Default	Výchozí systém
+Try another name or clear the search	Zkuste jiný název nebo vymažte hledání
+Search ({query})	Hledat ({query})
+Direct URL	Přímá URL
+Built-in	Vestavěné
+Custom	Vlastní
+Trigger	Spouštěč
+Opens In	Otevírá v
+Keyword	Klíčové slovo
+Name	Název
+Switchblade docs	Dokumentace Switchblade
+https://example.com or …?q={query}	https://example.com or …?q={query}
+Add {query} to the link to create a search shortcut.	Přidejte {query} do odkazu pro vytvoření zkratky hledání.
+Try another keyword or name	Zkuste jiné klíčové slovo nebo název
+No quicklinks yet	Zatím žádné rychlé odkazy
+Save search URLs or active browser tabs for instant launch	Uložte URL vyhledávání nebo aktivní záložky prohlížeče pro okamžité spuštění
+New quicklink	Nový rychlý odkaz
+Couldn’t save aliases	Aliasy se nepodařilo uložit
+Type an alias first	Nejprve zadejte alias
+Analyze Storage	Analyzovat úložiště
+Reset Ranking	Obnovit žebříček
+Bluetooth Device	Zařízení Bluetooth
+Type a bundle ID or app name	Zadejte bundle ID nebo název aplikace
+Type a pattern to ignore	Zadejte vzor k ignorování
+Already ignored, or not a valid ID	Již je ignorováno nebo nejde o platné ID
+Already ignored, or empty pattern	Již je ignorováno nebo je vzor prázdný
+Couldn't clear the password	Heslo se nepodařilo vymazat
+Couldn't save that password	Toto heslo se nepodařilo uložit
+Type a password first	Nejprve zadejte heslo
+No matching currencies	Žádné odpovídající měny
+Try a code or a name, like IDR or Rupiah	Zkuste kód nebo název, například IDR nebo Rupiah
+Accessibility enabled	Zpřístupnění zapnuto
+Import disabled in demo	Import je v demu vypnutý
+Tray icon	Ikona v systémové liště
+Menu bar icon	Ikona v panelu nabídek
+Clipboard History on	Historie schránky zapnuta
+Clipboard History off	Historie schránky vypnuta
+Clipboard items shown in search	Položky schránky zobrazeny v hledání
+Clipboard items hidden from search	Položky schránky skryty před hledáním
+Files shown in search	Soubory zobrazeny v hledání
+Files hidden from search	Soubory skryty před hledáním
+Ignore API Keys & Secrets on	Ignorovat API klíče a tajné údaje: zapnuto
+Ignore API Keys & Secrets off	Ignorovat API klíče a tajné údaje: vypnuto
+Link Previews on	Náhledy odkazů zapnuty
+Link Previews off	Náhledy odkazů vypnuty
+Hidden from screen share	Skryto při sdílení obrazovky
+Visible in screen share	Viditelné při sdílení obrazovky
+Panel starts compact	Panel se spouští kompaktní
+Panel starts expanded	Panel se spouští rozbalený
+Alt+Tab window switcher on	Přepínač oken Alt+Tab zapnut
+Alt+Tab switcher on (shortcut hook unavailable)	Přepínač Alt+Tab zapnut (hook zkratky není dostupný)
+⌘Tab window switcher on	Přepínač oken ⌘Tab zapnut
+⌘Tab switcher on (grant Accessibility in Permissions)	Přepínač ⌘Tab zapnut (povolte Zpřístupnění v Oprávněních)
+Alt+Tab window switcher off	Přepínač oken Alt+Tab vypnut
+⌘Tab window switcher off	Přepínač oken ⌘Tab vypnut
+Copied CLI command	Příkaz CLI zkopírován
+Row types hidden	Typy řádků skryty
+Row types shown	Typy řádků zobrazeny
+Inline autocomplete on	Inline automatické doplňování zapnuto
+Inline autocomplete off	Inline automatické doplňování vypnuto
+GIF Mode on: search GIF in Root	Režim GIF zapnut: hledejte GIF v Root
+GIF Mode off	Režim GIF vypnut
+Reading Windows Contacts…	Čtení kontaktů systému Windows…
+Check Screen Time or ask your administrator	Zkontrolujte Čas u obrazovky nebo požádejte správce
+Can’t verify access. Check Privacy & Security › Contacts.	Přístup nelze ověřit. Zkontrolujte Soukromí a zabezpečení › Kontakty.
+Restored Spotlight ⌘Space (⌥Space unavailable)	Obnovena zkratka Spotlight ⌘Space (⌥Space není dostupná)
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space není dostupná – znovu povolte Spotlight v Nastavení systému
+Dock icon shown	Ikona v Docku zobrazena
+Dock icon hidden	Ikona v Docku skryta
+Start with Windows enabled	Spouštění s Windows zapnuto
+Launch at login enabled	Spouštění po přihlášení zapnuto
+Start with Windows disabled	Spouštění s Windows vypnuto
+Launch at login disabled	Spouštění po přihlášení vypnuto
+Approve Switchblade in System Settings › Login Items	Schvalte Switchblade v Nastavení systému › Položky přihlášení
+Couldn't update startup setting	Nastavení spouštění se nepodařilo aktualizovat
+Couldn't update login item — install in Applications first	Položku přihlášení se nepodařilo aktualizovat – nejprve ji nainstalujte do složky Aplikace
+Feedback link disabled in demo	Odkaz na zpětnou vazbu je v demu vypnutý
+Couldn't open feedback page	Stránku zpětné vazby se nepodařilo otevřít
+1 match	1 shoda
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	Používá X11 nebo GlobalShortcuts; jinak navažte switchblade --show.
+Add from an item	Přidat z položky
+Hidden	Skryté
+Try another name or an alias	Zkuste jiný název nebo alias
+No applications yet	Zatím žádné aplikace
+They appear here once Switchblade has found them	Zobrazí se zde, jakmile je Switchblade najde
+Custom URL	Vlastní URL
+Auto-discovery	Automatické zjišťování
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374 (pro automatiku ponechte prázdné)
+Leave empty to auto-discover via service.json (49374, fallback 4096).	Ponechte prázdné pro automatické zjištění přes service.json (49374, fallback 4096).
+Remote servers	Vzdálené servery
+Enter an http:// or https:// base URL. Put credentials in Server Password.	Zadejte základní URL http:// nebo https://. Přihlašovací údaje vložte do Hesla serveru.
+Custom default	Vlastní výchozí
+Filter models or type provider/model#variant	Filtrujte modely nebo zadejte provider/model#variant
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	Používá se pro Ask AI a AI příkazy. ↑↓ pro výběr, ↵ pro uložení.
+The variant is optional. For example: provider/model#variant	Varianta je volitelná. Například: provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	Žádné odpovídající modely. Stiskněte ↵ pro uložení vlastního provider/model.
+How Switchblade chooses a model	Jak Switchblade vybírá model
+A command’s own model takes priority. Otherwise it uses this default.	Vlastní model příkazu má přednost. Jinak se použije tato výchozí hodnota.
+Without a default	Bez výchozí hodnoty
+Ask AI and AI commands use the OpenCode server’s default model.	Ask AI a AI příkazy používají výchozí model serveru OpenCode.
+A password is stored for OpenCode	Pro OpenCode je uloženo heslo
+No password is stored	Není uloženo žádné heslo
+Server password	Heslo serveru
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	Odesíláno jako HTTP Basic auth (user: opencode). Uloženo místně, čitelné pouze vaším účtem.
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	Odesíláno jako HTTP Basic auth (user: opencode). Uloženo místně (0600).
+Nothing is ignored yet	Zatím není nic ignorováno
+No ignored apps	Žádné ignorované aplikace
+1 app skipped while recording	1 aplikace přeskočena při nahrávání
+apps	aplikace
+Clips copied from the apps you add here are never recorded	Úryvky zkopírované z aplikací, které zde přidáte, se nikdy nenahrávají
+App name or .exe	Název aplikace nebo .exe
+App ID or window class	ID aplikace nebo třída okna
+Bundle ID or app name	Bundle ID nebo název aplikace
+Matches active app on X11, Hyprland, and Sway	Odpovídá aktivní aplikaci na X11, Hyprlandu a Sway
+Ignore clips copied from an app	Ignorovat úryvky zkopírované z aplikace
+No patterns are ignored yet	Zatím nejsou ignorovány žádné vzory
+No ignored patterns	Žádné ignorované vzory
+1 pattern skipped while recording	1 vzor přeskočen při nahrávání
+patterns	vzory
+Clips matching the patterns you add here are never recorded	Úryvky odpovídající vzorům, které zde přidáte, se nikdy nenahrávají
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	Použijte zástupné znaky *, např. sk-*, ghp_*, Bearer *
+This snippet changed. Reopen it before editing.	Tento úryvek se změnil. Před úpravou jej znovu otevřete.
+Couldn't save. Check whether snippets.tsv changed or is read-only.	Nepodařilo se uložit. Zkontrolujte, zda se snippets.tsv nezměnil nebo není jen pro čtení.
+Snippet auto-expand on	Automatické rozbalování úryvků zapnuto
+Snippet auto-expand off	Automatické rozbalování úryvků vypnuto
+Clipboard trimmed to 256 KB	Schránka zkrácena na 256 KB
+Copy some text first	Nejprve zkopírujte nějaký text
+Couldn't save snippets.tsv	Nepodařilo se uložit snippets.tsv
+No selection captured	Nebyl zachycen žádný výběr
+Scripts folder disabled in demo	Složka skriptů je v demu vypnutá
+Couldn't open scripts folder	Složku skriptů se nepodařilo otevřít
+Loaded 1 script	Načten 1 skript
+Template changed. Open it again.	Šablona se změnila. Otevřete ji znovu.
+URL must start with https:// or http://	URL musí začínat na https:// nebo http://
+Save as Snippet	Uložit jako úryvek
+Standup update	Aktualizace ze standupu
+Optional, e.g. ;standup	Volitelné, např. ;standup
+Type your snippet or insert a placeholder below	Napište svůj úryvek nebo níže vložte zástupný symbol
+Symbol	Symbol
+Optional, e.g. text.quote	Volitelné, např. text.quote
+Tokens	Tokeny
+Length	Délka
+1 char	1 znak
+Try another keyword or phrase	Zkuste jiné klíčové slovo nebo frázi
+No snippets yet	Zatím žádné úryvky
+Save reusable text with {date}, {time}, or {clipboard} placeholders	Uložte znovupoužitelný text se zástupnými symboly {date}, {time} nebo {clipboard}
+Optional	Volitelné
+Only the first 3 named fields are editable; extras stay as written.	Upravitelná jsou pouze první 3 pojmenovaná pole; ostatní zůstanou beze změny.
+Tab moves between fields. Esc cancels.	Tab přepíná mezi poli. Esc ruší.
+Press Return to continue, or Esc to cancel.	Stiskněte Return pro pokračování nebo Esc pro zrušení.
+PREVIEW	NÁHLED
+Empty output	Prázdný výstup
+Field	Pole
+Speedtest is off. Turn it on in Settings › Extensions.	Speedtest je vypnutý. Zapněte jej v Nastavení › Rozšíření.
+Copy Results	Kopírovat výsledky
+Back to Search	Zpět na hledání
+Results copied	Výsledky zkopírovány
+Not reported	Neohlášeno
+Speed Test	Test rychlosti
+Explore Folder	Prozkoumat složku
+Reveal in Finder	Zobrazit ve Finderu
+Mark for Trash	Označit pro koš
+Review Marked Items	Zkontrolovat označené položky
+Rescan	Znovu prohledat
+Scan Home Folder	Prohledat domovskou složku
+Scan Data Volume	Prohledat datový svazek
+Path copied	Cesta zkopírována
+Item no longer available	Položka již není dostupná
+Wait for the scan to finish	Počkejte na dokončení prohledávání
+This item is protected	Tato položka je chráněna
+Mark an item with ⌘D first	Nejprve položku označte pomocí ⌘D
+Can’t start the move. Rescan and try again.	Přesun nelze spustit. Znovu prohledejte a zkuste to znovu.
+Press ⌘↵ to move the marked items to Trash	Stisknutím ⌘↵ přesunete označené položky do koše
+This app can’t be uninstalled here	Tuto aplikaci nelze zde odinstalovat
+An uninstall is already in progress	Odinstalace již probíhá
+Couldn’t start the scan.	Prohledávání se nepodařilo spustit.
+Demo · No changes made	Demo · Žádné změny neprovedeny
+Couldn’t start uninstall	Odinstalaci se nepodařilo spustit
+Couldn’t open Login Items	Položky přihlášení se nepodařilo otevřít
+Go back	Zpět
+Home	Domů
+Disk	Disk
+Moving to Trash…	Přesouvání do koše…
+Couldn’t move these items	Tyto položky se nepodařilo přesunout
+Review marked items	Zkontrolovat označené položky
+Check permissions or rescan changed items	Zkontrolujte oprávnění nebo znovu prohledejte změněné položky
+Space is freed when you empty Trash	Místo se uvolní po vysypání koše
+Manage Bluetooth devices in Settings	Spravovat zařízení Bluetooth v Nastavení
+Bluetooth Settings	Nastavení Bluetooth
+Battery	Baterie
+Start a timer, e.g. 12m pasta	Spusťte časovač, např. 12m pasta
+New Timer	Nový časovač
+Timers	Časovače
+1 timer	1 časovač
+Translate prefs unreadable · OpenCode only	Předvolby překladu nelze přečíst · Pouze OpenCode
+Press Return to translate · OpenCode only	Stiskněte Return pro překlad · Pouze OpenCode
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode to nedokázal přeložit. Předvolby překladu nelze přečíst, proto je záložní Google Translate vypnutý. Stiskněte Return pro opakování.
+OpenCode isn't reachable, so Google Translate opened in the browser	OpenCode není dosažitelný, proto se Google Translate otevřel v prohlížeči
+Translation unavailable. Press Return to retry.	Překlad není dostupný. Stiskněte Return pro opakování.
+Couldn’t save · Applies until you quit	Nepodařilo se uložit · použije se do ukončení aplikace
+OpenCode only	Pouze OpenCode
+Google Translate fallback enabled	Záložní Google Translate zapnut
+Copied translation	Překlad zkopírován
+Nothing to copy yet	Zatím nic ke zkopírování
+Nothing to paste yet	Zatím nic ke vložení
+Type or paste text	Napište nebo vložte text
+Translates when you pause	Překládá po pozastavení psaní
+Translation	Překlad
+Google Translate	Google Translate
+OpenCode · Google Translate fallback	OpenCode · záložní Google Translate
+Scope	Rozsah
+Event description	Popis události
+Glass Preset	Předvolba skla
+Search applications	Hledat aplikace
+Price symbol	Symbol ceny
+Search for a city	Hledat město
+Scrollbar	Posuvník
+Press a shortcut	Stiskněte zkratku
+Filter actions	Filtrovat akce
+Accessibility Required	Vyžaduje se Zpřístupnění
+Not Now	Teď ne
+Combo draft	Koncept kombinace
+Bundle ID	Bundle ID
+Pattern	Vzor
+Use Hyperkey	Použít Hyperkey
+Type a duration above, or start a quick preset	Napište výše dobu trvání nebo spusťte rychlou předvolbu
+Minimized	Minimalizováno
+Open Bluetooth Settings	Otevřít nastavení Bluetooth
+Open Privacy Settings	Otevřít nastavení soukromí
+Allow Bluetooth	Povolit Bluetooth
+Weather hero	Hlavní panel počasí
+Units	Jednotky
+City suggestions	Návrhy měst
+Allow Calendar	Povolit Kalendář
+Allow Camera	Povolit kameru
+Snap	Přichytit
+Dismiss Context	Zavřít kontext
+Latest	Nejnovější
+Copy Code	Kopírovat kód
+Item	Položka
+Root	Root
+Scan failed	Prohledávání selhalo
+Partial scan	Částečné prohledání
+Restart Switchblade to install update	Restartujte Switchblade pro instalaci aktualizace
+Automatic updates on	Automatické aktualizace zapnuty
+Automatic updates off	Automatické aktualizace vypnuty
+Try another port or open Processes to inspect live sockets	Zkuste jiný port nebo otevřete Procesy pro kontrolu aktivních soketů
+Set Alias	Nastavit alias
+No aliases yet	Zatím žádné aliasy
+· Needed to paste into other apps	· Potřebné pro vkládání do jiných aplikací
+Copied · Enable Switchblade in Privacy → Accessibility	Zkopírováno · Povolte Switchblade v Soukromí → Zpřístupnění
+No matching apps	Žádné odpovídající aplikace
+Allow Accessibility for Windows	Povolit Zpřístupnění pro Windows
+Allow Accessibility to Paste	Povolit Zpřístupnění pro vkládání
+Enable Switchblade in Privacy → Accessibility	Povolte Switchblade v Soukromí → Zpřístupnění
+Try a different app name or PID	Zkuste jiný název aplikace nebo PID
+Add emoji…	Přidat emoji…
+Add these emoji to your combo	Přidejte tato emoji do své kombinace
+Press ↵ to append them to the draft above	Stiskněte ↵ pro jejich přidání do konceptu výše
+Save these emoji as a combo	Uložit tato emoji jako kombinaci
+Press ↵ to name it, then search the name to paste it whole	Stiskněte ↵ pro pojmenování, poté vyhledejte název pro vložení celé kombinace
+Try another keyword or clear your filter	Zkuste jiné klíčové slovo nebo zrušte filtr
+Follow a stock or crypto symbol, like AAPL or BTC	Sledujte symbol akcie nebo kryptoměny, například AAPL nebo BTC
+Up to 3 on Root	Až 3 na Root
+No widgets on Root	Na Root nejsou žádné widgety
+Enter a ticker symbol	Zadejte symbol tickeru
+Try AAPL for Apple or BTC for Bitcoin.	Zkuste AAPL pro Apple nebo BTC pro Bitcoin.
+… +1 more line	… +1 další řádek
+Loading Calendar events…	Načítání událostí Kalendáře…
+Reading upcoming meetings from Calendar	Čtení nadcházejících schůzek z Kalendáře
+Try another title or calendar name	Zkuste jiný název nebo název kalendáře
+Looking further ahead…	Hledání dále dopředu…
+Scanning upcoming calendar events	Prohledávání nadcházejících událostí kalendáře
+Clear schedule	Žádné události
+Refreshing price	Aktualizace ceny
+Copy Price	Kopírovat cenu
+Open on Yahoo Finance	Otevřít na Yahoo Finance
+Quote unavailable	Kurz není dostupný
+Loading chart…	Načítání grafu…
+DAY RANGE	DENNÍ ROZPĚTÍ
+PREV CLOSE	PŘEDCHOZÍ UZAVŘENÍ
+52W RANGE	52TÝDENNÍ ROZPĚTÍ
+Save Window Layout…	Uložit rozložení oken…
+Refresh Windows	Obnovit okna
+Couldn't read saved layouts	Uložená rozložení se nepodařilo přečíst
+Couldn't read open window frames	Rámy otevřených oken se nepodařilo přečíst
+Skipped ambiguous windows; nothing to save	Nejistá okna přeskočena; není co uložit
+No resizable windows on this desktop	Na této ploše nejsou žádná okna se změnitelnou velikostí
+Couldn't save. Reopen layouts to refresh.	Nepodařilo se uložit. Znovu otevřete rozložení pro aktualizaci.
+Give the layout a name first	Nejprve rozložení pojmenujte
+Couldn't save layout	Rozložení se nepodařilo uložit
+Couldn't focus window	Okno se nepodařilo aktivovat
+Couldn’t read the window list. Try Restore again.	Seznam oken se nepodařilo přečíst. Zkuste Obnovit znovu.
+Couldn’t verify both windows. Try Restore again.	Obě okna se nepodařilo ověřit. Zkuste Obnovit znovu.
+Window: Restored pair	Okno: obnovená dvojice
+Switch to Window	Přepnout na okno
+Pair with Current	Spárovat s aktuálním
+Restore Window	Obnovit okno
+Minimize Window	Minimalizovat okno
+Close Window	Zavřít okno
+Couldn't close window	Okno se nepodařilo zavřít
+Closed window	Okno zavřeno
+Couldn't update window	Okno se nepodařilo aktualizovat
+Restored window	Okno obnoveno
+Minimized window	Okno minimalizováno
+No active window to resize	Žádné aktivní okno ke změně velikosti
+No previous frame to restore	Žádný předchozí rám k obnovení
+Couldn't move window	Okno se nepodařilo přesunout
+Use in Open Dialog	Použít v dialogu otevření
+Copy for Open Dialog	Kopírovat pro dialog otevření
+Reference rate	Referenční kurz
+Rate	Kurz
+Review text and languages before translating	Před překladem zkontrolujte text a jazyky
+Open Browser Tabs	Otevřít karty prohlížeče
+Switch to Tab	Přepnout na kartu
+Close Tab	Zavřít kartu
+Copy Tab URL	Kopírovat URL karty
+Save as Quicklink	Uložit jako rychlý odkaz
+Refresh Tabs	Aktualizovat karty
+Open Processes	Otevřít procesy
+Copy Summary	Kopírovat přehled
+Refresh	Aktualizovat
+Set as Default Input	Nastavit jako výchozí vstup
+Set as Default Output	Nastavit jako výchozí výstup
+Set as Default Output & Input	Nastavit jako výchozí výstup a vstup
+Unpin from Favorites	Odebrat z oblíbených
+Add to Favorites	Přidat do oblíbených
+Unmute	Odtlumit zvuk
+Mute	Ztlumit zvuk
+Bluetooth Devices	Zařízení Bluetooth
+Refresh Devices	Aktualizovat zařízení
+Copy Expression & Answer	Kopírovat výraz a výsledek
+Delete Entry	Smazat záznam
+Clear Calculator History	Vymazat historii kalkulačky
+Paste Result	Vložit výsledek
+Paste Together (Newlines)	Vložit dohromady (zalomení řádků)
+Paste Together (Markdown List)	Vložit dohromady (seznam Markdown)
+Unpin Entry	Odepnout položku
+Pin Entry	Připnout položku
+Copy to Clipboard	Kopírovat do schránky
+Preview Image	Náhled obrázku
+Quick Look Image	Rychlý náhled obrázku
+Copy Image Text	Kopírovat text z obrázku
+Copy Markdown Link	Kopírovat odkaz Markdown
+Copy Body Text	Kopírovat hlavní text
+Clear Unpinned	Vymazat nepřipnuté
+Paste as Plain Text	Vložit jako prostý text
+Paste Clean URL (Strip Tracking)	Vložit čistou URL (odstranit sledování)
+Paste Pretty JSON	Vložit naformátovaný JSON
+Paste as Single Line	Vložit na jeden řádek
+Paste Trimmed	Vložit bez přebytečných mezer
+Paste Title Case	Vložit s velkými počátečními písmeny
+Paste UPPERCASE	Vložit VELKÝMI PÍSMENY
+Paste lowercase	Vložit malými písmeny
+Ask AI About This Clip	Zeptat se AI na tento úryvek
+Add to Paste Stack	Přidat do zásobníku vkládání
+Open Paste Deck	Otevřít balíček vkládání
+Clear Paste Stack	Vymazat zásobník vkládání
+Paste Combined Text	Vložit sloučený text
+Switch to Markdown List	Přepnout na seznam Markdown
+Switch to Newlines	Přepnout na zalomení řádků
+Cancel Preview	Zrušit náhled
+Return to Clipboard List	Návrat do seznamu schránky
+Paste Top Card	Vložit horní kartu
+Sink Card to Bottom	Přesunout kartu na konec
+Drop Top Card from Deck	Odebrat horní kartu z balíčku
+Clear Paste Deck	Vymazat balíček vkládání
+Show Contact	Zobrazit kontakt
+Open Contact	Otevřít kontakt
+Open in Contacts	Otevřít v Kontaktech
+Compose Email	Napsat e-mail
+FaceTime Video	FaceTime video
+FaceTime Audio	FaceTime audio
+Refresh Contacts	Aktualizovat kontakty
+JSON Web Token	Webový token JSON
+Text replacement	Nahrazení textu
+Reload Plugin	Znovu načíst plugin
+Reset Plugin Data	Obnovit data pluginu
+Browse open browser tabs	Procházet otevřené karty prohlížeče
+Refresh Price	Aktualizovat cenu
+Press ↵ again to restart	Stiskněte znovu ↵ pro restart
+Press ↵ again to shut down	Stiskněte znovu ↵ pro vypnutí
+Press ↵ again to sign out	Stiskněte znovu ↵ pro odhlášení
+Press ↵ again to log out	Stiskněte znovu ↵ pro odhlášení
+Press ↵ again to empty Recycle Bin	Stiskněte znovu ↵ pro vyprázdnění koše
+Press ↵ again to empty trash	Stiskněte znovu ↵ pro vyprázdnění koše
+Press ↵ again to confirm	Stiskněte znovu ↵ pro potvrzení
+Allow Sleep	Povolit spánek
+Prevent Sleep	Zabránit uspání
+Your PC stays awake when idle	Váš PC zůstává vzhůru při nečinnosti
+Your Mac stays awake when idle	Váš Mac zůstává vzhůru při nečinnosti
+Showing hidden files in Finder	Zobrazování skrytých souborů ve Finderu
+Showing hidden files in Explorer	Zobrazování skrytých souborů v Průzkumníku
+Show or hide hidden files in Explorer	Zobrazit nebo skrýt skryté soubory v Průzkumníku
+Muted · Default microphone is muted	Ztlumeno · Výchozí mikrofon je ztlumen
+Unmuted · Mute or unmute default microphone	Odtlumeno · Ztlumit nebo odtlumit výchozí mikrofon
+No other apps to hide	Žádné další aplikace ke skrytí
+Hid 1 other app	Skryta 1 další aplikace
+No open apps to unhide	Žádné otevřené aplikace k zobrazení
+Unhid 1 app	Zobrazena 1 aplikace
+No ejectable disks	Žádné disky k vysunutí
+Ejecting 1 disk…	Vysouvání 1 disku…
+Grant Accessibility to dismiss notifications	Povolte Zpřístupnění pro zavírání oznámení
+No notifications to dismiss	Žádná oznámení k zavření
+Dismissed 1 notification	Zavřeno 1 oznámení
+Toggle Selected Item	Přepnout vybranou položku
+Toggle App and Files	Přepnout aplikaci a soubory
+Review Login Items in System Settings	Zkontrolovat položky přihlášení v Nastavení systému
+Memory	Paměť
+Disk Available	Volné místo
+Retry Translation	Zkusit překlad znovu
+Translate Now	Přeložit nyní
+Copy Translation	Kopírovat překlad
+Paste Translation	Vložit překlad
+Swap Languages	Zaměnit jazyky
+Change Target Language	Změnit cílový jazyk
+Change Source Language	Změnit zdrojový jazyk
+Allow Google Translate Fallback	Povolit záložní Google Translate
+Use OpenCode Only	Používat pouze OpenCode
+Change Price Symbol	Změnit symbol ceny
+Set Price Symbol	Nastavit symbol ceny
+No summon hotkey active · select to retry	Žádná aktivní zkratka vyvolání · vyberte pro opakování
+Currently ⌘Space · switch to ⌥Space	Aktuálně ⌘Space · přepnout na ⌥Space
+Currently {key} · switch to ⌘Space	Aktuálně {key} · přepnout na ⌘Space
+Disable macOS Spotlight ⌘Space and switch from {key}	Vypnout Spotlight ⌘Space v macOS a přepnout z {key}
+{n} matches	{n} výsledků
+Local	Moje poloha
+Type	Typ
+Source	Zdroj
+Alias	Alias
+Search {name}...	Hledat v {name}…
+Switch to {name}	Přepnout na {name}
+Fetching USD price	Načítání kurzu USD
+USD price unavailable	Kurz USD není dostupný
+Refreshing	Aktualizace…
+Open Calendar Settings  ↵	Otevřít nastavení Kalendáře  ↵
+Continue  ↵	Pokračovat  ↵
+Section	Sekce
+H	Max
+L	Min
+@kg	kilogram|kilogramy|kilogramů
+@g	gram|gramy|gramů
+@l	litr|litry|litrů
+Check Again	Znovu ověřit
+Checking Accessibility…	Ověřuji zpřístupnění…
+Checking automatically while you enable it.	Během aktivace se stav kontroluje automaticky.

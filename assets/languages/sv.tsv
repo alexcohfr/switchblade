@@ -652,3 +652,876 @@ Search {name} for "{q}"	Sök efter ”{q}” på {name}
 @hr	timme|timmar
 @min	minut|minuter
 @s	sekund|sekunder
+Couldn’t copy to clipboard	Kunde inte kopiera till urklippet
+Pasted image	Inklistrad bild
+Copied image	Kopierad bild
+Show in File Explorer	Visa i Utforskaren
+Show in Folder	Visa i mappen
+Switch Output & Input	Byt ut- och in-enhet
+Customize Root Widgets	Anpassa rotwidgetar
+Refresh Menu Items	Uppdatera menyobjekt
+Downloads unavailable in preview	Nedladdningar är inte tillgängliga i förhandsvisningen
+Nothing playing	Inget spelas
+No files in Downloads	Inga filer i Nedladdningar
+Unavailable on Linux	Inte tillgängligt på Linux
+Finish editing before importing	Slutför redigeringen innan du importerar
+Color picker disabled in demo	Färgväljaren är inaktiverad i demoläget
+Color picker unavailable	Färgväljaren är inte tillgänglig
+Reloading apps…	Läser in appar igen…
+Reset all learned ranking	Återställ all inlärd rangordning
+Press ↵ again to reset all ranking	Tryck på ↵ igen för att återställa all rangordning
+No hidden items	Inga dolda objekt
+Open In… is unavailable on Linux	”Öppna i…” är inte tillgängligt på Linux
+Reset timer	Återställ timern
+Removed timer	Timern togs bort
+Cleared finished timers	Avslutade timers rensade
+Browser does not expose this action	Webbläsaren tillhandahåller inte den här åtgärden
+Tab unavailable · Refresh the list	Fliken är inte tillgänglig · Uppdatera listan
+Closed tab	Fliken stängd
+Copied tab URL	Flikens URL kopierad
+Cleared unpinned	Ej fästa objekt rensade
+plain text	oförformaterad text
+clip	urklipp
+Image file missing	Bildfilen saknas
+Copied clip	Urklippet kopierat
+Copied image text	Bildtexten kopierad
+No text found in image	Ingen text hittades i bilden
+Copied Markdown link	Markdown-länk kopierad
+Copied preview text	Förhandsvisningstexten kopierad
+Unpinned	Lossad
+Deleted	Raderad
+transform	omvandling
+Nothing to transform	Inget att omvandla
+Protected system process	Skyddad systemprocess
+Refresh Processes	Uppdatera processer
+Camera disabled in demo	Kameran är inaktiverad i demoläget
+Photo saved & copied	Foto sparat och kopierat
+Photo copied	Foto kopierat
+Waiting for frame…	Väntar på bildruta…
+Opened scanned URL	Skannad URL öppnad
+Switched camera	Kameran bytt
+Switched to °F	Bytte till °F
+Switched to °C	Bytte till °C
+Using current location…	Använder aktuell plats…
+Refreshing forecast…	Uppdaterar prognosen…
+Copied weather summary	Vädersammanfattningen kopierad
+Couldn't open calendar	Kunde inte öppna kalendern
+Copied meeting link	Mötelänken kopierad
+Copied message	Meddelandet kopierat
+Copied event details	Händelsedetaljerna kopierade
+Refreshing schedule…	Uppdaterar schemat…
+App changed — select it again	Appen ändrades – välj den igen
+Force quit	Tvinga att avsluta
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	Kunde inte kopiera lösenordet säkert (kräver wl-clipboard 2.3+ på Wayland)
+Couldn't copy password safely	Kunde inte kopiera lösenordet säkert
+Quicklinks changed. Choose a link again.	Snabblänkar har ändrats. Välj en länk igen.
+Run as Administrator (demo)	Kör som administratör (demo)
+Quick Look disabled in demo	Snabbtitt är inaktiverat i demoläget
+Quick Look unavailable	Snabbtitt är inte tillgängligt
+Packaged apps can't be shown in File Explorer	Paketerade appar kan inte visas i Utforskaren
+Couldn't open terminal	Kunde inte öppna terminalen
+Type a search query first	Skriv en sökfråga först
+Copied URL	URL kopierad
+Copied path	Sökvägen kopierad
+Copied password	Lösenordet kopierat
+Demo prices are fixed	Priserna i demoläget är fasta
+Price refresh unavailable	Prisuppdatering är inte tillgänglig
+password	lösenord
+answer	svar
+Could not change Keep Awake	Kunde inte ändra Håll vaken
+Could not change hidden files	Kunde inte ändra dolda filer
+Explorer	Utforskaren
+Finder	Finder
+No microphone volume control	Ingen volymkontroll för mikrofonen
+Microphone muted	Mikrofonen avstängd
+Microphone unmuted	Mikrofonen påslagen
+No frontmost app detected	Ingen främsta app hittades
+Couldn't open Recycle Bin	Kunde inte öppna Papperskorgen
+Windows couldn't complete that action	Windows kunde inte slutföra åtgärden
+Copied system summary	Systemsammanfattningen kopierad
+Refreshed	Uppdaterat
+This output has no volume control	Den här utgången saknar volymkontroll
+Muted	Ljudet avstängt
+Unmuted	Ljudet påslaget
+Refreshed audio devices	Ljundenheterna uppdaterade
+Screen OCR ready	Skärm-OCR klar
+Screen OCR is already running	Skärm-OCR körs redan
+Screen capture or text recognition failed	Skärminhämtningen eller textigenkänningen misslyckades
+No text found in selection	Ingen text hittades i markeringen
+Audio device unavailable	Ljundenheten är inte tillgänglig
+No input devices	Inga inenheter
+No output devices	Inga utenheter
+Fixed	Fast
+Loading audio devices…	Läser in ljudenheter…
+Waiting for system audio	Väntar på systemljudet
+No audio devices	Inga ljudenheter
+Connect speakers, headphones, or a microphone	Anslut högtalare, hörlurar eller en mikrofon
+Try another device name or clear your filter	Prova ett annat enhetsnamn eller rensa filtret
+Couldn't schedule meeting reminders	Kunde inte schemalägga mötespåminnelser
+Checking Calendar…	Kontrollerar Kalender…
+Meetings overlap · Choose one to join	Möten överlappar · Välj ett att gå med i
+No upcoming meetings with a link	Inga kommande möten med en länk
+Copy Event Details	Kopiera händelsedetaljer
+Couldn't create event	Kunde inte skapa händelsen
+Allow Calendar access in Settings to save the event	Tillåt åtkomst till Kalender i Inställningar för att spara händelsen
+No writable default calendar	Ingen skrivbar standardkalender
+Check the event date and local time	Kontrollera händelsens datum och lokala tid
+Meeting reminders on	Mötespåminnelser på
+Meeting reminders off	Mötespåminnelser av
+Saving event	Sparar händelsen
+Tab to edit details	Tab för att redigera detaljer
+Event draft	Händelseutkast
+Can't start selection capture — reopen Switchblade	Kan inte starta markeringsfångst – öppna Switchblade igen
+Focus changed — select the text again	Fokus ändrades – markera texten igen
+Allow Accessibility to read the selection	Tillåt Hjälpmedel att läsa markeringen
+Secure field excluded	Säkert fält undantas
+App didn't respond — wait until it's ready	Appen svarade inte – vänta tills den är redo
+Couldn't confirm the editor — nothing was sent	Kunde inte bekräfta redigeraren – inget skickades
+Selection unavailable — use another editor	Markeringen är inte tillgänglig – använd en annan redigerare
+Selection changed — select the text again	Markeringen ändrades – markera texten igen
+Incomplete selection — select one block of text	Ofullständig markering – markera ett textblock
+Selection too large — select less text	Markeringen är för stor – markera mindre text
+Select some text first	Markera lite text först
+Can't paste into this app	Kan inte klistra in i den här appen
+OpenCode server isn't reachable	OpenCode-servern kan inte nås
+Continued in Chat	Fortsatt i chatten
+Wait for answer to finish	Vänta tills svaret är klart
+No answer to paste	Inget svar att klistra in
+No answer from OpenCode	Inget svar från OpenCode
+OpenCode request failed	OpenCode-förfrågan misslyckades
+Default changed via CLI. Save to replace it or press Esc to keep it.	Standarden ändrades via CLI. Spara för att ersätta den eller tryck på Esc för att behålla den.
+AI command model reset to server default	AI-kommandonas modell återställd till serverns standard
+Default AI command model saved	Standardmodell för AI-kommandon sparad
+Copied model	Modellen kopierad
+OpenCode URL reset to auto-discovery	OpenCode-URL:en återställd till automatisk identifiering
+Use Server Password instead of user:pass@ in URL	Använd Serverlösenord i stället för user:pass@ i URL:en
+Enter a valid http:// or https:// URL without query or fragment	Ange en giltig http://- eller https://-URL utan fråga eller fragment
+Free	Gratis
+Detached clipboard	Urklipp frånkopplat
+Attached clipboard	Urklipp anslutet
+Copied answer	Svaret kopierat
+No answer to copy	Inget svar att kopiera
+Couldn't open session in OpenCode	Kunde inte öppna sessionen i OpenCode
+Send a message first to open in OpenCode	Skicka ett meddelande först för att öppna i OpenCode
+No OpenCode session to open yet	Ingen OpenCode-session att öppna än
+Starting OpenCode…	Startar OpenCode…
+Opening OpenCode…	Öppnar OpenCode…
+Approved permission	Behörighet godkänd
+Denied permission	Behörighet nekad
+New thread	Ny tråd
+Interrupted session	Sessionen avbröts
+Steer session…	Styr sessionen…
+Steer follow-up…	Styr uppföljningen…
+Copied	Kopierat
+Press ↵ to retry	Tryck på ↵ för att försöka igen
+Enter	Retur
+No models available	Inga modeller tillgängliga
+Open OpenCode to add a provider or enable a model	Öppna OpenCode för att lägga till en leverantör eller aktivera en modell
+Password required	Lösenord krävs
+Enter your OpenCode server password in Settings	Ange lösenordet för din OpenCode-server i Inställningar
+OpenCode isn’t running	OpenCode körs inte
+Start OpenCode to chat and run AI commands	Starta OpenCode för att chatta och köra AI-kommandon
+Free models included, no account needed · ⌘, for a remote server	Gratis modeller ingår, inget konto krävs · ⌘, för en fjärrserver
+Ask OpenCode	Fråga OpenCode
+Filter models or variants…	Filtrera modeller eller varianter…
+No matching models	Inga matchande modeller
+Loading models from OpenCode…	Läser in modeller från OpenCode…
+↓ Latest	↓ Senaste
+No text to save as a snippet	Ingen text att spara som utdrag
+No text to ask about	Ingen text att fråga om
+Attached the clip · ask anything	Urklippet bifogat · fråga vad som helst
+last card	sista kortet
+Clip no longer in history	Urklippet finns inte längre i historiken
+Paste Deck empty	Inklistringskortleken är tom
+Cycled card to bottom	Kortet flyttat till botten
+Cleared Paste Deck	Inklistringskortleken rensad
+Paste Deck is empty	Inklistringskortleken är tom
+Paste interrupted · Queue kept	Inklistring avbröts · Kön behålls
+Partial paste · Check the text before retrying · Queue kept	Delvis inklistring · Kontrollera texten innan du försöker igen · Kön behålls
+Partial paste · Check the text before retrying	Delvis inklistring · Kontrollera texten innan du försöker igen
+Pasted stack	Stacken inklistrad
+Cleared Paste Stack	Inklistringsstacken rensad
+Search Screenshots is macOS-only	Sökning i skärmbilder är bara för macOS
+Refreshed screenshots	Skärmbilderna uppdaterade
+0 queued	0 i kö
+Link	Länk
++1 more line	+1 rad till
+Paste Together	Klistra in tillsammans
+Newlines	Radbrytningar
+Markdown list	Markdown-lista
+Tab to switch	Tab för att byta
+Drop non-text clips to combine. Queue stays unchanged.	Släpp icke-textliga urklipp för att kombinera. Kön förblir oförändrad.
+Queue stays kept if paste fails	Kön behålls om inklistringen misslyckas
+Copied email	E-postadressen kopierad
+Copied phone number	Telefonnumret kopierat
+Couldn't open contact	Kunde inte öppna kontakten
+Refreshing contacts…	Uppdaterar kontakter…
+Birthday	Födelsedag
+Email	E-post
+Phone	Telefon
+Address	Adress
+No Windows Contacts folder	Ingen Windows-kontaktmapp
+Contacts unavailable	Kontakter är inte tillgängliga
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	Lägg till .vcf- eller .contact-kort i din Windows-kontaktmapp för att söka i dem här
+Contacts integration is not supported on this platform	Kontaktintegrering stöds inte på den här plattformen
+Loading contacts…	Läser in kontakter…
+Reading your Windows Contacts folder	Läser din Windows-kontaktmapp
+Reading cards from Contacts	Läser kort från Kontakter
+Allow Contacts Access	Tillåt åtkomst till Kontakter
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade söker i dina kontakter och visar kommande födelsedagar lokalt.
+Contacts Access Denied	Åtkomst till Kontakter nekad
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Windows kunde inte läsa din kontaktmapp. Kontrollera mappens åtkomst och uppdatera sedan.
+Enable Switchblade in Privacy & Security → Contacts, then return here.	Aktivera Switchblade i Integritet och säkerhet → Kontakter och återvänd sedan hit.
+Contacts Access Restricted	Åtkomst till Kontakter begränsad
+Check Screen Time restrictions or ask your administrator to allow access.	Kontrollera Skärmtid-begränsningarna eller be din administratör att tillåta åtkomst.
+Couldn’t Load Contacts	Det gick inte att läsa in kontakter
+Check that you can open your Contacts folder in File Explorer.	Kontrollera att du kan öppna din kontaktmapp i Utforskaren.
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	Kontrollera Switchblades åtkomst i Systeminställningar › Integritet och säkerhet › Kontakter.
+Try another name, company, email or phone	Prova ett annat namn, företag, e-postadress eller telefonnummer
+No shared contacts	Inga delade kontakter
+Only contacts you share with Switchblade appear here	Endast kontakter som du delar med Switchblade visas här
+No contacts	Inga kontakter
+Your Windows Contacts folder is empty	Din Windows-kontaktmapp är tom
+Your contacts will appear here	Dina kontakter visas här
+Contacts · Limited Access	Kontakter · begränsad åtkomst
+OpenCode password saved	OpenCode-lösenordet sparat
+OpenCode password cleared	OpenCode-lösenordet rensat
+Open Dictionary	Öppna ordboken
+Copy Answer	Kopiera svaret
+Look Up Selected Word	Slå upp det markerade ordet
+Copy Selected Synonym	Kopiera den markerade synonymen
+Copy Definition	Kopiera definitionen
+Copy Etymology	Kopiera etymologin
+Copy Headword	Kopiera uppslagsordet
+Looking up…	Slår upp…
+Copied definition	Definitionen kopierad
+Copied etymology	Etymologin kopierad
+Definitions, synonyms, and word origins	Definitioner, synonymer och ordursprung
+Look up any word	Slå upp vilket ord som helst
+Searching definitions and thesaurus	Söker i definitioner och synonymordbok
+No exact match	Ingen exakt träff
+DERIVATIVES	AVLEDNINGAR
+No synonyms found	Inga synonymer hittades
+synonyms	synonymer
+ANTONYMS	ANTONYMER
+No origin recorded	Inget ursprung registrerat
+ORIGIN	URSPRUNG
+Add to Combo	Lägg till i kombination
+Save Combo…	Spara kombination…
+Remove Last Emoji	Ta bort sista emojin
+Cancel Combo	Avbryt kombination
+Rename Combo…	Byt namn på kombination…
+Remove Combo	Ta bort kombination
+Unpin Favorite	Ta bort från favoriter
+Pin to Favorites	Fäst i favoriter
+Save Emoji Combo…	Spara emojikombination…
+Pick at least one emoji first	Välj minst en emoji först
+Paste or copy a few emoji first	Klistra in eller kopiera några emojier först
+Couldn’t remove combo. Check emoji-combos.tsv.	Det gick inte att ta bort kombinationen. Kontrollera emoji-combos.tsv.
+Couldn’t save. Check emoji-combos.tsv for changes.	Det gick inte att spara. Kontrollera ändringar i emoji-combos.tsv.
+Give the combo a name first	Ge kombinationen ett namn först
+Couldn’t save. Check emoji-favorites.tsv.	Det gick inte att spara. Kontrollera emoji-favorites.tsv.
+Rename Combo	Byt namn på kombination
+Save Emoji Combo	Spara emojikombination
+New combo	Ny kombination
+Name, e.g. always has been	Namn, t.ex. always has been
+Search the name in Emoji to paste the whole combo	Sök efter namnet i Emoji för att klistra in hela kombinationen
+Pick emoji to build a combo	Välj emojier för att bygga en kombination
+an argument	ett argument
+Editing disabled in demo	Redigering inaktiverad i demoläget
+Bundled extension has no local manifest file	Den medföljande utökningen har ingen lokal manifestfil
+Extensions folder disabled in demo	Tilläggsmappen är inaktiverad i demoläget
+Couldn't open extensions folder	Kunde inte öppna tilläggsmappen
+Still converting the last one…	Konverterar fortfarande den förra…
+Couldn’t create a scratch folder	Kunde inte skapa en tillfällig mapp
+Copy Path	Kopiera sökvägen
+Copy Source Link	Kopiera källlänken
+Reload Library	Läs in biblioteket igen
+Edit GIF Settings	Redigera GIF-inställningar
+Copied source link	Källlänken kopierad
+Couldn’t open the folder	Kunde inte öppna mappen
+Couldn't start OpenCode	Kunde inte starta OpenCode
+Approve Permission	Godkänn behörighet
+Deny Permission	Neka behörighet
+Paste Answer	Klistra in svaret
+Switch Model	Byt modell
+Copy Session ID	Kopiera sessions-ID
+Interrupt Session	Avbryt sessionen
+New Thread	Ny tråd
+Quick-Steer in Chat	Snabbstyrning i chatten
+Use Current Location	Använd aktuell plats
+Switch to Celsius (°C)	Byt till Celsius (°C)
+Switch to Fahrenheit (°F)	Byt till Fahrenheit (°F)
+Refresh Forecast	Uppdatera prognosen
+Copy Weather Summary	Kopiera vädersammanfattningen
+Paste Snippet	Klistra in utdrag
+Copy Expanded	Kopiera expanderat
+Edit Snippet	Redigera utdrag
+Enter Argument	Ange argument
+Run on Selection & Paste Back	Kör på markeringen och klistra tillbaka
+Run on Clipboard & Copy	Kör på urklippet och kopiera
+Open in Editor	Öppna i redigeraren
+Open Manifest in Editor	Öppna manifestet i redigeraren
+Copy Command Title	Kopiera kommandotiteln
+New from Clipboard	Ny från urklipp
+Delete Snippet	Ta bort utdrag
+Save Current Browser Tab	Spara aktuell webbläsarflik
+Open Quicklink	Öppna snabblänken
+Edit Quicklink	Redigera snabblänken
+New Quicklink	Ny snabblänk
+Edit quicklinks.tsv	Redigera quicklinks.tsv
+Delete Quicklink	Ta bort snabblänken
+Copy Meeting Link	Kopiera möteslänken
+Copy Running Late Message	Kopiera meddelandet om försening
+Refresh Schedule	Uppdatera schemat
+Uninstall App	Avinstallera appen
+Run as Administrator	Kör som administratör
+Copy Name	Kopiera namnet
+Open Folder	Öppna mappen
+Open In…	Öppna i…
+Open in Terminal	Öppna i Terminal
+Copy File	Kopiera filen
+Copy Result	Kopiera resultatet
+Copy Contrast Ratio	Kopiera kontrastförhållandet
+Copy HEX	Kopiera HEX
+Copy RGB	Kopiera RGB
+Copy HSL	Kopiera HSL
+Copy OKLCH	Kopiera OKLCH
+Focus Search	Fokusera sökningen
+Open in Browser	Öppna i webbläsaren
+Quit Process (SIGTERM)	Avsluta processen (SIGTERM)
+Force Kill (SIGKILL)	Tvångsavsluta (SIGKILL)
+Copy PID	Kopiera PID
+Open Setting	Öppna inställningen
+Copy Settings URL	Kopiera inställnings-URL:en
+Paste Back	Klistra tillbaka
+Copy Transformed	Kopiera omvandlat
+Paste Emoji	Klistra in emoji
+Copy Emoji	Kopiera emoji
+Copy Emoji Name	Kopiera emojins namn
+Run Command	Kör kommandot
+Open Scanned URL	Öppna skannad URL
+Copy Scanned URL	Kopiera skannad URL
+Copy Photo	Kopiera fotot
+Save Photo	Spara fotot
+Couldn’t save shortcuts	Kunde inte spara kortkommandon
+Already your summon shortcut	Är redan din framkallningsgenväg
+Reserved for Summon Switchblade	Reserverad för att framkalla Switchblade
+Shortcuts changed. Press the keys again.	Kortkommandona ändrades. Tryck på tangenterna igen.
+Multiple owners. Remove duplicates in Hotkeys.	Flera ägare. Ta bort dubbletter i Kortkommandon.
+Shortcut changed. Press the keys again.	Kortkommandot ändrades. Tryck på tangenterna igen.
+Enable or reinstall this item first	Aktivera eller installera om det här objektet först
+Already using default shortcut	Använder redan standardkortkommandot
+No shortcut to remove	Inget kortkommando att ta bort
+Unsupported key for a shortcut	Tangenten stöds inte för ett kortkommando
+Restoring your previous keyboard mapping	Återställer din tidigare tangentbordsmappning
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	Kunde inte återställa tangentbordsmappningen. Tryck på ⌘R för att försöka igen.
+Copied query	Sökfrågan kopierad
+Refreshed processes	Processerna uppdaterade
+Stopped	Stoppad
+Stopped steering	Styrningen stoppad
+Copied code	Koden kopierad
+Copied glass values	Glasvärdena kopierade
+Move Up in Favorites	Flytta upp i favoriter
+Move Down in Favorites	Flytta ner i favoriter
+None (unavailable)	Ingen (ej tillgänglig)
+Turn off Spotlight’s ⌘Space shortcut in System Settings	Stäng av Spotlights ⌘Space-genväg i Systeminställningar
+Record Hotkey	Spela in kortkommando
+Use Alt+Space	Använd Alt+Space
+Use Ctrl+Space	Använd Ctrl+Space
+Use ⌥Space	Använd ⌥Space
+Use ⌃Space	Använd ⌃Space
+Reset to Default	Återställ till standard
+Cut	Klipp ut
+Enter argument…	Ange argument…
+Describe your event	Beskriv din händelse
+Couldn't read menu items	Kunde inte läsa menykommandon
+Menu access unavailable	Menyåtkomst är inte tillgänglig
+Menu item unavailable	Menykommandot är inte tillgängligt
+Import Snippets…	Importera utdrag…
+Import Quicklinks…	Importera snabblänkar…
+Undo Last Import	Ångra senaste importen
+Import undone	Importen ångrad
+Couldn't read this export. Check its format and size.	Kunde inte läsa den här exporten. Kontrollera format och storlek.
+Choose a Raycast JSON export or an Alfred collection	Välj en Raycast JSON-export eller en Alfred-samling
+Choose a Raycast snippet JSON or an Alfred collection	Välj en Raycast-utdrag-JSON eller en Alfred-samling
+Choose a Raycast Quicklinks JSON export	Välj en Raycast JSON-export för snabblänkar
+snippet	utdrag
+snippets	utdrag
+quicklink	snabblänk
+quicklinks	snabblänkar
+Plugin pack not found	Tilläggspaketet hittades inte
+Plugin has no resolved .wasm module path	Tillägget saknar en upplöst .wasm-modulsökväg
+Could not read plugin module (missing, symlink, or over 16 MiB)	Kunde inte läsa tilläggsmodulen (saknas, symbolisk länk eller över 16 MiB)
+Copied secret	Hemligheten kopierad
+plugin text	tilläggstext
+No plugin module to reload	Ingen tilläggsmodul att läsa in igen
+Could not read plugin module	Kunde inte läsa tilläggsmodulen
+Plugin data cleared	Tilläggets data rensad
+Plugin error	Tilläggsfel
+Waiting for plugin results	Väntar på tilläggsresultat
+Try a different search	Prova en annan sökning
+Nothing to show	Inget att visa
+Plugin	Tillägg
+Form	Formulär
+Plugin stopped	Tillägget stoppat
+Couldn't load plugin	Kunde inte läsa in tillägget
+Submit	Skicka
+No plugin open	Inget tillägg öppet
+Run a plugin command from Search.	Kör ett tilläggskommando från Sök.
+Detail	Detalj
+Finish editing this Quicklink first	Slutför redigeringen av den här snabblänken först
+No active browser tab found	Ingen aktiv webbläsarflik hittades
+This tab has no supported URL	Den här fliken har ingen URL som stöds
+Quicklink not found	Snabblänken hittades inte
+Couldn't save. Check quicklinks.tsv	Kunde inte spara. Kontrollera quicklinks.tsv
+No quicklink selected	Ingen snabblänk vald
+This link changed elsewhere. Reopen it to edit the latest version.	Länken ändrades någon annanstans. Öppna den igen för att redigera den senaste versionen.
+Couldn't save. Check for changes to quicklinks.tsv	Kunde inte spara. Kontrollera ändringar i quicklinks.tsv
+Not installed	Inte installerad
+System Default	Systemstandard
+Try another name or clear the search	Prova ett annat namn eller rensa sökningen
+Search ({query})	Sök ({query})
+Direct URL	Direkt URL
+Built-in	Inbyggd
+Custom	Anpassad
+Trigger	Utlösare
+Opens In	Öppnas i
+Keyword	Nyckelord
+Name	Namn
+Switchblade docs	Switchblade-dokumentation
+https://example.com or …?q={query}	https://example.com eller …?q={query}
+Add {query} to the link to create a search shortcut.	Lägg till {query} i länken för att skapa en sökgenväg.
+Try another keyword or name	Prova ett annat nyckelord eller namn
+No quicklinks yet	Inga snabblänkar än
+Save search URLs or active browser tabs for instant launch	Spara sök-URL:er eller aktiva webbläsarflikar för att starta direkt
+New quicklink	Ny snabblänk
+Couldn’t save aliases	Kunde inte spara alias
+Type an alias first	Skriv ett alias först
+Analyze Storage	Analysera lagring
+Reset Ranking	Återställ rangordningen
+Bluetooth Device	Bluetooth-enhet
+Type a bundle ID or app name	Skriv ett bundle-ID eller appnamn
+Type a pattern to ignore	Skriv ett mönster att ignorera
+Already ignored, or not a valid ID	Redan ignorerad eller ogiltigt ID
+Already ignored, or empty pattern	Redan ignorerat eller tomt mönster
+Couldn't clear the password	Kunde inte rensa lösenordet
+Couldn't save that password	Kunde inte spara lösenordet
+Type a password first	Skriv ett lösenord först
+No matching currencies	Inga matchande valutor
+Try a code or a name, like IDR or Rupiah	Prova en kod eller ett namn, som IDR eller Rupiah
+Accessibility enabled	Hjälpmedel aktiverat
+Import disabled in demo	Import inaktiverad i demoläget
+Tray icon	Systemfältsikon
+Menu bar icon	Menyradsikon
+Clipboard History on	Urklippshistorik på
+Clipboard History off	Urklippshistorik av
+Clipboard items shown in search	Urklippsobjekt visas i sökningen
+Clipboard items hidden from search	Urklippsobjekt döljs i sökningen
+Files shown in search	Filer visas i sökningen
+Files hidden from search	Filer döljs i sökningen
+Ignore API Keys & Secrets on	Ignorera API-nycklar och hemligheter på
+Ignore API Keys & Secrets off	Ignorera API-nycklar och hemligheter av
+Link Previews on	Länkförhandsvisningar på
+Link Previews off	Länkförhandsvisningar av
+Hidden from screen share	Dold vid skärmdelning
+Visible in screen share	Synlig vid skärmdelning
+Panel starts compact	Panelen startar kompakt
+Panel starts expanded	Panelen startar utökad
+Alt+Tab window switcher on	Alt+Tab-fönsterväxlaren på
+Alt+Tab switcher on (shortcut hook unavailable)	Alt+Tab-växlaren på (genvägskroken är inte tillgänglig)
+⌘Tab window switcher on	⌘Tab-fönsterväxlaren på
+⌘Tab switcher on (grant Accessibility in Permissions)	⌘Tab-växlaren på (bevilja Hjälpmedel i Behörigheter)
+Alt+Tab window switcher off	Alt+Tab-fönsterväxlaren av
+⌘Tab window switcher off	⌘Tab-fönsterväxlaren av
+Copied CLI command	CLI-kommandot kopierat
+Row types hidden	Radtyper dolda
+Row types shown	Radtyper visade
+Inline autocomplete on	Inline-autokomplettering på
+Inline autocomplete off	Inline-autokomplettering av
+GIF Mode on: search GIF in Root	GIF-läge på: sök GIF i roten
+GIF Mode off	GIF-läge av
+Reading Windows Contacts…	Läser Windows-kontakter…
+Check Screen Time or ask your administrator	Kontrollera Skärmtid eller fråga din administratör
+Can’t verify access. Check Privacy & Security › Contacts.	Det gick inte att verifiera åtkomsten. Kontrollera Integritet och säkerhet › Kontakter.
+Restored Spotlight ⌘Space (⌥Space unavailable)	Spotlight ⌘Space återställd (⌥Space är inte tillgänglig)
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space är inte tillgänglig – aktivera Spotlight igen i Systeminställningar
+Dock icon shown	Dock-ikonen visas
+Dock icon hidden	Dock-ikonen döljs
+Start with Windows enabled	Starta med Windows aktiverat
+Launch at login enabled	Starta vid inloggning aktiverat
+Start with Windows disabled	Starta med Windows inaktiverat
+Launch at login disabled	Starta vid inloggning inaktiverat
+Approve Switchblade in System Settings › Login Items	Godkänn Switchblade i Systeminställningar › Inloggningsobjekt
+Couldn't update startup setting	Kunde inte uppdatera startinställningen
+Couldn't update login item — install in Applications first	Kunde inte uppdatera inloggningsobjektet – installera i Program först
+Feedback link disabled in demo	Feedbacklänken är inaktiverad i demoläget
+Couldn't open feedback page	Kunde inte öppna feedbacksidan
+1 match	1 träff
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	Använder X11 eller GlobalShortcuts; annars bind switchblade --show.
+Add from an item	Lägg till från ett objekt
+Hidden	Dold
+Try another name or an alias	Prova ett annat namn eller ett alias
+No applications yet	Inga appar än
+They appear here once Switchblade has found them	De visas här när Switchblade har hittat dem
+Custom URL	Anpassad URL
+Auto-discovery	Automatisk identifiering
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374 (lämna tomt för automatiskt)
+Leave empty to auto-discover via service.json (49374, fallback 4096).	Lämna tomt för att hitta automatiskt via service.json (49374, reserv 4096).
+Remote servers	Fjärrservrar
+Enter an http:// or https:// base URL. Put credentials in Server Password.	Ange en bas-URL med http:// eller https://. Lägg inloggningsuppgifterna i Serverlösenord.
+Custom default	Anpassad standard
+Filter models or type provider/model#variant	Filtrera modeller eller skriv provider/model#variant
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	Används för Fråga AI och AI-kommandon. ↑↓ för att välja, ↵ för att spara.
+The variant is optional. For example: provider/model#variant	Varianten är valfri. Till exempel: provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	Inga matchande modeller. Tryck på ↵ för att spara en anpassad provider/model.
+How Switchblade chooses a model	Hur Switchblade väljer en modell
+A command’s own model takes priority. Otherwise it uses this default.	Kommandots egen modell har prioritet. Annars används den här standarden.
+Without a default	Utan standard
+Ask AI and AI commands use the OpenCode server’s default model.	Fråga AI och AI-kommandon använder OpenCode-serverns standardmodell.
+A password is stored for OpenCode	Ett lösenord är sparat för OpenCode
+No password is stored	Inget lösenord är sparat
+Server password	Serverlösenord
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	Skickas som HTTP Basic-auth (user: opencode). Lagras lokalt, läsbart endast av ditt konto.
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	Skickas som HTTP Basic-auth (user: opencode). Lagras lokalt (0600).
+Nothing is ignored yet	Inget ignoreras än
+No ignored apps	Inga ignorerade appar
+1 app skipped while recording	1 app överhoppad vid inspelning
+apps	appar
+Clips copied from the apps you add here are never recorded	Urklipp som kopieras från appar du lägger till här spelas aldrig in
+App name or .exe	Appnamn eller .exe
+App ID or window class	App-ID eller fönsterklass
+Bundle ID or app name	Bundle-ID eller appnamn
+Matches active app on X11, Hyprland, and Sway	Matchar aktiv app i X11, Hyprland och Sway
+Ignore clips copied from an app	Ignorera urklipp som kopieras från en app
+No patterns are ignored yet	Inga mönster ignoreras än
+No ignored patterns	Inga ignorerade mönster
+1 pattern skipped while recording	1 mönster överhoppat vid inspelning
+patterns	mönster
+Clips matching the patterns you add here are never recorded	Urklipp som matchar mönstren du lägger till här spelas aldrig in
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	Använd * jokertecken, t.ex. sk-*, ghp_*, Bearer *
+This snippet changed. Reopen it before editing.	Det här utdraget ändrades. Öppna det igen innan du redigerar.
+Couldn't save. Check whether snippets.tsv changed or is read-only.	Kunde inte spara. Kontrollera om snippets.tsv ändrades eller är skrivskyddad.
+Snippet auto-expand on	Automatisk expansion av utdrag på
+Snippet auto-expand off	Automatisk expansion av utdrag av
+Clipboard trimmed to 256 KB	Urklippet kortades till 256 KB
+Copy some text first	Kopiera lite text först
+Couldn't save snippets.tsv	Kunde inte spara snippets.tsv
+No selection captured	Ingen markering fångades
+Scripts folder disabled in demo	Skriptmappen är inaktiverad i demoläget
+Couldn't open scripts folder	Kunde inte öppna skriptmappen
+Loaded 1 script	1 skript inläst
+Template changed. Open it again.	Mallen ändrades. Öppna den igen.
+URL must start with https:// or http://	URL:en måste börja med https:// eller http://
+Save as Snippet	Spara som utdrag
+Standup update	Standup-uppdatering
+Optional, e.g. ;standup	Valfritt, t.ex. ;standup
+Type your snippet or insert a placeholder below	Skriv ditt utdrag eller infoga en platshållare nedan
+Symbol	Symbol
+Optional, e.g. text.quote	Valfritt, t.ex. text.quote
+Tokens	Tokens
+Length	Längd
+1 char	1 tecken
+Try another keyword or phrase	Prova ett annat nyckelord eller en annan fras
+No snippets yet	Inga utdrag än
+Save reusable text with {date}, {time}, or {clipboard} placeholders	Spara återanvändbar text med platshållarna {date}, {time} eller {clipboard}
+Optional	Valfritt
+Only the first 3 named fields are editable; extras stay as written.	Endast de tre första namngivna fälten är redigerbara; övriga förblir som skrivna.
+Tab moves between fields. Esc cancels.	Tab flyttar mellan fält. Esc avbryter.
+Press Return to continue, or Esc to cancel.	Tryck på Retur för att fortsätta eller Esc för att avbryta.
+PREVIEW	FÖRHANDSVISNING
+Empty output	Tom utdata
+Field	Fält
+Speedtest is off. Turn it on in Settings › Extensions.	Hastighetstest är av. Slå på det i Inställningar › Tillägg.
+Copy Results	Kopiera resultaten
+Back to Search	Tillbaka till Sök
+Results copied	Resultaten kopierade
+Not reported	Ej rapporterat
+Speed Test	Hastighetstest
+Explore Folder	Utforska mappen
+Reveal in Finder	Visa i Finder
+Mark for Trash	Markera för papperskorgen
+Review Marked Items	Granska markerade objekt
+Rescan	Skanna igen
+Scan Home Folder	Skanna hemmappen
+Scan Data Volume	Skanna datavolymen
+Path copied	Sökvägen kopierad
+Item no longer available	Objektet är inte längre tillgängligt
+Wait for the scan to finish	Vänta tills skanningen är klar
+This item is protected	Det här objektet är skyddat
+Mark an item with ⌘D first	Markera ett objekt med ⌘D först
+Can’t start the move. Rescan and try again.	Kan inte starta flytten. Skanna igen och försök på nytt.
+Press ⌘↵ to move the marked items to Trash	Tryck på ⌘↵ för att flytta de markerade objekten till papperskorgen
+This app can’t be uninstalled here	Den här appen kan inte avinstalleras här
+An uninstall is already in progress	En avinstallation pågår redan
+Couldn’t start the scan.	Kunde inte starta skanningen.
+Demo · No changes made	Demo · Inga ändringar gjorda
+Couldn’t start uninstall	Kunde inte starta avinstallationen
+Couldn’t open Login Items	Kunde inte öppna inloggningsobjekt
+Go back	Gå tillbaka
+Home	Hem
+Disk	Disk
+Moving to Trash…	Flyttar till papperskorgen…
+Couldn’t move these items	Kunde inte flytta de här objekten
+Review marked items	Granska markerade objekt
+Check permissions or rescan changed items	Kontrollera behörigheter eller skanna om ändrade objekt
+Space is freed when you empty Trash	Utrymme frigörs när du tömmer papperskorgen
+Manage Bluetooth devices in Settings	Hantera Bluetooth-enheter i Inställningar
+Bluetooth Settings	Bluetooth-inställningar
+Battery	Batteri
+Start a timer, e.g. 12m pasta	Starta en timer, t.ex. 12m pasta
+New Timer	Ny timer
+Timers	Timers
+1 timer	1 timer
+Translate prefs unreadable · OpenCode only	Översättningsinställningarna är oläsliga · Endast OpenCode
+Press Return to translate · OpenCode only	Tryck på Retur för att översätta · Endast OpenCode
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode kunde inte översätta det här. Översättningsinställningarna är oläsliga, så reservlösningen Google Translate är avstängd. Tryck på Retur för att försöka igen.
+OpenCode isn't reachable, so Google Translate opened in the browser	OpenCode kan inte nås, så Google Translate öppnades i webbläsaren
+Translation unavailable. Press Return to retry.	Översättning är inte tillgänglig. Tryck på Retur för att försöka igen.
+Couldn’t save · Applies until you quit	Kunde inte spara · Gäller tills du avslutar
+OpenCode only	Endast OpenCode
+Google Translate fallback enabled	Google Translate som reserv aktiverad
+Copied translation	Översättningen kopierad
+Nothing to copy yet	Inget att kopiera än
+Nothing to paste yet	Inget att klistra in än
+Type or paste text	Skriv eller klistra in text
+Translates when you pause	Översätter när du gör paus
+Translation	Översättning
+Google Translate	Google Translate
+OpenCode · Google Translate fallback	OpenCode · Google Translate som reserv
+Scope	Omfattning
+Event description	Händelsebeskrivning
+Glass Preset	Glasförinställning
+Search applications	Sök appar
+Price symbol	Prissymbol
+Search for a city	Sök efter en stad
+Scrollbar	Rullningslist
+Press a shortcut	Tryck på en genväg
+Filter actions	Filtrera åtgärder
+Accessibility Required	Hjälpmedel krävs
+Not Now	Inte nu
+Combo draft	Kombinationsutkast
+Bundle ID	Bundle-ID
+Pattern	Mönster
+Use Hyperkey	Använd Hyperkey
+Type a duration above, or start a quick preset	Skriv en varaktighet ovan eller starta en snabb förinställning
+Minimized	Minimerad
+Open Bluetooth Settings	Öppna Bluetooth-inställningar
+Open Privacy Settings	Öppna integritetsinställningar
+Allow Bluetooth	Tillåt Bluetooth
+Weather hero	Väderkort
+Units	Enheter
+City suggestions	Stadsförslag
+Allow Calendar	Tillåt Kalender
+Allow Camera	Tillåt Kamera
+Snap	Ta bild
+Dismiss Context	Ta bort kontext
+Latest	Senaste
+Copy Code	Kopiera koden
+Item	Objekt
+Root	Rot
+Scan failed	Skanningen misslyckades
+Partial scan	Delvis skanning
+Restart Switchblade to install update	Starta om Switchblade för att installera uppdateringen
+Automatic updates on	Automatiska uppdateringar på
+Automatic updates off	Automatiska uppdateringar av
+Try another port or open Processes to inspect live sockets	Prova en annan port eller öppna Processer för att granska aktiva sockets
+Set Alias	Ange alias
+No aliases yet	Inga alias än
+· Needed to paste into other apps	· Krävs för att klistra in i andra appar
+Copied · Enable Switchblade in Privacy → Accessibility	Kopierat · Aktivera Switchblade i Integritet → Hjälpmedel
+No matching apps	Inga matchande appar
+Allow Accessibility for Windows	Tillåt Hjälpmedel för fönster
+Allow Accessibility to Paste	Tillåt Hjälpmedel för att klistra in
+Enable Switchblade in Privacy → Accessibility	Aktivera Switchblade i Integritet → Hjälpmedel
+Try a different app name or PID	Prova ett annat appnamn eller PID
+Add emoji…	Lägg till emoji…
+Add these emoji to your combo	Lägg till de här emojierna i din kombination
+Press ↵ to append them to the draft above	Tryck på ↵ för att lägga till dem i utkastet ovan
+Save these emoji as a combo	Spara de här emojierna som en kombination
+Press ↵ to name it, then search the name to paste it whole	Tryck på ↵ för att namnge den och sök sedan efter namnet för att klistra in hela kombinationen
+Try another keyword or clear your filter	Prova ett annat nyckelord eller rensa filtret
+Follow a stock or crypto symbol, like AAPL or BTC	Följ en aktie- eller kryptosymbol, som AAPL eller BTC
+Up to 3 on Root	Upp till 3 i roten
+No widgets on Root	Inga widgetar i roten
+Enter a ticker symbol	Ange en tickersymbol
+Try AAPL for Apple or BTC for Bitcoin.	Prova AAPL för Apple eller BTC för Bitcoin.
+… +1 more line	… +1 rad till
+Loading Calendar events…	Läser in kalenderhändelser…
+Reading upcoming meetings from Calendar	Läser kommande möten från Kalender
+Try another title or calendar name	Prova en annan titel eller ett annat kalendernamn
+Looking further ahead…	Letar längre fram…
+Scanning upcoming calendar events	Söker igenom kommande kalenderhändelser
+Clear schedule	Inga händelser
+Refreshing price	Uppdaterar priset
+Copy Price	Kopiera priset
+Open on Yahoo Finance	Öppna på Yahoo Finance
+Quote unavailable	Kursen är inte tillgänglig
+Loading chart…	Läser in diagrammet…
+DAY RANGE	DAGENS INTERVALL
+PREV CLOSE	FÖREG. STÄNGNING
+52W RANGE	52-VECKORSINTERVALL
+Save Window Layout…	Spara fönsterlayout…
+Refresh Windows	Uppdatera fönster
+Couldn't read saved layouts	Kunde inte läsa sparade layouter
+Couldn't read open window frames	Kunde inte läsa ramarna för öppna fönster
+Skipped ambiguous windows; nothing to save	Tvetydiga fönster hoppades över; inget att spara
+No resizable windows on this desktop	Inga storleksändringsbara fönster på det här skrivbordet
+Couldn't save. Reopen layouts to refresh.	Kunde inte spara. Öppna layouterna igen för att uppdatera.
+Give the layout a name first	Ge layouten ett namn först
+Couldn't save layout	Kunde inte spara layouten
+Couldn't focus window	Kunde inte fokusera fönstret
+Couldn’t read the window list. Try Restore again.	Kunde inte läsa fönsterlistan. Prova Återställ igen.
+Couldn’t verify both windows. Try Restore again.	Kunde inte verifiera båda fönstren. Prova Återställ igen.
+Window: Restored pair	Fönster: Återställt par
+Switch to Window	Byt till fönstret
+Pair with Current	Parkoppla med aktuellt fönster
+Restore Window	Återställ fönstret
+Minimize Window	Minimera fönstret
+Close Window	Stäng fönstret
+Couldn't close window	Kunde inte stänga fönstret
+Closed window	Fönstret stängt
+Couldn't update window	Kunde inte uppdatera fönstret
+Restored window	Fönstret återställt
+Minimized window	Fönstret minimerat
+No active window to resize	Inget aktivt fönster att ändra storlek på
+No previous frame to restore	Ingen tidigare ram att återställa
+Couldn't move window	Kunde inte flytta fönstret
+Use in Open Dialog	Använd i öppna dialogrutan
+Copy for Open Dialog	Kopiera för öppna dialogrutan
+Reference rate	Referenskurs
+Rate	Kurs
+Review text and languages before translating	Granska texten och språken innan du översätter
+Open Browser Tabs	Öppna webbläsarflikar
+Switch to Tab	Växla till flik
+Close Tab	Stäng flik
+Copy Tab URL	Kopiera flikens URL
+Save as Quicklink	Spara som snabblänk
+Refresh Tabs	Uppdatera flikar
+Open Processes	Öppna processer
+Copy Summary	Kopiera sammanfattning
+Refresh	Uppdatera
+Set as Default Input	Ange som standardingång
+Set as Default Output	Ange som standardutgång
+Set as Default Output & Input	Ange som standardutgång och -ingång
+Unpin from Favorites	Ta bort från favoriter
+Add to Favorites	Lägg till i favoriter
+Unmute	Slå på ljudet
+Mute	Stäng av ljudet
+Bluetooth Devices	Bluetooth-enheter
+Refresh Devices	Uppdatera enheter
+Copy Expression & Answer	Kopiera uttryck och svar
+Delete Entry	Ta bort post
+Clear Calculator History	Rensa kalkylatorhistoriken
+Paste Result	Klistra in resultatet
+Paste Together (Newlines)	Klistra in tillsammans (radbrytningar)
+Paste Together (Markdown List)	Klistra in tillsammans (Markdown-lista)
+Unpin Entry	Lossa posten
+Pin Entry	Fäst posten
+Copy to Clipboard	Kopiera till urklipp
+Preview Image	Förhandsvisa bild
+Quick Look Image	Snabbtitta på bild
+Copy Image Text	Kopiera bildtexten
+Copy Markdown Link	Kopiera Markdown-länk
+Copy Body Text	Kopiera brödtexten
+Clear Unpinned	Rensa ej fästa
+Paste as Plain Text	Klistra in som oformaterad text
+Paste Clean URL (Strip Tracking)	Klistra in ren URL (ta bort spårning)
+Paste Pretty JSON	Klistra in formaterad JSON
+Paste as Single Line	Klistra in som en rad
+Paste Trimmed	Klistra in utan blanksteg i kanterna
+Paste Title Case	Klistra in i rubrikstil
+Paste UPPERCASE	Klistra in i VERSALER
+Paste lowercase	Klistra in i gemener
+Ask AI About This Clip	Fråga AI om det här urklippet
+Add to Paste Stack	Lägg till i inklistringsstacken
+Open Paste Deck	Öppna inklistringskortleken
+Clear Paste Stack	Rensa inklistringsstacken
+Paste Combined Text	Klistra in sammansatt text
+Switch to Markdown List	Byt till Markdown-lista
+Switch to Newlines	Byt till radbrytningar
+Cancel Preview	Avbryt förhandsvisning
+Return to Clipboard List	Tillbaka till urklippslistan
+Paste Top Card	Klistra in översta kortet
+Sink Card to Bottom	Flytta kortet till botten
+Drop Top Card from Deck	Ta bort översta kortet från kortleken
+Clear Paste Deck	Rensa inklistringskortleken
+Show Contact	Visa kontakt
+Open Contact	Öppna kontakt
+Open in Contacts	Öppna i Kontakter
+Compose Email	Skriv e-post
+FaceTime Video	FaceTime-video
+FaceTime Audio	FaceTime-ljud
+Refresh Contacts	Uppdatera kontakter
+JSON Web Token	JSON-webbtoken
+Text replacement	Textersättning
+Reload Plugin	Ladda om tillägget
+Reset Plugin Data	Återställ tilläggets data
+Browse open browser tabs	Bläddra bland öppna webbläsarflikar
+Refresh Price	Uppdatera kursen
+Press ↵ again to restart	Tryck på ↵ igen för att starta om
+Press ↵ again to shut down	Tryck på ↵ igen för att stänga av
+Press ↵ again to sign out	Tryck på ↵ igen för att logga ut
+Press ↵ again to log out	Tryck på ↵ igen för att logga ut
+Press ↵ again to empty Recycle Bin	Tryck på ↵ igen för att tömma papperskorgen
+Press ↵ again to empty trash	Tryck på ↵ igen för att tömma papperskorgen
+Press ↵ again to confirm	Tryck på ↵ igen för att bekräfta
+Allow Sleep	Tillåt viloläge
+Prevent Sleep	Förhindra viloläge
+Your PC stays awake when idle	Din PC hålls vaken vid inaktivitet
+Your Mac stays awake when idle	Din Mac hålls vaken vid inaktivitet
+Showing hidden files in Finder	Visar dolda filer i Finder
+Showing hidden files in Explorer	Visar dolda filer i Utforskaren
+Show or hide hidden files in Explorer	Visa eller dölj dolda filer i Utforskaren
+Muted · Default microphone is muted	Tystat · Standardmikrofonen är tystad
+Unmuted · Mute or unmute default microphone	Ljud på · Slå på eller av tyst läge för standardmikrofonen
+No other apps to hide	Inga andra appar att gömma
+Hid 1 other app	Gömde 1 annan app
+No open apps to unhide	Inga öppna appar att visa
+Unhid 1 app	Visade 1 app
+No ejectable disks	Inga utmatbara diskar
+Ejecting 1 disk…	Matar ut 1 disk…
+Grant Accessibility to dismiss notifications	Ge Hjälpmedel åtkomst för att stänga aviseringar
+No notifications to dismiss	Inga aviseringar att stänga
+Dismissed 1 notification	Stängde 1 avisering
+Toggle Selected Item	Växla markerat objekt
+Toggle App and Files	Växla app och filer
+Review Login Items in System Settings	Granska inloggningsobjekt i Systeminställningar
+Memory	Minne
+Disk Available	Ledigt diskutrymme
+Retry Translation	Försök översätta igen
+Translate Now	Översätt nu
+Copy Translation	Kopiera översättningen
+Paste Translation	Klistra in översättningen
+Swap Languages	Byt språk
+Change Target Language	Ändra målspråk
+Change Source Language	Ändra källspråk
+Allow Google Translate Fallback	Tillåt Google Translate som reserv
+Use OpenCode Only	Använd bara OpenCode
+Change Price Symbol	Ändra kurssymbol
+Set Price Symbol	Ange kurssymbol
+No summon hotkey active · select to retry	Ingen framkallningsgenväg aktiv · välj för att försöka igen
+Currently ⌘Space · switch to ⌥Space	Just nu ⌘Space · byt till ⌥Space
+Currently {key} · switch to ⌘Space	Just nu {key} · byt till ⌘Space
+Disable macOS Spotlight ⌘Space and switch from {key}	Inaktivera macOS Spotlight ⌘Space och byt från {key}
+{n} matches	{n} träffar
+Local	Lokalt
+Type	Typ
+Source	Källa
+Alias	Alias
+Search {name}...	Sök i {name}…
+Switch to {name}	Växla till {name}
+Fetching USD price	Hämtar USD-kurs
+USD price unavailable	USD-kursen är inte tillgänglig
+Refreshing	Uppdaterar
+Open Calendar Settings  ↵	Öppna inställningar för Kalender  ↵
+Continue  ↵	Fortsätt  ↵
+Section	Avsnitt
+H	Max
+L	Min
+@kg	kilo|kilogram
+@g	gram
+@l	liter
+Check Again	Kontrollera igen
+Checking Accessibility…	Kontrollerar hjälpmedel…
+Checking automatically while you enable it.	Kontrolleras automatiskt medan du aktiverar det.

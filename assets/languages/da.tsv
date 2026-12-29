@@ -652,3 +652,876 @@ Search {name} for "{q}"	Søg efter “{q}” på {name}
 @hr	time|timer
 @min	minut|minutter
 @s	sekund|sekunder
+Couldn’t copy to clipboard	Kunne ikke kopiere til udklipsholderen
+Pasted image	Billede indsat
+Copied image	Billede kopieret
+Show in File Explorer	Vis i Stifinder
+Show in Folder	Vis i mappe
+Switch Output & Input	Skift output og input
+Customize Root Widgets	Tilpas root-widgets
+Refresh Menu Items	Opdatér menupunkter
+Downloads unavailable in preview	Overførsler er ikke tilgængelige i forhåndsvisningen
+Nothing playing	Intet afspilles
+No files in Downloads	Ingen filer i Overførsler
+Unavailable on Linux	Ikke tilgængelig på Linux
+Finish editing before importing	Færdiggør redigeringen, før du importerer
+Color picker disabled in demo	Farvevælger deaktiveret i demo
+Color picker unavailable	Farvevælger ikke tilgængelig
+Reloading apps…	Genindlæser programmer…
+Reset all learned ranking	Nulstil al indlært rangordning
+Press ↵ again to reset all ranking	Tryk ↵ igen for at nulstille al rangordning
+No hidden items	Ingen skjulte elementer
+Open In… is unavailable on Linux	Åbn i… er ikke tilgængelig på Linux
+Reset timer	Nulstil timer
+Removed timer	Timer fjernet
+Cleared finished timers	Afsluttede timere ryddet
+Browser does not expose this action	Browseren eksponerer ikke denne handling
+Tab unavailable · Refresh the list	Fane ikke tilgængelig · Opdatér listen
+Closed tab	Fane lukket
+Copied tab URL	Fanens URL kopieret
+Cleared unpinned	Ikke-fastgjorte elementer ryddet
+plain text	almindelig tekst
+clip	klip
+Image file missing	Billedfil mangler
+Copied clip	Klip kopieret
+Copied image text	Billedtekst kopieret
+No text found in image	Ingen tekst fundet i billedet
+Copied Markdown link	Markdown-link kopieret
+Copied preview text	Forhåndsvisningstekst kopieret
+Unpinned	Ikke fastgjort
+Deleted	Slettet
+transform	Transformér
+Nothing to transform	Intet at transformere
+Protected system process	Beskyttet systemproces
+Refresh Processes	Opdatér processer
+Camera disabled in demo	Kamera deaktiveret i demo
+Photo saved & copied	Foto gemt og kopieret
+Photo copied	Foto kopieret
+Waiting for frame…	Venter på billede…
+Opened scanned URL	Åbnede scannet URL
+Switched camera	Skiftede kamera
+Switched to °F	Skiftede til °F
+Switched to °C	Skiftede til °C
+Using current location…	Bruger aktuel placering…
+Refreshing forecast…	Opdaterer prognose…
+Copied weather summary	Vejroversigt kopieret
+Couldn't open calendar	Kunne ikke åbne kalender
+Copied meeting link	Mødelink kopieret
+Copied message	Besked kopieret
+Copied event details	Begivenhedsdetaljer kopieret
+Refreshing schedule…	Opdaterer kalender…
+App changed — select it again	App ændret — vælg den igen
+Force quit	Tving afslut
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	Kunne ikke kopiere adgangskoden sikkert (kræver wl-clipboard 2.3+ på Wayland)
+Couldn't copy password safely	Kunne ikke kopiere adgangskoden sikkert
+Quicklinks changed. Choose a link again.	Quicklinks ændret. Vælg et link igen.
+Run as Administrator (demo)	Kør som administrator (demo)
+Quick Look disabled in demo	Quick Look deaktiveret i demo
+Quick Look unavailable	Quick Look ikke tilgængelig
+Packaged apps can't be shown in File Explorer	Pakkede apps kan ikke vises i Stifinder
+Couldn't open terminal	Kunne ikke åbne terminal
+Type a search query first	Skriv først en søgeforespørgsel
+Copied URL	URL kopieret
+Copied path	Sti kopieret
+Copied password	Adgangskode kopieret
+Demo prices are fixed	Demopriser er faste
+Price refresh unavailable	Prisopdatering ikke tilgængelig
+password	adgangskode
+answer	svar
+Could not change Keep Awake	Kunne ikke ændre Hold vågen
+Could not change hidden files	Kunne ikke ændre skjulte filer
+Explorer	Stifinder
+Finder	Finder
+No microphone volume control	Ingen lydstyrkeregulering for mikrofonen
+Microphone muted	Mikrofon dæmpet
+Microphone unmuted	Mikrofon ikke dæmpet
+No frontmost app detected	Ingen aktiv app fundet
+Couldn't open Recycle Bin	Kunne ikke åbne Papirkurv
+Windows couldn't complete that action	Windows kunne ikke udføre handlingen
+Copied system summary	Systemsammendrag kopieret
+Refreshed	Opdateret
+This output has no volume control	Denne udgang har ingen lydstyrkestyring
+Muted	Dæmpet
+Unmuted	Ikke dæmpet
+Refreshed audio devices	Lydenheder opdateret
+Screen OCR ready	Skærm-OCR klar
+Screen OCR is already running	Skærm-OCR kører allerede
+Screen capture or text recognition failed	Skærmoptagelse eller tekstgenkendelse mislykkedes
+No text found in selection	Ingen tekst fundet i markeringen
+Audio device unavailable	Lydenhed ikke tilgængelig
+No input devices	Ingen indgangsenheder
+No output devices	Ingen udgangsenheder
+Fixed	Fast
+Loading audio devices…	Indlæser lydenheder…
+Waiting for system audio	Venter på systemlyd
+No audio devices	Ingen lydenheder
+Connect speakers, headphones, or a microphone	Tilslut højttalere, hovedtelefoner eller en mikrofon
+Try another device name or clear your filter	Prøv et andet enhedsnavn, eller ryd filtret
+Couldn't schedule meeting reminders	Kunne ikke planlægge mødepåmindelser
+Checking Calendar…	Kontrollerer Kalender…
+Meetings overlap · Choose one to join	Møder overlapper · Vælg ét at deltage i
+No upcoming meetings with a link	Ingen kommende møder med et link
+Copy Event Details	Kopiér begivenhedsdetaljer
+Couldn't create event	Kunne ikke oprette begivenhed
+Allow Calendar access in Settings to save the event	Giv Kalender adgang i Indstillinger for at gemme begivenheden
+No writable default calendar	Ingen skrivbar standardkalender
+Check the event date and local time	Tjek begivenhedens dato og lokale tid
+Meeting reminders on	Mødepåmindelser til
+Meeting reminders off	Mødepåmindelser fra
+Saving event	Gemmer begivenhed
+Tab to edit details	Tab for at redigere detaljer
+Event draft	Begivenhedsudkast
+Can't start selection capture — reopen Switchblade	Kan ikke starte optagelse af markering — åbn Switchblade igen
+Focus changed — select the text again	Fokus ændret — markér teksten igen
+Allow Accessibility to read the selection	Tillad Tilgængelighed at læse markeringen
+Secure field excluded	Sikkert felt udeladt
+App didn't respond — wait until it's ready	Appen svarede ikke — vent, til den er klar
+Couldn't confirm the editor — nothing was sent	Kunne ikke bekræfte editoren — intet blev sendt
+Selection unavailable — use another editor	Markering ikke tilgængelig — brug en anden editor
+Selection changed — select the text again	Markering ændret — markér teksten igen
+Incomplete selection — select one block of text	Ufuldstændig markering — markér én tekstblok
+Selection too large — select less text	Markering for stor — markér mindre tekst
+Select some text first	Markér først noget tekst
+Can't paste into this app	Kan ikke indsætte i denne app
+OpenCode server isn't reachable	OpenCode-serveren er ikke tilgængelig
+Continued in Chat	Fortsat i chat
+Wait for answer to finish	Vent, til svaret er færdigt
+No answer to paste	Intet svar at indsætte
+No answer from OpenCode	Intet svar fra OpenCode
+OpenCode request failed	OpenCode-anmodning mislykkedes
+Default changed via CLI. Save to replace it or press Esc to keep it.	Standard ændret via CLI. Gem for at erstatte den, eller tryk Esc for at beholde den.
+AI command model reset to server default	AI-kommandomodel nulstillet til serverens standard
+Default AI command model saved	Standardmodel til AI-kommandoer gemt
+Copied model	Model kopieret
+OpenCode URL reset to auto-discovery	OpenCode-URL nulstillet til automatisk registrering
+Use Server Password instead of user:pass@ in URL	Brug Serveradgangskode i stedet for user:pass@ i URL
+Enter a valid http:// or https:// URL without query or fragment	Indtast en gyldig http:// eller https:// URL uden forespørgsel eller fragment
+Free	Gratis
+Detached clipboard	Frakoblet udklipsholder
+Attached clipboard	Tilkoblet udklipsholder
+Copied answer	Svar kopieret
+No answer to copy	Intet svar at kopiere
+Couldn't open session in OpenCode	Kunne ikke åbne session i OpenCode
+Send a message first to open in OpenCode	Send først en besked for at åbne i OpenCode
+No OpenCode session to open yet	Ingen OpenCode-session at åbne endnu
+Starting OpenCode…	Starter OpenCode…
+Opening OpenCode…	Åbner OpenCode…
+Approved permission	Tilladelse godkendt
+Denied permission	Tilladelse afvist
+New thread	Ny tråd
+Interrupted session	Afbrudt session
+Steer session…	Styr session…
+Steer follow-up…	Styr opfølgning…
+Copied	Kopieret
+Press ↵ to retry	Tryk ↵ for at prøve igen
+Enter	Enter
+No models available	Ingen modeller tilgængelige
+Open OpenCode to add a provider or enable a model	Åbn OpenCode for at tilføje en udbyder eller aktivere en model
+Password required	Adgangskode påkrævet
+Enter your OpenCode server password in Settings	Indtast din OpenCode-serveradgangskode i Indstillinger
+OpenCode isn’t running	OpenCode kører ikke
+Start OpenCode to chat and run AI commands	Start OpenCode for at chatte og køre AI-kommandoer
+Free models included, no account needed · ⌘, for a remote server	Gratis modeller inkluderet, ingen konto nødvendig · ⌘, for en fjernserver
+Ask OpenCode	Spørg OpenCode
+Filter models or variants…	Filtrér modeller eller varianter…
+No matching models	Ingen matchende modeller
+Loading models from OpenCode…	Indlæser modeller fra OpenCode…
+↓ Latest	↓ Nyeste
+No text to save as a snippet	Ingen tekst at gemme som snippet
+No text to ask about	Ingen tekst at spørge om
+Attached the clip · ask anything	Klippet er vedhæftet · spørg om hvad som helst
+last card	sidste kort
+Clip no longer in history	Klippet findes ikke længere i historikken
+Paste Deck empty	Indsætningsbunken er tom
+Cycled card to bottom	Kort flyttet til bunden
+Cleared Paste Deck	Indsætningsbunken ryddet
+Paste Deck is empty	Der er ingen kort i indsætningsbunken
+Paste interrupted · Queue kept	Indsætning afbrudt · Køen bevares
+Partial paste · Check the text before retrying · Queue kept	Delvis indsætning · Tjek teksten, før du prøver igen · Køen bevares
+Partial paste · Check the text before retrying	Delvis indsætning · Tjek teksten, før du prøver igen
+Pasted stack	Stak indsat
+Cleared Paste Stack	Indsætstak ryddet
+Search Screenshots is macOS-only	Søgning efter skærmbilleder er kun til macOS
+Refreshed screenshots	Skærmbilleder opdateret
+0 queued	0 i køen
+Link	Link
++1 more line	+1 linje mere
+Paste Together	Indsæt samlet
+Newlines	Linjeskift
+Markdown list	Markdown-liste
+Tab to switch	Tab for at skifte
+Drop non-text clips to combine. Queue stays unchanged.	Slip ikke-tekstklip for at kombinere. Køen forbliver uændret.
+Queue stays kept if paste fails	Køen bevares, hvis indsætningen mislykkes
+Copied email	E-mail kopieret
+Copied phone number	Telefonnummer kopieret
+Couldn't open contact	Kunne ikke åbne kontakt
+Refreshing contacts…	Opdaterer kontakter…
+Birthday	Fødselsdag
+Email	E-mail
+Phone	Telefon
+Address	Adresse
+No Windows Contacts folder	Ingen Windows Contacts-mappe
+Contacts unavailable	Kontakter ikke tilgængelige
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	Tilføj .vcf- eller .contact-kort til din Windows Contacts-mappe for at søge i dem her
+Contacts integration is not supported on this platform	Kontaktintegration understøttes ikke på denne platform
+Loading contacts…	Indlæser kontakter…
+Reading your Windows Contacts folder	Læser din Windows Contacts-mappe
+Reading cards from Contacts	Læser kort fra Kontakter
+Allow Contacts Access	Tillad adgang til Kontakter
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade søger i dine kontakter og viser kommende fødselsdage lokalt.
+Contacts Access Denied	Adgang til kontakter nægtet
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Windows kunne ikke læse din Kontakter-mappe. Tjek mappens adgang, og opdatér derefter.
+Enable Switchblade in Privacy & Security → Contacts, then return here.	Aktivér Switchblade i Privatliv & sikkerhed → Kontakter, og vend tilbage hertil.
+Contacts Access Restricted	Adgang til kontakter begrænset
+Check Screen Time restrictions or ask your administrator to allow access.	Tjek Skærmtidsbegrænsninger, eller bed din administrator om at give adgang.
+Couldn’t Load Contacts	Kunne ikke indlæse kontakter
+Check that you can open your Contacts folder in File Explorer.	Tjek, at du kan åbne din Kontakter-mappe i Stifinder.
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	Tjek Switchblades adgang i Systemindstillinger › Privatliv & sikkerhed › Kontakter.
+Try another name, company, email or phone	Prøv et andet navn, firma, e-mail eller telefon
+No shared contacts	Ingen delte kontakter
+Only contacts you share with Switchblade appear here	Kun kontakter, du deler med Switchblade, vises her
+No contacts	Ingen kontakter
+Your Windows Contacts folder is empty	Din Windows Contacts-mappe er tom
+Your contacts will appear here	Dine kontakter vises her
+Contacts · Limited Access	Kontakter · begrænset adgang
+OpenCode password saved	OpenCode-adgangskode gemt
+OpenCode password cleared	OpenCode-adgangskode ryddet
+Open Dictionary	Åbn ordbog
+Copy Answer	Kopiér svar
+Look Up Selected Word	Slå det markerede ord op
+Copy Selected Synonym	Kopiér det markerede synonym
+Copy Definition	Kopiér definition
+Copy Etymology	Kopiér etymologi
+Copy Headword	Kopiér opslagsord
+Looking up…	Slår op…
+Copied definition	Definition kopieret
+Copied etymology	Etymologi kopieret
+Definitions, synonyms, and word origins	Definitioner, synonymer og ordenes oprindelse
+Look up any word	Slå ethvert ord op
+Searching definitions and thesaurus	Søger i definitioner og synonymordbog
+No exact match	Intet præcist match
+DERIVATIVES	AFLEDNINGER
+No synonyms found	Ingen synonymer fundet
+synonyms	synonymer
+ANTONYMS	ANTONYMER
+No origin recorded	Ingen oprindelse registreret
+ORIGIN	OPRINDELSE
+Add to Combo	Føj til kombination
+Save Combo…	Gem kombination…
+Remove Last Emoji	Fjern sidste emoji
+Cancel Combo	Annullér kombination
+Rename Combo…	Omdøb kombination…
+Remove Combo	Fjern kombination
+Unpin Favorite	Fjern fra favoritter
+Pin to Favorites	Føj til favoritter
+Save Emoji Combo…	Gem emojikombination…
+Pick at least one emoji first	Vælg først mindst én emoji
+Paste or copy a few emoji first	Indsæt eller kopiér først et par emoji
+Couldn’t remove combo. Check emoji-combos.tsv.	Kunne ikke fjerne kombinationen. Tjek emoji-combos.tsv.
+Couldn’t save. Check emoji-combos.tsv for changes.	Kunne ikke gemme. Tjek emoji-combos.tsv for ændringer.
+Give the combo a name first	Giv først kombinationen et navn
+Couldn’t save. Check emoji-favorites.tsv.	Kunne ikke gemme. Tjek emoji-favorites.tsv.
+Rename Combo	Omdøb kombination
+Save Emoji Combo	Gem emojikombination
+New combo	Ny kombination
+Name, e.g. always has been	Navn, f.eks. always has been
+Search the name in Emoji to paste the whole combo	Søg efter navnet i Emoji for at indsætte hele kombinationen
+Pick emoji to build a combo	Vælg emoji for at bygge en kombination
+an argument	et argument
+Editing disabled in demo	Redigering deaktiveret i demo
+Bundled extension has no local manifest file	Indbygget udvidelse har ingen lokal manifestfil
+Extensions folder disabled in demo	Udvidelsesmappen er deaktiveret i demo
+Couldn't open extensions folder	Kunne ikke åbne udvidelsesmappen
+Still converting the last one…	Konverterer stadig det sidste…
+Couldn’t create a scratch folder	Kunne ikke oprette en midlertidig mappe
+Copy Path	Kopiér sti
+Copy Source Link	Kopiér kildelink
+Reload Library	Genindlæs bibliotek
+Edit GIF Settings	Redigér GIF-indstillinger
+Copied source link	Kildelink kopieret
+Couldn’t open the folder	Kunne ikke åbne mappen
+Couldn't start OpenCode	Kunne ikke starte OpenCode
+Approve Permission	Godkend tilladelse
+Deny Permission	Afvis tilladelse
+Paste Answer	Indsæt svar
+Switch Model	Skift model
+Copy Session ID	Kopiér sessions-id
+Interrupt Session	Afbryd session
+New Thread	Ny tråd
+Quick-Steer in Chat	Hurtigstyring i chat
+Use Current Location	Brug aktuel placering
+Switch to Celsius (°C)	Skift til Celsius (°C)
+Switch to Fahrenheit (°F)	Skift til Fahrenheit (°F)
+Refresh Forecast	Opdatér prognose
+Copy Weather Summary	Kopiér vejroversigt
+Paste Snippet	Indsæt snippet
+Copy Expanded	Kopiér udfoldet
+Edit Snippet	Redigér snippet
+Enter Argument	Indtast argument
+Run on Selection & Paste Back	Kør på markering og indsæt tilbage
+Run on Clipboard & Copy	Kør på udklipsholder og kopiér
+Open in Editor	Åbn i editor
+Open Manifest in Editor	Åbn manifest i editor
+Copy Command Title	Kopiér kommandotitel
+New from Clipboard	Ny fra udklipsholder
+Delete Snippet	Slet snippet
+Save Current Browser Tab	Gem aktuel browserfane
+Open Quicklink	Åbn quicklink
+Edit Quicklink	Redigér quicklink
+New Quicklink	Nyt quicklink
+Edit quicklinks.tsv	Redigér quicklinks.tsv
+Delete Quicklink	Slet quicklink
+Copy Meeting Link	Kopiér mødelink
+Copy Running Late Message	Kopiér besked om forsinkelse
+Refresh Schedule	Opdatér tidsplan
+Uninstall App	Afinstallér app
+Run as Administrator	Kør som administrator
+Copy Name	Kopiér navn
+Open Folder	Åbn mappe
+Open In…	Åbn i…
+Open in Terminal	Åbn i terminal
+Copy File	Kopiér fil
+Copy Result	Kopiér resultat
+Copy Contrast Ratio	Kopiér kontrastforhold
+Copy HEX	Kopiér HEX
+Copy RGB	Kopiér RGB
+Copy HSL	Kopiér HSL
+Copy OKLCH	Kopiér OKLCH
+Focus Search	Fokusér søgningen
+Open in Browser	Åbn i browser
+Quit Process (SIGTERM)	Afslut proces (SIGTERM)
+Force Kill (SIGKILL)	Tving afslutning (SIGKILL)
+Copy PID	Kopiér PID
+Open Setting	Åbn indstilling
+Copy Settings URL	Kopiér indstillings-URL
+Paste Back	Indsæt tilbage
+Copy Transformed	Kopiér transformeret
+Paste Emoji	Indsæt emoji
+Copy Emoji	Kopiér emoji
+Copy Emoji Name	Kopiér emojinavn
+Run Command	Kør kommando
+Open Scanned URL	Åbn scannet URL
+Copy Scanned URL	Kopiér scannet URL
+Copy Photo	Kopiér foto
+Save Photo	Gem foto
+Couldn’t save shortcuts	Kunne ikke gemme genveje
+Already your summon shortcut	Er allerede din fremkaldelsesgenvej
+Reserved for Summon Switchblade	Reserveret til fremkaldelse af Switchblade
+Shortcuts changed. Press the keys again.	Genveje ændret. Tryk på tasterne igen.
+Multiple owners. Remove duplicates in Hotkeys.	Flere ejere. Fjern dubletter i Genveje.
+Shortcut changed. Press the keys again.	Genvej ændret. Tryk på tasterne igen.
+Enable or reinstall this item first	Aktivér eller geninstallér først dette element
+Already using default shortcut	Bruger allerede standardgenvejen
+No shortcut to remove	Ingen genvej at fjerne
+Unsupported key for a shortcut	Ikke-understøttet tast til en genvej
+Restoring your previous keyboard mapping	Gendanner din tidligere tastaturtilknytning
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	Kunne ikke gendanne tastaturtilknytningen. Tryk ⌘R for at prøve igen.
+Copied query	Forespørgsel kopieret
+Refreshed processes	Processer opdateret
+Stopped	Stoppet
+Stopped steering	Styring stoppet
+Copied code	Kode kopieret
+Copied glass values	Glasværdier kopieret
+Move Up in Favorites	Flyt op i favoritter
+Move Down in Favorites	Flyt ned i favoritter
+None (unavailable)	Ingen (ikke tilgængelig)
+Turn off Spotlight’s ⌘Space shortcut in System Settings	Slå ⌘Space-genvejen til Spotlight fra i Systemindstillinger
+Record Hotkey	Optag genvej
+Use Alt+Space	Brug Alt+Space
+Use Ctrl+Space	Brug Ctrl+Space
+Use ⌥Space	Brug ⌥Space
+Use ⌃Space	Brug ⌃Space
+Reset to Default	Nulstil til standard
+Cut	Klip
+Enter argument…	Indtast argument…
+Describe your event	Beskriv din begivenhed
+Couldn't read menu items	Kunne ikke læse menupunkter
+Menu access unavailable	Menuadgang ikke tilgængelig
+Menu item unavailable	Menupunkt ikke tilgængeligt
+Import Snippets…	Importér snippets…
+Import Quicklinks…	Importér quicklinks…
+Undo Last Import	Fortryd seneste import
+Import undone	Import fortrudt
+Couldn't read this export. Check its format and size.	Kunne ikke læse denne eksport. Tjek dens format og størrelse.
+Choose a Raycast JSON export or an Alfred collection	Vælg en Raycast JSON-eksport eller en Alfred-samling
+Choose a Raycast snippet JSON or an Alfred collection	Vælg en Raycast-snippet-JSON eller en Alfred-samling
+Choose a Raycast Quicklinks JSON export	Vælg en Raycast Quicklinks JSON-eksport
+snippet	snippet
+snippets	snippets
+quicklink	quicklink
+quicklinks	quicklinks
+Plugin pack not found	Plugin-pakke ikke fundet
+Plugin has no resolved .wasm module path	Pluginnet har ingen opløst .wasm-modulsti
+Could not read plugin module (missing, symlink, or over 16 MiB)	Kunne ikke læse pluginmodulet (mangler, symbolsk link eller over 16 MiB)
+Copied secret	Hemmelighed kopieret
+plugin text	plugintekst
+No plugin module to reload	Intet pluginmodul at genindlæse
+Could not read plugin module	Kunne ikke læse pluginmodulet
+Plugin data cleared	Plugindata ryddet
+Plugin error	Pluginfejl
+Waiting for plugin results	Venter på pluginresultater
+Try a different search	Prøv en anden søgning
+Nothing to show	Intet at vise
+Plugin	Plugin
+Form	Formular
+Plugin stopped	Plugin stoppet
+Couldn't load plugin	Kunne ikke indlæse plugin
+Submit	Indsend
+No plugin open	Intet plugin åbent
+Run a plugin command from Search.	Kør en pluginkommando fra Søg.
+Detail	Detaljer
+Finish editing this Quicklink first	Færdiggør først redigeringen af dette quicklink
+No active browser tab found	Ingen aktiv browserfane fundet
+This tab has no supported URL	Denne fane har ingen understøttet URL
+Quicklink not found	Quicklink ikke fundet
+Couldn't save. Check quicklinks.tsv	Kunne ikke gemme. Tjek quicklinks.tsv
+No quicklink selected	Intet quicklink valgt
+This link changed elsewhere. Reopen it to edit the latest version.	Dette link er ændret et andet sted. Genåbn det for at redigere den seneste version.
+Couldn't save. Check for changes to quicklinks.tsv	Kunne ikke gemme. Tjek for ændringer i quicklinks.tsv
+Not installed	Ikke installeret
+System Default	Systemstandard
+Try another name or clear the search	Prøv et andet navn, eller ryd søgningen
+Search ({query})	Søg ({query})
+Direct URL	Direkte URL
+Built-in	Indbygget
+Custom	Brugerdefineret
+Trigger	Udløser
+Opens In	Åbner i
+Keyword	Nøgleord
+Name	Navn
+Switchblade docs	Switchblade-dokumentation
+https://example.com or …?q={query}	https://example.com eller …?q={query}
+Add {query} to the link to create a search shortcut.	Føj {query} til linket for at oprette en søgegenvej.
+Try another keyword or name	Prøv et andet nøgleord eller navn
+No quicklinks yet	Ingen quicklinks endnu
+Save search URLs or active browser tabs for instant launch	Gem søge-URL'er eller aktive browserfaner til øjeblikkelig start
+New quicklink	Nyt quicklink
+Couldn’t save aliases	Kunne ikke gemme aliaser
+Type an alias first	Skriv først et alias
+Analyze Storage	Analysér lagerplads
+Reset Ranking	Nulstil rangordning
+Bluetooth Device	Bluetooth-enhed
+Type a bundle ID or app name	Skriv et bundle-id eller appnavn
+Type a pattern to ignore	Skriv et mønster, der skal ignoreres
+Already ignored, or not a valid ID	Allerede ignoreret eller et ugyldigt id
+Already ignored, or empty pattern	Allerede ignoreret eller tomt mønster
+Couldn't clear the password	Kunne ikke rydde adgangskoden
+Couldn't save that password	Kunne ikke gemme den adgangskode
+Type a password first	Skriv først en adgangskode
+No matching currencies	Ingen matchende valutaer
+Try a code or a name, like IDR or Rupiah	Prøv en kode eller et navn, f.eks. IDR eller Rupiah
+Accessibility enabled	Tilgængelighed aktiveret
+Import disabled in demo	Import deaktiveret i demo
+Tray icon	Systembakkeikon
+Menu bar icon	Menulinjeikon
+Clipboard History on	Udklipshistorik til
+Clipboard History off	Udklipshistorik fra
+Clipboard items shown in search	Udklipsholderelementer vises i søgningen
+Clipboard items hidden from search	Udklipsholderelementer skjult i søgningen
+Files shown in search	Filer vises i søgningen
+Files hidden from search	Filer skjult i søgningen
+Ignore API Keys & Secrets on	Ignorér API-nøgler og hemmeligheder til
+Ignore API Keys & Secrets off	Ignorér API-nøgler og hemmeligheder fra
+Link Previews on	Linkforhåndsvisninger til
+Link Previews off	Linkforhåndsvisninger fra
+Hidden from screen share	Skjult under skærmdeling
+Visible in screen share	Synlig under skærmdeling
+Panel starts compact	Panelet starter kompakt
+Panel starts expanded	Panelet starter udvidet
+Alt+Tab window switcher on	Alt+Tab-vindueskifter til
+Alt+Tab switcher on (shortcut hook unavailable)	Alt+Tab-skifter til (genvejskobling utilgængelig)
+⌘Tab window switcher on	⌘Tab-vindueskifter til
+⌘Tab switcher on (grant Accessibility in Permissions)	⌘Tab-skifter til (giv Tilgængelighed i Tilladelser)
+Alt+Tab window switcher off	Alt+Tab-vindueskifter fra
+⌘Tab window switcher off	⌘Tab-vindueskifter fra
+Copied CLI command	CLI-kommando kopieret
+Row types hidden	Rækketyper skjult
+Row types shown	Rækketyper vist
+Inline autocomplete on	Inline-autofuldførelse til
+Inline autocomplete off	Inline-autofuldførelse fra
+GIF Mode on: search GIF in Root	GIF-tilstand til: søg GIF i Root
+GIF Mode off	GIF-tilstand fra
+Reading Windows Contacts…	Læser Windows Contacts…
+Check Screen Time or ask your administrator	Tjek Skærmtid, eller spørg din administrator
+Can’t verify access. Check Privacy & Security › Contacts.	Kan ikke bekræfte adgang. Tjek Privatliv & sikkerhed › Kontakter.
+Restored Spotlight ⌘Space (⌥Space unavailable)	Gendannede Spotlight på ⌘Space (⌥Space ikke tilgængelig)
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space ikke tilgængelig — genaktivér Spotlight i Systemindstillinger
+Dock icon shown	Dock-ikon vist
+Dock icon hidden	Dock-ikon skjult
+Start with Windows enabled	Start med Windows aktiveret
+Launch at login enabled	Start ved login aktiveret
+Start with Windows disabled	Start med Windows deaktiveret
+Launch at login disabled	Start ved login deaktiveret
+Approve Switchblade in System Settings › Login Items	Godkend Switchblade i Systemindstillinger › Loginobjekter
+Couldn't update startup setting	Kunne ikke opdatere startindstillingen
+Couldn't update login item — install in Applications first	Kunne ikke opdatere loginobjekt — installér først i Programmer
+Feedback link disabled in demo	Feedbacklink deaktiveret i demo
+Couldn't open feedback page	Kunne ikke åbne feedbacksiden
+1 match	1 match
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	Bruger X11 eller GlobalShortcuts; ellers bind switchblade --show.
+Add from an item	Tilføj fra et element
+Hidden	Skjult
+Try another name or an alias	Prøv et andet navn eller et alias
+No applications yet	Ingen programmer endnu
+They appear here once Switchblade has found them	De vises her, når Switchblade har fundet dem
+Custom URL	Brugerdefineret URL
+Auto-discovery	Automatisk registrering
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374 (lad stå tom for automatisk)
+Leave empty to auto-discover via service.json (49374, fallback 4096).	Lad stå tom for automatisk registrering via service.json (49374, ellers 4096).
+Remote servers	Fjernservere
+Enter an http:// or https:// base URL. Put credentials in Server Password.	Indtast en base-URL med http:// eller https://, og læg legitimationsoplysningerne i Serveradgangskode.
+Custom default	Brugerdefineret standard
+Filter models or type provider/model#variant	Filtrér modeller, eller skriv provider/model#variant
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	Bruges til Spørg AI og AI-kommandoer. ↑↓ for at vælge, ↵ for at gemme.
+The variant is optional. For example: provider/model#variant	Varianten er valgfri. F.eks.: provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	Ingen matchende modeller. Tryk ↵ for at gemme en brugerdefineret provider/model.
+How Switchblade chooses a model	Sådan vælger Switchblade en model
+A command’s own model takes priority. Otherwise it uses this default.	En kommandos egen model har forrang. Ellers bruges denne standard.
+Without a default	Uden standard
+Ask AI and AI commands use the OpenCode server’s default model.	Spørg AI og AI-kommandoer bruger OpenCode-serverens standardmodel.
+A password is stored for OpenCode	Der er gemt en adgangskode til OpenCode
+No password is stored	Der er ikke gemt nogen adgangskode
+Server password	Serveradgangskode
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	Sendes som HTTP Basic-godkendelse (bruger: opencode). Gemmes lokalt og kan kun læses af din konto.
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	Sendes som HTTP Basic-godkendelse (bruger: opencode). Gemmes lokalt (0600).
+Nothing is ignored yet	Intet ignoreres endnu
+No ignored apps	Ingen ignorerede apps
+1 app skipped while recording	1 app sprunget over under optagelse
+apps	apps
+Clips copied from the apps you add here are never recorded	Klip kopieret fra de apps, du tilføjer her, bliver aldrig registreret
+App name or .exe	Appnavn eller .exe
+App ID or window class	App-id eller vinduesklasse
+Bundle ID or app name	Bundle-id eller appnavn
+Matches active app on X11, Hyprland, and Sway	Matcher den aktive app på X11, Hyprland og Sway
+Ignore clips copied from an app	Ignorér klip kopieret fra en app
+No patterns are ignored yet	Ingen mønstre ignoreres endnu
+No ignored patterns	Ingen ignorerede mønstre
+1 pattern skipped while recording	1 mønster sprunget over under optagelse
+patterns	mønstre
+Clips matching the patterns you add here are never recorded	Klip, der matcher de mønstre, du tilføjer her, bliver aldrig registreret
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	Brug *-jokertegn, f.eks. sk-*, ghp_*, Bearer *
+This snippet changed. Reopen it before editing.	Dette snippet er ændret. Genåbn det, før du redigerer.
+Couldn't save. Check whether snippets.tsv changed or is read-only.	Kunne ikke gemme. Tjek, om snippets.tsv er ændret eller skrivebeskyttet.
+Snippet auto-expand on	Auto-udfold snippets til
+Snippet auto-expand off	Auto-udfold snippets fra
+Clipboard trimmed to 256 KB	Udklipsholderen er beskåret til 256 KB
+Copy some text first	Kopiér først noget tekst
+Couldn't save snippets.tsv	Kunne ikke gemme snippets.tsv
+No selection captured	Ingen markering opfanget
+Scripts folder disabled in demo	Scriptmappen er deaktiveret i demo
+Couldn't open scripts folder	Kunne ikke åbne scriptmappen
+Loaded 1 script	1 script indlæst
+Template changed. Open it again.	Skabelonen er ændret. Åbn den igen.
+URL must start with https:// or http://	URL skal starte med https:// eller http://
+Save as Snippet	Gem som snippet
+Standup update	Standup-opdatering
+Optional, e.g. ;standup	Valgfrit, f.eks. ;standup
+Type your snippet or insert a placeholder below	Skriv dit snippet, eller indsæt en pladsholder nedenfor
+Symbol	Symbol
+Optional, e.g. text.quote	Valgfrit, f.eks. text.quote
+Tokens	Variable
+Length	Længde
+1 char	1 tegn
+Try another keyword or phrase	Prøv et andet nøgleord eller en anden sætning
+No snippets yet	Ingen snippets endnu
+Save reusable text with {date}, {time}, or {clipboard} placeholders	Gem genanvendelig tekst med {date}, {time} eller {clipboard} som pladsholdere
+Optional	Valgfrit
+Only the first 3 named fields are editable; extras stay as written.	Kun de første 3 navngivne felter kan redigeres; ekstra felter forbliver som skrevet.
+Tab moves between fields. Esc cancels.	Tab skifter mellem felter. Esc annullerer.
+Press Return to continue, or Esc to cancel.	Tryk på Retur for at fortsætte, eller Esc for at annullere.
+PREVIEW	FORHÅNDSVISNING
+Empty output	Tomt output
+Field	Felt
+Speedtest is off. Turn it on in Settings › Extensions.	Speedtest er slået fra. Slå det til i Indstillinger › Udvidelser.
+Copy Results	Kopiér resultater
+Back to Search	Tilbage til søgningen
+Results copied	Resultater kopieret
+Not reported	Ikke rapporteret
+Speed Test	Hastighedstest
+Explore Folder	Udforsk mappe
+Reveal in Finder	Vis i Finder
+Mark for Trash	Markér til papirkurv
+Review Marked Items	Gennemgå markerede elementer
+Rescan	Scan igen
+Scan Home Folder	Scan hjemmemappe
+Scan Data Volume	Scan datavolumen
+Path copied	Sti kopieret
+Item no longer available	Elementet er ikke længere tilgængeligt
+Wait for the scan to finish	Vent, til scanningen er færdig
+This item is protected	Dette element er beskyttet
+Mark an item with ⌘D first	Markér først et element med ⌘D
+Can’t start the move. Rescan and try again.	Kan ikke starte flytningen. Scan igen, og prøv igen.
+Press ⌘↵ to move the marked items to Trash	Tryk ⌘↵ for at flytte de markerede elementer til papirkurven
+This app can’t be uninstalled here	Denne app kan ikke afinstalleres her
+An uninstall is already in progress	En afinstallation er allerede i gang
+Couldn’t start the scan.	Kunne ikke starte scanningen.
+Demo · No changes made	Demo · Ingen ændringer foretaget
+Couldn’t start uninstall	Kunne ikke starte afinstallation
+Couldn’t open Login Items	Kunne ikke åbne Loginobjekter
+Go back	Gå tilbage
+Home	Hjem
+Disk	Disk
+Moving to Trash…	Flytter til papirkurven…
+Couldn’t move these items	Kunne ikke flytte disse elementer
+Review marked items	Gennemgå markerede elementer
+Check permissions or rescan changed items	Tjek tilladelser, eller scan ændrede elementer igen
+Space is freed when you empty Trash	Pladsen frigøres, når du tømmer papirkurven
+Manage Bluetooth devices in Settings	Administrér Bluetooth-enheder i Indstillinger
+Bluetooth Settings	Bluetooth-indstillinger
+Battery	Batteri
+Start a timer, e.g. 12m pasta	Start en timer, f.eks. 12m pasta
+New Timer	Ny timer
+Timers	Timere
+1 timer	1 timer
+Translate prefs unreadable · OpenCode only	Indstillinger for oversættelse kan ikke læses · kun OpenCode
+Press Return to translate · OpenCode only	Tryk Retur for at oversætte · kun OpenCode
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode kunne ikke oversætte dette. Indstillingerne for oversættelse kan ikke læses, så reservemuligheden Google Translate er slået fra. Tryk Retur for at prøve igen.
+OpenCode isn't reachable, so Google Translate opened in the browser	OpenCode er ikke tilgængelig, så Google Translate blev åbnet i browseren
+Translation unavailable. Press Return to retry.	Oversættelse ikke tilgængelig. Tryk Retur for at prøve igen.
+Couldn’t save · Applies until you quit	Kunne ikke gemme · gælder, indtil du afslutter
+OpenCode only	Kun OpenCode
+Google Translate fallback enabled	Google Translate som reserve aktiveret
+Copied translation	Oversættelse kopieret
+Nothing to copy yet	Intet at kopiere endnu
+Nothing to paste yet	Intet at indsætte endnu
+Type or paste text	Skriv eller indsæt tekst
+Translates when you pause	Oversætter, når du holder pause
+Translation	Oversættelse
+Google Translate	Google Translate
+OpenCode · Google Translate fallback	OpenCode · Google Translate som reserve
+Scope	Omfang
+Event description	Begivenhedsbeskrivelse
+Glass Preset	Glasforudindstilling
+Search applications	Søg efter programmer
+Price symbol	Kurssymbol
+Search for a city	Søg efter en by
+Scrollbar	Rulleskinne
+Press a shortcut	Tryk på en genvej
+Filter actions	Filtrér handlinger
+Accessibility Required	Tilgængelighed påkrævet
+Not Now	Ikke nu
+Combo draft	Kombinationsudkast
+Bundle ID	Bundle-id
+Pattern	Mønster
+Use Hyperkey	Brug Hyperkey
+Type a duration above, or start a quick preset	Skriv en varighed ovenfor, eller start en hurtig forudindstilling
+Minimized	Minimeret
+Open Bluetooth Settings	Åbn Bluetooth-indstillinger
+Open Privacy Settings	Åbn indstillinger for privatliv
+Allow Bluetooth	Tillad Bluetooth
+Weather hero	Vejrsektion
+Units	Enheder
+City suggestions	Byforslag
+Allow Calendar	Tillad Kalender
+Allow Camera	Tillad Kamera
+Snap	Tag foto
+Dismiss Context	Fjern kontekst
+Latest	Nyeste
+Copy Code	Kopiér kode
+Item	Element
+Root	Root
+Scan failed	Scanning mislykkedes
+Partial scan	Delvis scanning
+Restart Switchblade to install update	Genstart Switchblade for at installere opdateringen
+Automatic updates on	Automatiske opdateringer til
+Automatic updates off	Automatiske opdateringer fra
+Try another port or open Processes to inspect live sockets	Prøv en anden port, eller åbn Processer for at se aktive sockets
+Set Alias	Angiv alias
+No aliases yet	Ingen aliaser endnu
+· Needed to paste into other apps	· Nødvendig for at indsætte i andre apps
+Copied · Enable Switchblade in Privacy → Accessibility	Kopieret · Aktivér Switchblade i Privatliv → Tilgængelighed
+No matching apps	Ingen matchende apps
+Allow Accessibility for Windows	Tillad Tilgængelighed for vinduer
+Allow Accessibility to Paste	Tillad Tilgængelighed til indsætning
+Enable Switchblade in Privacy → Accessibility	Aktivér Switchblade i Privatliv → Tilgængelighed
+Try a different app name or PID	Prøv et andet appnavn eller PID
+Add emoji…	Tilføj emoji…
+Add these emoji to your combo	Føj disse emoji til din kombination
+Press ↵ to append them to the draft above	Tryk ↵ for at tilføje dem til udkastet ovenfor
+Save these emoji as a combo	Gem disse emoji som en kombination
+Press ↵ to name it, then search the name to paste it whole	Tryk ↵ for at navngive den, og søg derefter efter navnet for at indsætte den samlet
+Try another keyword or clear your filter	Prøv et andet nøgleord, eller ryd dit filter
+Follow a stock or crypto symbol, like AAPL or BTC	Følg et aktie- eller kryptosymbol som AAPL eller BTC
+Up to 3 on Root	Op til 3 i Root
+No widgets on Root	Ingen widgets i Root
+Enter a ticker symbol	Indtast et tickersymbol
+Try AAPL for Apple or BTC for Bitcoin.	Prøv AAPL for Apple eller BTC for Bitcoin.
+… +1 more line	… +1 linje mere
+Loading Calendar events…	Indlæser Kalender-begivenheder…
+Reading upcoming meetings from Calendar	Læser kommende møder fra Kalender
+Try another title or calendar name	Prøv en anden titel eller et andet kalendernavn
+Looking further ahead…	Ser længere frem…
+Scanning upcoming calendar events	Scanner kommende kalenderbegivenheder
+Clear schedule	Ingen aftaler
+Refreshing price	Opdaterer kurs
+Copy Price	Kopiér kurs
+Open on Yahoo Finance	Åbn på Yahoo Finance
+Quote unavailable	Kurs ikke tilgængelig
+Loading chart…	Indlæser diagram…
+DAY RANGE	DAGENS INTERVAL
+PREV CLOSE	FORRIGE LUKNING
+52W RANGE	52-UGERS INTERVAL
+Save Window Layout…	Gem vindueslayout…
+Refresh Windows	Opdatér vinduer
+Couldn't read saved layouts	Kunne ikke læse gemte layouts
+Couldn't read open window frames	Kunne ikke læse åbne vinduers rammer
+Skipped ambiguous windows; nothing to save	Tvetydige vinduer sprunget over; intet at gemme
+No resizable windows on this desktop	Ingen vinduer, der kan ændres størrelse, på dette skrivebord
+Couldn't save. Reopen layouts to refresh.	Kunne ikke gemme. Genåbn layoutene for at opdatere.
+Give the layout a name first	Giv først layoutet et navn
+Couldn't save layout	Kunne ikke gemme layout
+Couldn't focus window	Kunne ikke fokusere vinduet
+Couldn’t read the window list. Try Restore again.	Kunne ikke læse vindueslisten. Prøv Gendan igen.
+Couldn’t verify both windows. Try Restore again.	Kunne ikke bekræfte begge vinduer. Prøv Gendan igen.
+Window: Restored pair	Vindue: gendannet par
+Switch to Window	Skift til vindue
+Pair with Current	Sammenkobl med aktuelt vindue
+Restore Window	Gendan vindue
+Minimize Window	Minimer vindue
+Close Window	Luk vindue
+Couldn't close window	Kunne ikke lukke vinduet
+Closed window	Vindue lukket
+Couldn't update window	Kunne ikke opdatere vinduet
+Restored window	Vindue gendannet
+Minimized window	Vindue minimeret
+No active window to resize	Intet aktivt vindue at ændre størrelse på
+No previous frame to restore	Ingen tidligere ramme at gendanne
+Couldn't move window	Kunne ikke flytte vinduet
+Use in Open Dialog	Brug i Åbn-dialog
+Copy for Open Dialog	Kopiér til Åbn-dialog
+Reference rate	Referencekurs
+Rate	Kurs
+Review text and languages before translating	Gennemgå tekst og sprog, før du oversætter
+Open Browser Tabs	Åbn browserfaneblade
+Switch to Tab	Skift til fane
+Close Tab	Luk fane
+Copy Tab URL	Kopiér fanens URL
+Save as Quicklink	Gem som quicklink
+Refresh Tabs	Opdatér faneblade
+Open Processes	Åbn processer
+Copy Summary	Kopiér sammendrag
+Refresh	Opdatér
+Set as Default Input	Angiv som standardinput
+Set as Default Output	Angiv som standardoutput
+Set as Default Output & Input	Angiv som standardoutput og standardinput
+Unpin from Favorites	Fjern fra favoritter
+Add to Favorites	Føj til favoritter
+Unmute	Slå lyd til
+Mute	Slå lyd fra
+Bluetooth Devices	Bluetooth-enheder
+Refresh Devices	Opdatér enheder
+Copy Expression & Answer	Kopiér udtryk og svar
+Delete Entry	Slet post
+Clear Calculator History	Ryd lommeregnerhistorik
+Paste Result	Indsæt resultat
+Paste Together (Newlines)	Indsæt samlet (linjeskift)
+Paste Together (Markdown List)	Indsæt samlet (Markdown-liste)
+Unpin Entry	Løs post
+Pin Entry	Fastgør post
+Copy to Clipboard	Kopiér til udklipsholderen
+Preview Image	Forhåndsvis billede
+Quick Look Image	Hurtigt kig på billedet
+Copy Image Text	Kopiér billedtekst
+Copy Markdown Link	Kopiér Markdown-link
+Copy Body Text	Kopiér brødteksten
+Clear Unpinned	Ryd ikke-fastgjorte elementer
+Paste as Plain Text	Indsæt som almindelig tekst
+Paste Clean URL (Strip Tracking)	Indsæt ren URL (fjern sporing)
+Paste Pretty JSON	Indsæt formateret JSON
+Paste as Single Line	Indsæt som én linje
+Paste Trimmed	Indsæt uden overflødige mellemrum
+Paste Title Case	Indsæt med store begyndelsesbogstaver
+Paste UPPERCASE	Indsæt med STORE BOGSTAVER
+Paste lowercase	Indsæt med små bogstaver
+Ask AI About This Clip	Spørg AI om dette klip
+Add to Paste Stack	Føj til indsætstakken
+Open Paste Deck	Åbn indsætningsbunken
+Clear Paste Stack	Ryd indsætstakken
+Paste Combined Text	Indsæt samlet tekst
+Switch to Markdown List	Skift til Markdown-liste
+Switch to Newlines	Skift til linjeskift
+Cancel Preview	Annuller forhåndsvisning
+Return to Clipboard List	Tilbage til udklipsholderlisten
+Paste Top Card	Indsæt øverste kort
+Sink Card to Bottom	Flyt kort til bunden
+Drop Top Card from Deck	Fjern øverste kort fra indsætningsbunken
+Clear Paste Deck	Ryd indsætningsbunken
+Show Contact	Vis kontakt
+Open Contact	Åbn kontakt
+Open in Contacts	Åbn i Kontakter
+Compose Email	Skriv e-mail
+FaceTime Video	FaceTime-video
+FaceTime Audio	FaceTime-lyd
+Refresh Contacts	Opdatér kontakter
+JSON Web Token	JSON-web-token
+Text replacement	Teksterstatning
+Reload Plugin	Genindlæs plugin
+Reset Plugin Data	Nulstil plugindata
+Browse open browser tabs	Gennemse åbne browserfaneblade
+Refresh Price	Opdatér kurs
+Press ↵ again to restart	Tryk ↵ igen for at genstarte
+Press ↵ again to shut down	Tryk ↵ igen for at lukke ned
+Press ↵ again to sign out	Tryk ↵ igen for at logge af
+Press ↵ again to log out	Tryk ↵ igen for at logge af
+Press ↵ again to empty Recycle Bin	Tryk ↵ igen for at tømme papirkurven
+Press ↵ again to empty trash	Tryk ↵ igen for at tømme papirkurven
+Press ↵ again to confirm	Tryk ↵ igen for at bekræfte
+Allow Sleep	Tillad dvale
+Prevent Sleep	Forhindr dvale
+Your PC stays awake when idle	Din PC forbliver vågen, når den er inaktiv
+Your Mac stays awake when idle	Din Mac forbliver vågen, når den er inaktiv
+Showing hidden files in Finder	Skjulte filer vises i Finder
+Showing hidden files in Explorer	Skjulte filer vises i Stifinder
+Show or hide hidden files in Explorer	Vis eller skjul skjulte filer i Stifinder
+Muted · Default microphone is muted	Dæmpet · Standardmikrofonen er dæmpet
+Unmuted · Mute or unmute default microphone	Ikke dæmpet · Slå standardmikrofonen til eller fra
+No other apps to hide	Ingen andre apps at skjule
+Hid 1 other app	Skjulte 1 anden app
+No open apps to unhide	Ingen åbne apps at vise igen
+Unhid 1 app	Viste 1 app igen
+No ejectable disks	Ingen diske at skubbe ud
+Ejecting 1 disk…	Skubber 1 disk ud…
+Grant Accessibility to dismiss notifications	Tillad Tilgængelighed for at lukke notifikationer
+No notifications to dismiss	Ingen notifikationer at lukke
+Dismissed 1 notification	Lukkede 1 notifikation
+Toggle Selected Item	Slå valgt element til/fra
+Toggle App and Files	Slå app og filer til/fra
+Review Login Items in System Settings	Gennemgå loginobjekter i Systemindstillinger
+Memory	Hukommelse
+Disk Available	Ledig diskplads
+Retry Translation	Prøv oversættelsen igen
+Translate Now	Oversæt nu
+Copy Translation	Kopiér oversættelse
+Paste Translation	Indsæt oversættelse
+Swap Languages	Byt sprog
+Change Target Language	Skift målsprog
+Change Source Language	Skift kildesprog
+Allow Google Translate Fallback	Tillad Google Translate som reserve
+Use OpenCode Only	Brug kun OpenCode
+Change Price Symbol	Skift kurssymbol
+Set Price Symbol	Angiv kurssymbol
+No summon hotkey active · select to retry	Ingen fremkaldelsesgenvej aktiv · vælg for at prøve igen
+Currently ⌘Space · switch to ⌥Space	Aktuelt ⌘Space · skift til ⌥Space
+Currently {key} · switch to ⌘Space	Aktuelt {key} · skift til ⌘Space
+Disable macOS Spotlight ⌘Space and switch from {key}	Deaktivér macOS Spotlight ⌘Space og skift fra {key}
+{n} matches	{n} match
+Local	Min placering
+Type	Type
+Source	Kilde
+Alias	Alias
+Search {name}...	Søg i {name}…
+Switch to {name}	Skift til {name}
+Fetching USD price	Henter USD-kurs
+USD price unavailable	USD-kurs ikke tilgængelig
+Refreshing	Opdaterer
+Open Calendar Settings  ↵	Åbn Kalenderindstillinger  ↵
+Continue  ↵	Fortsæt  ↵
+Section	Sektion
+H	Maks.
+L	Min.
+@kg	kilo|kilogram
+@g	gram
+@l	liter
+Check Again	Tjek igen
+Checking Accessibility…	Tjekker tilgængelighed…
+Checking automatically while you enable it.	Vi tjekker automatisk, mens du slår det til.

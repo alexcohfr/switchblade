@@ -652,3 +652,876 @@ Search {name} for "{q}"	Hae ”{q}” palvelusta {name}
 @hr	tunti|tuntia
 @min	minuutti|minuuttia
 @s	sekunti|sekuntia
+Couldn’t copy to clipboard	Kopiointi leikepöydälle epäonnistui
+Pasted image	Kuva liitetty
+Copied image	Kuva kopioitu
+Show in File Explorer	Näytä Resurssienhallinnassa
+Show in Folder	Näytä kansiossa
+Switch Output & Input	Vaihda lähtö ja tulo
+Customize Root Widgets	Mukauta päänäkymän widgetit
+Refresh Menu Items	Päivitä valikkokohdat
+Downloads unavailable in preview	Lataukset eivät ole käytettävissä esikatselussa
+Nothing playing	Ei toistettavaa
+No files in Downloads	Ei tiedostoja Lataukset-kansiossa
+Unavailable on Linux	Ei käytettävissä Linuxissa
+Finish editing before importing	Lopeta muokkaus ennen tuontia
+Color picker disabled in demo	Värinvalitsin poistettu käytöstä demossa
+Color picker unavailable	Värinvalitsin ei ole käytettävissä
+Reloading apps…	Ladataan sovelluksia uudelleen…
+Reset all learned ranking	Nollaa opittu järjestys
+Press ↵ again to reset all ranking	Paina ↵ uudelleen nollataksesi opitun järjestyksen
+No hidden items	Ei piilotettuja kohteita
+Open In… is unavailable on Linux	Avaa sovelluksessa… ei ole käytettävissä Linuxissa
+Reset timer	Nollaa ajastin
+Removed timer	Ajastin poistettu
+Cleared finished timers	Päättyneet ajastimet tyhjennetty
+Browser does not expose this action	Selain ei tarjoa tätä toimintoa
+Tab unavailable · Refresh the list	Välilehti ei saatavilla · Päivitä luettelo
+Closed tab	Välilehti suljettu
+Copied tab URL	Välilehden URL kopioitu
+Cleared unpinned	Kiinnittämättömät poistettu
+plain text	pelkkä teksti
+clip	leike
+Image file missing	Kuvatiedosto puuttuu
+Copied clip	Leike kopioitu
+Copied image text	Kuvan teksti kopioitu
+No text found in image	Kuvasta ei löytynyt tekstiä
+Copied Markdown link	Markdown-linkki kopioitu
+Copied preview text	Esikatseluteksti kopioitu
+Unpinned	Kiinnitys poistettu
+Deleted	Poistettu
+transform	muunna
+Nothing to transform	Ei mitään muunnettavaa
+Protected system process	Suojattu järjestelmäprosessi
+Refresh Processes	Päivitä prosessit
+Camera disabled in demo	Kamera poistettu käytöstä demossa
+Photo saved & copied	Kuva tallennettu ja kopioitu
+Photo copied	Kuva kopioitu
+Waiting for frame…	Odotetaan kuvaa…
+Opened scanned URL	Luettu URL avattu
+Switched camera	Kamera vaihdettu
+Switched to °F	Vaihdettu yksikköön °F
+Switched to °C	Vaihdettu yksikköön °C
+Using current location…	Käytetään nykyistä sijaintia…
+Refreshing forecast…	Päivitetään sääennustetta…
+Copied weather summary	Sääyhteenveto kopioitu
+Couldn't open calendar	Kalenteria ei voitu avata
+Copied meeting link	Kokouslinkki kopioitu
+Copied message	Viesti kopioitu
+Copied event details	Tapahtuman tiedot kopioitu
+Refreshing schedule…	Päivitetään aikataulua…
+App changed — select it again	Sovellus vaihtui – valitse se uudelleen
+Force quit	Pakota lopetus
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	Salasanaa ei voitu kopioida turvallisesti (vaatii wl-clipboard 2.3+ Waylandissa)
+Couldn't copy password safely	Salasanaa ei voitu kopioida turvallisesti
+Quicklinks changed. Choose a link again.	Pikalinkit muuttuivat. Valitse linkki uudelleen.
+Run as Administrator (demo)	Suorita järjestelmänvalvojana (demo)
+Quick Look disabled in demo	Pikakatselu poistettu käytöstä demossa
+Quick Look unavailable	Pikakatselu ei ole käytettävissä
+Packaged apps can't be shown in File Explorer	Pakettisovelluksia ei voi näyttää Resurssienhallinnassa
+Couldn't open terminal	Päätettä ei voitu avata
+Type a search query first	Kirjoita ensin hakusana
+Copied URL	URL kopioitu
+Copied path	Polku kopioitu
+Copied password	Salasana kopioitu
+Demo prices are fixed	Demon hinnat ovat kiinteitä
+Price refresh unavailable	Hintojen päivitys ei ole käytettävissä
+password	salasana
+answer	vastaus
+Could not change Keep Awake	Pidä hereillä -tilaa ei voitu vaihtaa
+Could not change hidden files	Piilotettuja tiedostoja ei voitu vaihtaa
+Explorer	Resurssienhallinta
+Finder	Finder
+No microphone volume control	Mikrofonin äänenvoimakkuuden säätöä ei ole
+Microphone muted	Mikrofoni mykistetty
+Microphone unmuted	Mikrofonin mykistys poistettu
+No frontmost app detected	Etualalla olevaa sovellusta ei tunnistettu
+Couldn't open Recycle Bin	Roskakoria ei voitu avata
+Windows couldn't complete that action	Windows ei voinut suorittaa toimintoa
+Copied system summary	Järjestelmäyhteenveto kopioitu
+Refreshed	Päivitetty
+This output has no volume control	Tässä ulostulossa ei ole äänenvoimakkuuden säätöä
+Muted	Mykistetty
+Unmuted	Mykistys poistettu
+Refreshed audio devices	Äänilaitteet päivitetty
+Screen OCR ready	Näytön OCR valmis
+Screen OCR is already running	Näytön OCR on jo käynnissä
+Screen capture or text recognition failed	Näytön sieppaus tai tekstintunnistus epäonnistui
+No text found in selection	Valinnasta ei löytynyt tekstiä
+Audio device unavailable	Äänilaite ei ole käytettävissä
+No input devices	Ei tulolaitteita
+No output devices	Ei lähtölaitteita
+Fixed	Korjattu
+Loading audio devices…	Ladataan äänilaitteita…
+Waiting for system audio	Odotetaan järjestelmän ääntä
+No audio devices	Ei äänilaitteita
+Connect speakers, headphones, or a microphone	Yhdistä kaiuttimet, kuulokkeet tai mikrofoni
+Try another device name or clear your filter	Kokeile toista laitenimeä tai tyhjennä suodatin
+Couldn't schedule meeting reminders	Kokousmuistutuksia ei voitu ajastaa
+Checking Calendar…	Tarkistetaan kalenteria…
+Meetings overlap · Choose one to join	Kokoukset menevät päällekkäin · Valitse liitettävä
+No upcoming meetings with a link	Ei tulevia kokouksia, joissa on linkki
+Copy Event Details	Kopioi tapahtuman tiedot
+Couldn't create event	Tapahtumaa ei voitu luoda
+Allow Calendar access in Settings to save the event	Salli kalenterin käyttö Asetuksissa tallentaaksesi tapahtuman
+No writable default calendar	Ei kirjoitettavaa oletuskalenteria
+Check the event date and local time	Tarkista tapahtuman päivämäärä ja paikallinen aika
+Meeting reminders on	Kokousmuistutukset päällä
+Meeting reminders off	Kokousmuistutukset pois
+Saving event	Tallennetaan tapahtumaa
+Tab to edit details	Paina Tab muokataksesi tietoja
+Event draft	Tapahtimaluonnos
+Can't start selection capture — reopen Switchblade	Valinnan sieppaus ei käynnisty – avaa Switchblade uudelleen
+Focus changed — select the text again	Kohde vaihtui – valitse teksti uudelleen
+Allow Accessibility to read the selection	Salli Avustettavuuden lukea valinta
+Secure field excluded	Suojattu kenttä jätetty pois
+App didn't respond — wait until it's ready	Sovellus ei vastannut – odota, kunnes se on valmis
+Couldn't confirm the editor — nothing was sent	Muokkainta ei voitu vahvistaa – mitään ei lähetetty
+Selection unavailable — use another editor	Valinta ei saatavilla – käytä toista muokkainta
+Selection changed — select the text again	Valinta muuttui – valitse teksti uudelleen
+Incomplete selection — select one block of text	Puutteellinen valinta – valitse yksi tekstikappale
+Selection too large — select less text	Valinta liian suuri – valitse vähemmän tekstiä
+Select some text first	Valitse ensin tekstiä
+Can't paste into this app	Tähän sovellukseen ei voi liittää
+OpenCode server isn't reachable	OpenCode-palvelin ei ole tavoitettavissa
+Continued in Chat	Jatkettu keskustelussa
+Wait for answer to finish	Odota vastauksen valmistumista
+No answer to paste	Ei liitettävää vastausta
+No answer from OpenCode	Ei vastausta OpenCodesta
+OpenCode request failed	OpenCode-pyyntö epäonnistui
+Default changed via CLI. Save to replace it or press Esc to keep it.	Oletus muutettu komentoriviltä. Tallenna korvataksesi sen tai paina Esc säilyttääksesi sen.
+AI command model reset to server default	AI-komentojen malli palautettu palvelimen oletukseksi
+Default AI command model saved	AI-komentojen oletusmalli tallennettu
+Copied model	Malli kopioitu
+OpenCode URL reset to auto-discovery	OpenCode-URL palautettu automaattiseen hakuun
+Use Server Password instead of user:pass@ in URL	Käytä palvelimen salasanaa URL-osoitteen user:pass@-muodon sijaan
+Enter a valid http:// or https:// URL without query or fragment	Anna kelvollinen http://- tai https://-URL ilman kyselyä tai fragmenttia
+Free	Ilmainen
+Detached clipboard	Leikepöytä irrotettu
+Attached clipboard	Leikepöytä liitetty
+Copied answer	Vastaus kopioitu
+No answer to copy	Ei kopioitavaa vastausta
+Couldn't open session in OpenCode	Istuntoa ei voitu avata OpenCodessa
+Send a message first to open in OpenCode	Lähetä ensin viesti avataksesi OpenCodessa
+No OpenCode session to open yet	Ei vielä avattavaa OpenCode-istuntoa
+Starting OpenCode…	Käynnistetään OpenCodea…
+Opening OpenCode…	Avataan OpenCodea…
+Approved permission	Lupa hyväksytty
+Denied permission	Lupa evätty
+New thread	Uusi keskustelu
+Interrupted session	Istunto keskeytetty
+Steer session…	Ohjaa istuntoa…
+Steer follow-up…	Ohjaa jatkoviestiä…
+Copied	Kopioitu
+Press ↵ to retry	Paina ↵ yrittääksesi uudelleen
+Enter	Syötä
+No models available	Ei malleja saatavilla
+Open OpenCode to add a provider or enable a model	Avaa OpenCode lisätäksesi tarjoajan tai ottaaksesi mallin käyttöön
+Password required	Salasana vaaditaan
+Enter your OpenCode server password in Settings	Anna OpenCode-palvelimen salasana Asetuksissa
+OpenCode isn’t running	OpenCode ei ole käynnissä
+Start OpenCode to chat and run AI commands	Käynnistä OpenCode keskustellaksesi ja suorittaaksesi AI-komentoja
+Free models included, no account needed · ⌘, for a remote server	Ilmaiset mallit mukana, tiliä ei tarvita · ⌘, etäpalvelimelle
+Ask OpenCode	Kysy OpenCodelta
+Filter models or variants…	Suodata malleja tai variantteja…
+No matching models	Ei vastaavia malleja
+Loading models from OpenCode…	Ladataan malleja OpenCodesta…
+↓ Latest	↓ Uusin
+No text to save as a snippet	Ei tekstiä tallennettavaksi pätkänä
+No text to ask about	Ei tekstiä kysyttäväksi
+Attached the clip · ask anything	Leike liitetty · kysy mitä tahansa
+last card	viimeinen kortti
+Clip no longer in history	Leike ei ole enää historiassa
+Paste Deck empty	Liitäpakka on tyhjä
+Cycled card to bottom	Kortti siirretty jonon pohjalle
+Cleared Paste Deck	Liitäpakka tyhjennetty
+Paste Deck is empty	Liitäpakka on tyhjä
+Paste interrupted · Queue kept	Liittäminen keskeytyi · Jono säilytetty
+Partial paste · Check the text before retrying · Queue kept	Osittainen liittäminen · Tarkista teksti ennen uudelleenyritystä · Jono säilytetty
+Partial paste · Check the text before retrying	Osittainen liittäminen · Tarkista teksti ennen uudelleenyritystä
+Pasted stack	Pino liitetty
+Cleared Paste Stack	Liitäpino tyhjennetty
+Search Screenshots is macOS-only	Kuvakaappausten haku on vain macOS:ssä
+Refreshed screenshots	Kuvakaappaukset päivitetty
+0 queued	0 jonossa
+Link	Linkki
++1 more line	+1 rivi lisää
+Paste Together	Liitä yhteen
+Newlines	Rivinvaihdot
+Markdown list	Markdown-luettelo
+Tab to switch	Vaihda Tab-näppäimellä
+Drop non-text clips to combine. Queue stays unchanged.	Pudota muun kuin tekstin leikkeet yhdistettäväksi. Jono pysyy ennallaan.
+Queue stays kept if paste fails	Jono säilyy, jos liittäminen epäonnistuu
+Copied email	Sähköposti kopioitu
+Copied phone number	Puhelinnumero kopioitu
+Couldn't open contact	Yhteystietoa ei voitu avata
+Refreshing contacts…	Päivitetään yhteystietoja…
+Birthday	Syntymäpäivä
+Email	Sähköposti
+Phone	Puhelin
+Address	Osoite
+No Windows Contacts folder	Ei Windowsin Yhteystiedot-kansiota
+Contacts unavailable	Yhteystiedot eivät ole saatavilla
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	Lisää .vcf- tai .contact-kortteja Windowsin Yhteystiedot-kansioon hakeaksesi niitä täältä
+Contacts integration is not supported on this platform	Yhteystietointegraatiota ei tueta tällä alustalla
+Loading contacts…	Ladataan yhteystietoja…
+Reading your Windows Contacts folder	Luetaan Windowsin Yhteystiedot-kansiota
+Reading cards from Contacts	Luetaan kortteja Yhteystiedoista
+Allow Contacts Access	Salli yhteystietojen käyttö
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade hakee yhteystiedoistasi ja näyttää tulevat syntymäpäivät paikallisesti.
+Contacts Access Denied	Yhteystietojen käyttö estetty
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Windows ei voinut lukea Yhteystiedot-kansiota. Tarkista kansion käyttöoikeudet ja päivitä sitten.
+Enable Switchblade in Privacy & Security → Contacts, then return here.	Ota Switchblade käyttöön kohdassa Tietosuoja ja turvallisuus → Yhteystiedot ja palaa sitten tänne.
+Contacts Access Restricted	Yhteystietojen käyttö rajoitettu
+Check Screen Time restrictions or ask your administrator to allow access.	Tarkista Käyttöaika-rajoitukset tai pyydä järjestelmänvalvojaasi sallimaan käyttö.
+Couldn’t Load Contacts	Yhteystietoja ei voitu ladata
+Check that you can open your Contacts folder in File Explorer.	Varmista, että voit avata Yhteystiedot-kansion Resurssienhallinnassa.
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	Tarkista Switchbladen käyttöoikeus kohdassa Järjestelmäasetukset › Tietosuoja ja turvallisuus › Yhteystiedot.
+Try another name, company, email or phone	Kokeile toista nimeä, yritystä, sähköpostia tai puhelinta
+No shared contacts	Ei jaettuja yhteystietoja
+Only contacts you share with Switchblade appear here	Vain Switchbladen kanssa jakamasi yhteystiedot näkyvät täällä
+No contacts	Ei yhteystietoja
+Your Windows Contacts folder is empty	Windowsin Yhteystiedot-kansiosi on tyhjä
+Your contacts will appear here	Yhteystietosi näkyvät täällä
+Contacts · Limited Access	Yhteystiedot · Rajoitettu käyttö
+OpenCode password saved	OpenCode-salasana tallennettu
+OpenCode password cleared	OpenCode-salasana tyhjennetty
+Open Dictionary	Avaa sanakirja
+Copy Answer	Kopioi vastaus
+Look Up Selected Word	Hae valittu sana
+Copy Selected Synonym	Kopioi valittu synonyymi
+Copy Definition	Kopioi määritelmä
+Copy Etymology	Kopioi etymologia
+Copy Headword	Kopioi hakusana
+Looking up…	Haetaan…
+Copied definition	Määritelmä kopioitu
+Copied etymology	Etymologia kopioitu
+Definitions, synonyms, and word origins	Määritelmät, synonyymit ja sanojen alkuperä
+Look up any word	Hae mikä tahansa sana
+Searching definitions and thesaurus	Haetaan määritelmiä ja synonyymisanastoa
+No exact match	Ei tarkkaa osumaa
+DERIVATIVES	JOHDANNAISET
+No synonyms found	Synonyymejä ei löytynyt
+synonyms	synonyymit
+ANTONYMS	ANTONYYMIT
+No origin recorded	Alkuperää ei tallennettu
+ORIGIN	ALKUPERÄ
+Add to Combo	Lisää yhdistelmään
+Save Combo…	Tallenna yhdistelmä…
+Remove Last Emoji	Poista viimeinen emoji
+Cancel Combo	Peru yhdistelmä
+Rename Combo…	Nimeä yhdistelmä uudelleen…
+Remove Combo	Poista yhdistelmä
+Unpin Favorite	Poista suosikin kiinnitys
+Pin to Favorites	Kiinnitä suosikkeihin
+Save Emoji Combo…	Tallenna emojiyhdistelmä…
+Pick at least one emoji first	Valitse ensin vähintään yksi emoji
+Paste or copy a few emoji first	Liitä tai kopioi ensin muutama emoji
+Couldn’t remove combo. Check emoji-combos.tsv.	Yhdistelmää ei voitu poistaa. Tarkista emoji-combos.tsv.
+Couldn’t save. Check emoji-combos.tsv for changes.	Ei voitu tallentaa. Tarkista emoji-combos.tsv muutosten varalta.
+Give the combo a name first	Anna yhdistelmälle ensin nimi
+Couldn’t save. Check emoji-favorites.tsv.	Ei voitu tallentaa. Tarkista emoji-favorites.tsv.
+Rename Combo	Nimeä yhdistelmä uudelleen
+Save Emoji Combo	Tallenna emojiyhdistelmä
+New combo	Uusi yhdistelmä
+Name, e.g. always has been	Nimi, esim. always has been
+Search the name in Emoji to paste the whole combo	Hae nimi Emoji-haulla liittääksesi koko yhdistelmän
+Pick emoji to build a combo	Valitse emojeja yhdistelmän rakentamiseksi
+an argument	argumentti
+Editing disabled in demo	Muokkaus poistettu käytöstä demossa
+Bundled extension has no local manifest file	Mukana tulevalla laajennuksella ei ole paikallista manifestitiedostoa
+Extensions folder disabled in demo	Laajennuskansio poistettu käytöstä demossa
+Couldn't open extensions folder	Laajennuskansiota ei voitu avata
+Still converting the last one…	Viimeistä muunnetaan yhä…
+Couldn’t create a scratch folder	Väliaikaiskansiota ei voitu luoda
+Copy Path	Kopioi polku
+Copy Source Link	Kopioi lähdelinkki
+Reload Library	Lataa kirjasto uudelleen
+Edit GIF Settings	Muokkaa GIF-asetuksia
+Copied source link	Lähdelinkki kopioitu
+Couldn’t open the folder	Kansiota ei voitu avata
+Couldn't start OpenCode	OpenCodea ei voitu käynnistää
+Approve Permission	Hyväksy lupa
+Deny Permission	Evää lupa
+Paste Answer	Liitä vastaus
+Switch Model	Vaihda malli
+Copy Session ID	Kopioi istunnon tunnus
+Interrupt Session	Keskeytä istunto
+New Thread	Uusi keskustelu
+Quick-Steer in Chat	Pikaohjaa keskustelussa
+Use Current Location	Käytä nykyistä sijaintia
+Switch to Celsius (°C)	Vaihda Celsius-asteisiin (°C)
+Switch to Fahrenheit (°F)	Vaihda Fahrenheit-asteisiin (°F)
+Refresh Forecast	Päivitä ennuste
+Copy Weather Summary	Kopioi sääyhteenveto
+Paste Snippet	Liitä pätkä
+Copy Expanded	Kopioi laajennettuna
+Edit Snippet	Muokkaa pätkää
+Enter Argument	Anna argumentti
+Run on Selection & Paste Back	Suorita valinnalle ja liitä takaisin
+Run on Clipboard & Copy	Suorita leikepöydälle ja kopioi
+Open in Editor	Avaa muokkaimessa
+Open Manifest in Editor	Avaa manifesti muokkaimessa
+Copy Command Title	Kopioi komennon otsikko
+New from Clipboard	Uusi leikepöydältä
+Delete Snippet	Poista pätkä
+Save Current Browser Tab	Tallenna nykyinen selainvälilehti
+Open Quicklink	Avaa pikalinkki
+Edit Quicklink	Muokkaa pikalinkkiä
+New Quicklink	Uusi pikalinkki
+Edit quicklinks.tsv	Muokkaa tiedostoa quicklinks.tsv
+Delete Quicklink	Poista pikalinkki
+Copy Meeting Link	Kopioi kokouslinkki
+Copy Running Late Message	Kopioi myöhästymisviesti
+Refresh Schedule	Päivitä aikataulu
+Uninstall App	Poista sovellus
+Run as Administrator	Suorita järjestelmänvalvojana
+Copy Name	Kopioi nimi
+Open Folder	Avaa kansio
+Open In…	Avaa sovelluksessa…
+Open in Terminal	Avaa päätteessä
+Copy File	Kopioi tiedosto
+Copy Result	Kopioi tulos
+Copy Contrast Ratio	Kopioi kontrastisuhde
+Copy HEX	Kopioi HEX
+Copy RGB	Kopioi RGB
+Copy HSL	Kopioi HSL
+Copy OKLCH	Kopioi OKLCH
+Focus Search	Siirry hakuun
+Open in Browser	Avaa selaimessa
+Quit Process (SIGTERM)	Lopeta prosessi (SIGTERM)
+Force Kill (SIGKILL)	Pakota lopetus (SIGKILL)
+Copy PID	Kopioi PID
+Open Setting	Avaa asetus
+Copy Settings URL	Kopioi asetusten URL
+Paste Back	Liitä takaisin
+Copy Transformed	Kopioi muunnettu
+Paste Emoji	Liitä emoji
+Copy Emoji	Kopioi emoji
+Copy Emoji Name	Kopioi emojin nimi
+Run Command	Suorita komento
+Open Scanned URL	Avaa luettu URL
+Copy Scanned URL	Kopioi luettu URL
+Copy Photo	Kopioi kuva
+Save Photo	Tallenna kuva
+Couldn’t save shortcuts	Pikanäppäimiä ei voitu tallentaa
+Already your summon shortcut	On jo kutsumispikanäppäimesi
+Reserved for Summon Switchblade	Varattu Switchbladen kutsumiselle
+Shortcuts changed. Press the keys again.	Pikanäppäimet muuttuivat. Paina näppäimiä uudelleen.
+Multiple owners. Remove duplicates in Hotkeys.	Useita omistajia. Poista päällekkäisyydet Pikanäppäimet-kohdassa.
+Shortcut changed. Press the keys again.	Pikanäppäin muuttui. Paina näppäimiä uudelleen.
+Enable or reinstall this item first	Ota tämä kohde käyttöön tai asenna se uudelleen ensin
+Already using default shortcut	Käyttää jo oletuspikanäppäintä
+No shortcut to remove	Ei poistettavaa pikanäppäintä
+Unsupported key for a shortcut	Pikanäppäimelle ei tueta tätä näppäintä
+Restoring your previous keyboard mapping	Palautetaan aiempaa näppäimistökartoitusta
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	Näppäimistökartoitusta ei voitu palauttaa. Paina ⌘R yrittääksesi uudelleen.
+Copied query	Haku kopioitu
+Refreshed processes	Prosessit päivitetty
+Stopped	Pysäytetty
+Stopped steering	Ohjaus pysäytetty
+Copied code	Koodi kopioitu
+Copied glass values	Lasin arvot kopioitu
+Move Up in Favorites	Siirrä ylöspäin suosikeissa
+Move Down in Favorites	Siirrä alaspäin suosikeissa
+None (unavailable)	Ei mitään (ei saatavilla)
+Turn off Spotlight’s ⌘Space shortcut in System Settings	Poista Spotlighin ⌘Space-pikanäppäin käytöstä Järjestelmäasetuksissa
+Record Hotkey	Tallenna pikanäppäin
+Use Alt+Space	Käytä Alt+Space
+Use Ctrl+Space	Käytä Ctrl+Space
+Use ⌥Space	Käytä ⌥Space
+Use ⌃Space	Käytä ⌃Space
+Reset to Default	Palauta oletus
+Cut	Leikkaa
+Enter argument…	Anna argumentti…
+Describe your event	Kuvaile tapahtumasi
+Couldn't read menu items	Valikkokohtia ei voitu lukea
+Menu access unavailable	Valikon käyttö ei ole saatavilla
+Menu item unavailable	Valikkokohde ei ole saatavilla
+Import Snippets…	Tuo pätkiä…
+Import Quicklinks…	Tuo pikalinkkejä…
+Undo Last Import	Kumoa viimeisin tuonti
+Import undone	Tuonti kumottu
+Couldn't read this export. Check its format and size.	Tätä vientiä ei voitu lukea. Tarkista sen muoto ja koko.
+Choose a Raycast JSON export or an Alfred collection	Valitse Raycastin JSON-vienti tai Alfred-kokoelma
+Choose a Raycast snippet JSON or an Alfred collection	Valitse Raycastin pätkä-JSON tai Alfred-kokoelma
+Choose a Raycast Quicklinks JSON export	Valitse Raycastin Quicklinks-JSON-vienti
+snippet	pätkä
+snippets	pätkät
+quicklink	pikalinkki
+quicklinks	pikalinkit
+Plugin pack not found	Liitännäispakettia ei löytynyt
+Plugin has no resolved .wasm module path	Liitännäisellä ei ole ratkaistua .wasm-moduulipolkua
+Could not read plugin module (missing, symlink, or over 16 MiB)	Liitännäismoduulia ei voitu lukea (puuttuu, on symbolinen linkki tai yli 16 MiB)
+Copied secret	Salaisuus kopioitu
+plugin text	liitännäisteksti
+No plugin module to reload	Ei uudelleenladattavaa liitännäismoduulia
+Could not read plugin module	Liitännäismoduulia ei voitu lukea
+Plugin data cleared	Liitännäisen tiedot tyhjennetty
+Plugin error	Liitännäisvirhe
+Waiting for plugin results	Odotetaan liitännäisen tuloksia
+Try a different search	Kokeile toista hakua
+Nothing to show	Ei näytettävää
+Plugin	Liitännäinen
+Form	Lomake
+Plugin stopped	Liitännäinen pysäytetty
+Couldn't load plugin	Liitännäistä ei voitu ladata
+Submit	Lähetä
+No plugin open	Ei avointa liitännäistä
+Run a plugin command from Search.	Suorita liitännäiskomento Hakutoiminnosta.
+Detail	Tiedot
+Finish editing this Quicklink first	Lopeta tämän pikalinkin muokkaus ensin
+No active browser tab found	Aktiivista selainvälilehteä ei löytynyt
+This tab has no supported URL	Tällä välilehdellä ei ole tuettua URL-osoitetta
+Quicklink not found	Pikalinkkiä ei löytynyt
+Couldn't save. Check quicklinks.tsv	Ei voitu tallentaa. Tarkista quicklinks.tsv
+No quicklink selected	Pikalinkkiä ei ole valittu
+This link changed elsewhere. Reopen it to edit the latest version.	Tätä linkkiä muutettiin muualla. Avaa se uudelleen muokataksesi uusinta versiota.
+Couldn't save. Check for changes to quicklinks.tsv	Ei voitu tallentaa. Tarkista quicklinks.tsv muutosten varalta
+Not installed	Ei asennettu
+System Default	Järjestelmän oletus
+Try another name or clear the search	Kokeile toista nimeä tai tyhjennä haku
+Search ({query})	Haku ({query})
+Direct URL	Suora URL
+Built-in	Sisäänrakennettu
+Custom	Mukautettu
+Trigger	Laukaisin
+Opens In	Avautuu
+Keyword	Avainsana
+Name	Nimi
+Switchblade docs	Switchbladen ohjeet
+https://example.com or …?q={query}	https://example.com tai …?q={query}
+Add {query} to the link to create a search shortcut.	Lisää {query} linkkiin tehdäksesi siitä hakupikalinkin.
+Try another keyword or name	Kokeile toista avainsanaa tai nimeä
+No quicklinks yet	Ei vielä pikalinkkejä
+Save search URLs or active browser tabs for instant launch	Tallenna haku-URL-osoitteita tai aktiivisia selainvälilehtiä välittömään käynnistykseen
+New quicklink	Uusi pikalinkki
+Couldn’t save aliases	Aliaksia ei voitu tallentaa
+Type an alias first	Kirjoita ensin alias
+Analyze Storage	Analysoi tallennustila
+Reset Ranking	Nollaa järjestys
+Bluetooth Device	Bluetooth-laite
+Type a bundle ID or app name	Kirjoita niputunnus tai sovelluksen nimi
+Type a pattern to ignore	Kirjoita ohitettava kuvio
+Already ignored, or not a valid ID	Ohitettu jo, tai tunnus ei ole kelvollinen
+Already ignored, or empty pattern	Ohitettu jo, tai kuvio on tyhjä
+Couldn't clear the password	Salasanaa ei voitu tyhjentää
+Couldn't save that password	Salasanaa ei voitu tallentaa
+Type a password first	Kirjoita ensin salasana
+No matching currencies	Ei vastaavia valuuttoja
+Try a code or a name, like IDR or Rupiah	Kokeile koodia tai nimeä, kuten IDR tai Rupiah
+Accessibility enabled	Avustettavuus käytössä
+Import disabled in demo	Tuonti poistettu käytöstä demossa
+Tray icon	Ilmaisinalueen kuvake
+Menu bar icon	Valikkorivin kuvake
+Clipboard History on	Leikepöytähistoria päällä
+Clipboard History off	Leikepöytähistoria pois
+Clipboard items shown in search	Leikepöytäkohteet näkyvät haussa
+Clipboard items hidden from search	Leikepöytäkohteet piilotettu hausta
+Files shown in search	Tiedostot näkyvät haussa
+Files hidden from search	Tiedostot piilotettu hausta
+Ignore API Keys & Secrets on	API-avainten ja salaisuuksien ohitus päällä
+Ignore API Keys & Secrets off	API-avainten ja salaisuuksien ohitus pois
+Link Previews on	Linkkiesikatselut päällä
+Link Previews off	Linkkiesikatselut pois
+Hidden from screen share	Piilotettu näytön jaolta
+Visible in screen share	Näkyy näytön jaossa
+Panel starts compact	Paneeli avautuu suppeana
+Panel starts expanded	Paneeli avautuu laajennettuna
+Alt+Tab window switcher on	Alt+Tab-ikkunavaihtaja päällä
+Alt+Tab switcher on (shortcut hook unavailable)	Alt+Tab-vaihtaja päällä (pikanäppäinkoukku ei saatavilla)
+⌘Tab window switcher on	⌘Tab-ikkunavaihtaja päällä
+⌘Tab switcher on (grant Accessibility in Permissions)	⌘Tab-vaihtaja päällä (myönnä Avustettavuuskäyttöoikeus)
+Alt+Tab window switcher off	Alt+Tab-ikkunavaihtaja pois
+⌘Tab window switcher off	⌘Tab-ikkunavaihtaja pois
+Copied CLI command	CLI-komento kopioitu
+Row types hidden	Rivityypit piilotettu
+Row types shown	Rivityypit näkyvissä
+Inline autocomplete on	Automaattitäydennys päällä
+Inline autocomplete off	Automaattitäydennys pois
+GIF Mode on: search GIF in Root	GIF-tila päällä: hae GIF päänäkymästä
+GIF Mode off	GIF-tila pois
+Reading Windows Contacts…	Luetaan Windowsin Yhteystietoja…
+Check Screen Time or ask your administrator	Tarkista Käyttöaika tai kysy järjestelmänvalvojalta
+Can’t verify access. Check Privacy & Security › Contacts.	Käyttöoikeutta ei voi vahvistaa. Tarkista Tietosuoja ja turvallisuus › Yhteystiedot.
+Restored Spotlight ⌘Space (⌥Space unavailable)	Spotlighin ⌘Space palautettu (⌥Space ei saatavilla)
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space ei ole saatavilla – ota Spotlight uudelleen käyttöön Järjestelmäasetuksissa
+Dock icon shown	Telakan kuvake näkyy
+Dock icon hidden	Telakan kuvake piilotettu
+Start with Windows enabled	Käynnistä Windowsin kanssa käytössä
+Launch at login enabled	Käynnistä kirjautuessa käytössä
+Start with Windows disabled	Käynnistä Windowsin kanssa pois
+Launch at login disabled	Käynnistä kirjautuessa pois
+Approve Switchblade in System Settings › Login Items	Hyväksy Switchblade kohdassa Järjestelmäasetukset › Kirjautumiskohdat
+Couldn't update startup setting	Käynnistysasetusta ei voitu päivittää
+Couldn't update login item — install in Applications first	Kirjautumiskohdetta ei voitu päivittää – asenna ensin Sovellukset-kansioon
+Feedback link disabled in demo	Palautelinkki poistettu käytöstä demossa
+Couldn't open feedback page	Palautesivua ei voitu avata
+1 match	1 osuma
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	Käyttää X11:tä tai GlobalShortcutsia; muuten sido switchblade --show.
+Add from an item	Lisää kohteesta
+Hidden	Piilotettu
+Try another name or an alias	Kokeile toista nimeä tai aliasta
+No applications yet	Ei vielä sovelluksia
+They appear here once Switchblade has found them	Ne näkyvät täällä, kun Switchblade on löytänyt ne
+Custom URL	Mukautettu URL
+Auto-discovery	Automaattinen haku
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374 (jätä tyhjäksi automaattista varten)
+Leave empty to auto-discover via service.json (49374, fallback 4096).	Jätä tyhjäksi hakeaksesi automaattisesti tiedostosta service.json (49374, varalla 4096).
+Remote servers	Etäpalvelimet
+Enter an http:// or https:// base URL. Put credentials in Server Password.	Anna http://- tai https://-perus-URL. Laita tunnukset kohtaan Palvelimen salasana.
+Custom default	Mukautettu oletus
+Filter models or type provider/model#variant	Suodata malleja tai kirjoita provider/model#variant
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	Käytetään Kysy AI -toiminnossa ja AI-komennoissa. Valitse ↑↓, tallenna ↵.
+The variant is optional. For example: provider/model#variant	Variantti on valinnainen. Esimerkiksi: provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	Ei vastaavia malleja. Paina ↵ tallentaaksesi mukautetun muodon provider/model.
+How Switchblade chooses a model	Miten Switchblade valitsee mallin
+A command’s own model takes priority. Otherwise it uses this default.	Komennon oma malli on etusijalla. Muuten käytetään tätä oletusta.
+Without a default	Ilman oletusta
+Ask AI and AI commands use the OpenCode server’s default model.	Kysy AI ja AI-komennot käyttävät OpenCode-palvelimen oletusmallia.
+A password is stored for OpenCode	OpenCodelle on tallennettu salasana
+No password is stored	Salasanaa ei ole tallennettu
+Server password	Palvelimen salasana
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	Lähetetään HTTP Basic -todennuksena (käyttäjä: opencode). Tallennetaan paikallisesti, luettavissa vain tililläsi.
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	Lähetetään HTTP Basic -todennuksena (käyttäjä: opencode). Tallennetaan paikallisesti (0600).
+Nothing is ignored yet	Mitään ei vielä ohiteta
+No ignored apps	Ei ohitettuja sovelluksia
+1 app skipped while recording	1 sovellus ohitettu tallennuksen aikana
+apps	sovellusta
+Clips copied from the apps you add here are never recorded	Tässä lisättyihin sovelluksiin kopioituja leikkeitä ei koskaan tallenneta
+App name or .exe	Sovelluksen nimi tai .exe
+App ID or window class	Sovellustunnus tai ikkunaluokka
+Bundle ID or app name	Niputunnus tai sovelluksen nimi
+Matches active app on X11, Hyprland, and Sway	Vastaa aktiivista sovellusta X11:ssä, Hyprlandissa ja Swayssa
+Ignore clips copied from an app	Ohita sovelluksesta kopioidut leikkeet
+No patterns are ignored yet	Kuvioita ei vielä ohiteta
+No ignored patterns	Ei ohitettuja kuvioita
+1 pattern skipped while recording	1 kuvio ohitettu tallennuksen aikana
+patterns	kuviota
+Clips matching the patterns you add here are never recorded	Tässä lisättyihin kuvioihin täsmääviä leikkeitä ei koskaan tallenneta
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	Käytä *-jokerimerkkejä, esim. sk-*, ghp_*, Bearer *
+This snippet changed. Reopen it before editing.	Tämä pätkä muuttui. Avaa se uudelleen ennen muokkausta.
+Couldn't save. Check whether snippets.tsv changed or is read-only.	Ei voitu tallentaa. Tarkista, onko snippets.tsv muuttunut tai onko se vain luku -tilassa.
+Snippet auto-expand on	Pätkien automaattilaajennus päällä
+Snippet auto-expand off	Pätkien automaattilaajennus pois
+Clipboard trimmed to 256 KB	Leikepöytä lyhennetty 256 KB:hen
+Copy some text first	Kopioi ensin tekstiä
+Couldn't save snippets.tsv	Tiedostoa snippets.tsv ei voitu tallentaa
+No selection captured	Valintaa ei siepattu
+Scripts folder disabled in demo	Skriptikansio poistettu käytöstä demossa
+Couldn't open scripts folder	Skriptikansiota ei voitu avata
+Loaded 1 script	1 skripti ladattu
+Template changed. Open it again.	Malli muuttui. Avaa se uudelleen.
+URL must start with https:// or http://	URL:n on alettava https:// tai http://
+Save as Snippet	Tallenna pätkänä
+Standup update	Standup-päivitys
+Optional, e.g. ;standup	Valinnainen, esim. ;standup
+Type your snippet or insert a placeholder below	Kirjoita pätkä tai lisää paikkamerkki alle
+Symbol	Symboli
+Optional, e.g. text.quote	Valinnainen, esim. text.quote
+Tokens	Tokenit
+Length	Pituus
+1 char	1 merkki
+Try another keyword or phrase	Kokeile toista avainsanaa tai lausetta
+No snippets yet	Ei vielä pätkiä
+Save reusable text with {date}, {time}, or {clipboard} placeholders	Tallenna uudelleenkäytettävää tekstiä paikkamerkeillä {date}, {time} tai {clipboard}
+Optional	Valinnainen
+Only the first 3 named fields are editable; extras stay as written.	Vain ensimmäiset 3 nimettyä kenttää ovat muokattavissa; ylimääräiset pysyvät kirjoitetussa muodossa.
+Tab moves between fields. Esc cancels.	Tab siirtää kenttien välillä. Esc peruuttaa.
+Press Return to continue, or Esc to cancel.	Paina Return jatkaaksesi tai Esc peruuttaaksesi.
+PREVIEW	ESIKATSELU
+Empty output	Tyhjä tulos
+Field	Kenttä
+Speedtest is off. Turn it on in Settings › Extensions.	Nopeustesti on pois päältä. Ota se käyttöön kohdasta Asetukset › Laajennukset.
+Copy Results	Kopioi tulokset
+Back to Search	Takaisin hakuun
+Results copied	Tulokset kopioitu
+Not reported	Ei ilmoitettu
+Speed Test	Nopeustesti
+Explore Folder	Tutki kansiota
+Reveal in Finder	Näytä Finderissa
+Mark for Trash	Merkitse roskakoriin
+Review Marked Items	Tarkista merkityt kohteet
+Rescan	Skannaa uudelleen
+Scan Home Folder	Skannaa kotikansio
+Scan Data Volume	Skannaa tieto-osio
+Path copied	Polku kopioitu
+Item no longer available	Kohde ei ole enää saatavilla
+Wait for the scan to finish	Odota skannauksen päättymistä
+This item is protected	Tämä kohde on suojattu
+Mark an item with ⌘D first	Merkitse kohde ensin ⌘D:llä
+Can’t start the move. Rescan and try again.	Siirtoa ei voi aloittaa. Skannaa uudelleen ja yritä uudestaan.
+Press ⌘↵ to move the marked items to Trash	Paina ⌘↵ siirtääksesi merkityt kohteet roskakoriin
+This app can’t be uninstalled here	Tätä sovellusta ei voi poistaa täältä
+An uninstall is already in progress	Poisto on jo käynnissä
+Couldn’t start the scan.	Skannausta ei voitu aloittaa.
+Demo · No changes made	Demo · Muutoksia ei tehty
+Couldn’t start uninstall	Poistoa ei voitu aloittaa
+Couldn’t open Login Items	Kirjautumiskohteita ei voitu avata
+Go back	Palaa takaisin
+Home	Koti
+Disk	Levy
+Moving to Trash…	Siirretään roskakoriin…
+Couldn’t move these items	Näitä kohteita ei voitu siirtää
+Review marked items	Tarkista merkityt kohteet
+Check permissions or rescan changed items	Tarkista käyttöoikeudet tai skannaa muuttuneet kohteet uudelleen
+Space is freed when you empty Trash	Tilaa vapautuu, kun tyhjennät roskakorin
+Manage Bluetooth devices in Settings	Hallinnoi Bluetooth-laitteita Asetuksissa
+Bluetooth Settings	Bluetooth-asetukset
+Battery	Akku
+Start a timer, e.g. 12m pasta	Käynnistä ajastin, esim. 12m pasta
+New Timer	Uusi ajastin
+Timers	Ajastimet
+1 timer	1 ajastin
+Translate prefs unreadable · OpenCode only	Käännösasetuksia ei voi lukea · Vain OpenCode
+Press Return to translate · OpenCode only	Paina Return kääntääksesi · Vain OpenCode
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode ei voinut kääntää tätä. Käännösasetuksia ei voi lukea, joten Google Translate -varamenetelmä on pois päältä. Paina Return yrittääksesi uudelleen.
+OpenCode isn't reachable, so Google Translate opened in the browser	OpenCode ei ole tavoitettavissa, joten Google Translate avattiin selaimeen
+Translation unavailable. Press Return to retry.	Käännös ei ole saatavilla. Paina Return yrittääksesi uudelleen.
+Couldn’t save · Applies until you quit	Ei voitu tallentaa · Voimassa lopettamiseen asti
+OpenCode only	Vain OpenCode
+Google Translate fallback enabled	Google Translate -varamenetelmä käytössä
+Copied translation	Käännös kopioitu
+Nothing to copy yet	Ei vielä kopioitavaa
+Nothing to paste yet	Ei vielä liitettävää
+Type or paste text	Kirjoita tai liitä teksti
+Translates when you pause	Kääntää, kun pidät tauon
+Translation	Käännös
+Google Translate	Google Translate
+OpenCode · Google Translate fallback	OpenCode · Google Translate varalla
+Scope	Laajuus
+Event description	Tapahtuman kuvaus
+Glass Preset	Lasin esiasetus
+Search applications	Hae sovelluksia
+Price symbol	Hintasymboli
+Search for a city	Hae kaupunkia
+Scrollbar	Vierityspalkki
+Press a shortcut	Paina pikanäppäintä
+Filter actions	Suodata toimintoja
+Accessibility Required	Avustettavuus vaaditaan
+Not Now	Ei nyt
+Combo draft	Yhdistelmäluonnos
+Bundle ID	Niputunnus
+Pattern	Kuvio
+Use Hyperkey	Käytä Hyperkeytä
+Type a duration above, or start a quick preset	Kirjoita kesto yllä tai käynnistä pikavalinta
+Minimized	Pienennetty
+Open Bluetooth Settings	Avaa Bluetooth-asetukset
+Open Privacy Settings	Avaa tietosuoja-asetukset
+Allow Bluetooth	Salli Bluetooth
+Weather hero	Sää-hero
+Units	Yksiköt
+City suggestions	Kaupunkiehdotukset
+Allow Calendar	Salli kalenteri
+Allow Camera	Salli kamera
+Snap	Ota kuva
+Dismiss Context	Sulje konteksti
+Latest	Uusin
+Copy Code	Kopioi koodi
+Item	Kohde
+Root	Päänäkymä
+Scan failed	Skannaus epäonnistui
+Partial scan	Osittainen skannaus
+Restart Switchblade to install update	Käynnistä Switchblade uudelleen asentaaksesi päivityksen
+Automatic updates on	Automaattiset päivitykset päällä
+Automatic updates off	Automaattiset päivitykset pois
+Try another port or open Processes to inspect live sockets	Kokeile toista porttia tai avaa Prosessit tarkistaaksesi aktiiviset pistokkeet
+Set Alias	Aseta alias
+No aliases yet	Ei vielä aliaksia
+· Needed to paste into other apps	· Tarvitaan liittämiseen muihin sovelluksiin
+Copied · Enable Switchblade in Privacy → Accessibility	Kopioitu · Ota Switchblade käyttöön kohdassa Tietosuoja → Avustettavuus
+No matching apps	Ei vastaavia sovelluksia
+Allow Accessibility for Windows	Salli Avustettavuus Windowsille
+Allow Accessibility to Paste	Salli Avustettavuus liittämiseen
+Enable Switchblade in Privacy → Accessibility	Ota Switchblade käyttöön kohdassa Tietosuoja → Avustettavuus
+Try a different app name or PID	Kokeile toista sovelluksen nimeä tai PID:iä
+Add emoji…	Lisää emojeja…
+Add these emoji to your combo	Lisää nämä emojit yhdistelmääsi
+Press ↵ to append them to the draft above	Paina ↵ lisätäksesi ne yllä olevaan luonnokseen
+Save these emoji as a combo	Tallenna nämä emojit yhdistelmänä
+Press ↵ to name it, then search the name to paste it whole	Paina ↵ nimetäksesi sen ja hae sitten nimi liittääksesi sen kokonaan
+Try another keyword or clear your filter	Kokeile toista avainsanaa tai tyhjennä suodatin
+Follow a stock or crypto symbol, like AAPL or BTC	Seuraa osaketta tai kryptoa, kuten AAPL tai BTC
+Up to 3 on Root	Enintään 3 päänäkymässä
+No widgets on Root	Ei widgettejä päänäkymässä
+Enter a ticker symbol	Anna ticker-tunnus
+Try AAPL for Apple or BTC for Bitcoin.	Kokeile AAPL Applelle tai BTC Bitcoinille.
+… +1 more line	… +1 rivi lisää
+Loading Calendar events…	Ladataan kalenteritapahtumia…
+Reading upcoming meetings from Calendar	Luetaan tulevia kokouksia Kalenterista
+Try another title or calendar name	Kokeile toista otsikkoa tai kalenterin nimeä
+Looking further ahead…	Katsotaan pidemmälle…
+Scanning upcoming calendar events	Skannataan tulevia kalenteritapahtumia
+Clear schedule	Ei tapahtumia
+Refreshing price	Päivitetään hintaa
+Copy Price	Kopioi hinta
+Open on Yahoo Finance	Avaa Yahoo Financessa
+Quote unavailable	Kurssi ei saatavilla
+Loading chart…	Ladataan kaaviota…
+DAY RANGE	PÄIVÄN VAIHTELUVÄLI
+PREV CLOSE	EDELLINEN PÄÄTÖS
+52W RANGE	52 VIIKON VAIHTELUVÄLI
+Save Window Layout…	Tallenna ikkuna-asettelu…
+Refresh Windows	Päivitä ikkunat
+Couldn't read saved layouts	Tallennettuja asetteluja ei voitu lukea
+Couldn't read open window frames	Avoimien ikkunoiden kehyksiä ei voitu lukea
+Skipped ambiguous windows; nothing to save	Monitulkintaiset ikkunat ohitettu; ei tallennettavaa
+No resizable windows on this desktop	Tällä työpöydällä ei ole koon muuttamiseen kelpaavia ikkunoita
+Couldn't save. Reopen layouts to refresh.	Ei voitu tallentaa. Avaa asettelut uudelleen päivittääksesi.
+Give the layout a name first	Anna asettelulle ensin nimi
+Couldn't save layout	Asettelua ei voitu tallentaa
+Couldn't focus window	Ikkunaa ei voitu kohdistaa
+Couldn’t read the window list. Try Restore again.	Ikkunaluetteloa ei voitu lukea. Yritä palauttaa uudelleen.
+Couldn’t verify both windows. Try Restore again.	Molempia ikkunoita ei voitu vahvistaa. Yritä palauttaa uudelleen.
+Window: Restored pair	Ikkuna: Palautettu pari
+Switch to Window	Vaihda ikkunaan
+Pair with Current	Yhdistä nykyiseen
+Restore Window	Palauta ikkuna
+Minimize Window	Pienennä ikkuna
+Close Window	Sulje ikkuna
+Couldn't close window	Ikkunaa ei voitu sulkea
+Closed window	Ikkuna suljettu
+Couldn't update window	Ikkunaa ei voitu päivittää
+Restored window	Ikkuna palautettu
+Minimized window	Ikkuna pienennetty
+No active window to resize	Ei aktiivista ikkunaa koon muuttamiseen
+No previous frame to restore	Ei aiempaa kehystä palautettavaksi
+Couldn't move window	Ikkunaa ei voitu siirtää
+Use in Open Dialog	Käytä Avaa-valintaikkunassa
+Copy for Open Dialog	Kopioi Avaa-valintaikkunaa varten
+Reference rate	Viitekurssi
+Rate	Kurssi
+Review text and languages before translating	Tarkista teksti ja kielet ennen kääntämistä
+Open Browser Tabs	Avaa selaimen välilehdet
+Switch to Tab	Siirry välilehteen
+Close Tab	Sulje välilehti
+Copy Tab URL	Kopioi välilehden URL-osoite
+Save as Quicklink	Tallenna pikalinkiksi
+Refresh Tabs	Päivitä välilehdet
+Open Processes	Avaa prosessit
+Copy Summary	Kopioi yhteenveto
+Refresh	Päivitä
+Set as Default Input	Aseta oletussyötteeksi
+Set as Default Output	Aseta oletustulosteeksi
+Set as Default Output & Input	Aseta oletustulosteeksi ja -syötteeksi
+Unpin from Favorites	Poista suosikeista
+Add to Favorites	Lisää suosikkeihin
+Unmute	Palauta ääni
+Mute	Mykistä ääni
+Bluetooth Devices	Bluetooth-laitteet
+Refresh Devices	Päivitä laitteet
+Copy Expression & Answer	Kopioi lauseke ja vastaus
+Delete Entry	Poista merkintä
+Clear Calculator History	Tyhjennä laskimen historia
+Paste Result	Liitä tulos
+Paste Together (Newlines)	Liitä yhteen (rivinvaihdot)
+Paste Together (Markdown List)	Liitä yhteen (Markdown-luettelo)
+Unpin Entry	Poista merkinnän kiinnitys
+Pin Entry	Kiinnitä merkintä
+Copy to Clipboard	Kopioi leikepöydälle
+Preview Image	Esikatsele kuva
+Quick Look Image	Pikakatselu kuvasta
+Copy Image Text	Kopioi kuvan teksti
+Copy Markdown Link	Kopioi Markdown-linkki
+Copy Body Text	Kopioi leipäteksti
+Clear Unpinned	Tyhjennä kiinnittämättömät
+Paste as Plain Text	Liitä pelkkänä tekstinä
+Paste Clean URL (Strip Tracking)	Liitä puhdas URL-osoite (poista seuranta)
+Paste Pretty JSON	Liitä muotoiltu JSON
+Paste as Single Line	Liitä yhdelle riville
+Paste Trimmed	Liitä ilman reunojen välilyöntejä
+Paste Title Case	Liitä otsikkomuodossa
+Paste UPPERCASE	Liitä SUURAKKOSIN
+Paste lowercase	Liitä pienaakkosin
+Ask AI About This Clip	Kysy AI:lta tästä leikkeestä
+Add to Paste Stack	Lisää liittämispinoon
+Open Paste Deck	Avaa Liitä-pakka
+Clear Paste Stack	Tyhjennä liittämispino
+Paste Combined Text	Liitä yhdistetty teksti
+Switch to Markdown List	Vaihda Markdown-luetteloon
+Switch to Newlines	Vaihda rivinvaihtoihin
+Cancel Preview	Peruuta esikatselu
+Return to Clipboard List	Palaa leikepöytäluetteloon
+Paste Top Card	Liitä ylin kortti
+Sink Card to Bottom	Siirrä kortti pohjalle
+Drop Top Card from Deck	Poista ylin kortti pakasta
+Clear Paste Deck	Tyhjennä Liitä-pakka
+Show Contact	Näytä yhteystieto
+Open Contact	Avaa yhteystieto
+Open in Contacts	Avaa Yhteystiedoissa
+Compose Email	Kirjoita sähköposti
+FaceTime Video	FaceTime-video
+FaceTime Audio	FaceTime-ääni
+Refresh Contacts	Päivitä yhteystiedot
+JSON Web Token	JSON Web Token
+Text replacement	Tekstin korvaus
+Reload Plugin	Lataa laajennus uudelleen
+Reset Plugin Data	Nollaa laajennuksen tiedot
+Browse open browser tabs	Selaa avoimia selaimen välilehtiä
+Refresh Price	Päivitä kurssi
+Press ↵ again to restart	Paina ↵ uudelleen käynnistääksesi uudelleen
+Press ↵ again to shut down	Paina ↵ uudelleen sammuttaaksesi
+Press ↵ again to sign out	Paina ↵ uudelleen kirjautuaksesi ulos
+Press ↵ again to log out	Paina ↵ uudelleen kirjautuaksesi ulos
+Press ↵ again to empty Recycle Bin	Paina ↵ uudelleen tyhjentääksesi kierrätysastian
+Press ↵ again to empty trash	Paina ↵ uudelleen tyhjentääksesi roskakorin
+Press ↵ again to confirm	Paina ↵ uudelleen vahvistaaksesi
+Allow Sleep	Salli lepotila
+Prevent Sleep	Estä lepotila
+Your PC stays awake when idle	PC pysyy hereillä käyttämättömänä
+Your Mac stays awake when idle	Mac pysyy hereillä käyttämättömänä
+Showing hidden files in Finder	Piilotetut tiedostot näkyvät Finderissa
+Showing hidden files in Explorer	Piilotetut tiedostot näkyvät Resurssienhallinnassa
+Show or hide hidden files in Explorer	Näytä tai piilota piilotetut tiedostot Resurssienhallinnassa
+Muted · Default microphone is muted	Mykistetty · Oletusmikrofoni on mykistetty
+Unmuted · Mute or unmute default microphone	Ääni palautettu · Mykistä tai palauta oletusmikrofoni
+No other apps to hide	Ei muita sovelluksia piilotettavaksi
+Hid 1 other app	Piilotettiin 1 muu sovellus
+No open apps to unhide	Ei avoimia sovelluksia näytettäväksi
+Unhid 1 app	Näytettiin 1 sovellus
+No ejectable disks	Ei poistettavia levyjä
+Ejecting 1 disk…	Poistetaan 1 levy…
+Grant Accessibility to dismiss notifications	Myönnä Käytettävyysoikeus ilmoitusten sulkemiseksi
+No notifications to dismiss	Ei suljettavia ilmoituksia
+Dismissed 1 notification	Suljettiin 1 ilmoitus
+Toggle Selected Item	Vaihda valittu kohde
+Toggle App and Files	Vaihda sovellus ja tiedostot
+Review Login Items in System Settings	Tarkista kirjautumiskohteet Järjestelmäasetuksissa
+Memory	Muisti
+Disk Available	Levytilaa vapaana
+Retry Translation	Yritä kääntää uudelleen
+Translate Now	Käännä nyt
+Copy Translation	Kopioi käännös
+Paste Translation	Liitä käännös
+Swap Languages	Vaihda kielet
+Change Target Language	Vaihda kohdekieli
+Change Source Language	Vaihda lähdekieli
+Allow Google Translate Fallback	Salli Google Translate varamenetelmänä
+Use OpenCode Only	Käytä vain OpenCodea
+Change Price Symbol	Vaihda kurssin symboli
+Set Price Symbol	Aseta kurssin symboli
+No summon hotkey active · select to retry	Kutsupikanäppäin ei käytössä · valitse yrittääksesi uudelleen
+Currently ⌘Space · switch to ⌥Space	Tällä hetkellä ⌘Space · vaihda ⌥Spaceen
+Currently {key} · switch to ⌘Space	Tällä hetkellä {key} · vaihda ⌘Spaceen
+Disable macOS Spotlight ⌘Space and switch from {key}	Poista macOS Spotlightin ⌘Space käytöstä ja vaihda {key}:sta
+{n} matches	{n} osumaa
+Local	Paikallinen
+Type	Tyyppi
+Source	Lähde
+Alias	Alias
+Search {name}...	Hae {name}…
+Switch to {name}	Vaihda: {name}
+Fetching USD price	Haetaan USD-kurssia
+USD price unavailable	USD-kurssi ei saatavilla
+Refreshing	Päivitetään
+Open Calendar Settings  ↵	Avaa Kalenterin asetukset  ↵
+Continue  ↵	Jatka  ↵
+Section	Osio
+H	Ylin
+L	Alin
+@kg	kilo|kiloa|kilogramma|kilogrammaa
+@g	gramma|grammaa
+@l	litra|litraa
+Check Again	Tarkista uudelleen
+Checking Accessibility…	Tarkistetaan käyttöapua…
+Checking automatically while you enable it.	Tila tarkistetaan automaattisesti.

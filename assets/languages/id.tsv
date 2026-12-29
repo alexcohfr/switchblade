@@ -652,3 +652,876 @@ Search {name} for "{q}"	Cari “{q}” di {name}
 @hr	jam
 @min	menit
 @s	detik
+Couldn’t copy to clipboard	Tidak dapat menyalin ke papan klip
+Pasted image	Gambar ditempel
+Copied image	Gambar disalin
+Show in File Explorer	Tampilkan di File Explorer
+Show in Folder	Tampilkan di Folder
+Switch Output & Input	Tukar Keluaran & Masukan
+Customize Root Widgets	Sesuaikan Widget Root
+Refresh Menu Items	Segarkan Item Menu
+Downloads unavailable in preview	Unduhan tidak tersedia dalam pratinjau
+Nothing playing	Tidak ada yang diputar
+No files in Downloads	Tidak ada file di Unduhan
+Unavailable on Linux	Tidak tersedia di Linux
+Finish editing before importing	Selesaikan pengeditan sebelum mengimpor
+Color picker disabled in demo	Pemilih warna dinonaktifkan dalam demo
+Color picker unavailable	Pemilih warna tidak tersedia
+Reloading apps…	Memuat ulang aplikasi…
+Reset all learned ranking	Atur ulang semua peringkat yang dipelajari
+Press ↵ again to reset all ranking	Tekan ↵ lagi untuk mengatur ulang semua peringkat
+No hidden items	Tidak ada item tersembunyi
+Open In… is unavailable on Linux	Buka Di… tidak tersedia di Linux
+Reset timer	Atur ulang timer
+Removed timer	Timer dihapus
+Cleared finished timers	Timer yang selesai dibersihkan
+Browser does not expose this action	Browser tidak menyediakan aksi ini
+Tab unavailable · Refresh the list	Tab tidak tersedia · Segarkan daftar
+Closed tab	Tab ditutup
+Copied tab URL	URL tab disalin
+Cleared unpinned	Item tak disematkan dibersihkan
+plain text	teks biasa
+clip	klip
+Image file missing	File gambar tidak ada
+Copied clip	Klip disalin
+Copied image text	Teks gambar disalin
+No text found in image	Tidak ada teks ditemukan di gambar
+Copied Markdown link	Tautan Markdown disalin
+Copied preview text	Teks pratinjau disalin
+Unpinned	Sematan dilepas
+Deleted	Dihapus
+transform	transformasi
+Nothing to transform	Tidak ada yang ditransformasikan
+Protected system process	Proses sistem dilindungi
+Refresh Processes	Segarkan Proses
+Camera disabled in demo	Kamera dinonaktifkan dalam demo
+Photo saved & copied	Foto disimpan & disalin
+Photo copied	Foto disalin
+Waiting for frame…	Menunggu bingkai…
+Opened scanned URL	URL hasil pindaian dibuka
+Switched camera	Kamera dialihkan
+Switched to °F	Beralih ke °F
+Switched to °C	Beralih ke °C
+Using current location…	Menggunakan lokasi saat ini…
+Refreshing forecast…	Menyegarkan prakiraan…
+Copied weather summary	Ringkasan cuaca disalin
+Couldn't open calendar	Tidak dapat membuka kalender
+Copied meeting link	Tautan rapat disalin
+Copied message	Pesan disalin
+Copied event details	Detail acara disalin
+Refreshing schedule…	Menyegarkan jadwal…
+App changed — select it again	Aplikasi berubah — pilih lagi
+Force quit	Paksa keluar
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	Tidak dapat menyalin kata sandi dengan aman (perlu wl-clipboard 2.3+ di Wayland)
+Couldn't copy password safely	Tidak dapat menyalin kata sandi dengan aman
+Quicklinks changed. Choose a link again.	Quicklink berubah. Pilih tautan lagi.
+Run as Administrator (demo)	Jalankan sebagai Administrator (demo)
+Quick Look disabled in demo	Quick Look dinonaktifkan dalam demo
+Quick Look unavailable	Quick Look tidak tersedia
+Packaged apps can't be shown in File Explorer	Aplikasi terpaket tidak dapat ditampilkan di File Explorer
+Couldn't open terminal	Tidak dapat membuka terminal
+Type a search query first	Ketik kueri pencarian dulu
+Copied URL	URL disalin
+Copied path	Jalur disalin
+Copied password	Kata sandi disalin
+Demo prices are fixed	Harga demo bersifat tetap
+Price refresh unavailable	Penyegaran harga tidak tersedia
+password	kata sandi
+answer	jawaban
+Could not change Keep Awake	Tidak dapat mengubah Keep Awake
+Could not change hidden files	Tidak dapat mengubah file tersembunyi
+Explorer	Explorer
+Finder	Finder
+No microphone volume control	Tidak ada kontrol volume mikrofon
+Microphone muted	Mikrofon dibisukan
+Microphone unmuted	Mikrofon tidak dibisukan
+No frontmost app detected	Tidak ada aplikasi terdepan terdeteksi
+Couldn't open Recycle Bin	Tidak dapat membuka Recycle Bin
+Windows couldn't complete that action	Windows tidak dapat menyelesaikan aksi itu
+Copied system summary	Ringkasan sistem disalin
+Refreshed	Disegarkan
+This output has no volume control	Keluaran ini tidak memiliki kontrol volume
+Muted	Dibisukan
+Unmuted	Tidak dibisukan
+Refreshed audio devices	Perangkat audio disegarkan
+Screen OCR ready	OCR layar siap
+Screen OCR is already running	OCR layar sudah berjalan
+Screen capture or text recognition failed	Tangkapan layar atau pengenalan teks gagal
+No text found in selection	Tidak ada teks ditemukan di pilihan
+Audio device unavailable	Perangkat audio tidak tersedia
+No input devices	Tidak ada perangkat masukan
+No output devices	Tidak ada perangkat keluaran
+Fixed	Tetap
+Loading audio devices…	Memuat perangkat audio…
+Waiting for system audio	Menunggu audio sistem
+No audio devices	Tidak ada perangkat audio
+Connect speakers, headphones, or a microphone	Hubungkan speaker, headphone, atau mikrofon
+Try another device name or clear your filter	Coba nama perangkat lain atau hapus filter Anda
+Couldn't schedule meeting reminders	Tidak dapat menjadwalkan pengingat rapat
+Checking Calendar…	Memeriksa Kalender…
+Meetings overlap · Choose one to join	Rapat tumpang tindih · Pilih salah satu untuk diikuti
+No upcoming meetings with a link	Tidak ada rapat mendatang dengan tautan
+Copy Event Details	Salin Detail Acara
+Couldn't create event	Tidak dapat membuat acara
+Allow Calendar access in Settings to save the event	Izinkan akses Kalender di Pengaturan untuk menyimpan acara
+No writable default calendar	Tidak ada kalender bawaan yang dapat ditulis
+Check the event date and local time	Periksa tanggal acara dan waktu lokal
+Meeting reminders on	Pengingat rapat aktif
+Meeting reminders off	Pengingat rapat nonaktif
+Saving event	Menyimpan acara
+Tab to edit details	Tab untuk mengedit detail
+Event draft	Draf acara
+Can't start selection capture — reopen Switchblade	Tidak dapat memulai tangkapan pilihan — buka kembali Switchblade
+Focus changed — select the text again	Fokus berubah — pilih teksnya lagi
+Allow Accessibility to read the selection	Izinkan Aksesibilitas membaca pilihan
+Secure field excluded	Bidang aman dikecualikan
+App didn't respond — wait until it's ready	Aplikasi tidak merespons — tunggu hingga siap
+Couldn't confirm the editor — nothing was sent	Tidak dapat mengonfirmasi editor — tidak ada yang dikirim
+Selection unavailable — use another editor	Pilihan tidak tersedia — gunakan editor lain
+Selection changed — select the text again	Pilihan berubah — pilih teksnya lagi
+Incomplete selection — select one block of text	Pilihan tidak lengkap — pilih satu blok teks
+Selection too large — select less text	Pilihan terlalu besar — pilih teks lebih sedikit
+Select some text first	Pilih teks dulu
+Can't paste into this app	Tidak dapat menempel ke aplikasi ini
+OpenCode server isn't reachable	Server OpenCode tidak dapat dijangkau
+Continued in Chat	Dilanjutkan di Chat
+Wait for answer to finish	Tunggu jawaban selesai
+No answer to paste	Tidak ada jawaban untuk ditempel
+No answer from OpenCode	Tidak ada jawaban dari OpenCode
+OpenCode request failed	Permintaan OpenCode gagal
+Default changed via CLI. Save to replace it or press Esc to keep it.	Bawaan diubah melalui CLI. Simpan untuk menggantinya atau tekan Esc untuk mempertahankannya.
+AI command model reset to server default	Model perintah AI diatur ulang ke bawaan server
+Default AI command model saved	Model perintah AI bawaan disimpan
+Copied model	Model disalin
+OpenCode URL reset to auto-discovery	URL OpenCode diatur ulang ke penemuan otomatis
+Use Server Password instead of user:pass@ in URL	Gunakan Kata Sandi Server alih-alih user:pass@ di URL
+Enter a valid http:// or https:// URL without query or fragment	Masukkan URL http:// atau https:// yang valid tanpa kueri atau fragmen
+Free	Gratis
+Detached clipboard	Papan klip dilepaskan
+Attached clipboard	Papan klip dipasang
+Copied answer	Jawaban disalin
+No answer to copy	Tidak ada jawaban untuk disalin
+Couldn't open session in OpenCode	Tidak dapat membuka sesi di OpenCode
+Send a message first to open in OpenCode	Kirim pesan dulu untuk membuka di OpenCode
+No OpenCode session to open yet	Belum ada sesi OpenCode untuk dibuka
+Starting OpenCode…	Memulai OpenCode…
+Opening OpenCode…	Membuka OpenCode…
+Approved permission	Izin disetujui
+Denied permission	Izin ditolak
+New thread	Utas baru
+Interrupted session	Sesi dihentikan
+Steer session…	Arahkan sesi…
+Steer follow-up…	Arahkan lanjutan…
+Copied	Disalin
+Press ↵ to retry	Tekan ↵ untuk mencoba lagi
+Enter	Enter
+No models available	Tidak ada model tersedia
+Open OpenCode to add a provider or enable a model	Buka OpenCode untuk menambah penyedia atau mengaktifkan model
+Password required	Kata sandi diperlukan
+Enter your OpenCode server password in Settings	Masukkan kata sandi server OpenCode Anda di Pengaturan
+OpenCode isn’t running	OpenCode tidak berjalan
+Start OpenCode to chat and run AI commands	Mulai OpenCode untuk mengobrol dan menjalankan perintah AI
+Free models included, no account needed · ⌘, for a remote server	Model gratis disertakan, tanpa akun · ⌘, untuk server jarak jauh
+Ask OpenCode	Tanya OpenCode
+Filter models or variants…	Saring model atau varian…
+No matching models	Tidak ada model yang cocok
+Loading models from OpenCode…	Memuat model dari OpenCode…
+↓ Latest	↓ Terbaru
+No text to save as a snippet	Tidak ada teks untuk disimpan sebagai cuplikan
+No text to ask about	Tidak ada teks untuk ditanyakan
+Attached the clip · ask anything	Klip dilampirkan · tanyakan apa saja
+last card	kartu terakhir
+Clip no longer in history	Klip tidak lagi ada di riwayat
+Paste Deck empty	Dek Tempel kosong
+Cycled card to bottom	Kartu dipindahkan ke bawah
+Cleared Paste Deck	Dek Tempel dibersihkan
+Paste Deck is empty	Dek Tempel kosong
+Paste interrupted · Queue kept	Penempelan terganggu · Antrean dipertahankan
+Partial paste · Check the text before retrying · Queue kept	Tempel sebagian · Periksa teks sebelum mencoba lagi · Antrean dipertahankan
+Partial paste · Check the text before retrying	Tempel sebagian · Periksa teks sebelum mencoba lagi
+Pasted stack	Tumpukan ditempel
+Cleared Paste Stack	Tumpukan Tempel dibersihkan
+Search Screenshots is macOS-only	Pencarian Tangkapan Layar hanya di macOS
+Refreshed screenshots	Tangkapan layar disegarkan
+0 queued	0 dalam antrean
+Link	Tautan
++1 more line	+1 baris lagi
+Paste Together	Tempel Bersama
+Newlines	Baris baru
+Markdown list	Daftar Markdown
+Tab to switch	Tab untuk beralih
+Drop non-text clips to combine. Queue stays unchanged.	Jatuhkan klip non-teks untuk menggabungkan. Antrean tetap tidak berubah.
+Queue stays kept if paste fails	Antrean tetap dipertahankan jika penempelan gagal
+Copied email	Email disalin
+Copied phone number	Nomor telepon disalin
+Couldn't open contact	Tidak dapat membuka kontak
+Refreshing contacts…	Menyegarkan kontak…
+Birthday	Ulang tahun
+Email	Email
+Phone	Telepon
+Address	Alamat
+No Windows Contacts folder	Tidak ada folder Windows Contacts
+Contacts unavailable	Kontak tidak tersedia
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	Tambahkan kartu .vcf atau .contact ke folder Windows Contacts untuk mencarinya di sini
+Contacts integration is not supported on this platform	Integrasi kontak tidak didukung di platform ini
+Loading contacts…	Memuat kontak…
+Reading your Windows Contacts folder	Membaca folder Windows Contacts Anda
+Reading cards from Contacts	Membaca kartu dari Kontak
+Allow Contacts Access	Izinkan Akses Kontak
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade mencari kontak Anda dan menampilkan ulang tahun mendatang secara lokal.
+Contacts Access Denied	Akses Kontak Ditolak
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Windows tidak dapat membaca folder Kontak Anda. Periksa akses folder, lalu segarkan.
+Enable Switchblade in Privacy & Security → Contacts, then return here.	Aktifkan Switchblade di Privasi & Keamanan → Kontak, lalu kembali ke sini.
+Contacts Access Restricted	Akses Kontak Dibatasi
+Check Screen Time restrictions or ask your administrator to allow access.	Periksa batasan Waktu Layar atau minta administrator Anda mengizinkan akses.
+Couldn’t Load Contacts	Tidak Dapat Memuat Kontak
+Check that you can open your Contacts folder in File Explorer.	Pastikan Anda dapat membuka folder Kontak di File Explorer.
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	Periksa akses Switchblade di Pengaturan Sistem › Privasi & Keamanan › Kontak.
+Try another name, company, email or phone	Coba nama, perusahaan, email, atau telepon lain
+No shared contacts	Tidak ada kontak bersama
+Only contacts you share with Switchblade appear here	Hanya kontak yang Anda bagikan dengan Switchblade yang muncul di sini
+No contacts	Tidak ada kontak
+Your Windows Contacts folder is empty	Folder Windows Contacts Anda kosong
+Your contacts will appear here	Kontak Anda akan muncul di sini
+Contacts · Limited Access	Kontak · Akses Terbatas
+OpenCode password saved	Kata sandi OpenCode disimpan
+OpenCode password cleared	Kata sandi OpenCode dihapus
+Open Dictionary	Buka Kamus
+Copy Answer	Salin Jawaban
+Look Up Selected Word	Cari Kata yang Dipilih
+Copy Selected Synonym	Salin Sinonim yang Dipilih
+Copy Definition	Salin Definisi
+Copy Etymology	Salin Etimologi
+Copy Headword	Salin Lema
+Looking up…	Mencari…
+Copied definition	Definisi disalin
+Copied etymology	Etimologi disalin
+Definitions, synonyms, and word origins	Definisi, sinonim, dan asal kata
+Look up any word	Cari kata apa saja
+Searching definitions and thesaurus	Mencari definisi dan tesaurus
+No exact match	Tidak ada kecocokan persis
+DERIVATIVES	TURUNAN
+No synonyms found	Tidak ada sinonim ditemukan
+synonyms	sinonim
+ANTONYMS	ANTONIM
+No origin recorded	Tidak ada asal kata yang tercatat
+ORIGIN	ASAL KATA
+Add to Combo	Tambah ke Kombo
+Save Combo…	Simpan Kombo…
+Remove Last Emoji	Hapus Emoji Terakhir
+Cancel Combo	Batalkan Kombo
+Rename Combo…	Ganti Nama Kombo…
+Remove Combo	Hapus Kombo
+Unpin Favorite	Lepas Sematan Favorit
+Pin to Favorites	Sematkan ke Favorit
+Save Emoji Combo…	Simpan Kombo Emoji…
+Pick at least one emoji first	Pilih setidaknya satu emoji dulu
+Paste or copy a few emoji first	Tempel atau salin beberapa emoji dulu
+Couldn’t remove combo. Check emoji-combos.tsv.	Tidak dapat menghapus kombo. Periksa emoji-combos.tsv.
+Couldn’t save. Check emoji-combos.tsv for changes.	Tidak dapat menyimpan. Periksa perubahan di emoji-combos.tsv.
+Give the combo a name first	Beri nama kombo dulu
+Couldn’t save. Check emoji-favorites.tsv.	Tidak dapat menyimpan. Periksa emoji-favorites.tsv.
+Rename Combo	Ganti Nama Kombo
+Save Emoji Combo	Simpan Kombo Emoji
+New combo	Kombo baru
+Name, e.g. always has been	Nama, mis. always has been
+Search the name in Emoji to paste the whole combo	Cari namanya di Emoji untuk menempel seluruh kombo
+Pick emoji to build a combo	Pilih emoji untuk membuat kombo
+an argument	argumen
+Editing disabled in demo	Pengeditan dinonaktifkan dalam demo
+Bundled extension has no local manifest file	Ekstensi bawaan tidak memiliki file manifes lokal
+Extensions folder disabled in demo	Folder ekstensi dinonaktifkan dalam demo
+Couldn't open extensions folder	Tidak dapat membuka folder ekstensi
+Still converting the last one…	Masih mengonversi yang terakhir…
+Couldn’t create a scratch folder	Tidak dapat membuat folder sementara
+Copy Path	Salin Jalur
+Copy Source Link	Salin Tautan Sumber
+Reload Library	Muat Ulang Pustaka
+Edit GIF Settings	Edit Pengaturan GIF
+Copied source link	Tautan sumber disalin
+Couldn’t open the folder	Tidak dapat membuka folder
+Couldn't start OpenCode	Tidak dapat memulai OpenCode
+Approve Permission	Setujui Izin
+Deny Permission	Tolak Izin
+Paste Answer	Tempel Jawaban
+Switch Model	Ganti Model
+Copy Session ID	Salin ID Sesi
+Interrupt Session	Hentikan Sesi
+New Thread	Utas Baru
+Quick-Steer in Chat	Arahkan Cepat di Chat
+Use Current Location	Gunakan Lokasi Saat Ini
+Switch to Celsius (°C)	Beralih ke Celsius (°C)
+Switch to Fahrenheit (°F)	Beralih ke Fahrenheit (°F)
+Refresh Forecast	Segarkan Prakiraan
+Copy Weather Summary	Salin Ringkasan Cuaca
+Paste Snippet	Tempel Cuplikan
+Copy Expanded	Salin yang Diperluas
+Edit Snippet	Edit Cuplikan
+Enter Argument	Masukkan Argumen
+Run on Selection & Paste Back	Jalankan pada Pilihan & Tempel Kembali
+Run on Clipboard & Copy	Jalankan pada Papan Klip & Salin
+Open in Editor	Buka di Editor
+Open Manifest in Editor	Buka Manifes di Editor
+Copy Command Title	Salin Judul Perintah
+New from Clipboard	Baru dari Papan Klip
+Delete Snippet	Hapus Cuplikan
+Save Current Browser Tab	Simpan Tab Browser Saat Ini
+Open Quicklink	Buka Quicklink
+Edit Quicklink	Edit Quicklink
+New Quicklink	Quicklink Baru
+Edit quicklinks.tsv	Edit quicklinks.tsv
+Delete Quicklink	Hapus Quicklink
+Copy Meeting Link	Salin Tautan Rapat
+Copy Running Late Message	Salin Pesan Terlambat
+Refresh Schedule	Segarkan Jadwal
+Uninstall App	Copot Aplikasi
+Run as Administrator	Jalankan sebagai Administrator
+Copy Name	Salin Nama
+Open Folder	Buka Folder
+Open In…	Buka Di…
+Open in Terminal	Buka di Terminal
+Copy File	Salin File
+Copy Result	Salin Hasil
+Copy Contrast Ratio	Salin Rasio Kontras
+Copy HEX	Salin HEX
+Copy RGB	Salin RGB
+Copy HSL	Salin HSL
+Copy OKLCH	Salin OKLCH
+Focus Search	Fokuskan Pencarian
+Open in Browser	Buka di Browser
+Quit Process (SIGTERM)	Keluar Proses (SIGTERM)
+Force Kill (SIGKILL)	Paksa Hentikan (SIGKILL)
+Copy PID	Salin PID
+Open Setting	Buka Pengaturan
+Copy Settings URL	Salin URL Pengaturan
+Paste Back	Tempel Kembali
+Copy Transformed	Salin Hasil Transformasi
+Paste Emoji	Tempel Emoji
+Copy Emoji	Salin Emoji
+Copy Emoji Name	Salin Nama Emoji
+Run Command	Jalankan Perintah
+Open Scanned URL	Buka URL Hasil Pindaian
+Copy Scanned URL	Salin URL Hasil Pindaian
+Copy Photo	Salin Foto
+Save Photo	Simpan Foto
+Couldn’t save shortcuts	Tidak dapat menyimpan pintasan
+Already your summon shortcut	Sudah menjadi pintasan panggil Anda
+Reserved for Summon Switchblade	Dicadangkan untuk Panggil Switchblade
+Shortcuts changed. Press the keys again.	Pintasan berubah. Tekan tombolnya lagi.
+Multiple owners. Remove duplicates in Hotkeys.	Ada beberapa pemilik. Hapus duplikat di Pintasan.
+Shortcut changed. Press the keys again.	Pintasan berubah. Tekan tombolnya lagi.
+Enable or reinstall this item first	Aktifkan atau pasang ulang item ini dulu
+Already using default shortcut	Sudah menggunakan pintasan bawaan
+No shortcut to remove	Tidak ada pintasan untuk dihapus
+Unsupported key for a shortcut	Tombol tidak didukung untuk pintasan
+Restoring your previous keyboard mapping	Memulihkan pemetaan keyboard sebelumnya
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	Tidak dapat memulihkan pemetaan keyboard. Tekan ⌘R untuk mencoba lagi.
+Copied query	Kueri disalin
+Refreshed processes	Proses disegarkan
+Stopped	Dihentikan
+Stopped steering	Pengarahan dihentikan
+Copied code	Kode disalin
+Copied glass values	Nilai kaca disalin
+Move Up in Favorites	Naikkan di Favorit
+Move Down in Favorites	Turunkan di Favorit
+None (unavailable)	Tidak ada (tidak tersedia)
+Turn off Spotlight’s ⌘Space shortcut in System Settings	Nonaktifkan pintasan ⌘Space Spotlight di Pengaturan Sistem
+Record Hotkey	Rekam Pintasan
+Use Alt+Space	Gunakan Alt+Space
+Use Ctrl+Space	Gunakan Ctrl+Space
+Use ⌥Space	Gunakan ⌥Space
+Use ⌃Space	Gunakan ⌃Space
+Reset to Default	Atur Ulang ke Bawaan
+Cut	Potong
+Enter argument…	Masukkan argumen…
+Describe your event	Jelaskan acara Anda
+Couldn't read menu items	Tidak dapat membaca item menu
+Menu access unavailable	Akses menu tidak tersedia
+Menu item unavailable	Item menu tidak tersedia
+Import Snippets…	Impor Cuplikan…
+Import Quicklinks…	Impor Quicklink…
+Undo Last Import	Urungkan Impor Terakhir
+Import undone	Impor diurungkan
+Couldn't read this export. Check its format and size.	Tidak dapat membaca ekspor ini. Periksa format dan ukurannya.
+Choose a Raycast JSON export or an Alfred collection	Pilih ekspor JSON Raycast atau koleksi Alfred
+Choose a Raycast snippet JSON or an Alfred collection	Pilih JSON cuplikan Raycast atau koleksi Alfred
+Choose a Raycast Quicklinks JSON export	Pilih ekspor JSON Quicklinks Raycast
+snippet	cuplikan
+snippets	cuplikan
+quicklink	quicklink
+quicklinks	quicklink
+Plugin pack not found	Paket plugin tidak ditemukan
+Plugin has no resolved .wasm module path	Plugin tidak memiliki jalur modul .wasm yang dapat ditentukan
+Could not read plugin module (missing, symlink, or over 16 MiB)	Tidak dapat membaca modul plugin (hilang, symlink, atau lebih dari 16 MiB)
+Copied secret	Rahasia disalin
+plugin text	teks plugin
+No plugin module to reload	Tidak ada modul plugin untuk dimuat ulang
+Could not read plugin module	Tidak dapat membaca modul plugin
+Plugin data cleared	Data plugin dihapus
+Plugin error	Kesalahan plugin
+Waiting for plugin results	Menunggu hasil plugin
+Try a different search	Coba pencarian lain
+Nothing to show	Tidak ada yang ditampilkan
+Plugin	Plugin
+Form	Formulir
+Plugin stopped	Plugin dihentikan
+Couldn't load plugin	Tidak dapat memuat plugin
+Submit	Kirim
+No plugin open	Tidak ada plugin terbuka
+Run a plugin command from Search.	Jalankan perintah plugin dari Pencarian.
+Detail	Detail
+Finish editing this Quicklink first	Selesaikan pengeditan Quicklink ini dulu
+No active browser tab found	Tidak ada tab browser aktif ditemukan
+This tab has no supported URL	Tab ini tidak memiliki URL yang didukung
+Quicklink not found	Quicklink tidak ditemukan
+Couldn't save. Check quicklinks.tsv	Tidak dapat menyimpan. Periksa quicklinks.tsv
+No quicklink selected	Tidak ada quicklink yang dipilih
+This link changed elsewhere. Reopen it to edit the latest version.	Tautan ini berubah di tempat lain. Buka kembali untuk mengedit versi terbaru.
+Couldn't save. Check for changes to quicklinks.tsv	Tidak dapat menyimpan. Periksa perubahan pada quicklinks.tsv
+Not installed	Belum terpasang
+System Default	Bawaan Sistem
+Try another name or clear the search	Coba nama lain atau hapus pencarian
+Search ({query})	Cari ({query})
+Direct URL	URL Langsung
+Built-in	Bawaan
+Custom	Kustom
+Trigger	Pemicu
+Opens In	Dibuka Di
+Keyword	Kata Kunci
+Name	Nama
+Switchblade docs	Dokumentasi Switchblade
+https://example.com or …?q={query}	https://example.com atau …?q={query}
+Add {query} to the link to create a search shortcut.	Tambahkan {query} ke tautan untuk membuat pintasan pencarian.
+Try another keyword or name	Coba kata kunci atau nama lain
+No quicklinks yet	Belum ada quicklink
+Save search URLs or active browser tabs for instant launch	Simpan URL pencarian atau tab browser aktif untuk peluncuran instan
+New quicklink	Quicklink baru
+Couldn’t save aliases	Tidak dapat menyimpan alias
+Type an alias first	Ketik alias dulu
+Analyze Storage	Analisis Penyimpanan
+Reset Ranking	Atur Ulang Peringkat
+Bluetooth Device	Perangkat Bluetooth
+Type a bundle ID or app name	Ketik ID bundel atau nama aplikasi
+Type a pattern to ignore	Ketik pola untuk diabaikan
+Already ignored, or not a valid ID	Sudah diabaikan, atau ID tidak valid
+Already ignored, or empty pattern	Sudah diabaikan, atau pola kosong
+Couldn't clear the password	Tidak dapat menghapus kata sandi
+Couldn't save that password	Tidak dapat menyimpan kata sandi itu
+Type a password first	Ketik kata sandi dulu
+No matching currencies	Tidak ada mata uang yang cocok
+Try a code or a name, like IDR or Rupiah	Coba kode atau nama, seperti IDR atau Rupiah
+Accessibility enabled	Aksesibilitas diaktifkan
+Import disabled in demo	Impor dinonaktifkan dalam demo
+Tray icon	Ikon tray
+Menu bar icon	Ikon bilah menu
+Clipboard History on	Riwayat Papan Klip aktif
+Clipboard History off	Riwayat Papan Klip nonaktif
+Clipboard items shown in search	Item papan klip ditampilkan dalam pencarian
+Clipboard items hidden from search	Item papan klip disembunyikan dari pencarian
+Files shown in search	File ditampilkan dalam pencarian
+Files hidden from search	File disembunyikan dari pencarian
+Ignore API Keys & Secrets on	Abaikan Kunci API & Rahasia aktif
+Ignore API Keys & Secrets off	Abaikan Kunci API & Rahasia nonaktif
+Link Previews on	Pratinjau Tautan aktif
+Link Previews off	Pratinjau Tautan nonaktif
+Hidden from screen share	Disembunyikan dari berbagi layar
+Visible in screen share	Terlihat di berbagi layar
+Panel starts compact	Panel dimulai ringkas
+Panel starts expanded	Panel dimulai terbuka penuh
+Alt+Tab window switcher on	Pengalih jendela Alt+Tab aktif
+Alt+Tab switcher on (shortcut hook unavailable)	Pengalih Alt+Tab aktif (kait pintasan tidak tersedia)
+⌘Tab window switcher on	Pengalih jendela ⌘Tab aktif
+⌘Tab switcher on (grant Accessibility in Permissions)	Pengalih ⌘Tab aktif (berikan Aksesibilitas di Izin)
+Alt+Tab window switcher off	Pengalih jendela Alt+Tab nonaktif
+⌘Tab window switcher off	Pengalih jendela ⌘Tab nonaktif
+Copied CLI command	Perintah CLI disalin
+Row types hidden	Jenis baris disembunyikan
+Row types shown	Jenis baris ditampilkan
+Inline autocomplete on	Pelengkapan otomatis inline aktif
+Inline autocomplete off	Pelengkapan otomatis inline nonaktif
+GIF Mode on: search GIF in Root	Mode GIF aktif: cari GIF di Root
+GIF Mode off	Mode GIF nonaktif
+Reading Windows Contacts…	Membaca Windows Contacts…
+Check Screen Time or ask your administrator	Periksa Waktu Layar atau tanya administrator Anda
+Can’t verify access. Check Privacy & Security › Contacts.	Tidak dapat memverifikasi akses. Periksa Privasi & Keamanan › Kontak.
+Restored Spotlight ⌘Space (⌥Space unavailable)	Spotlight ⌘Space dipulihkan (⌥Space tidak tersedia)
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space tidak tersedia — aktifkan kembali Spotlight di Pengaturan Sistem
+Dock icon shown	Ikon Dock ditampilkan
+Dock icon hidden	Ikon Dock disembunyikan
+Start with Windows enabled	Mulai bersama Windows diaktifkan
+Launch at login enabled	Jalankan saat masuk diaktifkan
+Start with Windows disabled	Mulai bersama Windows dinonaktifkan
+Launch at login disabled	Jalankan saat masuk dinonaktifkan
+Approve Switchblade in System Settings › Login Items	Setujui Switchblade di Pengaturan Sistem › Item Masuk
+Couldn't update startup setting	Tidak dapat memperbarui pengaturan startup
+Couldn't update login item — install in Applications first	Tidak dapat memperbarui item masuk — pasang di Applications dulu
+Feedback link disabled in demo	Tautan umpan balik dinonaktifkan dalam demo
+Couldn't open feedback page	Tidak dapat membuka halaman umpan balik
+1 match	1 cocok
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	Menggunakan X11 atau GlobalShortcuts; jika tidak, ikat switchblade --show.
+Add from an item	Tambah dari item
+Hidden	Tersembunyi
+Try another name or an alias	Coba nama lain atau alias
+No applications yet	Belum ada aplikasi
+They appear here once Switchblade has found them	Aplikasi akan muncul di sini setelah Switchblade menemukannya
+Custom URL	URL Kustom
+Auto-discovery	Penemuan otomatis
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374 (kosongkan untuk otomatis)
+Leave empty to auto-discover via service.json (49374, fallback 4096).	Kosongkan untuk menemukan otomatis melalui service.json (49374, cadangan 4096).
+Remote servers	Server jarak jauh
+Enter an http:// or https:// base URL. Put credentials in Server Password.	Masukkan URL dasar http:// atau https://. Letakkan kredensial di Kata Sandi Server.
+Custom default	Bawaan kustom
+Filter models or type provider/model#variant	Saring model atau ketik provider/model#variant
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	Digunakan untuk Tanya AI dan perintah AI. ↑↓ untuk memilih, ↵ untuk menyimpan.
+The variant is optional. For example: provider/model#variant	Varian bersifat opsional. Contoh: provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	Tidak ada model yang cocok. Tekan ↵ untuk menyimpan provider/model kustom.
+How Switchblade chooses a model	Cara Switchblade memilih model
+A command’s own model takes priority. Otherwise it uses this default.	Model milik perintah diprioritaskan. Jika tidak, model ini yang digunakan sebagai bawaan.
+Without a default	Tanpa bawaan
+Ask AI and AI commands use the OpenCode server’s default model.	Tanya AI dan perintah AI menggunakan model bawaan server OpenCode.
+A password is stored for OpenCode	Kata sandi tersimpan untuk OpenCode
+No password is stored	Tidak ada kata sandi tersimpan
+Server password	Kata sandi server
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	Dikirim sebagai HTTP Basic auth (user: opencode). Disimpan lokal, hanya dapat dibaca akun Anda.
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	Dikirim sebagai HTTP Basic auth (user: opencode). Disimpan lokal (0600).
+Nothing is ignored yet	Belum ada yang diabaikan
+No ignored apps	Tidak ada aplikasi yang diabaikan
+1 app skipped while recording	1 aplikasi dilewati saat merekam
+apps	aplikasi
+Clips copied from the apps you add here are never recorded	Klip yang disalin dari aplikasi yang Anda tambahkan di sini tidak pernah direkam
+App name or .exe	Nama aplikasi atau .exe
+App ID or window class	ID aplikasi atau kelas jendela
+Bundle ID or app name	ID bundel atau nama aplikasi
+Matches active app on X11, Hyprland, and Sway	Mencocokkan aplikasi aktif di X11, Hyprland, dan Sway
+Ignore clips copied from an app	Abaikan klip yang disalin dari aplikasi
+No patterns are ignored yet	Belum ada pola yang diabaikan
+No ignored patterns	Tidak ada pola yang diabaikan
+1 pattern skipped while recording	1 pola dilewati saat merekam
+patterns	pola
+Clips matching the patterns you add here are never recorded	Klip yang cocok dengan pola yang Anda tambahkan di sini tidak pernah direkam
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	Gunakan wildcard *, mis. sk-*, ghp_*, Bearer *
+This snippet changed. Reopen it before editing.	Cuplikan ini berubah. Buka kembali sebelum mengedit.
+Couldn't save. Check whether snippets.tsv changed or is read-only.	Tidak dapat menyimpan. Periksa apakah snippets.tsv berubah atau hanya-baca.
+Snippet auto-expand on	Perluas otomatis cuplikan aktif
+Snippet auto-expand off	Perluas otomatis cuplikan nonaktif
+Clipboard trimmed to 256 KB	Papan klip dipangkas menjadi 256 KB
+Copy some text first	Salin beberapa teks dulu
+Couldn't save snippets.tsv	Tidak dapat menyimpan snippets.tsv
+No selection captured	Tidak ada pilihan yang tertangkap
+Scripts folder disabled in demo	Folder skrip dinonaktifkan dalam demo
+Couldn't open scripts folder	Tidak dapat membuka folder skrip
+Loaded 1 script	1 skrip dimuat
+Template changed. Open it again.	Templat berubah. Buka lagi.
+URL must start with https:// or http://	URL harus diawali https:// atau http://
+Save as Snippet	Simpan sebagai Cuplikan
+Standup update	Pembaruan standup
+Optional, e.g. ;standup	Opsional, mis. ;standup
+Type your snippet or insert a placeholder below	Ketik cuplikan Anda atau sisipkan placeholder di bawah
+Symbol	Simbol
+Optional, e.g. text.quote	Opsional, mis. text.quote
+Tokens	Token
+Length	Panjang
+1 char	1 karakter
+Try another keyword or phrase	Coba kata kunci atau frasa lain
+No snippets yet	Belum ada cuplikan
+Save reusable text with {date}, {time}, or {clipboard} placeholders	Simpan teks yang dapat digunakan ulang dengan placeholder {date}, {time}, atau {clipboard}
+Optional	Opsional
+Only the first 3 named fields are editable; extras stay as written.	Hanya 3 bidang bernama pertama yang dapat diedit; sisanya tetap seperti tertulis.
+Tab moves between fields. Esc cancels.	Tab berpindah antarbidang. Esc membatalkan.
+Press Return to continue, or Esc to cancel.	Tekan Return untuk melanjutkan, atau Esc untuk membatalkan.
+PREVIEW	PRATINJAU
+Empty output	Keluaran kosong
+Field	Bidang
+Speedtest is off. Turn it on in Settings › Extensions.	Speedtest nonaktif. Aktifkan di Pengaturan › Ekstensi.
+Copy Results	Salin Hasil
+Back to Search	Kembali ke Pencarian
+Results copied	Hasil disalin
+Not reported	Tidak dilaporkan
+Speed Test	Uji Kecepatan
+Explore Folder	Jelajahi Folder
+Reveal in Finder	Tampilkan di Finder
+Mark for Trash	Tandai untuk Tempat Sampah
+Review Marked Items	Tinjau Item yang Ditandai
+Rescan	Pindai Lagi
+Scan Home Folder	Pindai Folder Home
+Scan Data Volume	Pindai Volume Data
+Path copied	Jalur disalin
+Item no longer available	Item tidak lagi tersedia
+Wait for the scan to finish	Tunggu hingga pemindaian selesai
+This item is protected	Item ini dilindungi
+Mark an item with ⌘D first	Tandai item dengan ⌘D dulu
+Can’t start the move. Rescan and try again.	Tidak dapat memulai pemindahan. Pindai lagi dan coba lagi.
+Press ⌘↵ to move the marked items to Trash	Tekan ⌘↵ untuk memindahkan item yang ditandai ke Tempat Sampah
+This app can’t be uninstalled here	Aplikasi ini tidak dapat dicopot di sini
+An uninstall is already in progress	Pencopotan sedang berlangsung
+Couldn’t start the scan.	Tidak dapat memulai pemindaian.
+Demo · No changes made	Demo · Tidak ada perubahan dilakukan
+Couldn’t start uninstall	Tidak dapat memulai pencopotan
+Couldn’t open Login Items	Tidak dapat membuka Item Masuk
+Go back	Kembali
+Home	Home
+Disk	Disk
+Moving to Trash…	Memindahkan ke Tempat Sampah…
+Couldn’t move these items	Tidak dapat memindahkan item-item ini
+Review marked items	Tinjau item yang ditandai
+Check permissions or rescan changed items	Periksa izin atau pindai ulang item yang berubah
+Space is freed when you empty Trash	Ruang dibebaskan saat Anda mengosongkan Tempat Sampah
+Manage Bluetooth devices in Settings	Kelola perangkat Bluetooth di Pengaturan
+Bluetooth Settings	Pengaturan Bluetooth
+Battery	Baterai
+Start a timer, e.g. 12m pasta	Mulai timer, mis. 12m pasta
+New Timer	Timer Baru
+Timers	Timer
+1 timer	1 timer
+Translate prefs unreadable · OpenCode only	Preferensi terjemahan tidak dapat dibaca · Hanya OpenCode
+Press Return to translate · OpenCode only	Tekan Return untuk menerjemahkan · Hanya OpenCode
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode tidak dapat menerjemahkan ini. Preferensi terjemahan tidak dapat dibaca, jadi cadangan Google Translate nonaktif. Tekan Return untuk mencoba lagi.
+OpenCode isn't reachable, so Google Translate opened in the browser	OpenCode tidak dapat dijangkau, jadi Google Translate dibuka di browser
+Translation unavailable. Press Return to retry.	Terjemahan tidak tersedia. Tekan Return untuk mencoba lagi.
+Couldn’t save · Applies until you quit	Tidak dapat menyimpan · Berlaku sampai Anda keluar
+OpenCode only	Hanya OpenCode
+Google Translate fallback enabled	Cadangan Google Translate diaktifkan
+Copied translation	Terjemahan disalin
+Nothing to copy yet	Belum ada yang dapat disalin
+Nothing to paste yet	Belum ada yang dapat ditempel
+Type or paste text	Ketik atau tempel teks
+Translates when you pause	Menerjemahkan saat Anda berhenti mengetik
+Translation	Terjemahan
+Google Translate	Google Translate
+OpenCode · Google Translate fallback	OpenCode · Cadangan Google Translate
+Scope	Cakupan
+Event description	Deskripsi acara
+Glass Preset	Preset Kaca
+Search applications	Cari aplikasi
+Price symbol	Simbol harga
+Search for a city	Cari kota
+Scrollbar	Bilah gulir
+Press a shortcut	Tekan pintasan
+Filter actions	Saring aksi
+Accessibility Required	Aksesibilitas Diperlukan
+Not Now	Nanti Saja
+Combo draft	Draf kombo
+Bundle ID	ID Bundel
+Pattern	Pola
+Use Hyperkey	Gunakan Hyperkey
+Type a duration above, or start a quick preset	Ketik durasi di atas, atau mulai preset cepat
+Minimized	Diminimalkan
+Open Bluetooth Settings	Buka Pengaturan Bluetooth
+Open Privacy Settings	Buka Pengaturan Privasi
+Allow Bluetooth	Izinkan Bluetooth
+Weather hero	Hero cuaca
+Units	Satuan
+City suggestions	Saran kota
+Allow Calendar	Izinkan Kalender
+Allow Camera	Izinkan Kamera
+Snap	Jepret
+Dismiss Context	Tutup Konteks
+Latest	Terbaru
+Copy Code	Salin Kode
+Item	Item
+Root	Root
+Scan failed	Pemindaian gagal
+Partial scan	Pemindaian sebagian
+Restart Switchblade to install update	Mulai ulang Switchblade untuk memasang pembaruan
+Automatic updates on	Pembaruan otomatis aktif
+Automatic updates off	Pembaruan otomatis nonaktif
+Try another port or open Processes to inspect live sockets	Coba port lain atau buka Proses untuk memeriksa soket aktif
+Set Alias	Atur Alias
+No aliases yet	Belum ada alias
+· Needed to paste into other apps	· Diperlukan untuk menempel ke aplikasi lain
+Copied · Enable Switchblade in Privacy → Accessibility	Disalin · Aktifkan Switchblade di Privasi → Aksesibilitas
+No matching apps	Tidak ada aplikasi yang cocok
+Allow Accessibility for Windows	Izinkan Aksesibilitas untuk Windows
+Allow Accessibility to Paste	Izinkan Aksesibilitas untuk Menempel
+Enable Switchblade in Privacy → Accessibility	Aktifkan Switchblade di Privasi → Aksesibilitas
+Try a different app name or PID	Coba nama aplikasi atau PID lain
+Add emoji…	Tambah emoji…
+Add these emoji to your combo	Tambahkan emoji ini ke kombo Anda
+Press ↵ to append them to the draft above	Tekan ↵ untuk menambahkannya ke draf di atas
+Save these emoji as a combo	Simpan emoji ini sebagai kombo
+Press ↵ to name it, then search the name to paste it whole	Tekan ↵ untuk memberinya nama, lalu cari namanya untuk menempel semuanya
+Try another keyword or clear your filter	Coba kata kunci lain atau hapus filter Anda
+Follow a stock or crypto symbol, like AAPL or BTC	Ikuti simbol saham atau kripto, seperti AAPL atau BTC
+Up to 3 on Root	Hingga 3 di Root
+No widgets on Root	Tidak ada widget di Root
+Enter a ticker symbol	Masukkan simbol ticker
+Try AAPL for Apple or BTC for Bitcoin.	Coba AAPL untuk Apple atau BTC untuk Bitcoin.
+… +1 more line	… +1 baris lagi
+Loading Calendar events…	Memuat acara Kalender…
+Reading upcoming meetings from Calendar	Membaca rapat mendatang dari Kalender
+Try another title or calendar name	Coba judul atau nama kalender lain
+Looking further ahead…	Mencari lebih jauh ke depan…
+Scanning upcoming calendar events	Memindai acara kalender mendatang
+Clear schedule	Jadwal kosong
+Refreshing price	Menyegarkan harga
+Copy Price	Salin Harga
+Open on Yahoo Finance	Buka di Yahoo Finance
+Quote unavailable	Kutipan tidak tersedia
+Loading chart…	Memuat grafik…
+DAY RANGE	RENTANG HARI
+PREV CLOSE	PENUTUPAN SEBELUMNYA
+52W RANGE	RENTANG 52 MINGGU
+Save Window Layout…	Simpan Tata Letak Jendela…
+Refresh Windows	Segarkan Jendela
+Couldn't read saved layouts	Tidak dapat membaca tata letak tersimpan
+Couldn't read open window frames	Tidak dapat membaca bingkai jendela yang terbuka
+Skipped ambiguous windows; nothing to save	Jendela ambigu dilewati; tidak ada yang disimpan
+No resizable windows on this desktop	Tidak ada jendela yang dapat diubah ukurannya di desktop ini
+Couldn't save. Reopen layouts to refresh.	Tidak dapat menyimpan. Buka kembali tata letak untuk menyegarkan.
+Give the layout a name first	Beri nama tata letak dulu
+Couldn't save layout	Tidak dapat menyimpan tata letak
+Couldn't focus window	Tidak dapat memfokuskan jendela
+Couldn’t read the window list. Try Restore again.	Tidak dapat membaca daftar jendela. Coba Pulihkan lagi.
+Couldn’t verify both windows. Try Restore again.	Tidak dapat memverifikasi kedua jendela. Coba Pulihkan lagi.
+Window: Restored pair	Jendela: Pasangan dipulihkan
+Switch to Window	Beralih ke Jendela
+Pair with Current	Pasangkan dengan Saat Ini
+Restore Window	Pulihkan Jendela
+Minimize Window	Minimalkan Jendela
+Close Window	Tutup Jendela
+Couldn't close window	Tidak dapat menutup jendela
+Closed window	Jendela ditutup
+Couldn't update window	Tidak dapat memperbarui jendela
+Restored window	Jendela dipulihkan
+Minimized window	Jendela diminimalkan
+No active window to resize	Tidak ada jendela aktif untuk diubah ukurannya
+No previous frame to restore	Tidak ada bingkai sebelumnya untuk dipulihkan
+Couldn't move window	Tidak dapat memindahkan jendela
+Use in Open Dialog	Gunakan di Dialog Buka
+Copy for Open Dialog	Salin untuk Dialog Buka
+Reference rate	Kurs acuan
+Rate	Kurs
+Review text and languages before translating	Tinjau teks dan bahasa sebelum menerjemahkan
+Open Browser Tabs	Buka Tab Browser
+Switch to Tab	Beralih ke Tab
+Close Tab	Tutup Tab
+Copy Tab URL	Salin URL Tab
+Save as Quicklink	Simpan sebagai Quicklink
+Refresh Tabs	Segarkan Tab
+Open Processes	Buka Proses
+Copy Summary	Salin Ringkasan
+Refresh	Segarkan
+Set as Default Input	Atur sebagai Input Bawaan
+Set as Default Output	Atur sebagai Output Bawaan
+Set as Default Output & Input	Atur sebagai Output & Input Bawaan
+Unpin from Favorites	Lepas Sematan dari Favorit
+Add to Favorites	Tambah ke Favorit
+Unmute	Bunyikan
+Mute	Bisukan
+Bluetooth Devices	Perangkat Bluetooth
+Refresh Devices	Segarkan Perangkat
+Copy Expression & Answer	Salin Ekspresi & Jawaban
+Delete Entry	Hapus Entri
+Clear Calculator History	Hapus Riwayat Kalkulator
+Paste Result	Tempel Hasil
+Paste Together (Newlines)	Tempel Bersama (Baris Baru)
+Paste Together (Markdown List)	Tempel Bersama (Daftar Markdown)
+Unpin Entry	Lepas Sematan Entri
+Pin Entry	Sematkan Entri
+Copy to Clipboard	Salin ke Papan Klip
+Preview Image	Pratinjau Gambar
+Quick Look Image	Lihat Cepat Gambar
+Copy Image Text	Salin Teks Gambar
+Copy Markdown Link	Salin Tautan Markdown
+Copy Body Text	Salin Isi Teks
+Clear Unpinned	Hapus yang Tidak Disematkan
+Paste as Plain Text	Tempel sebagai Teks Biasa
+Paste Clean URL (Strip Tracking)	Tempel URL Bersih (Hapus Pelacak)
+Paste Pretty JSON	Tempel JSON Rapi
+Paste as Single Line	Tempel sebagai Satu Baris
+Paste Trimmed	Tempel Tanpa Spasi Berlebih
+Paste Title Case	Tempel dalam Huruf Kapital Awal
+Paste UPPERCASE	Tempel HURUF BESAR
+Paste lowercase	Tempel huruf kecil
+Ask AI About This Clip	Tanya AI Tentang Klip Ini
+Add to Paste Stack	Tambah ke Tumpukan Tempel
+Open Paste Deck	Buka Dek Tempel
+Clear Paste Stack	Hapus Tumpukan Tempel
+Paste Combined Text	Tempel Teks Gabungan
+Switch to Markdown List	Beralih ke Daftar Markdown
+Switch to Newlines	Beralih ke Baris Baru
+Cancel Preview	Batal Pratinjau
+Return to Clipboard List	Kembali ke Daftar Papan Klip
+Paste Top Card	Tempel Kartu Teratas
+Sink Card to Bottom	Pindahkan Kartu ke Bawah
+Drop Top Card from Deck	Buang Kartu Teratas dari Dek
+Clear Paste Deck	Hapus Dek Tempel
+Show Contact	Tampilkan Kontak
+Open Contact	Buka Kontak
+Open in Contacts	Buka di Kontak
+Compose Email	Tulis Email
+FaceTime Video	Video FaceTime
+FaceTime Audio	Audio FaceTime
+Refresh Contacts	Segarkan Kontak
+JSON Web Token	Token Web JSON
+Text replacement	Penggantian teks
+Reload Plugin	Muat Ulang Plugin
+Reset Plugin Data	Atur Ulang Data Plugin
+Browse open browser tabs	Jelajahi tab browser yang terbuka
+Refresh Price	Segarkan Harga
+Press ↵ again to restart	Tekan ↵ lagi untuk memulai ulang
+Press ↵ again to shut down	Tekan ↵ lagi untuk mematikan
+Press ↵ again to sign out	Tekan ↵ lagi untuk keluar akun
+Press ↵ again to log out	Tekan ↵ lagi untuk keluar
+Press ↵ again to empty Recycle Bin	Tekan ↵ lagi untuk mengosongkan Tempat Sampah
+Press ↵ again to empty trash	Tekan ↵ lagi untuk mengosongkan Tempat Sampah
+Press ↵ again to confirm	Tekan ↵ lagi untuk mengonfirmasi
+Allow Sleep	Izinkan Tidur
+Prevent Sleep	Cegah Tidur
+Your PC stays awake when idle	PC Anda tetap terjaga saat diam
+Your Mac stays awake when idle	Mac Anda tetap terjaga saat diam
+Showing hidden files in Finder	Menampilkan file tersembunyi di Finder
+Showing hidden files in Explorer	Menampilkan file tersembunyi di Explorer
+Show or hide hidden files in Explorer	Tampilkan atau sembunyikan file tersembunyi di Explorer
+Muted · Default microphone is muted	Dibisukan · Mikrofon bawaan dibisukan
+Unmuted · Mute or unmute default microphone	Dibunyikan · Bisukan atau bunyikan mikrofon bawaan
+No other apps to hide	Tidak ada aplikasi lain untuk disembunyikan
+Hid 1 other app	1 aplikasi lain disembunyikan
+No open apps to unhide	Tidak ada aplikasi terbuka untuk ditampilkan
+Unhid 1 app	1 aplikasi ditampilkan
+No ejectable disks	Tidak ada disk yang dapat dikeluarkan
+Ejecting 1 disk…	Mengeluarkan 1 disk…
+Grant Accessibility to dismiss notifications	Berikan Aksesibilitas untuk menutup notifikasi
+No notifications to dismiss	Tidak ada notifikasi untuk ditutup
+Dismissed 1 notification	1 notifikasi ditutup
+Toggle Selected Item	Alihkan Item Terpilih
+Toggle App and Files	Alihkan Aplikasi dan File
+Review Login Items in System Settings	Tinjau Item Masuk di Pengaturan Sistem
+Memory	Memori
+Disk Available	Disk Tersedia
+Retry Translation	Coba Lagi Terjemahan
+Translate Now	Terjemahkan Sekarang
+Copy Translation	Salin Terjemahan
+Paste Translation	Tempel Terjemahan
+Swap Languages	Tukar Bahasa
+Change Target Language	Ubah Bahasa Tujuan
+Change Source Language	Ubah Bahasa Sumber
+Allow Google Translate Fallback	Izinkan Google Terjemahan sebagai Cadangan
+Use OpenCode Only	Gunakan OpenCode Saja
+Change Price Symbol	Ubah Simbol Harga
+Set Price Symbol	Atur Simbol Harga
+No summon hotkey active · select to retry	Tidak ada pintasan panggil aktif · pilih untuk mencoba lagi
+Currently ⌘Space · switch to ⌥Space	Saat ini ⌘Space · beralih ke ⌥Space
+Currently {key} · switch to ⌘Space	Saat ini {key} · beralih ke ⌘Space
+Disable macOS Spotlight ⌘Space and switch from {key}	Nonaktifkan Spotlight macOS ⌘Space dan beralih dari {key}
+{n} matches	{n} hasil
+Local	Lokal
+Type	Jenis
+Source	Sumber
+Alias	Alias
+Search {name}...	Cari {name}…
+Switch to {name}	Beralih ke {name}
+Fetching USD price	Mengambil harga USD
+USD price unavailable	Harga USD tidak tersedia
+Refreshing	Menyegarkan
+Open Calendar Settings  ↵	Buka Pengaturan Kalender  ↵
+Continue  ↵	Lanjutkan  ↵
+Section	Bagian
+H	Maks.
+L	Min.
+@kg	kilo|kilogram
+@g	gram
+@l	liter
+Check Again	Periksa lagi
+Checking Accessibility…	Memeriksa Aksesibilitas…
+Checking automatically while you enable it.	Pemeriksaan otomatis saat Anda mengaktifkannya.

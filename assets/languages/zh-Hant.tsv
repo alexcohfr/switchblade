@@ -652,3 +652,876 @@ Search {name} for "{q}"	在 {name} 搜尋「{q}」
 @hr	小時
 @min	分鐘
 @s	秒
+Couldn’t copy to clipboard	無法複製到剪貼簿
+Pasted image	已貼上圖片
+Copied image	已複製圖片
+Show in File Explorer	在檔案總管中顯示
+Show in Folder	在資料夾中顯示
+Switch Output & Input	切換輸出與輸入
+Customize Root Widgets	自訂主畫面小工具
+Refresh Menu Items	重新整理選單項目
+Downloads unavailable in preview	預覽模式無法使用下載項目
+Nothing playing	未在播放任何內容
+No files in Downloads	「下載」中沒有檔案
+Unavailable on Linux	在 Linux 上無法使用
+Finish editing before importing	匯入前請先完成編輯
+Color picker disabled in demo	示範模式已停用色彩選擇器
+Color picker unavailable	色彩選擇器無法使用
+Reloading apps…	正在重新載入應用程式…
+Reset all learned ranking	重設所有學習到的排名
+Press ↵ again to reset all ranking	再按一次 ↵ 即可重設所有排名
+No hidden items	沒有隱藏的項目
+Open In… is unavailable on Linux	「在…中開啟」在 Linux 上無法使用
+Reset timer	重設計時器
+Removed timer	已移除計時器
+Cleared finished timers	已清除結束的計時器
+Browser does not expose this action	瀏覽器未提供此動作
+Tab unavailable · Refresh the list	分頁無法使用 · 請重新整理清單
+Closed tab	已關閉分頁
+Copied tab URL	已複製分頁網址
+Cleared unpinned	已清除未釘選的項目
+plain text	純文字
+clip	片段
+Image file missing	找不到圖片檔案
+Copied clip	已複製片段
+Copied image text	已複製圖片文字
+No text found in image	圖片中找不到文字
+Copied Markdown link	已複製 Markdown 連結
+Copied preview text	已複製預覽文字
+Unpinned	已取消釘選
+Deleted	已刪除
+transform	轉換
+Nothing to transform	沒有可轉換的內容
+Protected system process	受保護的系統處理程序
+Refresh Processes	重新整理處理程序
+Camera disabled in demo	示範模式已停用相機
+Photo saved & copied	照片已儲存並複製
+Photo copied	已複製照片
+Waiting for frame…	正在等待畫面…
+Opened scanned URL	已開啟掃描到的網址
+Switched camera	已切換相機
+Switched to °F	已切換為 °F
+Switched to °C	已切換為 °C
+Using current location…	正在使用目前位置…
+Refreshing forecast…	正在重新整理天氣預報…
+Copied weather summary	已複製天氣摘要
+Couldn't open calendar	無法開啟行事曆
+Copied meeting link	已複製會議連結
+Copied message	已複製訊息
+Copied event details	已複製活動詳細資料
+Refreshing schedule…	正在重新整理行程…
+App changed — select it again	應用程式已變更 — 請重新選取
+Force quit	強制結束
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	無法安全地複製密碼（Wayland 需搭配 wl-clipboard 2.3+）
+Couldn't copy password safely	無法安全地複製密碼
+Quicklinks changed. Choose a link again.	快速連結已變更。請重新選擇連結。
+Run as Administrator (demo)	以管理員身分執行（示範）
+Quick Look disabled in demo	示範模式已停用快速查看
+Quick Look unavailable	快速查看無法使用
+Packaged apps can't be shown in File Explorer	封裝應用程式無法在檔案總管中顯示
+Couldn't open terminal	無法開啟終端機
+Type a search query first	請先輸入搜尋關鍵字
+Copied URL	已複製網址
+Copied path	已複製路徑
+Copied password	已複製密碼
+Demo prices are fixed	示範模式的價格為固定值
+Price refresh unavailable	無法重新整理價格
+password	密碼
+answer	回答
+Could not change Keep Awake	無法變更「保持喚醒」
+Could not change hidden files	無法變更隱藏檔案
+Explorer	檔案總管
+Finder	Finder
+No microphone volume control	無法調整麥克風音量
+Microphone muted	麥克風已靜音
+Microphone unmuted	已取消麥克風靜音
+No frontmost app detected	找不到前景應用程式
+Couldn't open Recycle Bin	無法開啟資源回收筒
+Windows couldn't complete that action	Windows 無法完成該動作
+Copied system summary	已複製系統摘要
+Refreshed	已重新整理
+This output has no volume control	此輸出沒有音量控制
+Muted	已靜音
+Unmuted	已取消靜音
+Refreshed audio devices	已重新整理音訊裝置
+Screen OCR ready	螢幕 OCR 已就緒
+Screen OCR is already running	螢幕 OCR 已在執行中
+Screen capture or text recognition failed	螢幕擷取或文字辨識失敗
+No text found in selection	選取範圍中找不到文字
+Audio device unavailable	音訊裝置無法使用
+No input devices	沒有輸入裝置
+No output devices	沒有輸出裝置
+Fixed	固定
+Loading audio devices…	正在載入音訊裝置…
+Waiting for system audio	正在等待系統音訊
+No audio devices	沒有音訊裝置
+Connect speakers, headphones, or a microphone	請連接喇叭、耳機或麥克風
+Try another device name or clear your filter	請嘗試其他裝置名稱或清除篩選條件
+Couldn't schedule meeting reminders	無法排程會議提醒
+Checking Calendar…	正在檢查行事曆…
+Meetings overlap · Choose one to join	會議時間重疊 · 請選擇要加入的會議
+No upcoming meetings with a link	沒有附連結的即將到來會議
+Copy Event Details	複製活動詳細資料
+Couldn't create event	無法建立活動
+Allow Calendar access in Settings to save the event	請在「設定」中允許取用行事曆以儲存活動
+No writable default calendar	沒有可寫入的預設行事曆
+Check the event date and local time	請檢查活動日期與本地時間
+Meeting reminders on	會議提醒已開啟
+Meeting reminders off	會議提醒已關閉
+Saving event	正在儲存活動
+Tab to edit details	按 Tab 編輯詳細資料
+Event draft	活動草稿
+Can't start selection capture — reopen Switchblade	無法開始擷取選取範圍 — 請重新開啟 Switchblade
+Focus changed — select the text again	焦點已變更 — 請重新選取文字
+Allow Accessibility to read the selection	請允許「輔助使用」讀取選取範圍
+Secure field excluded	已排除安全輸入欄位
+App didn't respond — wait until it's ready	應用程式沒有回應 — 請等待就緒
+Couldn't confirm the editor — nothing was sent	無法確認編輯器 — 未傳送任何內容
+Selection unavailable — use another editor	無法取得選取範圍 — 請改用其他編輯器
+Selection changed — select the text again	選取範圍已變更 — 請重新選取文字
+Incomplete selection — select one block of text	選取不完整 — 請選取單一文字區塊
+Selection too large — select less text	選取範圍過大 — 請少選一些文字
+Select some text first	請先選取一些文字
+Can't paste into this app	無法貼到此應用程式
+OpenCode server isn't reachable	無法連線至 OpenCode 伺服器
+Continued in Chat	已在聊天中繼續
+Wait for answer to finish	請等待回答完成
+No answer to paste	沒有可貼上的回答
+No answer from OpenCode	OpenCode 未提供回答
+OpenCode request failed	OpenCode 要求失敗
+Default changed via CLI. Save to replace it or press Esc to keep it.	預設值已透過 CLI 變更。請儲存以取代，或按 Esc 保留原值。
+AI command model reset to server default	AI 指令模型已重設為伺服器預設值
+Default AI command model saved	已儲存預設 AI 指令模型
+Copied model	已複製模型
+OpenCode URL reset to auto-discovery	OpenCode 網址已重設為自動探索
+Use Server Password instead of user:pass@ in URL	請改用「伺服器密碼」，勿在網址中使用 user:pass@
+Enter a valid http:// or https:// URL without query or fragment	請輸入有效的 http:// 或 https:// 網址，且不含查詢或片段
+Free	免費
+Detached clipboard	已分離剪貼簿
+Attached clipboard	已附加剪貼簿
+Copied answer	已複製回答
+No answer to copy	沒有可複製的回答
+Couldn't open session in OpenCode	無法在 OpenCode 中開啟工作階段
+Send a message first to open in OpenCode	請先傳送訊息再於 OpenCode 中開啟
+No OpenCode session to open yet	尚無可開啟的 OpenCode 工作階段
+Starting OpenCode…	正在啟動 OpenCode…
+Opening OpenCode…	正在開啟 OpenCode…
+Approved permission	已核准權限
+Denied permission	已拒絕權限
+New thread	新對話串
+Interrupted session	已中斷工作階段
+Steer session…	引導工作階段…
+Steer follow-up…	引導後續訊息…
+Copied	已複製
+Press ↵ to retry	按 ↵ 重試
+Enter	輸入
+No models available	沒有可用的模型
+Open OpenCode to add a provider or enable a model	開啟 OpenCode 以新增供應商或啟用模型
+Password required	需要密碼
+Enter your OpenCode server password in Settings	請在「設定」中輸入 OpenCode 伺服器密碼
+OpenCode isn’t running	OpenCode 未執行
+Start OpenCode to chat and run AI commands	啟動 OpenCode 即可聊天並執行 AI 指令
+Free models included, no account needed · ⌘, for a remote server	內含免費模型，無需帳號 · 遠端伺服器請按 ⌘,
+Ask OpenCode	詢問 OpenCode
+Filter models or variants…	篩選模型或變體…
+No matching models	沒有相符的模型
+Loading models from OpenCode…	正在從 OpenCode 載入模型…
+↓ Latest	↓ 最新
+No text to save as a snippet	沒有可儲存為程式碼片段的文字
+No text to ask about	沒有可查詢的文字
+Attached the clip · ask anything	已附加片段 · 歡迎提問
+last card	最後一張卡片
+Clip no longer in history	片段已不在歷史記錄中
+Paste Deck empty	貼上卡堆是空的
+Cycled card to bottom	卡片已移至最底部
+Cleared Paste Deck	已清除貼上卡堆
+Paste Deck is empty	貼上卡堆是空的
+Paste interrupted · Queue kept	貼上中斷 · 已保留佇列
+Partial paste · Check the text before retrying · Queue kept	部分貼上 · 重試前請檢查文字 · 已保留佇列
+Partial paste · Check the text before retrying	部分貼上 · 重試前請檢查文字
+Pasted stack	已貼上堆疊
+Cleared Paste Stack	已清除貼上佇列
+Search Screenshots is macOS-only	「搜尋截圖」僅限 macOS
+Refreshed screenshots	已重新整理截圖
+0 queued	佇列 0 個
+Link	連結
++1 more line	+1 行
+Paste Together	合併貼上
+Newlines	換行
+Markdown list	Markdown 清單
+Tab to switch	按 Tab 切換
+Drop non-text clips to combine. Queue stays unchanged.	放開非文字片段以合併。佇列維持不變。
+Queue stays kept if paste fails	貼上失敗時仍會保留佇列
+Copied email	已複製電子郵件
+Copied phone number	已複製電話號碼
+Couldn't open contact	無法開啟聯絡人
+Refreshing contacts…	正在重新整理聯絡人…
+Birthday	生日
+Email	電子郵件
+Phone	電話
+Address	地址
+No Windows Contacts folder	沒有 Windows 聯絡人資料夾
+Contacts unavailable	聯絡人無法使用
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	將 .vcf 或 .contact 卡片加入 Windows 聯絡人資料夾即可在此搜尋
+Contacts integration is not supported on this platform	此平台不支援聯絡人整合
+Loading contacts…	正在載入聯絡人…
+Reading your Windows Contacts folder	正在讀取 Windows 聯絡人資料夾
+Reading cards from Contacts	正在從「聯絡人」讀取卡片
+Allow Contacts Access	允許取用聯絡人
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade 會在本機搜尋你的聯絡人並顯示即將到來的生日。
+Contacts Access Denied	聯絡人取用權限遭拒
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Windows 無法讀取你的「聯絡人」資料夾。請檢查資料夾存取權限後重新整理。
+Enable Switchblade in Privacy & Security → Contacts, then return here.	在「隱私權與安全性」→「聯絡人」中啟用 Switchblade，然後回到這裡。
+Contacts Access Restricted	聯絡人取用受限
+Check Screen Time restrictions or ask your administrator to allow access.	請檢查「螢幕使用時間」限制，或請系統管理員允許存取。
+Couldn’t Load Contacts	無法載入聯絡人
+Check that you can open your Contacts folder in File Explorer.	請確認你能在檔案總管中開啟「聯絡人」資料夾。
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	請在「系統設定」›「隱私權與安全性」›「聯絡人」中檢查 Switchblade 的存取權限。
+Try another name, company, email or phone	請嘗試其他姓名、公司、電子郵件或電話
+No shared contacts	沒有共享的聯絡人
+Only contacts you share with Switchblade appear here	只有你與 Switchblade 共享的聯絡人會顯示在這裡
+No contacts	沒有聯絡人
+Your Windows Contacts folder is empty	你的 Windows 聯絡人資料夾是空的
+Your contacts will appear here	你的聯絡人會顯示在這裡
+Contacts · Limited Access	聯絡人 · 有限取用
+OpenCode password saved	已儲存 OpenCode 密碼
+OpenCode password cleared	已清除 OpenCode 密碼
+Open Dictionary	開啟字典
+Copy Answer	複製回答
+Look Up Selected Word	查詢選取的字詞
+Copy Selected Synonym	複製選取的近義詞
+Copy Definition	複製釋義
+Copy Etymology	複製詞源
+Copy Headword	複製字頭
+Looking up…	正在查詢…
+Copied definition	已複製釋義
+Copied etymology	已複製詞源
+Definitions, synonyms, and word origins	釋義、近義詞與詞源
+Look up any word	查詢任何字詞
+Searching definitions and thesaurus	正在搜尋釋義與同義詞辭典
+No exact match	沒有完全相符的結果
+DERIVATIVES	衍生詞
+No synonyms found	找不到近義詞
+synonyms	近義詞
+ANTONYMS	反義詞
+No origin recorded	沒有詞源記錄
+ORIGIN	詞源
+Add to Combo	加入組合
+Save Combo…	儲存組合…
+Remove Last Emoji	移除最後一個表情符號
+Cancel Combo	取消組合
+Rename Combo…	重新命名組合…
+Remove Combo	移除組合
+Unpin Favorite	取消釘選最愛
+Pin to Favorites	釘選至最愛
+Save Emoji Combo…	儲存表情符號組合…
+Pick at least one emoji first	請先選擇至少一個表情符號
+Paste or copy a few emoji first	請先貼上或複製幾個表情符號
+Couldn’t remove combo. Check emoji-combos.tsv.	無法移除組合。請檢查 emoji-combos.tsv。
+Couldn’t save. Check emoji-combos.tsv for changes.	無法儲存。請檢查 emoji-combos.tsv 的變更。
+Give the combo a name first	請先為組合命名
+Couldn’t save. Check emoji-favorites.tsv.	無法儲存。請檢查 emoji-favorites.tsv。
+Rename Combo	重新命名組合
+Save Emoji Combo	儲存表情符號組合
+New combo	新組合
+Name, e.g. always has been	名稱，例如 always has been
+Search the name in Emoji to paste the whole combo	在 Emoji 中搜尋名稱即可貼上整個組合
+Pick emoji to build a combo	選擇表情符號來建立組合
+an argument	引數
+Editing disabled in demo	示範模式已停用編輯
+Bundled extension has no local manifest file	內建擴充功能沒有本機資訊清單檔案
+Extensions folder disabled in demo	示範模式已停用擴充功能資料夾
+Couldn't open extensions folder	無法開啟擴充功能資料夾
+Still converting the last one…	仍在轉換上一項…
+Couldn’t create a scratch folder	無法建立暫存資料夾
+Copy Path	複製路徑
+Copy Source Link	複製來源連結
+Reload Library	重新載入媒體庫
+Edit GIF Settings	編輯 GIF 設定
+Copied source link	已複製來源連結
+Couldn’t open the folder	無法開啟資料夾
+Couldn't start OpenCode	無法啟動 OpenCode
+Approve Permission	核准權限
+Deny Permission	拒絕權限
+Paste Answer	貼上回答
+Switch Model	切換模型
+Copy Session ID	複製工作階段 ID
+Interrupt Session	中斷工作階段
+New Thread	新對話串
+Quick-Steer in Chat	在聊天中快速引導
+Use Current Location	使用目前位置
+Switch to Celsius (°C)	切換為攝氏 (°C)
+Switch to Fahrenheit (°F)	切換為華氏 (°F)
+Refresh Forecast	重新整理天氣預報
+Copy Weather Summary	複製天氣摘要
+Paste Snippet	貼上程式碼片段
+Copy Expanded	複製展開內容
+Edit Snippet	編輯程式碼片段
+Enter Argument	輸入引數
+Run on Selection & Paste Back	對選取範圍執行並貼回
+Run on Clipboard & Copy	對剪貼簿內容執行並複製
+Open in Editor	在編輯器中開啟
+Open Manifest in Editor	在編輯器中開啟資訊清單
+Copy Command Title	複製指令標題
+New from Clipboard	從剪貼簿新增
+Delete Snippet	刪除程式碼片段
+Save Current Browser Tab	儲存目前瀏覽器分頁
+Open Quicklink	開啟快速連結
+Edit Quicklink	編輯快速連結
+New Quicklink	新增快速連結
+Edit quicklinks.tsv	編輯 quicklinks.tsv
+Delete Quicklink	刪除快速連結
+Copy Meeting Link	複製會議連結
+Copy Running Late Message	複製遲到通知訊息
+Refresh Schedule	重新整理行程
+Uninstall App	解除安裝應用程式
+Run as Administrator	以管理員身分執行
+Copy Name	複製名稱
+Open Folder	開啟資料夾
+Open In…	在…中開啟
+Open in Terminal	在終端機中開啟
+Copy File	複製檔案
+Copy Result	複製結果
+Copy Contrast Ratio	複製對比度
+Copy HEX	複製 HEX
+Copy RGB	複製 RGB
+Copy HSL	複製 HSL
+Copy OKLCH	複製 OKLCH
+Focus Search	聚焦搜尋
+Open in Browser	在瀏覽器中開啟
+Quit Process (SIGTERM)	結束處理程序 (SIGTERM)
+Force Kill (SIGKILL)	強制終止 (SIGKILL)
+Copy PID	複製 PID
+Open Setting	開啟設定
+Copy Settings URL	複製設定網址
+Paste Back	貼回
+Copy Transformed	複製轉換結果
+Paste Emoji	貼上表情符號
+Copy Emoji	複製表情符號
+Copy Emoji Name	複製表情符號名稱
+Run Command	執行指令
+Open Scanned URL	開啟掃描到的網址
+Copy Scanned URL	複製掃描到的網址
+Copy Photo	複製照片
+Save Photo	儲存照片
+Couldn’t save shortcuts	無法儲存快速鍵
+Already your summon shortcut	已經是你的呼叫快速鍵
+Reserved for Summon Switchblade	保留給「呼叫 Switchblade」
+Shortcuts changed. Press the keys again.	快速鍵已變更。請重新按下按鍵。
+Multiple owners. Remove duplicates in Hotkeys.	有多個擁有者。請在「快速鍵」中移除重複項目。
+Shortcut changed. Press the keys again.	快速鍵已變更。請重新按下按鍵。
+Enable or reinstall this item first	請先啟用或重新安裝此項目
+Already using default shortcut	已使用預設快速鍵
+No shortcut to remove	沒有可移除的快速鍵
+Unsupported key for a shortcut	快速鍵不支援此按鍵
+Restoring your previous keyboard mapping	正在還原先前的鍵盤對應
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	無法還原鍵盤對應。請按 ⌘R 重試。
+Copied query	已複製查詢
+Refreshed processes	已重新整理處理程序
+Stopped	已停止
+Stopped steering	已停止引導
+Copied code	已複製程式碼
+Copied glass values	已複製玻璃效果數值
+Move Up in Favorites	在最愛中上移
+Move Down in Favorites	在最愛中下移
+None (unavailable)	無（無法使用）
+Turn off Spotlight’s ⌘Space shortcut in System Settings	在「系統設定」中關閉 Spotlight 的 ⌘Space 快速鍵
+Record Hotkey	錄製快速鍵
+Use Alt+Space	使用 Alt+Space
+Use Ctrl+Space	使用 Ctrl+Space
+Use ⌥Space	使用 ⌥Space
+Use ⌃Space	使用 ⌃Space
+Reset to Default	重設為預設值
+Cut	剪下
+Enter argument…	輸入引數…
+Describe your event	描述你的活動
+Couldn't read menu items	無法讀取選單項目
+Menu access unavailable	無法取用選單
+Menu item unavailable	選單項目無法使用
+Import Snippets…	匯入程式碼片段…
+Import Quicklinks…	匯入快速連結…
+Undo Last Import	復原上次匯入
+Import undone	已復原匯入
+Couldn't read this export. Check its format and size.	無法讀取此匯出檔。請檢查格式與大小。
+Choose a Raycast JSON export or an Alfred collection	選擇 Raycast JSON 匯出檔或 Alfred 集合
+Choose a Raycast snippet JSON or an Alfred collection	選擇 Raycast 程式碼片段 JSON 或 Alfred 集合
+Choose a Raycast Quicklinks JSON export	選擇 Raycast 快速連結 JSON 匯出檔
+snippet	程式碼片段
+snippets	程式碼片段
+quicklink	快速連結
+quicklinks	快速連結
+Plugin pack not found	找不到外掛套件
+Plugin has no resolved .wasm module path	外掛沒有已解析的 .wasm 模組路徑
+Could not read plugin module (missing, symlink, or over 16 MiB)	無法讀取外掛模組（遺失、符號連結或超過 16 MiB）
+Copied secret	已複製密鑰
+plugin text	外掛文字
+No plugin module to reload	沒有可重新載入的外掛模組
+Could not read plugin module	無法讀取外掛模組
+Plugin data cleared	已清除外掛資料
+Plugin error	外掛錯誤
+Waiting for plugin results	正在等待外掛結果
+Try a different search	請嘗試其他搜尋
+Nothing to show	沒有可顯示的內容
+Plugin	外掛
+Form	表單
+Plugin stopped	外掛已停止
+Couldn't load plugin	無法載入外掛
+Submit	送出
+No plugin open	沒有開啟的外掛
+Run a plugin command from Search.	從搜尋執行外掛指令。
+Detail	詳細資料
+Finish editing this Quicklink first	請先完成編輯此快速連結
+No active browser tab found	找不到使用中的瀏覽器分頁
+This tab has no supported URL	此分頁沒有支援的網址
+Quicklink not found	找不到快速連結
+Couldn't save. Check quicklinks.tsv	無法儲存。請檢查 quicklinks.tsv
+No quicklink selected	未選取快速連結
+This link changed elsewhere. Reopen it to edit the latest version.	此連結已在其他地方變更。請重新開啟以編輯最新版本。
+Couldn't save. Check for changes to quicklinks.tsv	無法儲存。請檢查 quicklinks.tsv 的變更
+Not installed	未安裝
+System Default	系統預設
+Try another name or clear the search	請嘗試其他名稱或清除搜尋
+Search ({query})	搜尋 ({query})
+Direct URL	直接網址
+Built-in	內建
+Custom	自訂
+Trigger	觸發方式
+Opens In	開啟於
+Keyword	關鍵字
+Name	名稱
+Switchblade docs	Switchblade 文件
+https://example.com or …?q={query}	https://example.com 或 …?q={query}
+Add {query} to the link to create a search shortcut.	在連結中加入 {query} 即可建立搜尋捷徑。
+Try another keyword or name	請嘗試其他關鍵字或名稱
+No quicklinks yet	尚無快速連結
+Save search URLs or active browser tabs for instant launch	儲存搜尋網址或使用中的瀏覽器分頁以便即刻啟動
+New quicklink	新增快速連結
+Couldn’t save aliases	無法儲存別名
+Type an alias first	請先輸入別名
+Analyze Storage	分析儲存空間
+Reset Ranking	重設排名
+Bluetooth Device	藍牙裝置
+Type a bundle ID or app name	輸入 bundle ID 或應用程式名稱
+Type a pattern to ignore	輸入要忽略的模式
+Already ignored, or not a valid ID	已忽略，或不是有效的 ID
+Already ignored, or empty pattern	已忽略，或模式為空
+Couldn't clear the password	無法清除密碼
+Couldn't save that password	無法儲存該密碼
+Type a password first	請先輸入密碼
+No matching currencies	沒有相符的貨幣
+Try a code or a name, like IDR or Rupiah	請嘗試代碼或名稱，例如 IDR 或 Rupiah
+Accessibility enabled	已啟用輔助使用
+Import disabled in demo	示範模式已停用匯入
+Tray icon	系統匣圖示
+Menu bar icon	選單列圖示
+Clipboard History on	剪貼簿歷史記錄已開啟
+Clipboard History off	剪貼簿歷史記錄已關閉
+Clipboard items shown in search	搜尋結果已顯示剪貼簿項目
+Clipboard items hidden from search	搜尋結果已隱藏剪貼簿項目
+Files shown in search	搜尋結果已顯示檔案
+Files hidden from search	搜尋結果已隱藏檔案
+Ignore API Keys & Secrets on	已開啟「忽略 API 金鑰與密鑰」
+Ignore API Keys & Secrets off	已關閉「忽略 API 金鑰與密鑰」
+Link Previews on	連結預覽已開啟
+Link Previews off	連結預覽已關閉
+Hidden from screen share	螢幕分享時隱藏
+Visible in screen share	螢幕分享時可見
+Panel starts compact	面板起始為精簡模式
+Panel starts expanded	面板起始為展開模式
+Alt+Tab window switcher on	Alt+Tab 視窗切換器已開啟
+Alt+Tab switcher on (shortcut hook unavailable)	Alt+Tab 切換器已開啟（快速鍵攔截無法使用）
+⌘Tab window switcher on	⌘Tab 視窗切換器已開啟
+⌘Tab switcher on (grant Accessibility in Permissions)	⌘Tab 切換器已開啟（請在「權限」中授予輔助使用）
+Alt+Tab window switcher off	Alt+Tab 視窗切換器已關閉
+⌘Tab window switcher off	⌘Tab 視窗切換器已關閉
+Copied CLI command	已複製 CLI 指令
+Row types hidden	列類型已隱藏
+Row types shown	列類型已顯示
+Inline autocomplete on	行內自動完成已開啟
+Inline autocomplete off	行內自動完成已關閉
+GIF Mode on: search GIF in Root	GIF 模式已開啟：在主畫面搜尋 GIF
+GIF Mode off	GIF 模式已關閉
+Reading Windows Contacts…	正在讀取 Windows 聯絡人…
+Check Screen Time or ask your administrator	請檢查「螢幕使用時間」或詢問系統管理員
+Can’t verify access. Check Privacy & Security › Contacts.	無法驗證存取權限。請檢查「隱私權與安全性」›「聯絡人」。
+Restored Spotlight ⌘Space (⌥Space unavailable)	已還原 Spotlight 的 ⌘Space（⌥Space 無法使用）
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space 無法使用 — 請在「系統設定」中重新啟用 Spotlight
+Dock icon shown	已顯示 Dock 圖示
+Dock icon hidden	已隱藏 Dock 圖示
+Start with Windows enabled	已啟用「隨 Windows 啟動」
+Launch at login enabled	已啟用「登入時啟動」
+Start with Windows disabled	已停用「隨 Windows 啟動」
+Launch at login disabled	已停用「登入時啟動」
+Approve Switchblade in System Settings › Login Items	請在「系統設定」›「登入項目」中核准 Switchblade
+Couldn't update startup setting	無法更新啟動設定
+Couldn't update login item — install in Applications first	無法更新登入項目 — 請先安裝到「應用程式」資料夾
+Feedback link disabled in demo	示範模式已停用意見反應連結
+Couldn't open feedback page	無法開啟意見反應頁面
+1 match	1 筆相符
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	使用 X11 或 GlobalShortcuts；否則請綁定 switchblade --show。
+Add from an item	從項目新增
+Hidden	已隱藏
+Try another name or an alias	請嘗試其他名稱或別名
+No applications yet	尚無應用程式
+They appear here once Switchblade has found them	Switchblade 找到後會顯示在這裡
+Custom URL	自訂網址
+Auto-discovery	自動探索
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374（留空以自動探索）
+Leave empty to auto-discover via service.json (49374, fallback 4096).	留空即可透過 service.json 自動探索（49374，備援 4096）。
+Remote servers	遠端伺服器
+Enter an http:// or https:// base URL. Put credentials in Server Password.	輸入 http:// 或 https:// 基礎網址。認證資訊請填入「伺服器密碼」。
+Custom default	自訂預設值
+Filter models or type provider/model#variant	篩選模型或輸入 provider/model#variant
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	用於 Ask AI 與 AI 指令。↑↓ 選擇，↵ 儲存。
+The variant is optional. For example: provider/model#variant	變體為選填。例如：provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	沒有相符的模型。按 ↵ 儲存自訂 provider/model。
+How Switchblade chooses a model	Switchblade 如何選擇模型
+A command’s own model takes priority. Otherwise it uses this default.	指令本身的模型優先。否則使用此預設值。
+Without a default	未設定預設值時
+Ask AI and AI commands use the OpenCode server’s default model.	Ask AI 與 AI 指令會使用 OpenCode 伺服器的預設模型。
+A password is stored for OpenCode	已為 OpenCode 儲存密碼
+No password is stored	未儲存密碼
+Server password	伺服器密碼
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	以 HTTP Basic 驗證傳送（user: opencode）。儲存在本機，僅你的帳戶可讀取。
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	以 HTTP Basic 驗證傳送（user: opencode）。儲存在本機（0600）。
+Nothing is ignored yet	尚未忽略任何項目
+No ignored apps	沒有忽略的應用程式
+1 app skipped while recording	錄製時略過 1 個應用程式
+apps	應用程式
+Clips copied from the apps you add here are never recorded	從這裡新增的應用程式複製的片段永遠不會被記錄
+App name or .exe	應用程式名稱或 .exe
+App ID or window class	應用程式 ID 或視窗類別
+Bundle ID or app name	Bundle ID 或應用程式名稱
+Matches active app on X11, Hyprland, and Sway	在 X11、Hyprland 與 Sway 上比對作用中的應用程式
+Ignore clips copied from an app	忽略從應用程式複製的片段
+No patterns are ignored yet	尚未忽略任何模式
+No ignored patterns	沒有忽略的模式
+1 pattern skipped while recording	錄製時略過 1 個模式
+patterns	模式
+Clips matching the patterns you add here are never recorded	符合這裡新增之模式的片段永遠不會被記錄
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	使用 * 萬用字元，例如 sk-*, ghp_*, Bearer *
+This snippet changed. Reopen it before editing.	此程式碼片段已變更。請重新開啟後再編輯。
+Couldn't save. Check whether snippets.tsv changed or is read-only.	無法儲存。請檢查 snippets.tsv 是否已變更或為唯讀。
+Snippet auto-expand on	程式碼片段自動展開已開啟
+Snippet auto-expand off	程式碼片段自動展開已關閉
+Clipboard trimmed to 256 KB	剪貼簿內容已截斷為 256 KB
+Copy some text first	請先複製一些文字
+Couldn't save snippets.tsv	無法儲存 snippets.tsv
+No selection captured	未擷取到選取範圍
+Scripts folder disabled in demo	示範模式已停用指令碼資料夾
+Couldn't open scripts folder	無法開啟指令碼資料夾
+Loaded 1 script	已載入 1 個指令碼
+Template changed. Open it again.	範本已變更。請重新開啟。
+URL must start with https:// or http://	網址必須以 https:// 或 http:// 開頭
+Save as Snippet	儲存為程式碼片段
+Standup update	站立會議更新
+Optional, e.g. ;standup	選填，例如 ;standup
+Type your snippet or insert a placeholder below	輸入你的程式碼片段，或在下方插入預留位置
+Symbol	符號
+Optional, e.g. text.quote	選填，例如 text.quote
+Tokens	變數
+Length	長度
+1 char	1 個字元
+Try another keyword or phrase	請嘗試其他關鍵字或詞句
+No snippets yet	尚無程式碼片段
+Save reusable text with {date}, {time}, or {clipboard} placeholders	使用 {date}、{time} 或 {clipboard} 預留位置儲存可重複使用的文字
+Optional	選填
+Only the first 3 named fields are editable; extras stay as written.	只有前 3 個具名欄位可編輯；其餘維持原樣。
+Tab moves between fields. Esc cancels.	按 Tab 在欄位間移動。按 Esc 取消。
+Press Return to continue, or Esc to cancel.	按 Return 繼續，或按 Esc 取消。
+PREVIEW	預覽
+Empty output	輸出為空
+Field	欄位
+Speedtest is off. Turn it on in Settings › Extensions.	Speedtest 已關閉。請在「設定」›「擴充功能」中開啟。
+Copy Results	複製結果
+Back to Search	返回搜尋
+Results copied	已複製結果
+Not reported	未回報
+Speed Test	速度測試
+Explore Folder	瀏覽資料夾
+Reveal in Finder	在 Finder 中顯示
+Mark for Trash	標記為待移至垃圾桶
+Review Marked Items	檢視已標記項目
+Rescan	重新掃描
+Scan Home Folder	掃描主目錄
+Scan Data Volume	掃描資料磁碟區
+Path copied	已複製路徑
+Item no longer available	項目已無法使用
+Wait for the scan to finish	請等待掃描完成
+This item is protected	此項目受保護
+Mark an item with ⌘D first	請先按 ⌘D 標記項目
+Can’t start the move. Rescan and try again.	無法開始移動。請重新掃描後再試。
+Press ⌘↵ to move the marked items to Trash	按 ⌘↵ 將已標記項目移至垃圾桶
+This app can’t be uninstalled here	無法在此解除安裝此應用程式
+An uninstall is already in progress	已有解除安裝正在進行
+Couldn’t start the scan.	無法開始掃描。
+Demo · No changes made	示範 · 未做任何變更
+Couldn’t start uninstall	無法開始解除安裝
+Couldn’t open Login Items	無法開啟「登入項目」
+Go back	返回
+Home	主目錄
+Disk	磁碟
+Moving to Trash…	正在移至垃圾桶…
+Couldn’t move these items	無法移動這些項目
+Review marked items	檢視已標記項目
+Check permissions or rescan changed items	請檢查權限或重新掃描已變更的項目
+Space is freed when you empty Trash	清空垃圾桶後即可釋放空間
+Manage Bluetooth devices in Settings	在「設定」中管理藍牙裝置
+Bluetooth Settings	藍牙設定
+Battery	電池
+Start a timer, e.g. 12m pasta	啟動計時器，例如 12m pasta
+New Timer	新增計時器
+Timers	計時器
+1 timer	1 個計時器
+Translate prefs unreadable · OpenCode only	翻譯偏好設定無法讀取 · 僅限 OpenCode
+Press Return to translate · OpenCode only	按 Return 翻譯 · 僅限 OpenCode
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode 無法翻譯此內容。翻譯偏好設定無法讀取，因此已停用 Google 翻譯備援。按 Return 重試。
+OpenCode isn't reachable, so Google Translate opened in the browser	OpenCode 無法連線，因此已在瀏覽器中開啟 Google 翻譯
+Translation unavailable. Press Return to retry.	翻譯無法使用。按 Return 重試。
+Couldn’t save · Applies until you quit	無法儲存 · 結束前仍會套用
+OpenCode only	僅限 OpenCode
+Google Translate fallback enabled	已啟用 Google 翻譯備援
+Copied translation	已複製翻譯
+Nothing to copy yet	尚無可複製的內容
+Nothing to paste yet	尚無可貼上的內容
+Type or paste text	輸入或貼上文字
+Translates when you pause	暫停輸入時翻譯
+Translation	翻譯
+Google Translate	Google 翻譯
+OpenCode · Google Translate fallback	OpenCode · Google 翻譯備援
+Scope	範圍
+Event description	活動說明
+Glass Preset	玻璃效果預設
+Search applications	搜尋應用程式
+Price symbol	股票代號
+Search for a city	搜尋城市
+Scrollbar	捲軸
+Press a shortcut	按下快速鍵
+Filter actions	篩選動作
+Accessibility Required	需要輔助使用權限
+Not Now	稍後再說
+Combo draft	組合草稿
+Bundle ID	Bundle ID
+Pattern	模式
+Use Hyperkey	使用 Hyperkey
+Type a duration above, or start a quick preset	請在上方輸入時間，或啟動快速預設值
+Minimized	已最小化
+Open Bluetooth Settings	開啟藍牙設定
+Open Privacy Settings	開啟隱私權設定
+Allow Bluetooth	允許藍牙
+Weather hero	天氣主視覺
+Units	單位
+City suggestions	城市建議
+Allow Calendar	允許取用行事曆
+Allow Camera	允許取用相機
+Snap	快照
+Dismiss Context	移除內容
+Latest	最新
+Copy Code	複製程式碼
+Item	項目
+Root	主畫面
+Scan failed	掃描失敗
+Partial scan	部分掃描
+Restart Switchblade to install update	重新啟動 Switchblade 以安裝更新
+Automatic updates on	自動更新已開啟
+Automatic updates off	自動更新已關閉
+Try another port or open Processes to inspect live sockets	請嘗試其他連接埠，或開啟「處理程序」檢查使用中的通訊端
+Set Alias	設定別名
+No aliases yet	尚無別名
+· Needed to paste into other apps	· 貼到其他應用程式時需要
+Copied · Enable Switchblade in Privacy → Accessibility	已複製 · 請在「隱私權」→「輔助使用」中啟用 Switchblade
+No matching apps	沒有相符的應用程式
+Allow Accessibility for Windows	允許「輔助使用」取用視窗
+Allow Accessibility to Paste	允許「輔助使用」以貼上
+Enable Switchblade in Privacy → Accessibility	請在「隱私權」→「輔助使用」中啟用 Switchblade
+Try a different app name or PID	請嘗試其他應用程式名稱或 PID
+Add emoji…	新增表情符號…
+Add these emoji to your combo	將這些表情符號加入你的組合
+Press ↵ to append them to the draft above	按 ↵ 將其附加到上方草稿
+Save these emoji as a combo	將這些表情符號儲存為組合
+Press ↵ to name it, then search the name to paste it whole	按 ↵ 命名，之後搜尋名稱即可整組貼上
+Try another keyword or clear your filter	請嘗試其他關鍵字或清除篩選條件
+Follow a stock or crypto symbol, like AAPL or BTC	追蹤股票或加密貨幣代號，例如 AAPL 或 BTC
+Up to 3 on Root	主畫面最多 3 個
+No widgets on Root	主畫面上沒有小工具
+Enter a ticker symbol	輸入股票代號
+Try AAPL for Apple or BTC for Bitcoin.	試試 AAPL（Apple）或 BTC（Bitcoin）。
+… +1 more line	… +1 行
+Loading Calendar events…	正在載入行事曆活動…
+Reading upcoming meetings from Calendar	正在從行事曆讀取即將到來的會議
+Try another title or calendar name	請嘗試其他標題或行事曆名稱
+Looking further ahead…	正在查看更遠的日期…
+Scanning upcoming calendar events	正在掃描即將到來的行事曆活動
+Clear schedule	目前沒有行程
+Refreshing price	正在重新整理價格
+Copy Price	複製價格
+Open on Yahoo Finance	在 Yahoo Finance 中開啟
+Quote unavailable	報價無法使用
+Loading chart…	正在載入圖表…
+DAY RANGE	當日範圍
+PREV CLOSE	前收盤
+52W RANGE	52 週範圍
+Save Window Layout…	儲存視窗配置…
+Refresh Windows	重新整理視窗
+Couldn't read saved layouts	無法讀取已儲存的配置
+Couldn't read open window frames	無法讀取開啟中的視窗框架
+Skipped ambiguous windows; nothing to save	已略過不明確的視窗；沒有可儲存的內容
+No resizable windows on this desktop	此桌面上沒有可調整大小的視窗
+Couldn't save. Reopen layouts to refresh.	無法儲存。請重新開啟配置以重新整理。
+Give the layout a name first	請先為配置命名
+Couldn't save layout	無法儲存配置
+Couldn't focus window	無法將焦點移至視窗
+Couldn’t read the window list. Try Restore again.	無法讀取視窗清單。請再試一次「還原」。
+Couldn’t verify both windows. Try Restore again.	無法驗證這兩個視窗。請再試一次「還原」。
+Window: Restored pair	視窗：已還原配對
+Switch to Window	切換至視窗
+Pair with Current	與目前視窗配對
+Restore Window	還原視窗
+Minimize Window	最小化視窗
+Close Window	關閉視窗
+Couldn't close window	無法關閉視窗
+Closed window	已關閉視窗
+Couldn't update window	無法更新視窗
+Restored window	已還原視窗
+Minimized window	已最小化視窗
+No active window to resize	沒有可調整大小的使用中視窗
+No previous frame to restore	沒有可還原的先前框架
+Couldn't move window	無法移動視窗
+Use in Open Dialog	在開啟對話方塊中使用
+Copy for Open Dialog	複製供開啟對話方塊使用
+Reference rate	參考匯率
+Rate	匯率
+Review text and languages before translating	翻譯前請先檢查文字與語言
+Open Browser Tabs	開啟瀏覽器分頁
+Switch to Tab	切換至分頁
+Close Tab	關閉分頁
+Copy Tab URL	複製分頁 URL
+Save as Quicklink	儲存為快速連結
+Refresh Tabs	重新整理分頁
+Open Processes	開啟程序
+Copy Summary	複製摘要
+Refresh	重新整理
+Set as Default Input	設為預設輸入
+Set as Default Output	設為預設輸出
+Set as Default Output & Input	設為預設輸出與輸入
+Unpin from Favorites	從最愛取消釘選
+Add to Favorites	加入最愛
+Unmute	取消靜音
+Mute	靜音
+Bluetooth Devices	藍牙裝置
+Refresh Devices	重新整理裝置
+Copy Expression & Answer	複製運算式與答案
+Delete Entry	刪除項目
+Clear Calculator History	清除計算機歷史記錄
+Paste Result	貼上結果
+Paste Together (Newlines)	合併貼上（換行）
+Paste Together (Markdown List)	合併貼上（Markdown 清單）
+Unpin Entry	取消釘選項目
+Pin Entry	釘選項目
+Copy to Clipboard	複製到剪貼簿
+Preview Image	預覽圖片
+Quick Look Image	快速查看圖片
+Copy Image Text	複製圖片文字
+Copy Markdown Link	複製 Markdown 連結
+Copy Body Text	複製內文文字
+Clear Unpinned	清除未釘選項目
+Paste as Plain Text	貼上為純文字
+Paste Clean URL (Strip Tracking)	貼上清理後的 URL（移除追蹤參數）
+Paste Pretty JSON	貼上格式化後的 JSON
+Paste as Single Line	貼上為單行
+Paste Trimmed	貼上並去除頭尾空白
+Paste Title Case	貼上為標題大小寫
+Paste UPPERCASE	貼上為大寫
+Paste lowercase	貼上為小寫
+Ask AI About This Clip	向 AI 詢問此剪貼片段
+Add to Paste Stack	加入貼上佇列
+Open Paste Deck	開啟貼上堆疊
+Clear Paste Stack	清除貼上佇列
+Paste Combined Text	貼上合併後的文字
+Switch to Markdown List	切換為 Markdown 清單
+Switch to Newlines	切換為換行
+Cancel Preview	取消預覽
+Return to Clipboard List	返回剪貼簿清單
+Paste Top Card	貼上頂部卡片
+Sink Card to Bottom	將卡片移至底部
+Drop Top Card from Deck	從貼上堆疊移除頂部卡片
+Clear Paste Deck	清除貼上堆疊
+Show Contact	顯示聯絡人
+Open Contact	開啟聯絡人
+Open in Contacts	在「聯絡人」中開啟
+Compose Email	撰寫電子郵件
+FaceTime Video	FaceTime 視訊
+FaceTime Audio	FaceTime 音訊
+Refresh Contacts	重新整理聯絡人
+JSON Web Token	JSON Web 權杖
+Text replacement	文字取代
+Reload Plugin	重新載入外掛
+Reset Plugin Data	重設外掛資料
+Browse open browser tabs	瀏覽已開啟的瀏覽器分頁
+Refresh Price	重新整理價格
+Press ↵ again to restart	再按一次 ↵ 重新啟動
+Press ↵ again to shut down	再按一次 ↵ 關機
+Press ↵ again to sign out	再按一次 ↵ 登出
+Press ↵ again to log out	再按一次 ↵ 登出
+Press ↵ again to empty Recycle Bin	再按一次 ↵ 清空資源回收筒
+Press ↵ again to empty trash	再按一次 ↵ 清空垃圾桶
+Press ↵ again to confirm	再按一次 ↵ 確認
+Allow Sleep	允許休眠
+Prevent Sleep	防止休眠
+Your PC stays awake when idle	閒置時您的電腦保持喚醒
+Your Mac stays awake when idle	閒置時您的 Mac 保持喚醒
+Showing hidden files in Finder	正在 Finder 中顯示隱藏檔案
+Showing hidden files in Explorer	正在檔案總管中顯示隱藏檔案
+Show or hide hidden files in Explorer	顯示或隱藏檔案總管中的隱藏檔案
+Muted · Default microphone is muted	已靜音 · 預設麥克風已靜音
+Unmuted · Mute or unmute default microphone	已取消靜音 · 將預設麥克風靜音或取消靜音
+No other apps to hide	沒有其他 App 可隱藏
+Hid 1 other app	已隱藏 1 個其他 App
+No open apps to unhide	沒有可取消隱藏的已開啟 App
+Unhid 1 app	已取消隱藏 1 個 App
+No ejectable disks	沒有可退出的磁碟
+Ejecting 1 disk…	正在退出 1 個磁碟…
+Grant Accessibility to dismiss notifications	授予「輔助使用」權限以關閉通知
+No notifications to dismiss	沒有可關閉的通知
+Dismissed 1 notification	已關閉 1 則通知
+Toggle Selected Item	切換選取的項目
+Toggle App and Files	切換 App 與檔案
+Review Login Items in System Settings	在「系統設定」中檢視登入項目
+Memory	記憶體
+Disk Available	可用磁碟空間
+Retry Translation	重試翻譯
+Translate Now	立即翻譯
+Copy Translation	複製翻譯
+Paste Translation	貼上翻譯
+Swap Languages	交換語言
+Change Target Language	變更目標語言
+Change Source Language	變更來源語言
+Allow Google Translate Fallback	允許 Google 翻譯備援
+Use OpenCode Only	僅限 OpenCode
+Change Price Symbol	變更價格符號
+Set Price Symbol	設定價格符號
+No summon hotkey active · select to retry	未啟用叫出快速鍵 · 選取以重試
+Currently ⌘Space · switch to ⌥Space	目前為 ⌘Space · 切換至 ⌥Space
+Currently {key} · switch to ⌘Space	目前為 {key} · 切換至 ⌘Space
+Disable macOS Spotlight ⌘Space and switch from {key}	停用 macOS Spotlight 的 ⌘Space 並從 {key} 切換
+{n} matches	{n} 筆相符
+Local	目前位置
+Type	類型
+Source	來源
+Alias	別名
+Search {name}...	搜尋 {name}…
+Switch to {name}	切換至 {name}
+Fetching USD price	正在取得 USD 價格
+USD price unavailable	USD 價格無法使用
+Refreshing	正在重新整理
+Open Calendar Settings  ↵	開啟行事曆設定  ↵
+Continue  ↵	繼續  ↵
+Section	區段
+H	最高
+L	最低
+@kg	公斤|千克
+@g	克|公克
+@l	升|公升
+Check Again	重新檢查
+Checking Accessibility…	正在檢查輔助使用…
+Checking automatically while you enable it.	啟用時會自動檢查。

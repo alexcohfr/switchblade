@@ -652,3 +652,876 @@ Search {name} for "{q}"	在 {name} 中搜索“{q}”
 @hr	小时
 @min	分钟
 @s	秒
+Couldn’t copy to clipboard	无法复制到剪贴板
+Pasted image	已粘贴图片
+Copied image	已复制图片
+Show in File Explorer	在文件资源管理器中显示
+Show in Folder	在文件夹中显示
+Switch Output & Input	切换输出和输入
+Customize Root Widgets	自定义 Root 小组件
+Refresh Menu Items	刷新菜单项
+Downloads unavailable in preview	预览中无法使用下载
+Nothing playing	未在播放
+No files in Downloads	“下载”中没有文件
+Unavailable on Linux	在 Linux 上不可用
+Finish editing before importing	请先完成编辑再导入
+Color picker disabled in demo	演示模式下已禁用取色器
+Color picker unavailable	取色器不可用
+Reloading apps…	正在重新加载应用…
+Reset all learned ranking	已重置所有已学习的排序
+Press ↵ again to reset all ranking	再按一次 ↵ 重置所有排序
+No hidden items	没有隐藏的项目
+Open In… is unavailable on Linux	“在…中打开”在 Linux 上不可用
+Reset timer	计时器已重置
+Removed timer	已移除计时器
+Cleared finished timers	已清除已结束的计时器
+Browser does not expose this action	浏览器未提供此操作
+Tab unavailable · Refresh the list	标签页不可用 · 请刷新列表
+Closed tab	已关闭标签页
+Copied tab URL	已复制标签页 URL
+Cleared unpinned	已清除未固定项目
+plain text	纯文本
+clip	剪贴片段
+Image file missing	图片文件缺失
+Copied clip	已复制剪贴片段
+Copied image text	已复制图片文本
+No text found in image	图片中未找到文本
+Copied Markdown link	已复制 Markdown 链接
+Copied preview text	已复制预览文本
+Unpinned	已取消固定
+Deleted	已删除
+transform	转换
+Nothing to transform	没有可转换的内容
+Protected system process	受保护的系统进程
+Refresh Processes	刷新进程
+Camera disabled in demo	演示模式下已禁用相机
+Photo saved & copied	照片已保存并复制
+Photo copied	已复制照片
+Waiting for frame…	正在等待画面…
+Opened scanned URL	已打开扫描到的 URL
+Switched camera	已切换相机
+Switched to °F	已切换到 °F
+Switched to °C	已切换到 °C
+Using current location…	正在使用当前位置…
+Refreshing forecast…	正在刷新预报…
+Copied weather summary	已复制天气摘要
+Couldn't open calendar	无法打开日历
+Copied meeting link	已复制会议链接
+Copied message	已复制消息
+Copied event details	已复制事件详情
+Refreshing schedule…	正在刷新日程…
+App changed — select it again	应用已更改 — 请重新选择
+Force quit	强制退出
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	无法安全复制密码（Wayland 上需要 wl-clipboard 2.3+）
+Couldn't copy password safely	无法安全复制密码
+Quicklinks changed. Choose a link again.	快速链接已更改。请重新选择链接。
+Run as Administrator (demo)	以管理员身份运行（演示）
+Quick Look disabled in demo	演示模式下已禁用快速查看
+Quick Look unavailable	快速查看不可用
+Packaged apps can't be shown in File Explorer	打包应用无法在文件资源管理器中显示
+Couldn't open terminal	无法打开终端
+Type a search query first	请先输入搜索查询
+Copied URL	已复制 URL
+Copied path	已复制路径
+Copied password	已复制密码
+Demo prices are fixed	演示价格是固定的
+Price refresh unavailable	价格刷新不可用
+password	密码
+answer	回答
+Could not change Keep Awake	无法更改“保持唤醒”
+Could not change hidden files	无法更改隐藏文件
+Explorer	资源管理器
+Finder	访达
+No microphone volume control	麦克风没有音量控制
+Microphone muted	麦克风已静音
+Microphone unmuted	麦克风已取消静音
+No frontmost app detected	未检测到前台应用
+Couldn't open Recycle Bin	无法打开回收站
+Windows couldn't complete that action	Windows 无法完成该操作
+Copied system summary	已复制系统摘要
+Refreshed	已刷新
+This output has no volume control	此输出设备没有音量控制
+Muted	已静音
+Unmuted	已取消静音
+Refreshed audio devices	已刷新音频设备
+Screen OCR ready	屏幕 OCR 已就绪
+Screen OCR is already running	屏幕 OCR 已在运行
+Screen capture or text recognition failed	截屏或文本识别失败
+No text found in selection	所选区域中未找到文本
+Audio device unavailable	音频设备不可用
+No input devices	没有输入设备
+No output devices	没有输出设备
+Fixed	固定
+Loading audio devices…	正在加载音频设备…
+Waiting for system audio	正在等待系统音频
+No audio devices	没有音频设备
+Connect speakers, headphones, or a microphone	连接扬声器、耳机或麦克风
+Try another device name or clear your filter	尝试其他设备名称或清除筛选
+Couldn't schedule meeting reminders	无法安排会议提醒
+Checking Calendar…	正在检查日历…
+Meetings overlap · Choose one to join	会议时间重叠 · 请选择一个加入
+No upcoming meetings with a link	没有带链接的即将到来的会议
+Copy Event Details	复制事件详情
+Couldn't create event	无法创建事件
+Allow Calendar access in Settings to save the event	请在设置中允许访问日历以保存事件
+No writable default calendar	没有可写入的默认日历
+Check the event date and local time	请检查事件日期和本地时间
+Meeting reminders on	会议提醒已开启
+Meeting reminders off	会议提醒已关闭
+Saving event	正在保存事件
+Tab to edit details	按 Tab 编辑详情
+Event draft	事件草稿
+Can't start selection capture — reopen Switchblade	无法开始选区捕获 — 请重新打开 Switchblade
+Focus changed — select the text again	焦点已更改 — 请重新选择文本
+Allow Accessibility to read the selection	允许辅助功能读取所选内容
+Secure field excluded	已排除安全输入框
+App didn't respond — wait until it's ready	应用未响应 — 请等待其就绪
+Couldn't confirm the editor — nothing was sent	无法确认编辑器 — 未发送任何内容
+Selection unavailable — use another editor	所选内容不可用 — 请使用其他编辑器
+Selection changed — select the text again	所选内容已更改 — 请重新选择文本
+Incomplete selection — select one block of text	所选内容不完整 — 请选择单个文本块
+Selection too large — select less text	所选内容过大 — 请少选一些文本
+Select some text first	请先选择一些文本
+Can't paste into this app	无法粘贴到此应用
+OpenCode server isn't reachable	无法连接 OpenCode 服务器
+Continued in Chat	已在聊天中继续
+Wait for answer to finish	请等待回答完成
+No answer to paste	没有可粘贴的回答
+No answer from OpenCode	OpenCode 未返回回答
+OpenCode request failed	OpenCode 请求失败
+Default changed via CLI. Save to replace it or press Esc to keep it.	默认值已通过 CLI 更改。保存即可替换，或按 Esc 保留当前值。
+AI command model reset to server default	AI 命令模型已重置为服务器默认值
+Default AI command model saved	默认 AI 命令模型已保存
+Copied model	已复制模型
+OpenCode URL reset to auto-discovery	OpenCode URL 已重置为自动发现
+Use Server Password instead of user:pass@ in URL	请在 URL 中改用服务器密码，不要使用 user:pass@
+Enter a valid http:// or https:// URL without query or fragment	输入有效的 http:// 或 https:// URL，不含查询参数或片段
+Free	免费
+Detached clipboard	已取消关联剪贴板
+Attached clipboard	已关联剪贴板
+Copied answer	已复制回答
+No answer to copy	没有可复制的回答
+Couldn't open session in OpenCode	无法在 OpenCode 中打开会话
+Send a message first to open in OpenCode	请先发送消息，再在 OpenCode 中打开
+No OpenCode session to open yet	尚无可打开的 OpenCode 会话
+Starting OpenCode…	正在启动 OpenCode…
+Opening OpenCode…	正在打开 OpenCode…
+Approved permission	已批准权限
+Denied permission	已拒绝权限
+New thread	新对话
+Interrupted session	已中断会话
+Steer session…	引导会话…
+Steer follow-up…	引导追问…
+Copied	已复制
+Press ↵ to retry	按 ↵ 重试
+Enter	Enter
+No models available	没有可用的模型
+Open OpenCode to add a provider or enable a model	打开 OpenCode 以添加提供商或启用模型
+Password required	需要密码
+Enter your OpenCode server password in Settings	请在设置中输入 OpenCode 服务器密码
+OpenCode isn’t running	OpenCode 未运行
+Start OpenCode to chat and run AI commands	启动 OpenCode 以聊天和运行 AI 命令
+Free models included, no account needed · ⌘, for a remote server	含免费模型，无需账户 · ⌘, 用于远程服务器
+Ask OpenCode	询问 OpenCode
+Filter models or variants…	筛选模型或变体…
+No matching models	没有匹配的模型
+Loading models from OpenCode…	正在从 OpenCode 加载模型…
+↓ Latest	↓ 最新
+No text to save as a snippet	没有可保存为片段的文本
+No text to ask about	没有可询问的文本
+Attached the clip · ask anything	已附加剪贴片段 · 可随意提问
+last card	最后一张卡片
+Clip no longer in history	剪贴片段已不在历史记录中
+Paste Deck empty	粘贴队列已空
+Cycled card to bottom	已将卡片轮换到底部
+Cleared Paste Deck	已清空粘贴队列
+Paste Deck is empty	粘贴队列为空
+Paste interrupted · Queue kept	粘贴已中断 · 队列已保留
+Partial paste · Check the text before retrying · Queue kept	部分粘贴 · 请检查文本后重试 · 队列已保留
+Partial paste · Check the text before retrying	部分粘贴 · 请检查文本后重试
+Pasted stack	已粘贴队列片段
+Cleared Paste Stack	已清空粘贴栈
+Search Screenshots is macOS-only	“搜索截图”仅支持 macOS
+Refreshed screenshots	已刷新截图
+0 queued	0 项已排队
+Link	链接
++1 more line	+1 行
+Paste Together	合并粘贴
+Newlines	换行
+Markdown list	Markdown 列表
+Tab to switch	按 Tab 切换
+Drop non-text clips to combine. Queue stays unchanged.	移除非文本剪贴片段以合并。队列保持不变。
+Queue stays kept if paste fails	粘贴失败时仍会保留队列
+Copied email	已复制邮箱
+Copied phone number	已复制电话号码
+Couldn't open contact	无法打开联系人
+Refreshing contacts…	正在刷新联系人…
+Birthday	生日
+Email	邮箱
+Phone	电话
+Address	地址
+No Windows Contacts folder	没有 Windows 通讯录文件夹
+Contacts unavailable	通讯录不可用
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	将 .vcf 或 .contact 名片添加到 Windows 通讯录文件夹即可在此搜索
+Contacts integration is not supported on this platform	此平台不支持通讯录集成
+Loading contacts…	正在加载联系人…
+Reading your Windows Contacts folder	正在读取 Windows 通讯录文件夹
+Reading cards from Contacts	正在从通讯录读取名片
+Allow Contacts Access	允许访问通讯录
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade 会在本地搜索联系人并显示即将到来的生日。
+Contacts Access Denied	通讯录访问被拒绝
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Windows 无法读取通讯录文件夹。请检查该文件夹的访问权限，然后刷新。
+Enable Switchblade in Privacy & Security → Contacts, then return here.	请在“隐私与安全性”→“通讯录”中启用 Switchblade，然后返回此处。
+Contacts Access Restricted	通讯录访问受限
+Check Screen Time restrictions or ask your administrator to allow access.	请检查“屏幕使用时间”限制，或请管理员允许访问。
+Couldn’t Load Contacts	无法加载联系人
+Check that you can open your Contacts folder in File Explorer.	请确认你可以在文件资源管理器中打开“通讯录”文件夹。
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	请在“系统设置”›“隐私与安全性”›“通讯录”中检查 Switchblade 的访问权限。
+Try another name, company, email or phone	尝试其他姓名、公司、邮箱或电话
+No shared contacts	没有共享的联系人
+Only contacts you share with Switchblade appear here	只有你与 Switchblade 共享的联系人会显示在此处
+No contacts	没有联系人
+Your Windows Contacts folder is empty	你的 Windows 通讯录文件夹为空
+Your contacts will appear here	你的联系人会显示在此处
+Contacts · Limited Access	通讯录 · 受限访问
+OpenCode password saved	OpenCode 密码已保存
+OpenCode password cleared	OpenCode 密码已清除
+Open Dictionary	打开词典
+Copy Answer	复制回答
+Look Up Selected Word	查询所选单词
+Copy Selected Synonym	复制所选同义词
+Copy Definition	复制释义
+Copy Etymology	复制词源
+Copy Headword	复制词头
+Looking up…	正在查询…
+Copied definition	已复制释义
+Copied etymology	已复制词源
+Definitions, synonyms, and word origins	释义、同义词和词源
+Look up any word	查询任意单词
+Searching definitions and thesaurus	正在搜索释义和同义词库
+No exact match	没有精确匹配
+DERIVATIVES	派生词
+No synonyms found	未找到同义词
+synonyms	同义词
+ANTONYMS	反义词
+No origin recorded	未记录词源
+ORIGIN	词源
+Add to Combo	添加到组合
+Save Combo…	保存组合…
+Remove Last Emoji	移除最后一个表情符号
+Cancel Combo	取消组合
+Rename Combo…	重命名组合…
+Remove Combo	移除组合
+Unpin Favorite	取消固定收藏
+Pin to Favorites	固定到收藏
+Save Emoji Combo…	保存表情符号组合…
+Pick at least one emoji first	请先选择至少一个表情符号
+Paste or copy a few emoji first	请先粘贴或复制几个表情符号
+Couldn’t remove combo. Check emoji-combos.tsv.	无法移除组合。请检查 emoji-combos.tsv。
+Couldn’t save. Check emoji-combos.tsv for changes.	无法保存。请检查 emoji-combos.tsv 是否有更改。
+Give the combo a name first	请先为组合命名
+Couldn’t save. Check emoji-favorites.tsv.	无法保存。请检查 emoji-favorites.tsv。
+Rename Combo	重命名组合
+Save Emoji Combo	保存表情符号组合
+New combo	新组合
+Name, e.g. always has been	名称，例如 always has been
+Search the name in Emoji to paste the whole combo	在表情符号中搜索名称即可粘贴整个组合
+Pick emoji to build a combo	选择表情符号以创建组合
+an argument	参数
+Editing disabled in demo	演示模式下已禁用编辑
+Bundled extension has no local manifest file	内置扩展没有本地清单文件
+Extensions folder disabled in demo	演示模式下已禁用扩展文件夹
+Couldn't open extensions folder	无法打开扩展文件夹
+Still converting the last one…	仍在转换上一个…
+Couldn’t create a scratch folder	无法创建临时文件夹
+Copy Path	复制路径
+Copy Source Link	复制源链接
+Reload Library	重新加载库
+Edit GIF Settings	编辑 GIF 设置
+Copied source link	已复制源链接
+Couldn’t open the folder	无法打开文件夹
+Couldn't start OpenCode	无法启动 OpenCode
+Approve Permission	批准权限
+Deny Permission	拒绝权限
+Paste Answer	粘贴回答
+Switch Model	切换模型
+Copy Session ID	复制会话 ID
+Interrupt Session	中断会话
+New Thread	新对话
+Quick-Steer in Chat	在聊天中快速引导
+Use Current Location	使用当前位置
+Switch to Celsius (°C)	切换到摄氏度 (°C)
+Switch to Fahrenheit (°F)	切换到华氏度 (°F)
+Refresh Forecast	刷新预报
+Copy Weather Summary	复制天气摘要
+Paste Snippet	粘贴片段
+Copy Expanded	复制展开内容
+Edit Snippet	编辑片段
+Enter Argument	输入参数
+Run on Selection & Paste Back	对所选内容运行并粘贴回去
+Run on Clipboard & Copy	对剪贴板内容运行并复制
+Open in Editor	在编辑器中打开
+Open Manifest in Editor	在编辑器中打开清单
+Copy Command Title	复制命令标题
+New from Clipboard	从剪贴板新建
+Delete Snippet	删除片段
+Save Current Browser Tab	保存当前浏览器标签页
+Open Quicklink	打开快速链接
+Edit Quicklink	编辑快速链接
+New Quicklink	新建快速链接
+Edit quicklinks.tsv	编辑 quicklinks.tsv
+Delete Quicklink	删除快速链接
+Copy Meeting Link	复制会议链接
+Copy Running Late Message	复制迟到通知消息
+Refresh Schedule	刷新日程
+Uninstall App	卸载应用
+Run as Administrator	以管理员身份运行
+Copy Name	复制名称
+Open Folder	打开文件夹
+Open In…	在…中打开
+Open in Terminal	在终端中打开
+Copy File	复制文件
+Copy Result	复制结果
+Copy Contrast Ratio	复制对比度
+Copy HEX	复制 HEX
+Copy RGB	复制 RGB
+Copy HSL	复制 HSL
+Copy OKLCH	复制 OKLCH
+Focus Search	聚焦搜索
+Open in Browser	在浏览器中打开
+Quit Process (SIGTERM)	退出进程 (SIGTERM)
+Force Kill (SIGKILL)	强制终止 (SIGKILL)
+Copy PID	复制 PID
+Open Setting	打开设置项
+Copy Settings URL	复制设置链接
+Paste Back	粘贴回去
+Copy Transformed	复制转换结果
+Paste Emoji	粘贴表情符号
+Copy Emoji	复制表情符号
+Copy Emoji Name	复制表情符号名称
+Run Command	运行命令
+Open Scanned URL	打开扫描到的 URL
+Copy Scanned URL	复制扫描到的 URL
+Copy Photo	复制照片
+Save Photo	保存照片
+Couldn’t save shortcuts	无法保存快捷键
+Already your summon shortcut	已是你的唤起快捷键
+Reserved for Summon Switchblade	已保留用于唤起 Switchblade
+Shortcuts changed. Press the keys again.	快捷键已更改。请重新按键。
+Multiple owners. Remove duplicates in Hotkeys.	有多个项目占用该快捷键。请在快捷键中移除重复项。
+Shortcut changed. Press the keys again.	快捷键已更改。请重新按键。
+Enable or reinstall this item first	请先启用或重新安装此项目
+Already using default shortcut	已使用默认快捷键
+No shortcut to remove	没有可移除的快捷键
+Unsupported key for a shortcut	不支持用作快捷键的按键
+Restoring your previous keyboard mapping	正在恢复之前的键盘映射
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	无法恢复键盘映射。按 ⌘R 重试。
+Copied query	已复制查询
+Refreshed processes	已刷新进程
+Stopped	已停止
+Stopped steering	已停止引导
+Copied code	已复制代码
+Copied glass values	已复制玻璃参数
+Move Up in Favorites	在收藏中上移
+Move Down in Favorites	在收藏中下移
+None (unavailable)	无（不可用）
+Turn off Spotlight’s ⌘Space shortcut in System Settings	在系统设置中关闭 Spotlight 的 ⌘Space 快捷键
+Record Hotkey	录制快捷键
+Use Alt+Space	使用 Alt+Space
+Use Ctrl+Space	使用 Ctrl+Space
+Use ⌥Space	使用 ⌥Space
+Use ⌃Space	使用 ⌃Space
+Reset to Default	恢复默认
+Cut	剪切
+Enter argument…	输入参数…
+Describe your event	描述事件
+Couldn't read menu items	无法读取菜单项
+Menu access unavailable	菜单访问不可用
+Menu item unavailable	菜单项不可用
+Import Snippets…	导入片段…
+Import Quicklinks…	导入快速链接…
+Undo Last Import	撤销上次导入
+Import undone	已撤销导入
+Couldn't read this export. Check its format and size.	无法读取此导出文件。请检查其格式和大小。
+Choose a Raycast JSON export or an Alfred collection	选择 Raycast JSON 导出文件或 Alfred 集合
+Choose a Raycast snippet JSON or an Alfred collection	选择 Raycast 片段 JSON 或 Alfred 集合
+Choose a Raycast Quicklinks JSON export	选择 Raycast 快速链接 JSON 导出文件
+snippet	片段
+snippets	片段
+quicklink	快速链接
+quicklinks	快速链接
+Plugin pack not found	未找到插件包
+Plugin has no resolved .wasm module path	插件没有已解析的 .wasm 模块路径
+Could not read plugin module (missing, symlink, or over 16 MiB)	无法读取插件模块（缺失、为符号链接或超过 16 MiB）
+Copied secret	已复制机密
+plugin text	插件文本
+No plugin module to reload	没有可重新加载的插件模块
+Could not read plugin module	无法读取插件模块
+Plugin data cleared	已清除插件数据
+Plugin error	插件错误
+Waiting for plugin results	正在等待插件结果
+Try a different search	尝试其他搜索
+Nothing to show	无可显示内容
+Plugin	插件
+Form	表单
+Plugin stopped	插件已停止
+Couldn't load plugin	无法加载插件
+Submit	提交
+No plugin open	没有打开的插件
+Run a plugin command from Search.	在搜索中运行插件命令。
+Detail	详情
+Finish editing this Quicklink first	请先完成编辑此快速链接
+No active browser tab found	未找到活动的浏览器标签页
+This tab has no supported URL	此标签页没有受支持的 URL
+Quicklink not found	未找到快速链接
+Couldn't save. Check quicklinks.tsv	无法保存。请检查 quicklinks.tsv。
+No quicklink selected	未选择快速链接
+This link changed elsewhere. Reopen it to edit the latest version.	此链接已在其他位置更改。请重新打开以编辑最新版本。
+Couldn't save. Check for changes to quicklinks.tsv	无法保存。请检查 quicklinks.tsv 是否有更改。
+Not installed	未安装
+System Default	系统默认
+Try another name or clear the search	尝试其他名称或清除搜索
+Search ({query})	搜索 ({query})
+Direct URL	直接 URL
+Built-in	内置
+Custom	自定义
+Trigger	触发方式
+Opens In	打开方式
+Keyword	关键词
+Name	名称
+Switchblade docs	Switchblade 文档
+https://example.com or …?q={query}	https://example.com 或 …?q={query}
+Add {query} to the link to create a search shortcut.	在链接中添加 {query} 即可创建搜索快捷方式。
+Try another keyword or name	尝试其他关键词或名称
+No quicklinks yet	尚无快速链接
+Save search URLs or active browser tabs for instant launch	保存搜索 URL 或活动浏览器标签页以便快速启动
+New quicklink	新建快速链接
+Couldn’t save aliases	无法保存别名
+Type an alias first	请先输入别名
+Analyze Storage	分析存储
+Reset Ranking	重置排序
+Bluetooth Device	蓝牙设备
+Type a bundle ID or app name	输入 Bundle ID 或应用名称
+Type a pattern to ignore	输入要忽略的模式
+Already ignored, or not a valid ID	已忽略或 ID 无效
+Already ignored, or empty pattern	已忽略或模式为空
+Couldn't clear the password	无法清除密码
+Couldn't save that password	无法保存该密码
+Type a password first	请先输入密码
+No matching currencies	没有匹配的货币
+Try a code or a name, like IDR or Rupiah	尝试输入代码或名称，例如 IDR 或 Rupiah
+Accessibility enabled	已启用辅助功能
+Import disabled in demo	演示模式下已禁用导入
+Tray icon	托盘图标
+Menu bar icon	菜单栏图标
+Clipboard History on	剪贴板历史已开启
+Clipboard History off	剪贴板历史已关闭
+Clipboard items shown in search	搜索中显示剪贴板项目
+Clipboard items hidden from search	搜索中隐藏剪贴板项目
+Files shown in search	搜索中显示文件
+Files hidden from search	搜索中隐藏文件
+Ignore API Keys & Secrets on	已开启忽略 API 密钥和机密
+Ignore API Keys & Secrets off	已关闭忽略 API 密钥和机密
+Link Previews on	链接预览已开启
+Link Previews off	链接预览已关闭
+Hidden from screen share	屏幕共享时隐藏
+Visible in screen share	屏幕共享时可见
+Panel starts compact	面板启动时为紧凑模式
+Panel starts expanded	面板启动时为展开模式
+Alt+Tab window switcher on	Alt+Tab 窗口切换器已开启
+Alt+Tab switcher on (shortcut hook unavailable)	Alt+Tab 切换器已开启（快捷键挂钩不可用）
+⌘Tab window switcher on	⌘Tab 窗口切换器已开启
+⌘Tab switcher on (grant Accessibility in Permissions)	⌘Tab 切换器已开启（请在权限设置中授予辅助功能权限）
+Alt+Tab window switcher off	Alt+Tab 窗口切换器已关闭
+⌘Tab window switcher off	⌘Tab 窗口切换器已关闭
+Copied CLI command	已复制 CLI 命令
+Row types hidden	已隐藏行类型
+Row types shown	已显示行类型
+Inline autocomplete on	行内自动补全已开启
+Inline autocomplete off	行内自动补全已关闭
+GIF Mode on: search GIF in Root	GIF 模式已开启：在 Root 中搜索 GIF
+GIF Mode off	GIF 模式已关闭
+Reading Windows Contacts…	正在读取 Windows 通讯录…
+Check Screen Time or ask your administrator	请检查“屏幕使用时间”或询问管理员
+Can’t verify access. Check Privacy & Security › Contacts.	无法验证访问权限。请检查“隐私与安全性”›“通讯录”。
+Restored Spotlight ⌘Space (⌥Space unavailable)	已恢复 Spotlight ⌘Space（⌥Space 不可用）
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space 不可用 — 请在系统设置中重新启用 Spotlight
+Dock icon shown	已显示程序坞图标
+Dock icon hidden	已隐藏程序坞图标
+Start with Windows enabled	已启用随 Windows 启动
+Launch at login enabled	已启用登录时启动
+Start with Windows disabled	已禁用随 Windows 启动
+Launch at login disabled	已禁用登录时启动
+Approve Switchblade in System Settings › Login Items	请在“系统设置”›“登录项”中批准 Switchblade
+Couldn't update startup setting	无法更新启动设置
+Couldn't update login item — install in Applications first	无法更新登录项 — 请先安装到“应用程序”文件夹
+Feedback link disabled in demo	演示模式下已禁用反馈链接
+Couldn't open feedback page	无法打开反馈页面
+1 match	1 个匹配项
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	使用 X11 或 GlobalShortcuts；否则绑定 switchblade --show。
+Add from an item	从项目中添加
+Hidden	已隐藏
+Try another name or an alias	尝试其他名称或别名
+No applications yet	尚无应用
+They appear here once Switchblade has found them	Switchblade 找到后会将它们显示在此处
+Custom URL	自定义 URL
+Auto-discovery	自动发现
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374（留空则自动）
+Leave empty to auto-discover via service.json (49374, fallback 4096).	留空以通过 service.json 自动发现（49374，备用 4096）。
+Remote servers	远程服务器
+Enter an http:// or https:// base URL. Put credentials in Server Password.	输入 http:// 或 https:// 基础 URL。凭据请填写在“服务器密码”中。
+Custom default	自定义默认
+Filter models or type provider/model#variant	筛选模型或输入 provider/model#variant
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	用于询问 AI 和 AI 命令。↑↓ 选择，↵ 保存。
+The variant is optional. For example: provider/model#variant	变体可选。例如：provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	没有匹配的模型。按 ↵ 保存自定义 provider/model。
+How Switchblade chooses a model	Switchblade 如何选择模型
+A command’s own model takes priority. Otherwise it uses this default.	命令自带的模型优先，否则使用此默认模型。
+Without a default	未设置默认模型时
+Ask AI and AI commands use the OpenCode server’s default model.	询问 AI 和 AI 命令使用 OpenCode 服务器的默认模型。
+A password is stored for OpenCode	已为 OpenCode 保存密码
+No password is stored	未保存密码
+Server password	服务器密码
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	以 HTTP Basic 认证发送（user: opencode）。存储在本地，仅你的账户可读取。
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	以 HTTP Basic 认证发送（user: opencode）。存储在本地（0600）。
+Nothing is ignored yet	尚未忽略任何内容
+No ignored apps	没有忽略的应用
+1 app skipped while recording	录制时跳过了 1 个应用
+apps	个应用
+Clips copied from the apps you add here are never recorded	从此处添加的应用中复制的剪贴片段永远不会被记录
+App name or .exe	应用名称或 .exe
+App ID or window class	应用 ID 或窗口类
+Bundle ID or app name	Bundle ID 或应用名称
+Matches active app on X11, Hyprland, and Sway	匹配 X11、Hyprland 和 Sway 上的活动应用
+Ignore clips copied from an app	忽略从应用复制的剪贴片段
+No patterns are ignored yet	尚未忽略任何模式
+No ignored patterns	没有忽略的模式
+1 pattern skipped while recording	录制时跳过了 1 个模式
+patterns	个模式
+Clips matching the patterns you add here are never recorded	匹配此处添加的模式的剪贴片段永远不会被记录
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	使用 * 通配符，例如 sk-*、ghp_*、Bearer *
+This snippet changed. Reopen it before editing.	此片段已更改。请重新打开后再编辑。
+Couldn't save. Check whether snippets.tsv changed or is read-only.	无法保存。请检查 snippets.tsv 是否已更改或为只读。
+Snippet auto-expand on	片段自动展开已开启
+Snippet auto-expand off	片段自动展开已关闭
+Clipboard trimmed to 256 KB	剪贴板内容已裁剪至 256 KB
+Copy some text first	请先复制一些文本
+Couldn't save snippets.tsv	无法保存 snippets.tsv
+No selection captured	未捕获到所选内容
+Scripts folder disabled in demo	演示模式下已禁用脚本文件夹
+Couldn't open scripts folder	无法打开脚本文件夹
+Loaded 1 script	已加载 1 个脚本
+Template changed. Open it again.	模板已更改。请重新打开。
+URL must start with https:// or http://	URL 必须以 https:// 或 http:// 开头
+Save as Snippet	保存为片段
+Standup update	站会更新
+Optional, e.g. ;standup	可选，例如 ;standup
+Type your snippet or insert a placeholder below	输入片段内容，或在下方插入占位符
+Symbol	符号
+Optional, e.g. text.quote	可选，例如 text.quote
+Tokens	变量
+Length	长度
+1 char	1 个字符
+Try another keyword or phrase	尝试其他关键词或短语
+No snippets yet	尚无片段
+Save reusable text with {date}, {time}, or {clipboard} placeholders	使用 {date}、{time} 或 {clipboard} 占位符保存可复用文本
+Optional	可选
+Only the first 3 named fields are editable; extras stay as written.	只有前 3 个命名字段可编辑；其余保持原样。
+Tab moves between fields. Esc cancels.	按 Tab 在字段间切换。按 Esc 取消。
+Press Return to continue, or Esc to cancel.	按 Return 继续，或按 Esc 取消。
+PREVIEW	预览
+Empty output	输出为空
+Field	字段
+Speedtest is off. Turn it on in Settings › Extensions.	速度测试已关闭。请在设置 › 扩展中开启。
+Copy Results	复制结果
+Back to Search	返回搜索
+Results copied	已复制结果
+Not reported	未报告
+Speed Test	速度测试
+Explore Folder	浏览文件夹
+Reveal in Finder	在访达中显示
+Mark for Trash	标记待删除
+Review Marked Items	查看已标记项目
+Rescan	重新扫描
+Scan Home Folder	扫描主文件夹
+Scan Data Volume	扫描数据卷
+Path copied	已复制路径
+Item no longer available	项目已不可用
+Wait for the scan to finish	请等待扫描完成
+This item is protected	此项目受保护
+Mark an item with ⌘D first	请先用 ⌘D 标记项目
+Can’t start the move. Rescan and try again.	无法开始移动。请重新扫描后重试。
+Press ⌘↵ to move the marked items to Trash	按 ⌘↵ 将已标记的项目移到废纸篓
+This app can’t be uninstalled here	无法在此卸载此应用
+An uninstall is already in progress	已有卸载正在进行
+Couldn’t start the scan.	无法开始扫描。
+Demo · No changes made	演示 · 未做任何更改
+Couldn’t start uninstall	无法开始卸载
+Couldn’t open Login Items	无法打开“登录项”
+Go back	返回
+Home	主目录
+Disk	磁盘
+Moving to Trash…	正在移到废纸篓…
+Couldn’t move these items	无法移动这些项目
+Review marked items	查看已标记项目
+Check permissions or rescan changed items	请检查权限或重新扫描已更改的项目
+Space is freed when you empty Trash	清空废纸篓后才会释放空间
+Manage Bluetooth devices in Settings	在设置中管理蓝牙设备
+Bluetooth Settings	蓝牙设置
+Battery	电池
+Start a timer, e.g. 12m pasta	启动计时器，例如 12m pasta
+New Timer	新建计时器
+Timers	计时器
+1 timer	1 个计时器
+Translate prefs unreadable · OpenCode only	无法读取翻译偏好 · 仅使用 OpenCode
+Press Return to translate · OpenCode only	按 Return 翻译 · 仅使用 OpenCode
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode 无法翻译此内容。无法读取翻译偏好，因此已关闭 Google Translate 回退。按 Return 重试。
+OpenCode isn't reachable, so Google Translate opened in the browser	无法连接 OpenCode，已在浏览器中打开 Google Translate
+Translation unavailable. Press Return to retry.	翻译不可用。按 Return 重试。
+Couldn’t save · Applies until you quit	无法保存 · 退出前有效
+OpenCode only	仅使用 OpenCode
+Google Translate fallback enabled	已启用 Google Translate 回退
+Copied translation	已复制翻译
+Nothing to copy yet	暂无可复制的内容
+Nothing to paste yet	暂无可粘贴的内容
+Type or paste text	输入或粘贴文本
+Translates when you pause	停顿后翻译
+Translation	翻译
+Google Translate	Google Translate
+OpenCode · Google Translate fallback	OpenCode · Google Translate 回退
+Scope	范围
+Event description	事件描述
+Glass Preset	玻璃预设
+Search applications	搜索应用程序
+Price symbol	交易代码
+Search for a city	搜索城市
+Scrollbar	滚动条
+Press a shortcut	按下快捷键
+Filter actions	筛选操作
+Accessibility Required	需要辅助功能权限
+Not Now	暂不
+Combo draft	组合草稿
+Bundle ID	Bundle ID
+Pattern	模式
+Use Hyperkey	使用 Hyper 键
+Type a duration above, or start a quick preset	在上方输入时长，或启动快速预设
+Minimized	已最小化
+Open Bluetooth Settings	打开蓝牙设置
+Open Privacy Settings	打开隐私设置
+Allow Bluetooth	允许蓝牙
+Weather hero	天气状况
+Units	单位
+City suggestions	城市建议
+Allow Calendar	允许日历
+Allow Camera	允许相机
+Snap	拍照
+Dismiss Context	移除上下文
+Latest	最新消息
+Copy Code	复制代码
+Item	项目
+Root	根目录
+Scan failed	扫描失败
+Partial scan	部分扫描
+Restart Switchblade to install update	重启 Switchblade 以安装更新
+Automatic updates on	自动更新已开启
+Automatic updates off	自动更新已关闭
+Try another port or open Processes to inspect live sockets	尝试其他端口，或打开“进程”查看活动套接字
+Set Alias	设置别名
+No aliases yet	尚无别名
+· Needed to paste into other apps	· 粘贴到其他应用所必需
+Copied · Enable Switchblade in Privacy → Accessibility	已复制 · 请在“隐私 → 辅助功能”中启用 Switchblade
+No matching apps	没有匹配的应用
+Allow Accessibility for Windows	允许辅助功能以管理窗口
+Allow Accessibility to Paste	允许辅助功能以粘贴
+Enable Switchblade in Privacy → Accessibility	在“隐私 → 辅助功能”中启用 Switchblade
+Try a different app name or PID	尝试其他应用名称或 PID
+Add emoji…	添加表情符号…
+Add these emoji to your combo	将这些表情符号添加到组合
+Press ↵ to append them to the draft above	按 ↵ 将其追加到上方草稿
+Save these emoji as a combo	将这些表情符号保存为组合
+Press ↵ to name it, then search the name to paste it whole	按 ↵ 命名，然后搜索该名称即可整体粘贴
+Try another keyword or clear your filter	尝试其他关键词或清除筛选
+Follow a stock or crypto symbol, like AAPL or BTC	关注股票或加密货币代码，例如 AAPL 或 BTC
+Up to 3 on Root	Root 上最多 3 个
+No widgets on Root	Root 上没有小组件
+Enter a ticker symbol	输入交易代码
+Try AAPL for Apple or BTC for Bitcoin.	试试输入 AAPL 关注 Apple，或输入 BTC 关注 Bitcoin。
+… +1 more line	… +1 行
+Loading Calendar events…	正在加载日历事件…
+Reading upcoming meetings from Calendar	正在从日历读取即将到来的会议
+Try another title or calendar name	尝试其他标题或日历名称
+Looking further ahead…	正在查看更远的日程…
+Scanning upcoming calendar events	正在扫描即将到来的日历事件
+Clear schedule	暂无日程
+Refreshing price	正在刷新价格
+Copy Price	复制价格
+Open on Yahoo Finance	在 Yahoo Finance 上打开
+Quote unavailable	报价不可用
+Loading chart…	正在加载图表…
+DAY RANGE	日内区间
+PREV CLOSE	前收盘价
+52W RANGE	52 周区间
+Save Window Layout…	保存窗口布局…
+Refresh Windows	刷新窗口
+Couldn't read saved layouts	无法读取已保存的布局
+Couldn't read open window frames	无法读取已打开窗口的位置和大小
+Skipped ambiguous windows; nothing to save	已跳过不明确的窗口；没有可保存的内容
+No resizable windows on this desktop	此桌面上没有可调整大小的窗口
+Couldn't save. Reopen layouts to refresh.	无法保存。请重新打开布局以刷新。
+Give the layout a name first	请先输入布局名称
+Couldn't save layout	无法保存布局
+Couldn't focus window	无法聚焦窗口
+Couldn’t read the window list. Try Restore again.	无法读取窗口列表。请重试“恢复”。
+Couldn’t verify both windows. Try Restore again.	无法验证这两个窗口。请重试“恢复”。
+Window: Restored pair	窗口：已恢复配对
+Switch to Window	切换到窗口
+Pair with Current	与当前窗口配对
+Restore Window	恢复窗口
+Minimize Window	最小化窗口
+Close Window	关闭窗口
+Couldn't close window	无法关闭窗口
+Closed window	已关闭窗口
+Couldn't update window	无法更新窗口
+Restored window	已恢复窗口
+Minimized window	已最小化窗口
+No active window to resize	没有可调整大小的活动窗口
+No previous frame to restore	没有可恢复的上一位置
+Couldn't move window	无法移动窗口
+Use in Open Dialog	在打开对话框中选用
+Copy for Open Dialog	复制供打开对话框使用
+Reference rate	参考汇率
+Rate	汇率
+Review text and languages before translating	翻译前检查文本和语言
+Open Browser Tabs	打开浏览器标签页
+Switch to Tab	切换到标签页
+Close Tab	关闭标签页
+Copy Tab URL	复制标签页 URL
+Save as Quicklink	保存为快速链接
+Refresh Tabs	刷新标签页
+Open Processes	打开进程
+Copy Summary	复制摘要
+Refresh	刷新
+Set as Default Input	设为默认输入
+Set as Default Output	设为默认输出
+Set as Default Output & Input	设为默认输出和输入
+Unpin from Favorites	从收藏中取消固定
+Add to Favorites	添加到收藏
+Unmute	取消静音
+Mute	静音
+Bluetooth Devices	蓝牙设备
+Refresh Devices	刷新设备
+Copy Expression & Answer	复制表达式和答案
+Delete Entry	删除条目
+Clear Calculator History	清除计算器历史
+Paste Result	粘贴结果
+Paste Together (Newlines)	合并粘贴（换行）
+Paste Together (Markdown List)	合并粘贴（Markdown 列表）
+Unpin Entry	取消固定条目
+Pin Entry	固定条目
+Copy to Clipboard	复制到剪贴板
+Preview Image	预览图片
+Quick Look Image	快速查看图片
+Copy Image Text	复制图片文本
+Copy Markdown Link	复制 Markdown 链接
+Copy Body Text	复制正文文本
+Clear Unpinned	清除未固定项
+Paste as Plain Text	粘贴为纯文本
+Paste Clean URL (Strip Tracking)	粘贴清理后的 URL（去除跟踪参数）
+Paste Pretty JSON	粘贴格式化后的 JSON
+Paste as Single Line	粘贴为单行
+Paste Trimmed	粘贴并去除首尾空白
+Paste Title Case	粘贴为每个单词首字母大写
+Paste UPPERCASE	粘贴为大写
+Paste lowercase	粘贴为小写
+Ask AI About This Clip	向 AI 询问此剪贴片段
+Add to Paste Stack	添加到粘贴栈
+Open Paste Deck	打开粘贴队列
+Clear Paste Stack	清空粘贴栈
+Paste Combined Text	粘贴合并后的文本
+Switch to Markdown List	切换为 Markdown 列表
+Switch to Newlines	切换为换行
+Cancel Preview	取消预览
+Return to Clipboard List	返回剪贴板列表
+Paste Top Card	粘贴顶部卡片
+Sink Card to Bottom	将卡片移至底部
+Drop Top Card from Deck	从粘贴队列移除顶部卡片
+Clear Paste Deck	清空粘贴队列
+Show Contact	显示联系人
+Open Contact	打开联系人
+Open in Contacts	在通讯录中打开
+Compose Email	撰写邮件
+FaceTime Video	FaceTime 视频
+FaceTime Audio	FaceTime 音频
+Refresh Contacts	刷新联系人
+JSON Web Token	JSON Web 令牌
+Text replacement	文本替换
+Reload Plugin	重新加载插件
+Reset Plugin Data	重置插件数据
+Browse open browser tabs	浏览已打开的浏览器标签页
+Refresh Price	刷新价格
+Press ↵ again to restart	再按一次 ↵ 重新启动
+Press ↵ again to shut down	再按一次 ↵ 关机
+Press ↵ again to sign out	再按一次 ↵ 注销
+Press ↵ again to log out	再按一次 ↵ 退出登录
+Press ↵ again to empty Recycle Bin	再按一次 ↵ 清空回收站
+Press ↵ again to empty trash	再按一次 ↵ 清空废纸篓
+Press ↵ again to confirm	再按一次 ↵ 确认
+Allow Sleep	允许睡眠
+Prevent Sleep	阻止睡眠
+Your PC stays awake when idle	闲置时你的电脑保持唤醒
+Your Mac stays awake when idle	闲置时你的 Mac 保持唤醒
+Showing hidden files in Finder	正在访达中显示隐藏文件
+Showing hidden files in Explorer	正在文件资源管理器中显示隐藏文件
+Show or hide hidden files in Explorer	显示或隐藏文件资源管理器中的隐藏文件
+Muted · Default microphone is muted	已静音 · 默认麦克风已静音
+Unmuted · Mute or unmute default microphone	已取消静音 · 静音或取消静音默认麦克风
+No other apps to hide	没有其他应用可隐藏
+Hid 1 other app	已隐藏 1 个其他应用
+No open apps to unhide	没有可取消隐藏的已打开应用
+Unhid 1 app	已取消隐藏 1 个应用
+No ejectable disks	没有可推出的磁盘
+Ejecting 1 disk…	正在推出 1 个磁盘…
+Grant Accessibility to dismiss notifications	授予辅助功能权限以关闭通知
+No notifications to dismiss	没有可关闭的通知
+Dismissed 1 notification	已关闭 1 条通知
+Toggle Selected Item	切换所选项目
+Toggle App and Files	切换应用和文件
+Review Login Items in System Settings	在系统设置中检查登录项
+Memory	内存
+Disk Available	可用磁盘空间
+Retry Translation	重试翻译
+Translate Now	立即翻译
+Copy Translation	复制翻译
+Paste Translation	粘贴翻译
+Swap Languages	交换语言
+Change Target Language	更改目标语言
+Change Source Language	更改源语言
+Allow Google Translate Fallback	允许 Google Translate 回退
+Use OpenCode Only	仅使用 OpenCode
+Change Price Symbol	更改价格符号
+Set Price Symbol	设置价格符号
+No summon hotkey active · select to retry	未启用唤起快捷键 · 选择以重试
+Currently ⌘Space · switch to ⌥Space	当前为 ⌘Space · 切换到 ⌥Space
+Currently {key} · switch to ⌘Space	当前为 {key} · 切换到 ⌘Space
+Disable macOS Spotlight ⌘Space and switch from {key}	停用 macOS Spotlight 的 ⌘Space 并从 {key} 切换
+{n} matches	{n} 个匹配项
+Local	当前位置
+Type	类型
+Source	来源
+Alias	别名
+Search {name}...	搜索 {name}…
+Switch to {name}	切换到 {name}
+Fetching USD price	正在获取 USD 价格
+USD price unavailable	USD 价格不可用
+Refreshing	正在刷新
+Open Calendar Settings  ↵	打开日历设置  ↵
+Continue  ↵	继续  ↵
+Section	分区
+H	最高
+L	最低
+@kg	公斤|千克
+@g	克
+@l	升|公升
+Check Again	重新检查
+Checking Accessibility…	正在检查辅助功能…
+Checking automatically while you enable it.	启用时会自动检查。
