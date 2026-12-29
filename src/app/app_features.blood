@@ -1,30 +1,30 @@
 /// Glue controllers wiring Timers, Browser Tabs, and Media Controls into LauncherState.
 namespace switchblade
 
-priv fn build_timer_root_actions() -> Vec<RowAction> {
-    [act_make(RowActionKind.Open, "Start Timer", "timer", "↵")]
+priv fn build_timer_root_actions(french: bool = false) -> Vec<RowAction> {
+    [act_make(RowActionKind.Open, tr(french, "Start Timer", "Lancer le minuteur"), "timer", "↵")]
 }
 
-priv fn build_tab_root_actions() -> Vec<RowAction> {
-    [act_make(RowActionKind.Open, "Open Browser Tabs", "macwindow", "↵")]
+priv fn build_tab_root_actions(french: bool = false) -> Vec<RowAction> {
+    [act_make(RowActionKind.Open, tr(french, "Open Browser Tabs", "Ouvrir les onglets du navigateur"), "macwindow", "↵")]
 }
 
-priv fn build_tabs_view_actions(tabs: TabsState) -> Vec<RowAction> {
+priv fn build_tabs_view_actions(tabs: TabsState, french: bool = false) -> Vec<RowAction> {
     let out: Vec<RowAction> = []
     if tabs_selected_tab(tabs) is .Some(tab) {
-        out.push(act_make(RowActionKind.TabFocus, "Switch to Tab", "macwindow", "↵"))
-        if tab.can_close { out.push(act_make(RowActionKind.TabClose, "Close Tab", "xmark", "⌘W")) }
-        if tab.url.len() > 0 { out.push(act_make(RowActionKind.TabCopyUrl, "Copy Tab URL", "doc.on.doc", "⌘C")) }
+        out.push(act_make(RowActionKind.TabFocus, tr(french, "Switch to Tab", "Aller à l’onglet"), "macwindow", "↵"))
+        if tab.can_close { out.push(act_make(RowActionKind.TabClose, tr(french, "Close Tab", "Fermer l’onglet"), "xmark", "⌘W")) }
+        if tab.url.len() > 0 { out.push(act_make(RowActionKind.TabCopyUrl, tr(french, "Copy Tab URL", "Copier l’URL de l’onglet"), "doc.on.doc", "⌘C")) }
         if tabs_host_from_url(tab.url).len() > 0 {
-            out.push(act_make(RowActionKind.SaveCurrentPageQuicklink, "Save as Quicklink", "bookmark.fill", "⌘S"))
+            out.push(act_make(RowActionKind.SaveCurrentPageQuicklink, tr(french, "Save as Quicklink", "Enregistrer comme lien rapide"), "bookmark.fill", "⌘S"))
         }
     }
-    act_push_refresh(mut out, RowActionKind.TabRefresh, "Refresh Tabs")
+    act_push_refresh(mut out, RowActionKind.TabRefresh, tr(french, "Refresh Tabs", "Actualiser les onglets"))
     out
 }
 
-priv fn build_timers_view_actions(timers: TimersState) -> Vec<RowAction> {
-    let raw = timers_build_actions(timers)
+priv fn build_timers_view_actions(timers: TimersState, french: bool = false) -> Vec<RowAction> {
+    let raw = timers_build_actions_lang(timers, french)
     let out: Vec<RowAction> = []
     for a in raw {
         let rk = match a.kind {
@@ -37,16 +37,16 @@ priv fn build_timers_view_actions(timers: TimersState) -> Vec<RowAction> {
         }
         let action = act_make(rk, a.title, a.symbol, a.shortcut)
         action.payload_idx = a.id.to_u64()
-        if rk is RowActionKind.TimerClearDone { action.keywords = "clear done" }
+        if rk is RowActionKind.TimerClearDone { action.keywords = "clear done effacer termines terminer" }
         out.push(action)
     }
     out
 }
 
 /// The ⌘K rows for a focused Root widget card: customizing the strip plus the card's own action.
-priv fn build_widget_strip_actions(aw: ActiveWidget) -> Vec<RowAction> {
+priv fn build_widget_strip_actions(aw: ActiveWidget, french: bool = false) -> Vec<RowAction> {
     let out: Vec<RowAction> = if aw.kind is WidgetKind.Price { price_actions() } else { [] }
-    out.push(act_make(RowActionKind.OpenWidgets, "Customize Root Widgets", "square.grid.2x2", ""))
+    out.push(act_make(RowActionKind.OpenWidgets, tr(french, "Customize Root Widgets", "Personnaliser les widgets de l’accueil"), "square.grid.2x2", ""))
     if aw.action_label.len() > 0 {
         let sym = if aw.action_symbol.len() > 0 { aw.action_symbol.clone() } else { "timer" }
         match aw.action {
@@ -83,17 +83,23 @@ priv fn app_timers_commit(mut st: LauncherState, host: HostHandle, now_s: i64) n
     st.dirty = true
 }
 
+/// Built-in preset in the active language: translates only stock preset names, never user labels.
+priv fn app_timer_preset_spec(spec: TimerSpec, french: bool) -> TimerSpec {
+    TimerSpec { secs: spec.secs, label: timer_preset_label_lang(spec.label, french) }
+}
+
 /// Start a timer from a parsed spec, request silent notification auth once, save, and sync strip.
 priv fn app_start_timer_spec(mut st: LauncherState, host: HostHandle, spec: TimerSpec, now_s: i64, now_ns: u64) needs { AppServices } {
     app_timers_ensure_notify_auth(mut st, host)
-    let _ = TimersState.start(mut st.live.timers, spec.secs, spec.label, now_s)
+    let start_label = if spec.label.len() > 0 { spec.label.clone() } else { tr(st.french, "Timer", "Minuteur") }
+    let _ = TimersState.start(mut st.live.timers, spec.secs, start_label, now_s)
     if st.mode is ViewMode.Timers {
         st.selected = st.live.timers.selected
         st.scroll_y = timers_reveal_scroll(st.scroll_y, st.live.timers.items.len(), st.live.timers.selected)
     }
     app_timers_commit(mut st, host, now_s)
     let dur = timer_format_duration(spec.secs)
-    let msg = if spec.label.len() > 0 { "Started $dur timer · ${spec.label}" } else { "Started $dur timer" }
+    let msg = if spec.label.len() > 0 { tr(st.french, "Started $dur timer · ${spec.label}", "Minuteur lancé : $dur · ${spec.label}") } else { tr(st.french, "Started $dur timer", "Minuteur lancé : $dur") }
     app_set_toast(mut st, msg, now_ns)
 }
 
@@ -111,19 +117,19 @@ priv fn app_exec_timer_action(mut st: LauncherState, host: HostHandle, act: RowA
             if sel_id > 0 { TimersState.pause_toggle(mut st.live.timers, sel_id, now_s) }
         }
         RowActionKind.TimerAddMinute => if sel_id > 0 && TimersState.add_seconds(mut st.live.timers, sel_id, 60, now_s) {
-            app_set_toast(mut st, "+1 minute", now_ns)
+            app_set_toast(mut st, tr(st.french, "+1 minute", "+1 minute"), now_ns)
         }
         RowActionKind.TimerReset => if sel_id > 0 {
             TimersState.reset(mut st.live.timers, sel_id, now_s)
-            app_set_toast(mut st, "Reset timer", now_ns)
+            app_set_toast(mut st, tr(st.french, "Reset timer", "Minuteur réinitialisé"), now_ns)
         }
         RowActionKind.TimerRemove => if sel_id > 0 {
             TimersState.remove(mut st.live.timers, sel_id)
-            app_set_toast(mut st, "Removed timer", now_ns)
+            app_set_toast(mut st, tr(st.french, "Removed timer", "Minuteur retiré"), now_ns)
         }
         RowActionKind.TimerClearDone => {
             TimersState.clear_done(mut st.live.timers)
-            app_set_toast(mut st, "Cleared finished timers", now_ns)
+            app_set_toast(mut st, tr(st.french, "Cleared finished timers", "Minuteurs terminés effacés"), now_ns)
         }
         _ => ()
     }
@@ -142,20 +148,20 @@ priv fn app_exec_tab_action(mut st: LauncherState, host: HostHandle, act: RowAct
         let quicklink_ok = tabs_host_from_url(tab.url).len() > 0
         if (tab.url.len() == 0 && act is RowActionKind.TabCopyUrl) || (!tab.can_close && act is RowActionKind.TabClose)
             || (act is RowActionKind.SaveCurrentPageQuicklink && !quicklink_ok) {
-            app_set_toast(mut st, "Browser does not expose this action", now_ns)
+            app_set_toast(mut st, tr(st.french, "Browser does not expose this action", "Le navigateur n’expose pas cette action"), now_ns)
             return ()
         }
         match act {
             RowActionKind.TabFocus => {
                 if live_io && !host_tab_focus(host, tab.bundle, tab.win_idx, tab.tab_idx) {
-                    app_set_toast(mut st, "Tab unavailable · Refresh the list", now_ns)
+                    app_set_toast(mut st, tr(st.french, "Tab unavailable · Refresh the list", "Onglet indisponible · Actualisez la liste"), now_ns)
                 } else {
                     app_hide(mut st, host)
                 }
             }
             RowActionKind.TabClose => {
                 if live_io && !host_tab_close(host, tab.bundle, tab.win_idx, tab.tab_idx) {
-                    app_set_toast(mut st, "Tab unavailable · Refresh the list", now_ns)
+                    app_set_toast(mut st, tr(st.french, "Tab unavailable · Refresh the list", "Onglet indisponible · Actualisez la liste"), now_ns)
                     return ()
                 }
                 if live_io && tab.stable_id {
@@ -169,9 +175,9 @@ priv fn app_exec_tab_action(mut st: LauncherState, host: HostHandle, act: RowAct
                     st.live.tabs.selected = st.live.tabs.filtered.len() - 1
                 }
                 st.selected = st.live.tabs.selected
-                app_set_toast(mut st, "Closed tab", now_ns)
+                app_set_toast(mut st, tr(st.french, "Closed tab", "Onglet fermé"), now_ns)
             }
-            RowActionKind.TabCopyUrl => app_copy_to_clipboard(mut st, host, tab.url, "Copied tab URL", now_ns)
+            RowActionKind.TabCopyUrl => app_copy_to_clipboard(mut st, host, tab.url, tr(st.french, "Copied tab URL", "URL de l’onglet copiée"), now_ns)
             RowActionKind.SaveCurrentPageQuicklink => {
                 let tab_vs = LauncherViewState.scratch()
                 app_save_tab_as_quicklink(mut st, mut tab_vs, host, tab, now_ns)
@@ -189,7 +195,7 @@ priv fn app_timers_handle_key(mut st: LauncherState, host: HostHandle, key: u32,
     if key == KEY_RETURN {
         if st.query.len() == 0 && st.live.timers.selected >= n_items && st.live.timers.selected - n_items < presets.len() {
             let pi = st.live.timers.selected - n_items
-            app_start_timer_spec(mut st, host, presets[pi], now_s, now_ns)
+            app_start_timer_spec(mut st, host, app_timer_preset_spec(presets[pi], st.french), now_s, now_ns)
         } else {
             let (acted, msg) = timers_handle_enter_live(mut st, host, now_s)
             if acted {
@@ -206,7 +212,7 @@ priv fn app_timers_handle_key(mut st: LauncherState, host: HostHandle, key: u32,
         }
     } else if cmd && key >= '1' && key <= '6' {
         let pi = (key - '1').to_u64()
-        if pi < presets.len() { app_start_timer_spec(mut st, host, presets[pi], now_s, now_ns) }
+        if pi < presets.len() { app_start_timer_spec(mut st, host, app_timer_preset_spec(presets[pi], st.french), now_s, now_ns) }
     } else if cmd && key == '=' {
         app_exec_timer_action(mut st, host, RowActionKind.TimerAddMinute, 0, now_ns)
     } else if cmd && key == 'r' {
@@ -261,7 +267,7 @@ priv fn app_timers_handle_click(mut st: LauncherState, host: HostHandle, px: f32
     let presets = timer_presets()
     if hit_test_timer_preset(px, py, st.scroll_y, st.live.timers.items.len()) is .Some(pi) {
         if pi < presets.len() {
-            app_start_timer_spec(mut st, host, presets[pi], now_s, now_ns)
+            app_start_timer_spec(mut st, host, app_timer_preset_spec(presets[pi], st.french), now_s, now_ns)
         }
     }
 }
@@ -309,7 +315,7 @@ priv fn app_exec_widget_action(mut st: LauncherState, mut vs: LauncherViewState,
             TimersState.clear_done(mut st.live.timers)
             app_timers_commit(mut st, host, now_s)
         }
-        WidgetAction.MediaToggle => app_set_toast(mut st, media_run_command(host, st.home, st.run_mode(), MEDIA_CMD_TOGGLE), now_ns)
+        WidgetAction.MediaToggle => app_set_toast(mut st, media_run_command(host, st.home, st.run_mode(), MEDIA_CMD_TOGGLE, st.french), now_ns)
         WidgetAction.None => {
             match aw.kind {
                 WidgetKind.Schedule => app_enter_mode(mut st, mut vs, host, ViewMode.Schedule)
@@ -318,7 +324,7 @@ priv fn app_exec_widget_action(mut st: LauncherState, mut vs: LauncherViewState,
                 WidgetKind.Clipboard => app_enter_mode(mut st, mut vs, host, ViewMode.Clipboard)
                 WidgetKind.OpenCode => app_activate_oc_widget(mut st, mut vs, host, now_ns)
                 WidgetKind.Timer => app_enter_mode(mut st, mut vs, host, ViewMode.Timers)
-                WidgetKind.NowPlaying => app_set_toast(mut st, media_run_command(host, st.home, st.run_mode(), MEDIA_CMD_TOGGLE), now_ns)
+                WidgetKind.NowPlaying => app_set_toast(mut st, media_run_command(host, st.home, st.run_mode(), MEDIA_CMD_TOGGLE, st.french), now_ns)
                 WidgetKind.Plugin => app_plugin_activate_widget(mut st, mut vs, host, aw, now_ns)
             }
         }
@@ -417,7 +423,7 @@ priv fn app_wait_ms_for(st: LauncherState, activity: WaitActivity, now_s: i64, n
 
 /// Tick live wall-clock timers, menu-bar countdown, and visible clocks with zero idle CPU.
 priv fn app_tick_clocks(mut st: LauncherState, host: HostHandle, now_s: i64, now_ns: u64) needs { AppServices, std.sys.Clock } {
-    let toast = timers_tick_and_notify(mut st.live.timers, host, st.run_mode(), now_s)
+    let toast = timers_tick_and_notify_lang(mut st.live.timers, host, st.run_mode(), now_s, st.french)
     if toast.len() > 0 {
         app_timers_commit(mut st, host, now_s)
         app_set_toast(mut st, toast, now_ns)

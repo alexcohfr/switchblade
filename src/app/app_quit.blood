@@ -21,7 +21,7 @@ priv const QUIT_TIMEOUT_NS: u64 = 8_000_000_000
 priv fn app_request_quit(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, row: DisplayRow, verb: AppLifecycleVerb, now_ns: u64) needs { AppServices, std.sys.Clock } {
     let i = row.app_idx.to_u64()
     if i >= st.catalog.cat.apps.len() || row.copy_text.len() == 0 || st.catalog.cat.apps[i].path != row.copy_text {
-        app_set_toast(mut st, "App changed — select it again", now_ns)
+        app_set_toast(mut st, tr(st.french, "App changed — select it again", "Application modifiée — sélectionnez-la à nouveau"), now_ns)
         return ()
     }
     let app = st.catalog.cat.apps[i]
@@ -62,7 +62,7 @@ priv fn app_observe_quit(mut st: LauncherState, mut vs: LauncherViewState, host:
         st.catalog.quitting.next_ns = std.num.min(boundary, now_ns + interval)
         if pending && st.overlay.feedback.phase is ToastPhase.Plain && generation == st.overlay.feedback.generation {
             let title = st.catalog.quitting.title.clone()
-            let msg = if verb is AppLifecycleVerb.ForceQuit { "Force quitting $title…" } else { "Quitting $title…" }
+            let msg = if verb is AppLifecycleVerb.ForceQuit { tr(st.french, "Force quitting $title…", "Arrêt forcé de $title…") } else { tr(st.french, "Quitting $title…", "Fermeture de $title…") }
             app_show_feedback(mut st, generation, ToastPhase.Pending, msg, now_ns)
         }
         return ()
@@ -87,14 +87,14 @@ priv fn app_observe_quit(mut st: LauncherState, mut vs: LauncherViewState, host:
         st.catalog.quitting = QuitRequest {}
         return ()
     }
-    let action = if verb is AppLifecycleVerb.ForceQuit { "Force quit" } else { "Quit" }
+    let action = if verb is AppLifecycleVerb.ForceQuit { tr(st.french, "Force quit", "Forcer à quitter") } else { tr(st.french, "Quit", "Quitter") }
     let msg = match status {
-        QuitStatus.Exited => app_lifecycle_toast(verb, title)
-        QuitStatus.Absent => "$title isn’t running"
-        QuitStatus.Running => "$action timed out — $title is still running"
-        QuitStatus.Refused => "$action request for $title was refused"
-        QuitStatus.Failed => if st.catalog.quitting.next_ns > 0 { "Couldn’t verify that $title quit" }
-            else if verb is AppLifecycleVerb.ForceQuit { "Couldn’t force quit $title" } else { "Couldn’t quit $title" }
+        QuitStatus.Exited => app_lifecycle_toast(verb, title, st.french)
+        QuitStatus.Absent => tr(st.french, "$title isn’t running", "$title n’est pas en cours d’exécution")
+        QuitStatus.Running => tr(st.french, "$action timed out — $title is still running", "Délai dépassé pour « $action » — $title est toujours en cours d’exécution")
+        QuitStatus.Refused => tr(st.french, "$action request for $title was refused", "Demande « $action » pour $title refusée")
+        QuitStatus.Failed => if st.catalog.quitting.next_ns > 0 { tr(st.french, "Couldn’t verify that $title quit", "Impossible de vérifier la fermeture de $title") }
+            else if verb is AppLifecycleVerb.ForceQuit { tr(st.french, "Couldn’t force quit $title", "Impossible de forcer l’arrêt de $title") } else { tr(st.french, "Couldn’t quit $title", "Impossible de quitter $title") }
     }
     st.catalog.quitting = QuitRequest {}
     let phase = if status is QuitStatus.Exited { ToastPhase.Success } else { ToastPhase.Failure }

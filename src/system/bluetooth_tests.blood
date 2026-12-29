@@ -71,6 +71,9 @@ test "Bluetooth sections split Connected / Not Connected at rest and flatten whe
     assert secs[1].start_row == 3 && secs[1].title == "Not Connected"
     assert BluetoothState.sections(demo, "mouse").len() == 0
     assert BluetoothState.root_preview(BluetoothState.demo()) == "AirPods Pro + 2 connected"
+    assert BluetoothState.root_preview(BluetoothState.demo(), true) == "AirPods Pro + 2 connectés"
+    let fr_secs = BluetoothState.sections(demo, "", true)
+    assert fr_secs[0].title == "Connectés" && fr_secs[1].title == "Non connectés"
     let single = BluetoothState.demo()
     let _ = BluetoothState.set_connected_local(mut single, 0x021122334402, false, 0)
     let _ = BluetoothState.set_connected_local(mut single, 0x021122334403, false, 0)

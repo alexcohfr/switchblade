@@ -81,7 +81,9 @@ int main(void) {
     assert(!sbp_path_safe(L"C:\\demo\\file.txt:stream"));
     assert(!sbp_path_safe(L"C:\\demo\\..\\secret.txt"));
     assert(!sbp_path_safe(L"C:\\demo\\bad\tname.txt"));
-    assert(wcscmp(sbp_kind_label(SBP_KIND_EXECUTABLE), L"Executable") == 0);
+    assert(wcscmp(sbp_kind_label(SBP_KIND_EXECUTABLE, false), L"Executable") == 0);
+    assert(wcscmp(sbp_kind_label(SBP_KIND_EXECUTABLE, true), L"Exécutable") == 0);
+    assert(wcscmp(sbp_kind_label(SBP_KIND_PDF, true), L"Document PDF") == 0);
 
     // ---- Synthetic workspace: only .build\preview-test ----
     wchar_t cwd[MAX_PATH];

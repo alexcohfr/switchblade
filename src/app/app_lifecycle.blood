@@ -18,34 +18,34 @@ pub struct AppLifecycleQuery {
 }
 
 @budget(max_heap_allocs: 0)
-priv fn app_lifecycle_label(verb: AppLifecycleVerb) -> str {
+priv fn app_lifecycle_label(verb: AppLifecycleVerb, french: bool = false) -> str {
     match verb {
-        AppLifecycleVerb.Quit => "Quit"
-        AppLifecycleVerb.Restart => "Restart"
-        AppLifecycleVerb.ForceQuit => "Force Quit"
-        AppLifecycleVerb.Hide => "Hide"
-        AppLifecycleVerb.Uninstall => "Uninstall"
+        AppLifecycleVerb.Quit => if french { "Quitter" } else { "Quit" }
+        AppLifecycleVerb.Restart => if french { "Redémarrer" } else { "Restart" }
+        AppLifecycleVerb.ForceQuit => if french { "Forcer à quitter" } else { "Force Quit" }
+        AppLifecycleVerb.Hide => if french { "Masquer" } else { "Hide" }
+        AppLifecycleVerb.Uninstall => if french { "Désinstaller" } else { "Uninstall" }
     }
 }
 
 @budget(max_heap_allocs: 0)
-priv fn app_lifecycle_subtitle(verb: AppLifecycleVerb) -> str {
+priv fn app_lifecycle_subtitle(verb: AppLifecycleVerb, french: bool = false) -> str {
     match verb {
-        AppLifecycleVerb.Quit => "Running · Quit application"
-        AppLifecycleVerb.Restart => "Running · Quit & relaunch"
-        AppLifecycleVerb.ForceQuit => "Running · Force terminate"
-        AppLifecycleVerb.Hide => "Running · Hide windows"
-        AppLifecycleVerb.Uninstall => "Review the app and related files"
+        AppLifecycleVerb.Quit => if french { "En cours · Quitter l’application" } else { "Running · Quit application" }
+        AppLifecycleVerb.Restart => if french { "En cours · Quitter et relancer" } else { "Running · Quit & relaunch" }
+        AppLifecycleVerb.ForceQuit => if french { "En cours · Forcer l’arrêt" } else { "Running · Force terminate" }
+        AppLifecycleVerb.Hide => if french { "En cours · Masquer les fenêtres" } else { "Running · Hide windows" }
+        AppLifecycleVerb.Uninstall => if french { "Examiner l’application et les fichiers associés" } else { "Review the app and related files" }
     }
 }
 
-priv fn app_lifecycle_toast(verb: AppLifecycleVerb, app_title: str) -> str {
+priv fn app_lifecycle_toast(verb: AppLifecycleVerb, app_title: str, french: bool = false) -> str {
     match verb {
-        AppLifecycleVerb.Quit => "$app_title quit"
-        AppLifecycleVerb.Restart => "Restarting $app_title…"
-        AppLifecycleVerb.ForceQuit => "$app_title was force quit"
-        AppLifecycleVerb.Hide => "Hid $app_title"
-        AppLifecycleVerb.Uninstall => "Uninstall $app_title"
+        AppLifecycleVerb.Quit => tr(french, "$app_title quit", "$app_title fermée")
+        AppLifecycleVerb.Restart => tr(french, "Restarting $app_title…", "Redémarrage de $app_title…")
+        AppLifecycleVerb.ForceQuit => tr(french, "$app_title was force quit", "Arrêt forcé de $app_title")
+        AppLifecycleVerb.Hide => tr(french, "Hid $app_title", "$app_title masquée")
+        AppLifecycleVerb.Uninstall => tr(french, "Uninstall $app_title", "Désinstaller $app_title")
     }
 }
 
@@ -144,7 +144,18 @@ priv fn match_app_verb_prefix(low: str, trimmed: str, prefix: str) -> Option<str
 priv fn parse_app_lifecycle_query(query: str) -> Option<AppLifecycleQuery> {
     let trimmed = std.text.trim(query)
     if trimmed.len() == 0 { return .None }
-    let low = std.text.lower(trimmed)
+    let low = fr_cmd_lower(trimmed)
+    for (prefix, verb) in [
+        ("quitter", AppLifecycleVerb.Quit), ("forcer à quitter", AppLifecycleVerb.ForceQuit),
+        ("forcer a quitter", AppLifecycleVerb.ForceQuit), ("masquer", AppLifecycleVerb.Hide),
+        ("relancer", AppLifecycleVerb.Restart), ("redémarrer", AppLifecycleVerb.Restart),
+        ("redemarrer", AppLifecycleVerb.Restart), ("désinstaller", AppLifecycleVerb.Uninstall),
+        ("desinstaller", AppLifecycleVerb.Uninstall),
+    ] {
+        if match_app_verb_prefix(low, trimmed, prefix) is .Some(rest) {
+            return .Some(AppLifecycleQuery { verb, filter: rest })
+        }
+    }
     if match_app_verb_prefix(low, trimmed, "forcequit") is .Some(rest) {
         return .Some(AppLifecycleQuery { verb: AppLifecycleVerb.ForceQuit, filter: rest })
     }
@@ -180,13 +191,13 @@ priv fn parse_app_lifecycle_query(query: str) -> Option<AppLifecycleQuery> {
     .None
 }
 
-priv fn row_from_app_lifecycle(a: AppRecord, app_i: u64, verb: AppLifecycleVerb, rc: RankReceipt) -> DisplayRow {
-    let v_lbl = app_lifecycle_label(verb)
+priv fn row_from_app_lifecycle(a: AppRecord, app_i: u64, verb: AppLifecycleVerb, rc: RankReceipt, french: bool = false) -> DisplayRow {
+    let v_lbl = app_lifecycle_label(verb, french)
     let slug = app_lifecycle_uri_slug(verb)
     DisplayRow {
         kind: DisplayRowKind.App,
         title: "$v_lbl ${a.title}",
-        subtitle: app_lifecycle_subtitle(verb),
+        subtitle: app_lifecycle_subtitle(verb, french),
         kind_label: v_lbl,
         copy_text: a.path.clone(),
         uri_key: "app-lifecycle:$slug:${a.path}",
@@ -200,8 +211,8 @@ priv fn row_from_app_lifecycle(a: AppRecord, app_i: u64, verb: AppLifecycleVerb,
 }
 
 @budget(max_heap_allocs: 0)
-priv fn shift_app_lifecycle_hl(verb: AppLifecycleVerb, app_hl: u64) -> u64 {
-    let v_len = app_lifecycle_label(verb).len()
+priv fn shift_app_lifecycle_hl(verb: AppLifecycleVerb, app_hl: u64, french: bool = false) -> u64 {
+    let v_len = app_lifecycle_label(verb, french).len()
     let verb_mask: u64 = (1u64 << v_len) - 1
     let shift = v_len + 1
     if app_hl == 0 || shift >= 64 { verb_mask } else { verb_mask | (app_hl << shift) }
@@ -216,6 +227,7 @@ priv fn rank_root_app_lifecycle(
     parsed: AppLifecycleQuery,
     ctx: RootQueryContext,
 ) -> u64 {
+    let french = ctx.french
     let limit = ctx.limit
     if limit == 0 { return 0 }
     let verb = parsed.verb
@@ -223,7 +235,7 @@ priv fn rank_root_app_lifecycle(
     let f_trim = std.text.trim(parsed.filter)
     if f_trim.len() == 0 {
         let hits: u64 = 0
-        let v_hl = shift_app_lifecycle_hl(verb, 0)
+        let v_hl = shift_app_lifecycle_hl(verb, 0, french)
         for i: u64 in 0..cat.apps.len() {
             let a = cat.apps[i]
             let skip = if verb is AppLifecycleVerb.Uninstall {
@@ -241,7 +253,7 @@ priv fn rank_root_app_lifecycle(
             let rk = pack_rank_key(5, post, 0, health, tie)
             if res_would_enter(ranked, rk, limit) {
                 let rc = RankReceipt { rank_key: rk, stratum: 5, prior_cb: 2000, health_cb: health, frecency_cb: frec, hl_mask64: v_hl }
-                res_insert_ranked(mut ranked, row_from_app_lifecycle(a, i, verb, rc), limit)
+                res_insert_ranked(mut ranked, row_from_app_lifecycle(a, i, verb, rc, french), limit)
             }
             hits = hits + 1
         }
@@ -281,11 +293,11 @@ priv fn rank_root_app_lifecycle(
             let lpen = std.num.min(a.title.len(), 40).to_i64()
             let post = 1800 + health + frec + lex - lpen
             let tie = 65535 - std.num.min(i, 65535)
-            let hl = shift_app_lifecycle_hl(verb, final_mr.hl_mask64)
+            let hl = shift_app_lifecycle_hl(verb, final_mr.hl_mask64, french)
             let rk = pack_rank_key(stratum, post, lex, health, tie)
             if res_would_enter(ranked, rk, limit) {
                 let rc = RankReceipt { rank_key: rk, stratum, prior_cb: 1800, health_cb: health, frecency_cb: frec, lexical_cb: lex, hl_mask64: hl, class: final_mr.class }
-                res_insert_ranked(mut ranked, row_from_app_lifecycle(a, i, verb, rc), limit)
+                res_insert_ranked(mut ranked, row_from_app_lifecycle(a, i, verb, rc, french), limit)
             }
             hits = hits + 1
         }
@@ -324,7 +336,7 @@ priv fn app_exec_app_lifecycle_row(
         host_haptic(host, HapticKind.Alignment)
         if !st.rt.synthetic_catalog { host_refresh_running_apps(mut st.catalog.cat) }
     }
-    app_set_toast(mut st, app_lifecycle_toast(verb, app_title), now_ns)
+    app_set_toast(mut st, app_lifecycle_toast(verb, app_title, st.french), now_ns)
     if verb is AppLifecycleVerb.Restart {
         st.panel.reset_to_root_on_show = true
         app_hide(mut st, host)

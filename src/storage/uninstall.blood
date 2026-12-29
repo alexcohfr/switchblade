@@ -59,33 +59,36 @@ priv fn app_path_is_protected_for_uninstall(path: str, title: str) -> bool {
 }
 
 /// Human-readable byte size (`412 B`, `18.4 KB`, `310.2 MB`, `1.4 GB`).
-priv fn uninstall_format_bytes(bytes: u64) -> str {
+/// French typography keeps the same scale with a comma and octets (`18,4 Ko`).
+priv fn uninstall_format_bytes(bytes: u64, french: bool = false) -> str {
     if bytes < 1000 {
-        "$bytes B"
+        tr(french, "$bytes B", "$bytes o")
     } else if bytes < 1_000_000 {
         let tenths = (bytes * 10 + 500) / 1000
         let whole = tenths / 10
         let frac = tenths % 10
-        if whole >= 100 { "${(bytes + 500) / 1000} KB" } else { "$whole.$frac KB" }
+        if whole >= 100 { tr(french, "${(bytes + 500) / 1000} KB", "${(bytes + 500) / 1000} Ko") }
+        else { tr(french, "$whole.$frac KB", "$whole,$frac Ko") }
     } else if bytes < 1_000_000_000 {
         let tenths = (bytes + 50_000) / 100_000
         let whole = tenths / 10
         let frac = tenths % 10
-        if whole >= 100 { "${(bytes + 500_000) / 1_000_000} MB" } else { "$whole.$frac MB" }
+        if whole >= 100 { tr(french, "${(bytes + 500_000) / 1_000_000} MB", "${(bytes + 500_000) / 1_000_000} Mo") }
+        else { tr(french, "$whole.$frac MB", "$whole,$frac Mo") }
     } else {
         let tenths = (bytes / 1_000_000 * 10 + 500) / 1000
         let whole = tenths / 10
         let frac = tenths % 10
-        "$whole.$frac GB"
+        tr(french, "$whole.$frac GB", "$whole,$frac Go")
     }
 }
 
 /// Only accept the matching scan. The host uses row-aligned TSV; reject an
 /// invalid frame as a whole rather than shift the meaning of a checked index.
-pub fn UninstallState.accept_scan(mut u: UninstallState, raw: str) -> bool {
+pub fn UninstallState.accept_scan(mut u: UninstallState, raw: str, french: bool = false) -> bool {
     if !(u.status is UninstallStatus.Scanning) || !raw.starts_with("UNINSTALL_SCAN_V2\t${u.ticket}\n") { return false }
     u.status = .Failed
-    u.note = "Couldn’t verify the application. Scan again."
+    u.note = tr(french, "Couldn’t verify the application. Scan again.", "Impossible de vérifier l’application. Relancez l’analyse.")
     let rows: Vec<UninstallItem> = []
     let lines = std.text.split(raw, "\n")
     if lines.len() < 2 { return true }

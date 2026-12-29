@@ -1,90 +1,94 @@
 /// Per-mode contextual Cmd+K action-list builders extracted from actions.blood.
 namespace switchblade
 
-priv fn act_push_oc_perm_actions(mut out: Vec<RowAction>) {
-    out.push(act_make_kw(RowActionKind.OcApprovePermission, ActionSpec { title: "Approve Permission", symbol: "checkmark.circle", shortcut: "", keywords: "allow once yes accept permission" }))
-    out.push(act_make_kw(RowActionKind.OcDenyPermission, ActionSpec { title: "Deny Permission", symbol: "xmark.circle", shortcut: "", keywords: "reject refuse no block permission" }))
+priv fn act_push_oc_perm_actions(mut out: Vec<RowAction>, french: bool) {
+    out.push(act_bi(french, RowActionKind.OcApprovePermission, ("Approve Permission", "Approuver l’autorisation"), "checkmark.circle", "", "allow once yes accept permission autoriser autorisation approuver accepter oui"))
+    out.push(act_bi(french, RowActionKind.OcDenyPermission, ("Deny Permission", "Refuser l’autorisation"), "xmark.circle", "", "reject refuse no block permission refuser rejeter autorisation bloquer non"))
 }
 
 /// The global-shortcut actions for an item: configure it, and remove it once one is set.
-priv fn build_hotkey_actions(existing: Option<UserHotkey>) -> Vec<RowAction> {
+priv fn build_hotkey_actions(existing: Option<UserHotkey>, french: bool = false) -> Vec<RowAction> {
     let has = existing is .Some
     let out: Vec<RowAction> = [
-        act_make_kw(RowActionKind.ConfigureHotkey, ActionSpec { title: if has { "Change Hotkey" } else { "Configure Hotkey" }, symbol: "keyboard", shortcut: "⌘⇧H", keywords: "edit record hotkey keybind bind key keyboard shortcut" }),
+        act_bi(french, RowActionKind.ConfigureHotkey, (if has { "Change Hotkey" } else { "Configure Hotkey" }, if has { "Modifier le raccourci" } else { "Configurer le raccourci" }), "keyboard", "⌘⇧H", "edit record hotkey keybind bind key keyboard shortcut modifier enregistrer configurer raccourci clavier touche lier attribuer"),
     ]
     if has {
-        out.push(act_with_divider(act_make_kw(RowActionKind.ClearHotkey, ActionSpec { title: "Delete Hotkey", symbol: "xmark.circle", shortcut: "", keywords: "remove delete clear unbind hotkey key keyboard shortcut" })))
+        out.push(act_with_divider(act_bi(french, RowActionKind.ClearHotkey, ("Delete Hotkey", "Supprimer le raccourci"), "xmark.circle", "", "remove delete clear unbind hotkey key keyboard shortcut supprimer retirer effacer dissocier raccourci clavier")))
     }
     out
 }
 
-priv fn build_chat_actions(chat: ChatState) -> Vec<RowAction> {
+priv fn build_chat_actions(chat: ChatState, french: bool = false) -> Vec<RowAction> {
     let out: Vec<RowAction> = []
-    if ChatState.needs_permission(chat) { act_push_oc_perm_actions(mut out) }
+    if ChatState.needs_permission(chat) { act_push_oc_perm_actions(mut out, french) }
     let g_ans = out.len()
     if ChatState.last_assistant_text(chat).len() > 0 {
-        out.push(act_make(RowActionKind.ChatPasteAnswer, "Paste Answer", "doc.on.clipboard", "⌘↵"))
-        out.push(act_make(RowActionKind.ChatCopyAnswer, "Copy Answer", "doc.on.doc", "⌘⇧C"))
+        out.push(act_bi(french, RowActionKind.ChatPasteAnswer, ("Paste Answer", "Coller la réponse"), "doc.on.clipboard", "⌘↵"))
+        out.push(act_bi(french, RowActionKind.ChatCopyAnswer, ("Copy Answer", "Copier la réponse"), "doc.on.doc", "⌘⇧C"))
     }
-    if chat.result_title.len() > 0 { out.push(act_make(RowActionKind.AiContinueInChat, "Continue in Chat", "bubble.left.and.text.bubble.right", "⇥")) }
+    if chat.result_title.len() > 0 { out.push(act_bi(french, RowActionKind.AiContinueInChat, ("Continue in Chat", "Poursuivre la discussion"), "bubble.left.and.text.bubble.right", "⇥")) }
     if chat.result_title.len() == 0 {
-        out.push(act_make(RowActionKind.ChatSwitchModel, "Switch Model", "cpu", "⌘M"))
+        out.push(act_bi(french, RowActionKind.ChatSwitchModel, ("Switch Model", "Changer de modèle"), "cpu", "⌘M"))
     }
     if ChatState.is_adopted(chat) || chat.turns.len() > 0 || chat.session_created {
-        out.push(act_make(RowActionKind.ChatOpenInOpenCode, "Open in OpenCode", "arrow.up.forward.app", "⌘J"))
+        out.push(act_bi(french, RowActionKind.ChatOpenInOpenCode, ("Open in OpenCode", "Ouvrir dans OpenCode"), "arrow.up.forward.app", "⌘J"))
     }
     if ChatState.is_adopted(chat) {
-        out.push(act_make(RowActionKind.OcCopySessionId, "Copy Session ID", "doc.on.doc", "⌘C"))
+        out.push(act_bi(french, RowActionKind.OcCopySessionId, ("Copy Session ID", "Copier l’identifiant de session"), "doc.on.doc", "⌘C"))
     }
     act_mark_group(mut out, g_ans)
     let g_ctrl = out.len()
     if ChatState.is_adopted(chat) && (!(chat.adopted_status is OcStatus.Idle) || ChatState.is_live(chat)) {
-        out.push(act_make(RowActionKind.OcInterruptSession, "Interrupt Session", "stop.circle", ""))
+        out.push(act_bi(french, RowActionKind.OcInterruptSession, ("Interrupt Session", "Interrompre la session"), "stop.circle", ""))
     }
-    out.push(act_make(RowActionKind.ChatNewThread, "New Thread", "plus.bubble", "⌘N"))
+    out.push(act_bi(french, RowActionKind.ChatNewThread, ("New Thread", "Nouvelle discussion"), "plus.bubble", "⌘N"))
     act_mark_group(mut out, g_ctrl)
     out
 }
 
 /// Root ⌘K actions on an OpenCode session row (`status_code` bridges `DisplayRow.oc_status`).
-priv fn build_oc_session_row_actions(status_code: u8) -> Vec<RowAction> {
-    oc_session_row_actions(OcStatus.from_code(status_code))
+priv fn build_oc_session_row_actions(status_code: u8, french: bool = false) -> Vec<RowAction> {
+    oc_session_row_actions(OcStatus.from_code(status_code), french)
 }
 
-priv fn oc_session_row_actions(status: OcStatus) -> Vec<RowAction> {
+priv fn oc_session_row_actions(status: OcStatus, french: bool = false) -> Vec<RowAction> {
     let out: Vec<RowAction> = []
-    if status is OcStatus.Permission { act_push_oc_perm_actions(mut out) }
+    if status is OcStatus.Permission { act_push_oc_perm_actions(mut out, french) }
     let g_nav = out.len()
-    out.push(act_make(RowActionKind.OcQuickSteer, "Quick-Steer in Chat", "bubble.left.and.text.bubble.right", "↵"))
-    out.push(act_make(RowActionKind.OcOpenInOpenCode, "Open in OpenCode", "arrow.up.forward.app", "⌘J"))
+    out.push(act_bi(french, RowActionKind.OcQuickSteer, ("Quick-Steer in Chat", "Guidage rapide dans la discussion"), "bubble.left.and.text.bubble.right", "↵"))
+    out.push(act_bi(french, RowActionKind.OcOpenInOpenCode, ("Open in OpenCode", "Ouvrir dans OpenCode"), "arrow.up.forward.app", "⌘J"))
     act_mark_group(mut out, g_nav)
     if !(status is OcStatus.Idle) {
         let g_stop = out.len()
-        out.push(act_make(RowActionKind.OcInterruptSession, "Interrupt Session", "stop.circle", ""))
+        out.push(act_bi(french, RowActionKind.OcInterruptSession, ("Interrupt Session", "Interrompre la session"), "stop.circle", ""))
         act_mark_group(mut out, g_stop)
     }
-    out.push(act_make(RowActionKind.OcCopySessionId, "Copy Session ID", "doc.on.doc", "⌘C"))
+    out.push(act_bi(french, RowActionKind.OcCopySessionId, ("Copy Session ID", "Copier l’identifiant de session"), "doc.on.doc", "⌘C"))
     out
 }
 
-priv fn build_weather_actions(w: WeatherState) -> Vec<RowAction> {
-    let unit_lbl = if w.units is WeatherUnits.Imperial { "Switch to Celsius (°C)" } else { "Switch to Fahrenheit (°F)" }
+priv fn build_weather_actions(w: WeatherState, french: bool = false) -> Vec<RowAction> {
     let out: Vec<RowAction> = []
     if w.query_city.len() > 0 {
-        out.push(act_make(RowActionKind.WeatherUseCurrentLocation, "Use Current Location", "location.fill", "⌘L"))
+        out.push(act_bi(french, RowActionKind.WeatherUseCurrentLocation, ("Use Current Location", "Utiliser la position actuelle"), "location.fill", "⌘L"))
     }
-    out.push(act_make(RowActionKind.WeatherToggleUnits, unit_lbl, "thermometer.medium", "⌘U"))
-    out.push(act_make(RowActionKind.WeatherRefresh, "Refresh Forecast", "arrow.clockwise", "⌘R"))
-    out.push(act_make(RowActionKind.WeatherCopySummary, "Copy Weather Summary", "doc.on.doc", "⌘⇧C"))
+    let unit = if w.units is WeatherUnits.Imperial {
+        act_bi(french, RowActionKind.WeatherToggleUnits, ("Switch to Celsius (°C)", "Passer en Celsius (°C)"), "thermometer.medium", "⌘U")
+    } else {
+        act_bi(french, RowActionKind.WeatherToggleUnits, ("Switch to Fahrenheit (°F)", "Passer en Fahrenheit (°F)"), "thermometer.medium", "⌘U")
+    }
+    out.push(unit)
+    out.push(act_bi(french, RowActionKind.WeatherRefresh, ("Refresh Forecast", "Actualiser les prévisions"), "arrow.clockwise", "⌘R"))
+    out.push(act_bi(french, RowActionKind.WeatherCopySummary, ("Copy Weather Summary", "Copier le résumé météo"), "doc.on.doc", "⌘⇧C"))
     out
 }
 
 /// A Root snippet row's own actions: paste or copy expanded text, or edit its template.
-priv fn build_snippet_row_actions() -> Vec<RowAction> {
+priv fn build_snippet_row_actions(french: bool = false) -> Vec<RowAction> {
     [
-        act_make(RowActionKind.PasteSnippet, "Paste Snippet", "doc.on.clipboard", "↵"),
-        act_make(RowActionKind.CopySnippet, "Copy Expanded", "doc.on.doc", "⌘C"),
-        act_make(RowActionKind.EditSnippet, "Edit Snippet", "square.and.pencil", "⌘E"),
+        act_bi(french, RowActionKind.PasteSnippet, ("Paste Snippet", "Coller l’extrait"), "doc.on.clipboard", "↵"),
+        act_bi(french, RowActionKind.CopySnippet, ("Copy Expanded", "Copier le texte développé"), "doc.on.doc", "⌘C"),
+        act_bi(french, RowActionKind.EditSnippet, ("Edit Snippet", "Modifier l’extrait"), "square.and.pencil", "⌘E"),
     ]
 }
 
@@ -95,285 +99,292 @@ priv fn act_shortcut_visible(shortcut: str, windows: bool) -> bool {
     shortcut.len() > 0 && !(windows && shortcut.contains("⌃"))
 }
 
-priv fn act_reveal_label() -> str {
-    if std.os.windows() { "Show in File Explorer" } else { "Reveal in Finder" }
+priv fn act_reveal_label(french: bool = false) -> str {
+    if std.os.windows() {
+        tr(french, "Show in File Explorer", "Afficher dans l’Explorateur de fichiers")
+    } else {
+        tr(french, "Reveal in Finder", "Afficher dans le Finder")
+    }
 }
 
-priv fn act_preview_item() -> RowAction {
-    let title = if std.os.windows() { "Preview" } else { "Quick Look" }
-    act_make_kw(RowActionKind.QuickLook, ActionSpec { title, symbol: "eye", shortcut: "⌘Y", keywords: "preview quick look" })
+priv fn act_preview_item(french: bool = false) -> RowAction {
+    if std.os.windows() {
+        return act_bi(french, RowActionKind.QuickLook, ("Preview", "Aperçu"), "eye", "⌘Y")
+    }
+    act_bi(french, RowActionKind.QuickLook, ("Quick Look", "Aperçu"), "eye", "⌘Y", "preview quick look apercu")
 }
 
 /// A Root script row's own actions: Run (or Enter Argument), stdin transforms, editor, Finder and path.
-priv fn build_script_row_actions(spec: ScriptRowSpec) -> Vec<RowAction> {
+priv fn build_script_row_actions(spec: ScriptRowSpec, french: bool = false) -> Vec<RowAction> {
     let primary = if spec.takes_arg {
-        act_make_kw(RowActionKind.RunScript, ActionSpec { title: "Enter Argument", symbol: "character.cursor.ibeam", shortcut: "⇥", keywords: "run execute script argument" })
+        act_bi(french, RowActionKind.RunScript, ("Enter Argument", "Saisir un argument"), "character.cursor.ibeam", "⇥", "run execute script argument executer saisir argument")
     } else {
-        act_make_kw(RowActionKind.RunScript, ActionSpec { title: "Run", symbol: "play.fill", shortcut: "↵", keywords: "run execute script" })
+        act_bi(french, RowActionKind.RunScript, ("Run", "Exécuter"), "play.fill", "↵", "run execute script executer lancer")
     }
     let out: Vec<RowAction> = [primary]
     if spec.has_selection {
-        out.push(act_make_kw(RowActionKind.RunScriptSelectionPaste, ActionSpec { title: "Run on Selection & Paste Back", symbol: "doc.on.clipboard", shortcut: "", keywords: "selection stdin paste replace transform" }))
+        out.push(act_bi(french, RowActionKind.RunScriptSelectionPaste, ("Run on Selection & Paste Back", "Exécuter sur la sélection et recoller"), "doc.on.clipboard", "", "selection stdin paste replace transform selection recoller remplacer"))
     }
-    out.push(act_make_kw(RowActionKind.RunScriptClipboardCopy, ActionSpec { title: "Run on Clipboard & Copy", symbol: "doc.on.doc", shortcut: "", keywords: "clipboard stdin copy pipe" }))
-    out.push(act_with_divider(act_make_kw(RowActionKind.OpenInEditor, ActionSpec { title: "Open in Editor", symbol: "square.and.pencil", shortcut: "⌘E", keywords: "edit code source file" })))
-    out.push(act_make(RowActionKind.RevealInFinder, act_reveal_label(), "folder", "⌘↵"))
-    out.push(act_make(RowActionKind.CopyPath, "Copy Path", "doc.on.doc", "⌘⇧C"))
+    out.push(act_bi(french, RowActionKind.RunScriptClipboardCopy, ("Run on Clipboard & Copy", "Exécuter sur le presse-papiers et copier"), "doc.on.doc", "", "clipboard stdin copy pipe presse-papiers copier"))
+    out.push(act_with_divider(act_bi(french, RowActionKind.OpenInEditor, ("Open in Editor", "Ouvrir dans l’éditeur"), "square.and.pencil", "⌘E", "edit code source file modifier code fichier editeur")))
+    out.push(act_bi(french, RowActionKind.RevealInFinder, (act_reveal_label(false), act_reveal_label(true)), "folder", "⌘↵"))
+    out.push(act_bi(french, RowActionKind.CopyPath, ("Copy Path", "Copier le chemin"), "doc.on.doc", "⌘⇧C"))
     out
 }
 
 /// A Root extension row's own actions: Run, inline argument staging (`⇥`), and manifest editing.
-priv fn build_ext_row_actions(arg_mode: ExtArgMode) -> Vec<RowAction> {
+priv fn build_ext_row_actions(arg_mode: ExtArgMode, french: bool = false) -> Vec<RowAction> {
     let out: Vec<RowAction> = []
     match arg_mode {
-        ExtArgMode.Required => out.push(act_make_kw(RowActionKind.StageExtArg, ActionSpec { title: "Enter Argument", symbol: "character.cursor.ibeam", shortcut: "⇥", keywords: "run execute extension argument" })),
+        ExtArgMode.Required => out.push(act_bi(french, RowActionKind.StageExtArg, ("Enter Argument", "Saisir un argument"), "character.cursor.ibeam", "⇥", "run execute extension argument executer extension saisir argument")),
         ExtArgMode.Optional => {
-            out.push(act_make_kw(RowActionKind.RunExtension, ActionSpec { title: "Run", symbol: "play.fill", shortcut: "↵", keywords: "run execute extension" }))
-            out.push(act_make_kw(RowActionKind.StageExtArg, ActionSpec { title: "Enter Argument", symbol: "character.cursor.ibeam", shortcut: "⇥", keywords: "argument title input tab" }))
+            out.push(act_bi(french, RowActionKind.RunExtension, ("Run", "Exécuter"), "play.fill", "↵", "run execute extension executer extension lancer"))
+            out.push(act_bi(french, RowActionKind.StageExtArg, ("Enter Argument", "Saisir un argument"), "character.cursor.ibeam", "⇥", "argument title input tab saisir argument titre entree"))
         }
-        ExtArgMode.None => out.push(act_make_kw(RowActionKind.RunExtension, ActionSpec { title: "Run", symbol: "play.fill", shortcut: "↵", keywords: "run execute extension" })),
+        ExtArgMode.None => out.push(act_bi(french, RowActionKind.RunExtension, ("Run", "Exécuter"), "play.fill", "↵", "run execute extension executer extension lancer")),
     }
-    out.push(act_with_divider(act_make_kw(RowActionKind.OpenInEditor, ActionSpec { title: "Open Manifest in Editor", symbol: "square.and.pencil", shortcut: "⌘E", keywords: "edit manifest switchblade toml" })))
-    out.push(act_make(RowActionKind.CopyName, "Copy Command Title", "doc.on.doc", "⌘⇧C"))
+    out.push(act_with_divider(act_bi(french, RowActionKind.OpenInEditor, ("Open Manifest in Editor", "Ouvrir le manifeste dans l’éditeur"), "square.and.pencil", "⌘E", "edit manifest switchblade toml modifier manifeste editeur")))
+    out.push(act_bi(french, RowActionKind.CopyName, ("Copy Command Title", "Copier le titre de la commande"), "doc.on.doc", "⌘⇧C"))
     out
 }
 
 /// The Snippets view's ⌘K actions; the paste, copy and delete rows need a selected snippet.
-priv fn build_snippet_actions(has_sel: bool) -> Vec<RowAction> {
-    let out: Vec<RowAction> = if has_sel { build_snippet_row_actions() } else { [] }
+priv fn build_snippet_actions(has_sel: bool, french: bool = false) -> Vec<RowAction> {
+    let out: Vec<RowAction> = if has_sel { build_snippet_row_actions(french) } else { [] }
     let g_manage = out.len()
-    out.push(act_make(RowActionKind.CreateSnippet, "Create Snippet", "plus", "⌘N"))
-    out.push(act_make(RowActionKind.NewSnippetFromClip, "New from Clipboard", "doc.on.clipboard", ""))
+    out.push(act_bi(french, RowActionKind.CreateSnippet, ("Create Snippet", "Créer un extrait"), "plus", "⌘N"))
+    out.push(act_bi(french, RowActionKind.NewSnippetFromClip, ("New from Clipboard", "Nouvel extrait depuis le presse-papiers"), "doc.on.clipboard", ""))
     act_mark_group(mut out, g_manage)
-    if has_sel { out.push(act_with_divider(act_make(RowActionKind.DeleteSnippet, "Delete Snippet", "trash", "⌘⌫"))) }
+    if has_sel { out.push(act_with_divider(act_bi(french, RowActionKind.DeleteSnippet, ("Delete Snippet", "Supprimer l’extrait"), "trash", "⌘⌫"))) }
     out
 }
 
 /// The Quicklinks view's ⌘K actions.
-priv fn build_quicklinks_actions(has_sel: bool, ed: QuicklinkEditorState, platform: Platform) -> Vec<RowAction> {
-    let save_tab = act_make(RowActionKind.SaveCurrentPageQuicklink, "Save Current Browser Tab", "bookmark.fill", "⌘S")
+priv fn build_quicklinks_actions(has_sel: bool, ed: QuicklinkEditorState, platform: Platform, french: bool = false) -> Vec<RowAction> {
+    let save_tab = act_bi(french, RowActionKind.SaveCurrentPageQuicklink, ("Save Current Browser Tab", "Enregistrer l’onglet actuel"), "bookmark.fill", "⌘S")
     if ed.editing {
         return []
     }
     let out: Vec<RowAction> = []
     if has_sel {
-        out.push(act_make(RowActionKind.OpenUrl, "Open Quicklink", "safari", "↵"))
-        out.push(act_make(RowActionKind.CopyUrl, "Copy URL", "link", "⌘C"))
+        out.push(act_bi(french, RowActionKind.OpenUrl, ("Open Quicklink", "Ouvrir le lien rapide"), "safari", "↵"))
+        out.push(act_bi(french, RowActionKind.CopyUrl, ("Copy URL", "Copier le lien"), "link", "⌘C"))
     }
     let g_manage = out.len()
-    if has_sel { out.push(act_make(RowActionKind.EditQuicklink, "Edit Quicklink", "pencil", "⌘E")) }
+    if has_sel { out.push(act_bi(french, RowActionKind.EditQuicklink, ("Edit Quicklink", "Modifier le lien rapide"), "pencil", "⌘E")) }
     if PlatformSupport.MacAndWindows.supports(platform) { out.push(save_tab) }
-    out.push(act_make(RowActionKind.NewQuicklink, "New Quicklink", "plus", "⌘N"))
-    out.push(act_make(RowActionKind.EditQuicklinksFile, "Edit quicklinks.tsv", "square.and.pencil", ""))
+    out.push(act_bi(french, RowActionKind.NewQuicklink, ("New Quicklink", "Nouveau lien rapide"), "plus", "⌘N"))
+    out.push(act_bi(french, RowActionKind.EditQuicklinksFile, ("Edit quicklinks.tsv", "Modifier quicklinks.tsv"), "square.and.pencil", ""))
     act_mark_group(mut out, g_manage)
-    if has_sel { out.push(act_with_divider(act_make(RowActionKind.DeleteQuicklink, "Delete Quicklink", "trash", "⌘⌫"))) }
+    if has_sel { out.push(act_with_divider(act_bi(french, RowActionKind.DeleteQuicklink, ("Delete Quicklink", "Supprimer le lien rapide"), "trash", "⌘⌫"))) }
     out
 }
 
-priv fn build_schedule_actions(sc: ScheduleState, sel: u64, platform: Platform) -> Vec<RowAction> {
+priv fn build_schedule_actions(sc: ScheduleState, sel: u64, platform: Platform, french: bool = false) -> Vec<RowAction> {
     let out: Vec<RowAction> = []
     let mod = if platform.is_macos() { "⌘" } else { "Ctrl+" }
     if sel < sc.rows.len() {
         let ev = sc.events[sc.rows[sel].event_idx]
         if !(ev.video_provider is VideoProvider.None) && ev.video_url.len() > 0 {
-            out.push(act_make(RowActionKind.ScheduleJoinMeeting, video_provider_join_label(ev.video_provider), "video.fill", "↵"))
-            out.push(act_make(RowActionKind.ScheduleCopyLink, "Copy Meeting Link", "link", "${mod}⇧C"))
+            out.push(act_make_kw(RowActionKind.ScheduleJoinMeeting, ActionSpec { title: video_provider_join_label_lang(ev.video_provider, french), symbol: "video.fill", shortcut: "↵", keywords: std.text.lower("join meeting video call rejoindre reunion visio ${video_provider_join_label(ev.video_provider)} ${video_provider_join_label_lang(ev.video_provider, true)}") }))
+            out.push(act_bi(french, RowActionKind.ScheduleCopyLink, ("Copy Meeting Link", "Copier le lien de réunion"), "link", "${mod}⇧C"))
         }
-        out.push(act_make(RowActionKind.ScheduleCopyDetails, "Copy Event Details", "doc.on.doc", ""))
-        if !ev.all_day { out.push(act_make(RowActionKind.ScheduleCopyLate, "Copy Running Late Message", "clock", "")) }
+        out.push(act_bi(french, RowActionKind.ScheduleCopyDetails, ("Copy Event Details", "Copier les détails de l’événement"), "doc.on.doc", ""))
+        if !ev.all_day { out.push(act_bi(french, RowActionKind.ScheduleCopyLate, ("Copy Running Late Message", "Copier le message de retard"), "clock", "")) }
     }
     let g_cal = out.len()
     if sc.can_create_event(platform) {
-        out.push(act_make_kw(RowActionKind.ScheduleCreateEvent, ActionSpec { title: "Create Event", symbol: "calendar.badge.plus", shortcut: "${mod}N", keywords: "new add meeting" }))
+        out.push(act_bi(french, RowActionKind.ScheduleCreateEvent, ("Create Event", "Créer un événement"), "calendar.badge.plus", "${mod}N", "new add meeting creer ajouter reunion evenement"))
     }
-    out.push(act_make(RowActionKind.ScheduleRefresh, "Refresh Schedule", "arrow.clockwise", "${mod}R"))
-    out.push(act_make(RowActionKind.ScheduleOpenCalendar, if platform.is_windows() { "Open Outlook Calendar" } else { "Open Calendar App" }, "calendar", "${mod}O"))
+    out.push(act_bi(french, RowActionKind.ScheduleRefresh, ("Refresh Schedule", "Actualiser l’agenda"), "arrow.clockwise", "${mod}R"))
+    out.push(act_bi(french, RowActionKind.ScheduleOpenCalendar, (if platform.is_windows() { "Open Outlook Calendar" } else { "Open Calendar App" }, if platform.is_windows() { "Ouvrir le calendrier Outlook" } else { "Ouvrir l’app Calendrier" }), "calendar", "${mod}O"))
     act_mark_group(mut out, g_cal)
     out
 }
 
-priv fn act_app_lifecycle_item(verb: AppLifecycleVerb, primary: bool) -> RowAction {
+priv fn act_app_lifecycle_item(verb: AppLifecycleVerb, primary: bool, french: bool = false) -> RowAction {
     match verb {
-        AppLifecycleVerb.Quit => act_make_kw(RowActionKind.QuitApp, ActionSpec { title: "Quit", symbol: "xmark.circle", shortcut: if primary { "↵" } else { "⌘⌫" }, keywords: "quit close exit terminate stop" })
-        AppLifecycleVerb.Restart => act_make_kw(RowActionKind.RestartApp, ActionSpec { title: "Restart", symbol: "arrow.clockwise", shortcut: if primary { "↵" } else { "⌘R" }, keywords: "restart relaunch reboot reload" })
-        AppLifecycleVerb.ForceQuit => act_make_kw(RowActionKind.ForceQuitApp, ActionSpec { title: "Force Quit", symbol: "bolt.slash.fill", shortcut: if primary { "↵" } else { "⌥⌘⌫" }, keywords: "force kill terminate" })
-        AppLifecycleVerb.Hide => act_make_kw(RowActionKind.HideApp, ActionSpec { title: "Hide", symbol: "eye.slash", shortcut: if primary { "↵" } else { "⌘H" }, keywords: "hide minimize" })
-        AppLifecycleVerb.Uninstall => act_make_kw(RowActionKind.UninstallApp, ActionSpec { title: "Uninstall App", symbol: "trash", shortcut: if primary { "↵" } else { "" }, keywords: "uninstall delete remove clean trash app data" })
+        AppLifecycleVerb.Quit => act_bi(french, RowActionKind.QuitApp, ("Quit", "Quitter"), "xmark.circle", if primary { "↵" } else { "⌘⌫" }, "quit close exit terminate stop quitter fermer")
+        AppLifecycleVerb.Restart => act_bi(french, RowActionKind.RestartApp, ("Restart", "Redémarrer"), "arrow.clockwise", if primary { "↵" } else { "⌘R" }, "restart relaunch reboot reload redemarrer relancer")
+        AppLifecycleVerb.ForceQuit => act_bi(french, RowActionKind.ForceQuitApp, ("Force Quit", "Forcer à quitter"), "bolt.slash.fill", if primary { "↵" } else { "⌥⌘⌫" }, "force kill terminate forcer quitter tuer")
+        AppLifecycleVerb.Hide => act_bi(french, RowActionKind.HideApp, ("Hide", "Masquer"), "eye.slash", if primary { "↵" } else { "⌘H" }, "hide minimize masquer reduire")
+        AppLifecycleVerb.Uninstall => act_bi(french, RowActionKind.UninstallApp, ("Uninstall App", "Désinstaller l’app"), "trash", if primary { "↵" } else { "" }, "uninstall delete remove clean trash app data desinstaller supprimer app donnees")
     }
 }
 
 /// Actions for an application row; running apps list Hide and Restart, then Quit and Force Quit last in their section.
-priv fn build_app_actions(is_running: bool) -> Vec<RowAction> {
-    build_app_actions_for(is_running, false)
+priv fn build_app_actions(is_running: bool, french: bool = false) -> Vec<RowAction> {
+    build_app_actions_for(is_running, false, french)
 }
 
-priv fn build_app_actions_for(is_running: bool, can_run_as_admin: bool) -> Vec<RowAction> {
-    let out: Vec<RowAction> = [act_make(RowActionKind.Open, "Open", "arrow.up.forward.app", "↵")]
+priv fn build_app_actions_for(is_running: bool, can_run_as_admin: bool, french: bool = false) -> Vec<RowAction> {
+    let out: Vec<RowAction> = [act_bi(french, RowActionKind.Open, ("Open", "Ouvrir"), "arrow.up.forward.app", "↵")]
     if can_run_as_admin {
-        out.push(act_make_kw(RowActionKind.RunAsAdmin, ActionSpec { title: "Run as Administrator", symbol: "lock.shield", shortcut: "⌘⇧↵", keywords: "admin administrator elevate elevated uac runas" }))
+        out.push(act_bi(french, RowActionKind.RunAsAdmin, ("Run as Administrator", "Exécuter en tant qu’administrateur"), "lock.shield", "⌘⇧↵", "admin administrator elevate elevated uac runas administrateur executer elever"))
     }
     if is_running {
-        out.push(act_with_divider(act_app_lifecycle_item(AppLifecycleVerb.Hide, false)))
-        out.push(act_app_lifecycle_item(AppLifecycleVerb.Restart, false))
-        out.push(act_app_lifecycle_item(AppLifecycleVerb.Quit, false))
-        out.push(act_app_lifecycle_item(AppLifecycleVerb.ForceQuit, false))
+        out.push(act_with_divider(act_app_lifecycle_item(AppLifecycleVerb.Hide, false, french)))
+        out.push(act_app_lifecycle_item(AppLifecycleVerb.Restart, false, french))
+        out.push(act_app_lifecycle_item(AppLifecycleVerb.Quit, false, french))
+        out.push(act_app_lifecycle_item(AppLifecycleVerb.ForceQuit, false, french))
     }
-    out.push(act_with_divider(act_preview_item()))
-    out.push(act_make(RowActionKind.RevealInFinder, act_reveal_label(), "folder", "⌘↵"))
-    out.push(act_make(RowActionKind.CopyPath, "Copy Path", "doc.on.doc", "⌘⇧C"))
-    out.push(act_make(RowActionKind.CopyName, "Copy Name", "textformat", ""))
+    out.push(act_with_divider(act_preview_item(french)))
+    out.push(act_bi(french, RowActionKind.RevealInFinder, (act_reveal_label(false), act_reveal_label(true)), "folder", "⌘↵"))
+    out.push(act_bi(french, RowActionKind.CopyPath, ("Copy Path", "Copier le chemin"), "doc.on.doc", "⌘⇧C"))
+    out.push(act_bi(french, RowActionKind.CopyName, ("Copy Name", "Copier le nom"), "textformat", ""))
     out
 }
 
 /// Actions for an inline `Quit <App>` / `Restart <App>` / `Force Quit <App>` / `Hide <App>` row.
-priv fn build_app_lifecycle_row_actions(verb: AppLifecycleVerb) -> Vec<RowAction> {
+priv fn build_app_lifecycle_row_actions(verb: AppLifecycleVerb, french: bool = false) -> Vec<RowAction> {
     if verb is AppLifecycleVerb.Uninstall {
         return [
-            act_app_lifecycle_item(AppLifecycleVerb.Uninstall, true),
-            act_with_divider(act_make(RowActionKind.Open, "Open", "arrow.up.forward.app", "")),
-            act_make(RowActionKind.RevealInFinder, act_reveal_label(), "folder", "⌘↵"),
-            act_make(RowActionKind.CopyPath, "Copy Path", "doc.on.doc", "⌘⇧C"),
+            act_app_lifecycle_item(AppLifecycleVerb.Uninstall, true, french),
+            act_with_divider(act_bi(french, RowActionKind.Open, ("Open", "Ouvrir"), "arrow.up.forward.app", "")),
+            act_bi(french, RowActionKind.RevealInFinder, (act_reveal_label(false), act_reveal_label(true)), "folder", "⌘↵"),
+            act_bi(french, RowActionKind.CopyPath, ("Copy Path", "Copier le chemin"), "doc.on.doc", "⌘⇧C"),
         ]
     }
     let out: Vec<RowAction> = if verb is AppLifecycleVerb.Quit | AppLifecycleVerb.ForceQuit {
         let peer = if verb is AppLifecycleVerb.Quit { AppLifecycleVerb.ForceQuit } else { AppLifecycleVerb.Quit }
-        [act_app_lifecycle_item(verb, true), act_app_lifecycle_item(peer, false), act_with_divider(act_app_lifecycle_item(AppLifecycleVerb.Hide, false)), act_app_lifecycle_item(AppLifecycleVerb.Restart, false)]
+        [act_app_lifecycle_item(verb, true, french), act_app_lifecycle_item(peer, false, french), act_with_divider(act_app_lifecycle_item(AppLifecycleVerb.Hide, false, french)), act_app_lifecycle_item(AppLifecycleVerb.Restart, false, french)]
     } else {
         let peer = if verb is AppLifecycleVerb.Hide { AppLifecycleVerb.Restart } else { AppLifecycleVerb.Hide }
-        [act_app_lifecycle_item(verb, true), act_app_lifecycle_item(peer, false), act_app_lifecycle_item(AppLifecycleVerb.Quit, false), act_app_lifecycle_item(AppLifecycleVerb.ForceQuit, false)]
+        [act_app_lifecycle_item(verb, true, french), act_app_lifecycle_item(peer, false, french), act_app_lifecycle_item(AppLifecycleVerb.Quit, false, french), act_app_lifecycle_item(AppLifecycleVerb.ForceQuit, false, french)]
     }
-    out.push(act_with_divider(act_make(RowActionKind.Open, "Open", "arrow.up.forward.app", "")))
-    out.push(act_preview_item())
-    out.push(act_make(RowActionKind.RevealInFinder, act_reveal_label(), "folder", "⌘↵"))
-    out.push(act_make(RowActionKind.CopyPath, "Copy Path", "doc.on.doc", "⌘⇧C"))
-    out.push(act_make(RowActionKind.CopyName, "Copy Name", "textformat", ""))
+    out.push(act_with_divider(act_bi(french, RowActionKind.Open, ("Open", "Ouvrir"), "arrow.up.forward.app", "")))
+    out.push(act_preview_item(french))
+    out.push(act_bi(french, RowActionKind.RevealInFinder, (act_reveal_label(false), act_reveal_label(true)), "folder", "⌘↵"))
+    out.push(act_bi(french, RowActionKind.CopyPath, ("Copy Path", "Copier le chemin"), "doc.on.doc", "⌘⇧C"))
+    out.push(act_bi(french, RowActionKind.CopyName, ("Copy Name", "Copier le nom"), "textformat", ""))
     out
 }
 
 /// Actions for a filesystem or application entry, specialized by EntryKind.
-priv fn build_entry_actions(kind: EntryKind) -> Vec<RowAction> {
-    if kind is EntryKind.App { return build_app_actions(false) }
+priv fn build_entry_actions(kind: EntryKind, french: bool = false) -> Vec<RowAction> {
+    if kind is EntryKind.App { return build_app_actions(false, french) }
     let is_dir = kind is EntryKind.Dir
     let out: Vec<RowAction> = Vec.with_capacity(7)
     if is_dir {
-        out.push(act_make(RowActionKind.Open, "Open Folder", "folder", "↵"))
+        out.push(act_bi(french, RowActionKind.Open, ("Open Folder", "Ouvrir le dossier"), "folder", "↵", "open folder dossier"))
     } else {
-        out.push(act_make(RowActionKind.Open, "Open", "arrow.up.right.square", "↵"))
-        out.push(act_make_kw(RowActionKind.OpenWith, ActionSpec { title: "Open In…", symbol: "arrow.up.forward.app", shortcut: "⌘O", keywords: "open with app application editor choose" }))
+        out.push(act_bi(french, RowActionKind.Open, ("Open", "Ouvrir"), "arrow.up.right.square", "↵"))
+        out.push(act_bi(french, RowActionKind.OpenWith, ("Open In…", "Ouvrir avec…"), "arrow.up.forward.app", "⌘O", "open with app application editor choose ouvrir avec application editeur choisir"))
     }
-    out.push(act_with_divider(act_preview_item()))
-    out.push(act_make(RowActionKind.RevealInFinder, act_reveal_label(), if is_dir { "magnifyingglass" } else { "folder" }, "⌘↵"))
-    if is_dir { out.push(act_make(RowActionKind.OpenInTerminal, "Open in Terminal", "terminal", "⌘T")) }
-    out.push(act_with_divider(act_make(RowActionKind.CopyFile, "Copy File", "doc.on.doc", "⌘C")))
-    out.push(act_make(RowActionKind.CopyPath, "Copy Path", "doc.on.doc", "⌘⇧C"))
-    out.push(act_make(RowActionKind.CopyName, "Copy Name", "textformat", ""))
+    out.push(act_with_divider(act_preview_item(french)))
+    out.push(act_bi(french, RowActionKind.RevealInFinder, (act_reveal_label(false), act_reveal_label(true)), if is_dir { "magnifyingglass" } else { "folder" }, "⌘↵"))
+    if is_dir { out.push(act_bi(french, RowActionKind.OpenInTerminal, ("Open in Terminal", "Ouvrir dans le Terminal"), "terminal", "⌘T")) }
+    out.push(act_with_divider(act_bi(french, RowActionKind.CopyFile, ("Copy File", "Copier le fichier"), "doc.on.doc", "⌘C")))
+    out.push(act_bi(french, RowActionKind.CopyPath, ("Copy Path", "Copier le chemin"), "doc.on.doc", "⌘⇧C"))
+    out.push(act_bi(french, RowActionKind.CopyName, ("Copy Name", "Copier le nom"), "textformat", ""))
     out
 }
 
-priv fn build_copy_actions() -> Vec<RowAction> {
-    [act_make(RowActionKind.CopyResult, "Copy Result", "doc.on.doc", "↵")]
+priv fn build_copy_actions(french: bool = false) -> Vec<RowAction> {
+    [act_bi(french, RowActionKind.CopyResult, ("Copy Result", "Copier le résultat"), "doc.on.doc", "↵")]
 }
 
-priv fn build_color_actions(is_contrast: bool) -> Vec<RowAction> {
+priv fn build_color_actions(is_contrast: bool, french: bool = false) -> Vec<RowAction> {
     if is_contrast {
-        [act_make(RowActionKind.CopyResult, "Copy Contrast Ratio", "doc.on.doc", "↵")]
+        [act_bi(french, RowActionKind.CopyResult, ("Copy Contrast Ratio", "Copier le rapport de contraste"), "doc.on.doc", "↵")]
     } else {
         [
-            act_make(RowActionKind.CopyResult, "Copy HEX", "number", "↵"),
-            act_make(RowActionKind.CopyRgb, "Copy RGB", "paintpalette", ""),
-            act_make(RowActionKind.CopyHsl, "Copy HSL", "circle.lefthalf.filled", ""),
-            act_make(RowActionKind.CopyOklch, "Copy OKLCH", "paintpalette", ""),
+            act_bi(french, RowActionKind.CopyResult, ("Copy HEX", "Copier le code HEX"), "number", "↵"),
+            act_bi(french, RowActionKind.CopyRgb, ("Copy RGB", "Copier le code RGB"), "paintpalette", ""),
+            act_bi(french, RowActionKind.CopyHsl, ("Copy HSL", "Copier le code HSL"), "circle.lefthalf.filled", ""),
+            act_bi(french, RowActionKind.CopyOklch, ("Copy OKLCH", "Copier le code OKLCH"), "paintpalette", ""),
         ]
     }
 }
 
-priv fn build_quicklink_actions(takes_arg: bool) -> Vec<RowAction> {
+priv fn build_quicklink_actions(takes_arg: bool, french: bool = false) -> Vec<RowAction> {
     let primary = if takes_arg {
-        act_make(RowActionKind.OpenUrl, "Focus Search", "magnifyingglass", "⇥")
+        act_bi(french, RowActionKind.OpenUrl, ("Focus Search", "Activer la recherche"), "magnifyingglass", "⇥")
     } else {
-        act_make(RowActionKind.OpenUrl, "Open in Browser", "safari", "↵")
+        act_bi(french, RowActionKind.OpenUrl, ("Open in Browser", "Ouvrir dans le navigateur"), "safari", "↵")
     }
     [
         primary,
-        act_make(RowActionKind.EditQuicklink, "Edit Quicklink", "pencil", "⌘E"),
-        act_make(RowActionKind.CopyUrl, "Copy URL", "link", "⌘⇧C"),
-        act_with_divider(act_make(RowActionKind.DeleteQuicklink, "Delete Quicklink", "trash", "⌘⌫")),
+        act_bi(french, RowActionKind.EditQuicklink, ("Edit Quicklink", "Modifier le lien rapide"), "pencil", "⌘E"),
+        act_bi(french, RowActionKind.CopyUrl, ("Copy URL", "Copier le lien"), "link", "⌘⇧C"),
+        act_with_divider(act_bi(french, RowActionKind.DeleteQuicklink, ("Delete Quicklink", "Supprimer le lien rapide"), "trash", "⌘⌫")),
     ]
 }
 
-priv fn build_process_port_actions(port: u16) -> Vec<RowAction> {
+priv fn build_process_port_actions(port: u16, french: bool = false) -> Vec<RowAction> {
     let acts: Vec<RowAction> = []
     if port > 0 {
-        acts.push(act_make(RowActionKind.OpenPortUrl, "Open http://localhost:$port", "safari", ""))
-        acts.push(act_make(RowActionKind.CopyCurl, "Copy curl localhost:$port", "terminal", ""))
+        acts.push(act_bi(french, RowActionKind.OpenPortUrl, ("Open http://localhost:$port", "Ouvrir http://localhost:$port"), "safari", ""))
+        acts.push(act_bi(french, RowActionKind.CopyCurl, ("Copy curl localhost:$port", "Copier curl localhost:$port"), "terminal", ""))
     }
     let g_kill = acts.len()
-    acts.push(act_make(RowActionKind.KillTerm, "Quit Process (SIGTERM)", "xmark.circle", "↵"))
-    acts.push(act_make(RowActionKind.KillForce, "Force Kill (SIGKILL)", "bolt.slash.fill", "⌘↵"))
+    acts.push(act_bi(french, RowActionKind.KillTerm, ("Quit Process (SIGTERM)", "Quitter le processus (SIGTERM)"), "xmark.circle", "↵", "quit process kill terminate fermer quitter processus"))
+    acts.push(act_bi(french, RowActionKind.KillForce, ("Force Kill (SIGKILL)", "Forcer l’arrêt (SIGKILL)"), "bolt.slash.fill", "⌘↵", "force kill terminate forcer arreter tuer processus"))
     act_mark_group(mut acts, g_kill)
-    acts.push(act_with_divider(act_make(RowActionKind.CopyPid, "Copy PID", "number", "⌘⇧C")))
+    acts.push(act_with_divider(act_bi(french, RowActionKind.CopyPid, ("Copy PID", "Copier le PID"), "number", "⌘⇧C")))
     acts
 }
 
-priv fn build_pane_actions() -> Vec<RowAction> {
+priv fn build_pane_actions(french: bool = false) -> Vec<RowAction> {
     [
-        act_make(RowActionKind.OpenUrl, "Open Setting", "gear", "↵"),
-        act_make(RowActionKind.CopyUrl, "Copy Settings URL", "link", "⌘⇧C"),
+        act_bi(french, RowActionKind.OpenUrl, ("Open Setting", "Ouvrir le réglage"), "gear", "↵"),
+        act_bi(french, RowActionKind.CopyUrl, ("Copy Settings URL", "Copier le lien du réglage"), "link", "⌘⇧C"),
     ]
 }
 
-priv fn build_root_clip_actions() -> Vec<RowAction> {
+priv fn build_root_clip_actions(french: bool = false) -> Vec<RowAction> {
     [
-        act_make(RowActionKind.PasteClip, "Paste", "doc.on.clipboard", "↵"),
-        act_make(RowActionKind.CopyResult, "Copy", "doc.on.doc", "⌘C"),
+        act_bi(french, RowActionKind.PasteClip, ("Paste", "Coller"), "doc.on.clipboard", "↵"),
+        act_bi(french, RowActionKind.CopyResult, ("Copy", "Copier"), "doc.on.doc", "⌘C"),
     ]
 }
 
-priv fn build_transform_actions(pastes: bool) -> Vec<RowAction> {
+priv fn build_transform_actions(pastes: bool, french: bool = false) -> Vec<RowAction> {
     if pastes {
         [
-            act_make(RowActionKind.PasteClip, "Paste Back", "doc.on.clipboard", "↵"),
-            act_make(RowActionKind.CopyResult, "Copy Transformed", "doc.on.doc", "⌘C"),
+            act_bi(french, RowActionKind.PasteClip, ("Paste Back", "Recoller"), "doc.on.clipboard", "↵"),
+            act_bi(french, RowActionKind.CopyResult, ("Copy Transformed", "Copier le texte transformé"), "doc.on.doc", "⌘C"),
         ]
     } else {
         [
-            act_make(RowActionKind.CopyResult, "Copy Transformed", "doc.on.doc", "↵"),
-            act_make(RowActionKind.PasteClip, "Paste Back", "doc.on.clipboard", "⌘↵"),
+            act_bi(french, RowActionKind.CopyResult, ("Copy Transformed", "Copier le texte transformé"), "doc.on.doc", "↵"),
+            act_bi(french, RowActionKind.PasteClip, ("Paste Back", "Recoller"), "doc.on.clipboard", "⌘↵"),
         ]
     }
 }
 
-priv fn build_emoji_actions() -> Vec<RowAction> {
+priv fn build_emoji_actions(french: bool = false) -> Vec<RowAction> {
     [
-        act_make(RowActionKind.CopyResult, "Paste Emoji", "doc.on.clipboard", "↵"),
-        act_make(RowActionKind.CopyEmoji, "Copy Emoji", "doc.on.doc", "⌘C"),
-        act_make(RowActionKind.CopyName, "Copy Emoji Name", "textformat", "⌘⇧C"),
+        act_bi(french, RowActionKind.CopyResult, ("Paste Emoji", "Coller l’emoji"), "doc.on.clipboard", "↵"),
+        act_bi(french, RowActionKind.CopyEmoji, ("Copy Emoji", "Copier l’emoji"), "doc.on.doc", "⌘C"),
+        act_bi(french, RowActionKind.CopyName, ("Copy Emoji Name", "Copier le nom de l’emoji"), "textformat", "⌘⇧C"),
     ]
 }
 
-priv fn build_command_actions(run_label: str) -> Vec<RowAction> {
+priv fn build_command_actions(run_label: str, french: bool = false) -> Vec<RowAction> {
     if run_label.len() > 0 {
-        return [act_make_kw(RowActionKind.RunCommand, ActionSpec { title: run_label.clone(), symbol: "play.fill", shortcut: "↵", keywords: "run command" })]
+        return [act_make_kw(RowActionKind.RunCommand, ActionSpec { title: run_label.clone(), symbol: "play.fill", shortcut: "↵", keywords: "run command executer commande" })]
     }
-    [act_make(RowActionKind.RunCommand, "Run Command", "play.fill", "↵")]
+    [act_bi(french, RowActionKind.RunCommand, ("Run Command", "Exécuter la commande"), "play.fill", "↵", "run command executer commande lancer")]
 }
 
 /// Contextual Cmd+K actions for Camera Mirror: scanned QR/barcode actions, Copy/Save photo, Mirror toggle, and cameras.
-priv fn build_camera_actions(cam: CameraState) -> Vec<RowAction> {
+priv fn build_camera_actions(cam: CameraState, french: bool = false) -> Vec<RowAction> {
     let out: Vec<RowAction> = []
     let has_scan = CameraState.has_scan(cam)
     if has_scan {
         if camera_scan_is_http_url(cam.scan_payload) {
-            out.push(act_make(RowActionKind.CameraOpenScanUrl, "Open Scanned URL", "safari", "↵"))
-            out.push(act_make(RowActionKind.CameraCopyScan, "Copy Scanned URL", "doc.on.doc", "⌘C"))
+            out.push(act_bi(french, RowActionKind.CameraOpenScanUrl, ("Open Scanned URL", "Ouvrir le lien scanné"), "safari", "↵"))
+            out.push(act_bi(french, RowActionKind.CameraCopyScan, ("Copy Scanned URL", "Copier le lien scanné"), "doc.on.doc", "⌘C"))
         } else {
-            out.push(act_make(RowActionKind.CameraCopyScan, "Copy Scanned ${cam.scan_kind}", "qrcode.viewfinder", "↵"))
+            let en = "Copy Scanned ${cam.scan_kind}"
+            out.push(act_bi(french, RowActionKind.CameraCopyScan, (en, "Copier le ${cam.scan_kind} scanné"), "qrcode.viewfinder", "↵"))
         }
     }
     let g_photo = out.len()
-    out.push(act_make(RowActionKind.CameraSnapCopy, "Copy Photo", "camera", if has_scan { "Space" } else { "↵" }))
-    out.push(act_make(RowActionKind.CameraSnapSave, "Save Photo", "square.and.arrow.down", "⌘S"))
-    out.push(act_make(RowActionKind.CameraToggleMirror, if cam.mirrored { "Unmirror Preview" } else { "Mirror Preview" }, "arrow.left.and.right", "M"))
+    out.push(act_bi(french, RowActionKind.CameraSnapCopy, ("Copy Photo", "Copier la photo"), "camera", if has_scan { "Space" } else { "↵" }))
+    out.push(act_bi(french, RowActionKind.CameraSnapSave, ("Save Photo", "Enregistrer la photo"), "square.and.arrow.down", "⌘S"))
+    out.push(act_bi(french, RowActionKind.CameraToggleMirror, (if cam.mirrored { "Unmirror Preview" } else { "Mirror Preview" }, if cam.mirrored { "Rétablir l’aperçu" } else { "Aperçu en miroir" }), "arrow.left.and.right", "M"))
     act_mark_group(mut out, g_photo)
     let g_devs = out.len()
     let active_marked = false

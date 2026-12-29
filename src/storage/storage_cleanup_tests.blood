@@ -14,6 +14,25 @@ test "Storage marks follow a path across filters, replace descendants and keep s
     assert c.toggle("/Demo/B\nC", item) == "" && c.records() == ""
 }
 
+test "French storage cleanup counts, reasons and empty notes stay French without changing records" {
+    let c = StorageCleanup {}
+    let item = StoragePart { name: "A", bytes: 41, folder: true, device: 2, inode: 8 }
+    assert c.label(true) == "0 éléments"
+    assert c.toggle("/Demo/A", item, true) == ""
+    assert c.label(true) == "1 élément"
+    assert c.toggle("/Demo/A/B", item, true) == "Déjà dans un dossier marqué"
+    assert c.records() == "2\t8\t1\t/Demo/A"
+    assert storage_skip_detail(3, 2, 0, 0, true) == "3 ignorés : 2 autorisations requises, 1 raison inconnue"
+    assert storage_skip_detail(1, 0, 0, 0, true) == "1 ignoré : 1 raison inconnue"
+    assert storage_age_label(100, 160, true) == "Analysé il y a 1 min"
+    let p = StoragePage { status: StorageStatus.Ready, path: "/Demo", title: "Home" }
+    assert p.empty_note("", true) == "Dossier vide"
+    assert p.empty_note("zz", true) == "Aucun élément correspondant"
+    let cap = StorageCaption { ready: true, status: StorageStatus.Ready, skipped: 3, skip_denied: 2 }
+    assert cap.words(true) == "Analyse partielle · 3 ignorés : 2 autorisations requises, 1 raison inconnue"
+    assert cap.words() == "Partial scan · 3 skipped: 2 need permission, 1 reason unknown"
+}
+
 test "Storage accepts scan identity only for real rows and reconciles partial Trash results once" {
     let s = StorageState { request: 2, page: StoragePage { path: "/Demo", title: "Home" } }
     assert s.accept("2\tdone\t31\t3\t0\t5\t3\nrow\t19\t1\tFolder\t11\t23\nrow\t11\t0\tFile\t11\t42\nrow\t1\t0\tProtected\n", "")

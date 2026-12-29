@@ -79,7 +79,7 @@ priv fn view_emit_emoji_draft_bar(mut vs: LauncherViewState, draft: EmojiDraftSt
         let hov = view_track_hover(mut vs, sr)
         let w = if hov || EmojiDraftState.is_full(draft) { ControlWeight.Solid } else { ControlWeight.Tint }
         view_control_pill(mut vs, sr, clip, RADIUS_HEADER, 0, w)
-        view_text(mut vs, sr.offset(0.0, (sr.h - 20.0) * 0.5).with_h(20.0), clip, "Save…", size: TYPE_CHIP, weight: 1, align: 1, ink: w.ink())
+        view_text(mut vs, sr.offset(0.0, (sr.h - 20.0) * 0.5).with_h(20.0), clip, tr(vs.french, "Save…", "Enregistrer…"), size: TYPE_CHIP, weight: 1, align: 1, ink: w.ink())
         sr.x - 10.0 - count_w
     } else {
         bar.right() - 12.0 - count_w
@@ -90,7 +90,7 @@ priv fn view_emit_emoji_draft_bar(mut vs: LauncherViewState, draft: EmojiDraftSt
         let tx = bar.x + 34.0
         let tw = std.num.max(count_x - 12.0 - tx, 0.0)
         if tw > 0.0 {
-            view_text(mut vs, ui.Rect { x: tx, y: bar.y + 9.0, w: tw, h: 20.0 }, clip, "Pick emoji to build a combo", size: TYPE_UI, weight: 0, ink: Ink.Faint, state: State.Selected)
+            view_text(mut vs, ui.Rect { x: tx, y: bar.y + 9.0, w: tw, h: 20.0 }, clip, tr(vs.french, "Pick emoji to build a combo", "Choisissez des émojis pour créer une combinaison"), size: TYPE_UI, weight: 0, ink: Ink.Faint, state: State.Selected)
         }
     } else {
         for i: u64 in 0..n {

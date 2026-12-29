@@ -114,14 +114,19 @@ pub fn StorageCaption.has_skip_reasons(c: StorageCaption) -> bool {
     c.status == StorageStatus.Ready && c.skipped > 0 && (c.skip_denied > 0 || c.skip_unreadable > 0 || c.skip_deep > 0)
 }
 
-pub fn StorageCaption.words(c: StorageCaption) -> str {
+pub fn StorageCaption.words(c: StorageCaption, french: bool = false) -> str {
     if c.has_skip_reasons() {
-        return "Partial scan · ${storage_skip_detail(c.skipped, c.skip_denied, c.skip_unreadable, c.skip_deep)}"
+        let en = "Partial scan · ${storage_skip_detail(c.skipped, c.skip_denied, c.skip_unreadable, c.skip_deep)}"
+        let fr = "Analyse partielle · ${storage_skip_detail(c.skipped, c.skip_denied, c.skip_unreadable, c.skip_deep, true)}"
+        return tr(french, en, fr)
     }
     match c.status {
         StorageStatus.Scanning => "",
-        StorageStatus.Failed => "Scan failed",
-        StorageStatus.Ready => if c.skipped > 0 { "Partial scan · ${format_u64_commas(c.skipped)} skipped" } else { "Scan complete" },
+        StorageStatus.Failed => tr(french, "Scan failed", "Échec de l’analyse"),
+        StorageStatus.Ready => if c.skipped > 0 {
+            let fr = if c.skipped == 1 { "1 ignoré" } else { "${storage_count(c.skipped, true)} ignorés" }
+            tr(french, "Partial scan · ${format_u64_commas(c.skipped)} skipped", "Analyse partielle · $fr")
+        } else { tr(french, "Scan complete", "Analyse terminée") },
     }
 }
 
@@ -165,6 +170,7 @@ pub struct StorageDeparture {
     pub faces: Vec<StorageFace> = []
     pub path: str = ""
     pub title: str = ""
+    pub largest: u64 = 0
     pub rows: Vec<StorageLeavingRow> = []
     pub bands: Vec<StorageBand> = []
     // Anchor both clocks to the first layout of the new page.
@@ -234,8 +240,8 @@ pub fn StorageMotion.row_contains(m: StorageMotion, r: ui.Rect, x: f32, y: f32) 
     x >= area.x && x < area.right() && y >= area.y && y < area.bottom()
 }
 
-priv fn storage_heading(p: StoragePage) -> str {
-    if p.count > p.rows.len() { "${p.title} · Largest ${p.rows.len()}" } else { p.title.clone() }
+priv fn storage_largest(p: StoragePage) -> u64 {
+    if p.count > p.rows.len() { p.rows.len() } else { 0 }
 }
 
 pub fn StorageMotion.leave(mut m: StorageMotion, p: StoragePage, scroll: f32, selected: u64, hover: Option<u64>, destination: str, back: bool) {
@@ -245,7 +251,7 @@ pub fn StorageMotion.leave(mut m: StorageMotion, p: StoragePage, scroll: f32, se
     let undo = m.departure.active && m.departure.path == destination
     let old = StorageDeparture {
         active: true, back, reversing: undo,
-        path: p.path.clone(), title: storage_heading(p), bands: m.bands.clone(),
+        path: p.path.clone(), title: p.title.clone(), largest: storage_largest(p), bands: m.bands.clone(),
     }
     if undo {
         // The dissolve reverses in time. For a folder, the complementary

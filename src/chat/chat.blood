@@ -100,13 +100,13 @@ pub fn ContextAttachment.parse_wire(raw: str) -> ContextAttachment {
 }
 
 /// Sub-header chip text: Selection · Brave · 142 chars, Clipboard · 84 chars, Secure field excluded, or "".
-pub fn ContextAttachment.chip_label(ctx: ContextAttachment) -> str {
+pub fn ContextAttachment.chip_label(ctx: ContextAttachment, french: bool = false) -> str {
     let n: u64 = std.text.char_count(ctx.selected_text)
     if ctx.attached && ctx.selected_text.len() > 0 {
-        if ctx.from_clipboard { "Clipboard · $n chars" }
-        else if ctx.app_name.len() > 0 { "Selection · ${ctx.app_name} · $n chars" }
-        else { "Selection · $n chars" }
-    } else if ctx.status == AxStatus.ExcludedSecure { "Secure field excluded" }
+        if ctx.from_clipboard { tr(french, "Clipboard · $n chars", "Presse-papiers · $n caractères") }
+        else if ctx.app_name.len() > 0 { tr(french, "Selection · ${ctx.app_name} · $n chars", "Sélection · ${ctx.app_name} · $n caractères") }
+        else { tr(french, "Selection · $n chars", "Sélection · $n caractères") }
+    } else if ctx.status == AxStatus.ExcludedSecure { tr(french, "Secure field excluded", "Champ sécurisé exclu") }
     else { "" }
 }
 
@@ -161,17 +161,17 @@ pub struct ToolPill {
 
 /// Human label for an OpenCode tool name (`bash` -> `Execute`, `websearch` -> `Web Search`, `read` ->
 /// `Read` by title case); a bare permission notice maps to "" because the header pill already says it.
-priv fn chat_tool_label(name: str) -> str {
+priv fn chat_tool_label(name: str, french: bool = false) -> str {
     let raw: str = std.text.trim(name)
     let from: u64 = if std.text.starts_with(raw, "Needs approval") { (find_sub_from(raw, "· ", 0) ?? return "") + "· ".len() } else { 0 }
     let base: str = std.text.trim(raw[from..raw.len()])
     match std.text.lower(base) {
-        "execute" | "bash" | "shell" => "Execute"
-        "websearch" | "web_search" => "Web Search"
-        "webfetch" | "web_fetch" => "Web Fetch"
-        "edit" | "multiedit" | "patch" => "Edit"
-        "grep" => "Search"
-        "glob" => "Find"
+        "execute" | "bash" | "shell" => tr(french, "Execute", "Exécution")
+        "websearch" | "web_search" => tr(french, "Web Search", "Recherche web")
+        "webfetch" | "web_fetch" => tr(french, "Web Fetch", "Lecture web")
+        "edit" | "multiedit" | "patch" => tr(french, "Edit", "Modification")
+        "grep" => tr(french, "Search", "Recherche")
+        "glob" => tr(french, "Find", "Trouver")
         _ => chat_title_case(base)
     }
 }
@@ -195,11 +195,11 @@ priv fn chat_title_case(s: str) -> str {
 
 /// `["bash", "websearch", "web_search"]` -> `1 Execute, 2 Web Search`: counted human labels in
 /// first-seen order, permission notices skipped, "" when nothing ran.
-priv fn chat_format_tool_summary(names: Vec<str>) -> str {
+priv fn chat_format_tool_summary(names: Vec<str>, french: bool = false) -> str {
     let labels: Vec<str> = []
     let counts: Vec<u64> = []
     for name in names {
-        let lbl: str = chat_tool_label(name)
+        let lbl: str = chat_tool_label(name, french)
         if lbl.len() > 0 {
             let found = for i: u64 in 0..labels.len() {
                 if labels[i] == lbl { counts[i] = counts[i] + 1; break true }
@@ -336,14 +336,14 @@ pub fn ChatState.active_model(st: ChatState) -> str {
 }
 
 /// Attach Chat to an existing OpenCode session (`sid`, `title`, `dir_name`) for Quick-Steer.
-pub fn ChatState.adopt(mut st: ChatState, sid: str, title: str, dir_name: str) {
+pub fn ChatState.adopt(mut st: ChatState, sid: str, title: str, dir_name: str, french: bool = false) {
     let server = st.server.clone()
     let configured_model = st.configured_model.clone()
     st = ChatState {
         gen: st.gen,
         session_created: true,
         adopted_sid: sid.clone(),
-        adopted_title: if title.len() > 0 { title.clone() } else { "OpenCode Session" },
+        adopted_title: if title.len() > 0 { title.clone() } else { tr(french, "OpenCode Session", "Session OpenCode") },
         adopted_dir: dir_name.clone(),
         ctx: ContextAttachment.empty(),
         last_activity_ns: st.last_activity_ns,
@@ -353,8 +353,8 @@ pub fn ChatState.adopt(mut st: ChatState, sid: str, title: str, dir_name: str) {
 }
 
 /// Header chip label while steering an adopted OpenCode session (`Steering · <title>`).
-pub fn ChatState.steering_chip_label(st: ChatState) -> str {
-    if st.adopted_sid.len() == 0 { "" } else { "Steering · ${st.adopted_title}" }
+pub fn ChatState.steering_chip_label(st: ChatState, french: bool = false) -> str {
+    if st.adopted_sid.len() == 0 { "" } else { tr(french, "Steering · ${st.adopted_title}", "Guidage · ${st.adopted_title}") }
 }
 
 /// Active session ID: the adopted OpenCode session when steering, else the rolling quick-ask slot.
@@ -457,12 +457,12 @@ priv fn chat_arm_turn_wait(mut st: ChatState, now_ns: u64) {
 
 /// Start a turn: returns the full prompt to send (context block included) and detaches the
 /// context so follow-up turns don't resend it.
-pub fn ChatState.begin_turn(mut st: ChatState, user_prompt: str, now_ns: u64) -> str {
+pub fn ChatState.begin_turn(mut st: ChatState, user_prompt: str, now_ns: u64, french: bool = false) -> str {
     let was_live = chat_is_live(st)
     chat_retire_active_msgs(mut st)
     if was_live { st.await_fresh_turn = true }
     let sent: str = ContextAttachment.build_prompt(st.ctx, user_prompt)
-    let label: str = if st.ctx.attached { ContextAttachment.chip_label(st.ctx) } else { "" }
+    let label: str = if st.ctx.attached { ContextAttachment.chip_label(st.ctx, french) } else { "" }
     st.turns.push(ChatTurn { user_prompt: user_prompt.clone(), sent_prompt: sent.clone(), context_label: label })
     st.ctx.attached = false
     if st.adopted_sid.len() > 0 { st.adopted_status = OcStatus.Busy }
@@ -498,10 +498,10 @@ pub fn ChatState.retry_last_turn(mut st: ChatState, now_ns: u64) -> Option<str> 
 }
 
 /// The newest turn's tool calls as `1 Execute, 2 Web Search`.
-pub fn ChatState.tool_summary(st: ChatState) -> str {
+pub fn ChatState.tool_summary(st: ChatState, french: bool = false) -> str {
     let names: Vec<str> = []
     for t in st.tools { names.push(t.name.clone()) }
-    chat_format_tool_summary(names)
+    chat_format_tool_summary(names, french)
 }
 
 /// Raw Markdown of the newest turn's answer, for paste-back and copy.
@@ -537,9 +537,9 @@ priv fn chat_is_live(st: ChatState) -> bool {
     st.phase == ChatPhase.WaitingFirstToken || st.phase == ChatPhase.Streaming
 }
 
-priv fn chat_cap_output(mut st: ChatState) {
+priv fn chat_cap_output(mut st: ChatState, french: bool = false) {
     st.phase = ChatPhase.Failed
-    st.error_msg = "Output capped at 256 KiB"
+    st.error_msg = tr(french, "Output capped at 256 KiB", "Sortie limitée à 256 Kio")
 }
 
 priv fn chat_find_part(parts: Vec<ChatTextPart>, msg_id: str, ordinal: u32) -> Option<u64> {
@@ -563,7 +563,7 @@ priv fn chat_rebuild_turn_md(parts: Vec<ChatTextPart>) -> (str, bool) {
     }
 }
 
-priv fn chat_apply_delta(mut st: ChatState, msg_id: str, ordinal: u32, delta: str, now_ns: u64) -> bool {
+priv fn chat_apply_delta(mut st: ChatState, msg_id: str, ordinal: u32, delta: str, now_ns: u64, french: bool = false) -> bool {
     if !chat_is_live(st) || st.turns.len() == 0 || delta.len() == 0 { return false }
     let li: u64 = st.turns.len() - 1
     let prev_len: u64 = st.turns[li].raw_md.len()
@@ -581,7 +581,7 @@ priv fn chat_apply_delta(mut st: ChatState, msg_id: str, ordinal: u32, delta: st
             let cut: str = delta[0..utf8_floor(delta, room)].clone()
             st.turns[li].parts[pi].text.push(cut)
             st.turns[li].raw_md.push(cut)
-            chat_cap_output(mut st)
+            chat_cap_output(mut st, french)
         }
     } else {
         if hit is .Some(pi) {
@@ -591,7 +591,7 @@ priv fn chat_apply_delta(mut st: ChatState, msg_id: str, ordinal: u32, delta: st
         }
         let (md, capped) = chat_rebuild_turn_md(st.turns[li].parts)
         st.turns[li].raw_md = md
-        if capped { chat_cap_output(mut st) }
+        if capped { chat_cap_output(mut st, french) }
     }
     st.last_activity_ns = now_ns
     true
@@ -599,7 +599,7 @@ priv fn chat_apply_delta(mut st: ChatState, msg_id: str, ordinal: u32, delta: st
 
 /// Replace only the `(msg_id, ordinal)` text-part slot on `session.text.ended`, preserving earlier
 /// blocks in a multi-part `text -> tool -> text` turn.
-priv fn chat_apply_ended(mut st: ChatState, msg_id: str, ordinal: u32, full: str, now_ns: u64) -> bool {
+priv fn chat_apply_ended(mut st: ChatState, msg_id: str, ordinal: u32, full: str, now_ns: u64, french: bool = false) -> bool {
     if !chat_is_live(st) || st.turns.len() == 0 { return false }
     let li: u64 = st.turns.len() - 1
     chat_mark_first_token(mut st, now_ns, true)
@@ -611,7 +611,7 @@ priv fn chat_apply_ended(mut st: ChatState, msg_id: str, ordinal: u32, full: str
     }
     let (md, capped) = chat_rebuild_turn_md(st.turns[li].parts)
     st.turns[li].raw_md = md
-    if capped { chat_cap_output(mut st) }
+    if capped { chat_cap_output(mut st, french) }
     st.gap_detected = false
     st.last_activity_ns = now_ns
     true
@@ -669,7 +669,7 @@ priv fn chat_sync_adopted_snapshot(mut st: ChatState, rows: Vec<OpenCodeSession>
 
 /// Apply one typed `OcEvent`, returning `(state_changed, needs_relayout)`.
 /// Only text-part changes request a full `chat_relayout`, so reasoning tokens never relayout.
-priv fn chat_apply_event_ex(mut st: ChatState, ev: OcEvent, now_ns: u64) -> (bool, bool) {
+priv fn chat_apply_event_ex(mut st: ChatState, ev: OcEvent, now_ns: u64, french: bool = false) -> (bool, bool) {
     match ev {
         OcEvent.SessionLifecycle { sid, created } => {
             if sid == ChatState.session_id(st) { st.session_created = created; (true, false) } else { (false, false) }
@@ -705,7 +705,7 @@ priv fn chat_apply_event_ex(mut st: ChatState, ev: OcEvent, now_ns: u64) -> (boo
         }
         OcEvent.Retry { attempt, message } => {
             if !chat_is_live(st) || st.turns.len() == 0 { return (false, false) }
-            let note = if message.len() > 0 { "Retrying (attempt $attempt) · $message" } else { "Retrying (attempt $attempt)…" }
+            let note = tr(french, if message.len() > 0 { "Retrying (attempt $attempt) · $message" } else { "Retrying (attempt $attempt)…" }, if message.len() > 0 { "Nouvelle tentative ($attempt) · $message" } else { "Nouvelle tentative ($attempt)…" })
             st.retry_note = note
             st.last_activity_ns = now_ns
             (true, false)
@@ -715,7 +715,7 @@ priv fn chat_apply_event_ex(mut st: ChatState, ev: OcEvent, now_ns: u64) -> (boo
             st.await_fresh_turn = false
             st.retry_note = ""
             st.phase = ChatPhase.Failed
-            st.error_msg = if msg.len() > 0 { msg.clone() } else { "Request failed ($code)" }
+            st.error_msg = if msg.len() > 0 { msg.clone() } else { tr(french, "Request failed ($code)", "Échec de la requête ($code)") }
             st.last_activity_ns = now_ns
             (true, false)
         }
@@ -724,7 +724,7 @@ priv fn chat_apply_event_ex(mut st: ChatState, ev: OcEvent, now_ns: u64) -> (boo
             if st.await_fresh_turn && msg_id.len() == 0 && ordinal != 0 { return (false, false) }
             if msg_id.len() > 0 { st.active_msg_id = msg_id.clone() }
             st.await_fresh_turn = false
-            let ok = chat_apply_delta(mut st, msg_id, ordinal, text, now_ns)
+            let ok = chat_apply_delta(mut st, msg_id, ordinal, text, now_ns, french)
             (ok, ok)
         }
         OcEvent.TextEnded { msg_id, ordinal, text } => {
@@ -732,7 +732,7 @@ priv fn chat_apply_event_ex(mut st: ChatState, ev: OcEvent, now_ns: u64) -> (boo
             if st.await_fresh_turn && msg_id.len() == 0 { return (false, false) }
             if msg_id.len() > 0 { st.active_msg_id = msg_id.clone() }
             st.await_fresh_turn = false
-            let ok = chat_apply_ended(mut st, msg_id, ordinal, text, now_ns)
+            let ok = chat_apply_ended(mut st, msg_id, ordinal, text, now_ns, french)
             (ok, ok)
         }
         OcEvent.Reasoning => {
@@ -768,17 +768,17 @@ priv fn chat_apply_event_ex(mut st: ChatState, ev: OcEvent, now_ns: u64) -> (boo
 }
 
 /// Apply one typed `OcEvent`; true when state changed.
-pub fn ChatState.apply_event(mut st: ChatState, ev: OcEvent, now_ns: u64) -> bool {
-    let (changed, _) = chat_apply_event_ex(mut st, ev, now_ns)
+pub fn ChatState.apply_event(mut st: ChatState, ev: OcEvent, now_ns: u64, french: bool = false) -> bool {
+    let (changed, _) = chat_apply_event_ex(mut st, ev, now_ns, french)
     changed
 }
 
 /// Apply every typed event drained this frame, relayouting once only if transcript text changed.
-pub fn ChatState.apply_batch(mut st: ChatState, events: Vec<OcEvent>, now_ns: u64) -> bool {
+pub fn ChatState.apply_batch(mut st: ChatState, events: Vec<OcEvent>, now_ns: u64, french: bool = false) -> bool {
     let changed: bool = false
     let relayout: bool = false
     for ev in events {
-        let (c, r) = chat_apply_event_ex(mut st, ev, now_ns)
+        let (c, r) = chat_apply_event_ex(mut st, ev, now_ns, french)
         if c { changed = true }
         if r { relayout = true }
     }

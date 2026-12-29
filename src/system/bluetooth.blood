@@ -152,26 +152,26 @@ pub struct BluetoothDetail {
     pub pct: Option<u32> = .None
 }
 
-pub fn BluetoothDevice.row_parts(d: BluetoothDevice) -> Vec<BluetoothDetail> {
+pub fn BluetoothDevice.row_parts(d: BluetoothDevice, french: bool = false) -> Vec<BluetoothDetail> {
     if d.in_flight {
-        return [BluetoothDetail { text: if d.connected { "Disconnecting…" } else { "Connecting…" } }]
+        return [BluetoothDetail { text: if d.connected { tr(french, "Disconnecting…", "Déconnexion…") } else { tr(french, "Connecting…", "Connexion…") } }]
     }
     let parts: Vec<BluetoothDetail> = []
-    if d.battery_left is .Some(l) { parts.push(BluetoothDetail { text: "L ${l}%", pct: d.battery_left }) }
-    if d.battery_right is .Some(r) { parts.push(BluetoothDetail { text: "R ${r}%", pct: d.battery_right }) }
+    if d.battery_left is .Some(l) { parts.push(BluetoothDetail { text: tr(french, "L ${l}%", "G ${l}%"), pct: d.battery_left }) }
+    if d.battery_right is .Some(r) { parts.push(BluetoothDetail { text: tr(french, "R ${r}%", "D ${r}%"), pct: d.battery_right }) }
     // The combined level is a fallback for the buds, never a replacement for a case reading.
     if parts.len() == 0 && d.battery is .Some(b) { parts.push(BluetoothDetail { text: "${b}%", pct: d.battery }) }
-    if d.battery_case is .Some(c) { parts.push(BluetoothDetail { text: "Case ${c}%", pct: d.battery_case }) }
+    if d.battery_case is .Some(c) { parts.push(BluetoothDetail { text: tr(french, "Case ${c}%", "Boîtier ${c}%"), pct: d.battery_case }) }
     parts
 }
 
-pub fn BluetoothDevice.row_detail(d: BluetoothDevice) -> str {
-    std.text.join([part.text.clone() for part in BluetoothDevice.row_parts(d)], " · ")
+pub fn BluetoothDevice.row_detail(d: BluetoothDevice, french: bool = false) -> str {
+    std.text.join([part.text.clone() for part in BluetoothDevice.row_parts(d, french)], " · ")
 }
 
 /// A device's live Root-command subtitle: `Bluetooth · Connected · 82%` or `Bluetooth · Not Connected`.
-priv fn bluetooth_device_subtitle(d: BluetoothDevice) -> str {
-    let conn = if d.connected { "Connected" } else { "Not Connected" }
+priv fn bluetooth_device_subtitle(d: BluetoothDevice, french: bool = false) -> str {
+    let conn = if d.connected { tr(french, "Connected", "Connecté") } else { tr(french, "Not Connected", "Non connecté") }
     match bluetooth_display_pct(d.battery, d.battery_left, d.battery_right) {
         .Some(p) => "Bluetooth · $conn · ${p}%"
         .None => "Bluetooth · $conn"
@@ -318,13 +318,13 @@ pub fn BluetoothState.rebuild_filtered(mut bt: BluetoothState, query: str) {
 }
 
 /// The Bluetooth list's sections at rest: `Connected` and `Not Connected`; a query flattens the list.
-pub fn BluetoothState.sections(bt: BluetoothState, query: str) -> Vec<ListSection> {
+pub fn BluetoothState.sections(bt: BluetoothState, query: str, french: bool = false) -> Vec<ListSection> {
     let out: Vec<ListSection> = []
     if std.text.trim(query).len() == 0 {
         for row: u64 in 0..bt.filtered.len() {
             let conn = bt.devices[bt.filtered[row]].connected
             if row == 0 || bt.devices[bt.filtered[row - 1]].connected != conn {
-                out.push(ListSection { start_row: row, title: if conn { "Connected" } else { "Not Connected" } })
+                out.push(ListSection { start_row: row, title: if conn { tr(french, "Connected", "Connectés") } else { tr(french, "Not Connected", "Non connectés") } })
             }
         }
     }
@@ -350,10 +350,10 @@ priv fn bluetooth_parse_cmd_slug(slug: str) -> Option<BluetoothCmdTarget> {
     Option<BluetoothCmdTarget>.Some(BluetoothCmdTarget { addr48: addr, connect })
 }
 
-priv fn bluetooth_cmd_for(addr48: u64, symbol: str, subtitle: str, kind: BluetoothDeviceKind, name: str, connect: bool) -> SystemCmd {
-    let verb = if connect { "Connect" } else { "Disconnect" }
+priv fn bluetooth_cmd_for(addr48: u64, symbol: str, subtitle: str, kind: BluetoothDeviceKind, name: str, connect: bool, french: bool = false) -> SystemCmd {
+    let verb = if connect { tr(french, "Connect", "Connecter") } else { tr(french, "Disconnect", "Déconnecter") }
     let title = "$verb $name"
-    let keywords = "$verb $name ${bluetooth_kind_keywords(kind)} bluetooth"
+    let keywords = "$title $name connect disconnect ${bluetooth_kind_keywords(kind)} bluetooth"
     let title_lower = std.text.lower(title)
     let ws_mask = compute_word_starts(title)
     let keywords_lower = std.text.lower(keywords)
@@ -379,16 +379,16 @@ priv fn bluetooth_cmd_for(addr48: u64, symbol: str, subtitle: str, kind: Bluetoo
 /// The `Connect <Name>` / `Disconnect <Name>` Root commands for every paired device. Both directions
 /// are always emitted (so either is searchable and permanently hotkey-bindable); the currently
 /// applicable toggle leads so a device-name query ranks the active opposite action first.
-priv fn bluetooth_device_commands(bt: BluetoothState) -> Vec<SystemCmd> {
+priv fn bluetooth_device_commands(bt: BluetoothState, french: bool = false) -> Vec<SystemCmd> {
     let out: Vec<SystemCmd> = []
     for i in 0..bt.devices.len() {
         let d = bt.devices[i].clone()
         let symbol = bluetooth_device_symbol(d)
-        let sub = bluetooth_device_subtitle(d)
+        let sub = bluetooth_device_subtitle(d, french)
         let first_connect = !d.connected
         for pass: u64 in 0..2 {
             let connect = if pass == 0 { first_connect } else { !first_connect }
-            out.push(bluetooth_cmd_for(d.addr48, symbol, sub, d.kind, d.name, connect))
+            out.push(bluetooth_cmd_for(d.addr48, symbol, sub, d.kind, d.name, connect, french))
         }
     }
     out
@@ -411,7 +411,7 @@ pub fn BluetoothState.set_connected_local(mut bt: BluetoothState, addr48: u64, c
 
 /// The live subtitle on Root's Bluetooth row: `AirPods Pro · 82%` for one connected device,
 /// `AirPods Pro + 2 connected` for several, and empty when none are connected.
-pub fn BluetoothState.root_preview(bt: BluetoothState) -> str {
+pub fn BluetoothState.root_preview(bt: BluetoothState, french: bool = false) -> str {
     let first: str = ""
     let first_pct: Option<u32> = Option<u32>.None
     let connected: u64 = 0
@@ -431,7 +431,8 @@ pub fn BluetoothState.root_preview(bt: BluetoothState) -> str {
             .None => first,
         }
     }
-    "$first + ${connected - 1} connected"
+    let more = connected - 1
+    if french { "$first + $more ${if more == 1 { "connecté" } else { "connectés" }}" } else { "$first + $more connected" }
 }
 
 /// Privacy-safe synthetic fixture for `--demo` and headless proofs (locally-administered test MACs).

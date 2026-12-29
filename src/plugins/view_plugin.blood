@@ -251,14 +251,14 @@ priv fn plugin_render_list(
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
     let cnt = ps.flat_items.len()
-    let ph = if lv.placeholder.len() > 0 { lv.placeholder.clone() } else { "Search…" }
+    let ph = if lv.placeholder.len() > 0 { lv.placeholder.clone() } else { tr(vs.french, "Search…", "Rechercher…") }
     view_emit_counted_header(mut vs, query, query_w_pt, ph, cnt, sopts, full_clip)
     if lv.error.len() > 0 && cnt == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: "exclamationmark.triangle", headline: "Plugin error", message: lv.error.clone() }, full_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "exclamationmark.triangle", headline: tr(vs.french, "Plugin error", "Erreur de l’extension"), message: lv.error.clone() }, full_clip)
     } else if lv.loading && cnt == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: plugin_pick_symbol(ps.symbol, EXT_DEFAULT_SYMBOL), headline: "Loading…", message: "Waiting for plugin results" }, full_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: plugin_pick_symbol(ps.symbol, EXT_DEFAULT_SYMBOL), headline: tr(vs.french, "Loading…", "Chargement…"), message: tr(vs.french, "Waiting for plugin results", "En attente des résultats de l’extension") }, full_clip)
     } else if cnt == 0 {
-        plugin_emit_empty(mut vs, lv.empty, plugin_pick_symbol(ps.symbol, EXT_DEFAULT_SYMBOL), "No results", if query.len() > 0 { "Try a different search" } else { "Nothing to show" }, full_clip)
+        plugin_emit_empty(mut vs, lv.empty, plugin_pick_symbol(ps.symbol, EXT_DEFAULT_SYMBOL), tr(vs.french, "No results", "Aucun résultat"), if query.len() > 0 { tr(vs.french, "Try a different search", "Essayez une autre recherche") } else { tr(vs.french, "Nothing to show", "Rien à afficher") }, full_clip)
     } else if lv.show_detail {
         let vp = plugin_list_viewport(ps)
         view_emit_split_frame(
@@ -296,14 +296,14 @@ priv fn plugin_render_grid(
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
     let cnt = ps.flat_grid.len()
-    let ph = if gv.placeholder.len() > 0 { gv.placeholder.clone() } else { "Search…" }
+    let ph = if gv.placeholder.len() > 0 { gv.placeholder.clone() } else { tr(vs.french, "Search…", "Rechercher…") }
     view_emit_counted_header(mut vs, query, query_w_pt, ph, cnt, sopts, full_clip)
     if gv.error.len() > 0 && cnt == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: "exclamationmark.triangle", headline: "Plugin error", message: gv.error.clone() }, full_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "exclamationmark.triangle", headline: tr(vs.french, "Plugin error", "Erreur de l’extension"), message: gv.error.clone() }, full_clip)
     } else if gv.loading && cnt == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: plugin_pick_symbol(ps.symbol, EXT_DEFAULT_SYMBOL), headline: "Loading…", message: "Waiting for plugin results" }, full_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: plugin_pick_symbol(ps.symbol, EXT_DEFAULT_SYMBOL), headline: tr(vs.french, "Loading…", "Chargement…"), message: tr(vs.french, "Waiting for plugin results", "En attente des résultats de l’extension") }, full_clip)
     } else if cnt == 0 {
-        plugin_emit_empty(mut vs, gv.empty, plugin_pick_symbol(ps.symbol, EXT_DEFAULT_SYMBOL), "No items", "Nothing to show", full_clip)
+        plugin_emit_empty(mut vs, gv.empty, plugin_pick_symbol(ps.symbol, EXT_DEFAULT_SYMBOL), tr(vs.french, "No items", "Aucun élément"), tr(vs.french, "Nothing to show", "Rien à afficher"), full_clip)
     } else {
         let cols = plugin_grid_cols(gv.columns)
         let vp = plugin_list_viewport(ps)
@@ -330,14 +330,14 @@ priv fn plugin_render_grid(
 }
 
 priv fn plugin_render_detail(mut vs: LauncherViewState, ps: PluginState, dv: plugin.DetailView, full_clip: ui.Rect) needs { TextMeasure } {
-    let hdr = if dv.title.len() > 0 { dv.title.clone() } else if ps.title.len() > 0 { ps.title.clone() } else { "Plugin" }
+    let hdr = if dv.title.len() > 0 { dv.title.clone() } else if ps.title.len() > 0 { ps.title.clone() } else { tr(vs.french, "Plugin", "Extension") }
     plugin_emit_title_header(mut vs, hdr, full_clip)
     if dv.error.len() > 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: "exclamationmark.triangle", headline: "Plugin error", message: dv.error.clone() }, full_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "exclamationmark.triangle", headline: tr(vs.french, "Plugin error", "Erreur de l’extension"), message: dv.error.clone() }, full_clip)
         return ()
     }
     if dv.loading && dv.markdown.len() == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: plugin_pick_symbol(ps.symbol, EXT_DEFAULT_SYMBOL), headline: "Loading…", message: "" }, full_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: plugin_pick_symbol(ps.symbol, EXT_DEFAULT_SYMBOL), headline: tr(vs.french, "Loading…", "Chargement…"), message: "" }, full_clip)
         return ()
     }
     let has_meta = dv.metadata.len() > 0
@@ -368,7 +368,7 @@ priv fn plugin_render_detail(mut vs: LauncherViewState, ps: PluginState, dv: plu
 }
 
 priv fn plugin_render_form(mut vs: LauncherViewState, ps: PluginState, fv: plugin.FormView, full_clip: ui.Rect) {
-    let hdr = if fv.title.len() > 0 { fv.title.clone() } else if ps.title.len() > 0 { ps.title.clone() } else { "Form" }
+    let hdr = if fv.title.len() > 0 { fv.title.clone() } else if ps.title.len() > 0 { ps.title.clone() } else { tr(vs.french, "Form", "Formulaire") }
     plugin_emit_title_header(mut vs, hdr, full_clip)
     let form_clip = full_clip
     let label_w: f32 = 160.0
@@ -450,19 +450,19 @@ priv fn render_plugin_view(
     toast: str,
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
-    let title = if ps.title.len() > 0 { ps.title.clone() } else if ps.slug.len() > 0 { ps.slug.clone() } else { "Plugin" }
+    let title = if ps.title.len() > 0 { ps.title.clone() } else if ps.slug.len() > 0 { ps.slug.clone() } else { tr(vs.french, "Plugin", "Extension") }
     let sym = plugin_pick_symbol(ps.symbol, EXT_DEFAULT_SYMBOL)
     let sopts = SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }
     let hints: Vec<FooterHint> = []
 
     if ps.last_trap is .Some(trap) {
         plugin_emit_title_header(mut vs, title, full_clip)
-        view_emit_empty_state(mut vs, EmptyState { symbol: "exclamationmark.triangle", headline: "Plugin stopped", message: trap.reason.clone() }, full_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "exclamationmark.triangle", headline: tr(vs.french, "Plugin stopped", "Extension arrêtée"), message: trap.reason.clone() }, full_clip)
         hints.push(FooterHint { label: "Reload", keys: ["↵"], primary: true })
         hints.push(footer_actions_hint_for(platform))
     } else if ps.error_msg.len() > 0 {
         plugin_emit_title_header(mut vs, title, full_clip)
-        view_emit_empty_state(mut vs, EmptyState { symbol: "exclamationmark.triangle", headline: "Couldn't load plugin", message: ps.error_msg.clone() }, full_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "exclamationmark.triangle", headline: tr(vs.french, "Couldn't load plugin", "Impossible de charger l’extension"), message: ps.error_msg.clone() }, full_clip)
         hints.push(FooterHint { label: "Reload", keys: ["↵"], primary: true })
         hints.push(footer_actions_hint_for(platform))
     } else if ps.pending_confirm is .Some(pc) {
@@ -499,13 +499,13 @@ priv fn render_plugin_view(
             .Form(fv) => {
                 plugin_render_form(mut vs, ps, fv, full_clip)
                 if fv.can_go_back { hints.push(FooterHint { label: "Back", keys: ["⎋"] }) }
-                let submit = if fv.submit_label.len() > 0 { fv.submit_label.clone() } else { "Submit" }
+                let submit = if fv.submit_label.len() > 0 { fv.submit_label.clone() } else { tr(vs.french, "Submit", "Valider") }
                 hints.push(FooterHint { label: submit, keys: ["↵"], primary: true })
                 hints.push(footer_actions_hint_for(platform))
             }
             .None | .Inline(_) | .Widget(_) => {
                 plugin_emit_title_header(mut vs, title, full_clip)
-                view_emit_empty_state(mut vs, EmptyState { symbol: sym.clone(), headline: "No plugin open", message: "Run a plugin command from Search." }, full_clip)
+                view_emit_empty_state(mut vs, EmptyState { symbol: sym.clone(), headline: tr(vs.french, "No plugin open", "Aucune extension ouverte"), message: tr(vs.french, "Run a plugin command from Search.", "Lancez une commande d’extension depuis Rechercher.") }, full_clip)
                 hints.push(footer_actions_hint_for(platform))
             }
         }
@@ -518,11 +518,11 @@ priv fn ui_emit_plugin(st: LauncherState, vs: LauncherViewState, crisp_vp: ui.Re
     let ps = st.live.plugin
     let hide = redact && ps.grants.sensitive
     if ps.last_trap is .Some(trap) {
-        els.push(UiElement { ref_id: "empty:plugin", role: UiRole.EmptyState, label: "Plugin stopped", subtitle: trap.reason.clone(), rect: crisp_vp })
+        els.push(UiElement { ref_id: "empty:plugin", role: UiRole.EmptyState, label: tr(st.french, "Plugin stopped", "Extension arrêtée"), subtitle: trap.reason.clone(), rect: crisp_vp })
         return ()
     }
     if ps.error_msg.len() > 0 {
-        els.push(UiElement { ref_id: "empty:plugin", role: UiRole.EmptyState, label: "Couldn't load plugin", subtitle: ps.error_msg.clone(), rect: crisp_vp })
+        els.push(UiElement { ref_id: "empty:plugin", role: UiRole.EmptyState, label: tr(st.french, "Couldn't load plugin", "Impossible de charger l’extension"), subtitle: ps.error_msg.clone(), rect: crisp_vp })
         return ()
     }
     if ps.pending_confirm is .Some(pc) {
@@ -532,7 +532,7 @@ priv fn ui_emit_plugin(st: LauncherState, vs: LauncherViewState, crisp_vp: ui.Re
     match ps.view {
         .List(lv) => {
             if ps.flat_items.len() == 0 {
-                els.push(UiElement { ref_id: "empty:plugin", role: UiRole.EmptyState, label: "No results", rect: crisp_vp })
+                els.push(UiElement { ref_id: "empty:plugin", role: UiRole.EmptyState, label: tr(st.french, "No results", "Aucun résultat"), rect: crisp_vp })
             } else {
                 let vp = plugin_list_viewport(ps)
                 let rw = if lv.show_detail { SPLIT_ROW_W } else { ROW_PILL_W }
@@ -544,7 +544,7 @@ priv fn ui_emit_plugin(st: LauncherState, vs: LauncherViewState, crisp_vp: ui.Re
                     els.push(UiElement.list_row(i, lbl, rect, crisp_vp, i == st.selected, vs.hover_row, subtitle: sub))
                 }
                 if lv.show_detail && st.selected < ps.flat_items.len() {
-                    els.push(UiElement { ref_id: "plugin:detail_card", role: UiRole.Widget, label: "Detail", rect: plugin_detail_card_rect(), interactive_override: .Some(false) })
+                    els.push(UiElement { ref_id: "plugin:detail_card", role: UiRole.Widget, label: tr(st.french, "Detail", "Détail"), rect: plugin_detail_card_rect(), interactive_override: .Some(false) })
                 }
             }
         }
@@ -571,11 +571,11 @@ priv fn ui_emit_plugin(st: LauncherState, vs: LauncherViewState, crisp_vp: ui.Re
             }
         }
         .Detail(dv) => {
-            let lbl = if dv.title.len() > 0 { dv.title.clone() } else { "Detail" }
+            let lbl = if dv.title.len() > 0 { dv.title.clone() } else { tr(st.french, "Detail", "Détail") }
             els.push(UiElement { ref_id: "plugin:detail", role: UiRole.Widget, label: lbl, rect: crisp_vp, interactive_override: .Some(false) })
         }
         .None | .Inline(_) | .Widget(_) => {
-            els.push(UiElement { ref_id: "empty:plugin", role: UiRole.EmptyState, label: "No plugin open", subtitle: "Run a plugin command from Search.", rect: crisp_vp })
+            els.push(UiElement { ref_id: "empty:plugin", role: UiRole.EmptyState, label: tr(st.french, "No plugin open", "Aucune extension ouverte"), subtitle: tr(st.french, "Run a plugin command from Search.", "Lancez une commande d’extension depuis Rechercher."), rect: crisp_vp })
         }
     }
 }

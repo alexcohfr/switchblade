@@ -2,10 +2,10 @@
 /// mode entry, live/demo lookup, Root instant preview resolution, keyboard & pointer interaction, and ⌘K actions.
 namespace switchblade
 
-priv fn build_dict_root_actions() -> Vec<RowAction> {
+priv fn build_dict_root_actions(french: bool = false) -> Vec<RowAction> {
     [
-        act_make(RowActionKind.Open, "Open Dictionary", "book.closed.fill", "↵"),
-        act_make(RowActionKind.CopyResult, "Copy Answer", "doc.on.doc", "⌘C"),
+        act_bi(french, RowActionKind.Open, ("Open Dictionary", "Ouvrir le dictionnaire"), "book.closed.fill", "↵"),
+        act_bi(french, RowActionKind.CopyResult, ("Copy Answer", "Copier la réponse"), "doc.on.doc", "⌘C"),
     ]
 }
 
@@ -13,18 +13,18 @@ priv fn dict_can_open(st: DictState) -> bool {
     st.entry.headword.len() > 0 || st.query.len() > 0
 }
 
-priv fn build_dict_actions_inner(st: DictState, open_lbl: str) -> Vec<RowAction> {
+priv fn build_dict_actions_inner(st: DictState, open_lbl: str, french: bool = false) -> Vec<RowAction> {
     let out: Vec<RowAction> = []
     if st.entry.status is DictStatus.Ready {
         if st.tab is DictTab.Thesaurus && dict_selected_pill_word(st).len() > 0 {
-            out.push(act_make(RowActionKind.DictLookupSynonym, "Look Up Selected Word", "magnifyingglass", "↵"))
-            out.push(act_make(RowActionKind.DictCopySynonym, "Copy Selected Synonym", "doc.on.doc", "⌘C"))
+            out.push(act_bi(french, RowActionKind.DictLookupSynonym, ("Look Up Selected Word", "Rechercher le mot sélectionné"), "magnifyingglass", "↵"))
+            out.push(act_bi(french, RowActionKind.DictCopySynonym, ("Copy Selected Synonym", "Copier le synonyme sélectionné"), "doc.on.doc", "⌘C"))
         }
-        out.push(act_make(RowActionKind.DictCopyDefinition, "Copy Definition", "doc.text", "⌘C"))
+        out.push(act_bi(french, RowActionKind.DictCopyDefinition, ("Copy Definition", "Copier la définition"), "doc.text", "⌘C"))
         if st.entry.etym_text.len() > 0 {
-            out.push(act_make(RowActionKind.DictCopyEtymology, "Copy Etymology", "clock", "⌘⇧Y"))
+            out.push(act_bi(french, RowActionKind.DictCopyEtymology, ("Copy Etymology", "Copier l’étymologie"), "clock", "⌘⇧Y"))
         }
-        out.push(act_make(RowActionKind.DictCopyWord, "Copy Headword", "textformat", ""))
+        out.push(act_bi(french, RowActionKind.DictCopyWord, ("Copy Headword", "Copier le mot"), "textformat", ""))
     }
     if dict_can_open(st) {
         out.push(act_make(RowActionKind.DictOpenInApp, open_lbl, "arrow.up.right", "⌘O"))
@@ -32,13 +32,13 @@ priv fn build_dict_actions_inner(st: DictState, open_lbl: str) -> Vec<RowAction>
     out
 }
 
-priv fn build_dict_actions(st: DictState) -> Vec<RowAction> {
-    build_dict_actions_inner(st, dict_open_action_label(Platform.MacOS))
+priv fn build_dict_actions(st: DictState, french: bool = false) -> Vec<RowAction> {
+    build_dict_actions_inner(st, dict_open_action_label(Platform.MacOS, french), french)
 }
 
 /// Linux and Windows use the same Wiktionary page in the browser; macOS opens Dictionary.app.
-priv fn build_dict_actions_for(st: DictState, platform: Platform) -> Vec<RowAction> {
-    if platform.is_macos() { build_dict_actions(st) } else { build_dict_actions_inner(st, dict_open_action_label(platform)) }
+priv fn build_dict_actions_for(st: DictState, platform: Platform, french: bool = false) -> Vec<RowAction> {
+    if platform.is_macos() { build_dict_actions(st, french) } else { build_dict_actions_inner(st, dict_open_action_label(platform, french), french) }
 }
 
 @derive(Copy)
@@ -85,11 +85,11 @@ priv fn app_dict_lookup(mut st: LauncherState, host: HostHandle, raw_word: str, 
         st.dirty = true
         return ()
     }
-    st.dict.entry = DictEntry { status: DictStatus.Loading, headword: w.clone(), source: "Looking up…" }
+    st.dict.entry = DictEntry { status: DictStatus.Loading, headword: w.clone(), source: tr(st.french, "Looking up…", "Recherche…") }
     if !host_dict_request(host, w) {
         // A word the host cannot sanitize (for example an over-long query) must not leave the
         // view spinning forever: show the same quiet miss as a real lookup with no entry.
-        st.dict.entry = DictEntry { status: DictStatus.Miss, headword: w.clone(), source: "Dictionary" }
+        st.dict.entry = DictEntry { status: DictStatus.Miss, headword: w.clone(), source: tr(st.french, "Dictionary", "Dictionnaire") }
     }
     st.dirty = true
 }
@@ -122,7 +122,7 @@ priv fn app_dict_prepare_root(mut st: LauncherState, host: HostHandle) needs { L
             st.dict.root_loading = true
         } else {
             // A word the host refuses to look up must not spin forever or accept an older reply.
-            st.dict.root_entry = DictEntry { status: DictStatus.Miss, headword: trig.word.clone(), source: "Dictionary" }
+            st.dict.root_entry = DictEntry { status: DictStatus.Miss, headword: trig.word.clone(), source: tr(st.french, "Dictionary", "Dictionnaire") }
             st.dict.root_loading = false
         }
     } else if st.dict.root_query.len() > 0 {
@@ -205,7 +205,7 @@ priv fn app_exec_dict_action(mut st: LauncherState, host: HostHandle, action: Ro
             let w = dict_selected_pill_word(st.dict)
             if w.len() > 0 {
                 host_write_clipboard(host, w)
-                app_set_toast(mut st, "Copied '$w'", now_ns)
+                app_set_toast(mut st, tr(st.french, "Copied '$w'", "« $w » copié"), now_ns)
             }
         }
         RowActionKind.DictCopyDefinition => {
@@ -213,27 +213,27 @@ priv fn app_exec_dict_action(mut st: LauncherState, host: HostHandle, action: Ro
             if d.len() > 0 {
                 let txt = "${st.dict.entry.headword}: $d"
                 host_write_clipboard(host, txt)
-                app_set_toast(mut st, "Copied definition", now_ns)
+                app_set_toast(mut st, tr(st.french, "Copied definition", "Définition copiée"), now_ns)
             }
         }
         RowActionKind.DictCopyEtymology => {
             if st.dict.entry.etym_text.len() > 0 {
                 let txt = "${st.dict.entry.headword} — ${st.dict.entry.etym_text}"
                 host_write_clipboard(host, txt)
-                app_set_toast(mut st, "Copied etymology", now_ns)
+                app_set_toast(mut st, tr(st.french, "Copied etymology", "Étymologie copiée"), now_ns)
             }
         }
         RowActionKind.DictCopyWord => {
             if st.dict.entry.headword.len() > 0 {
                 let hw = st.dict.entry.headword.clone()
                 host_write_clipboard(host, hw)
-                app_set_toast(mut st, "Copied '$hw'", now_ns)
+                app_set_toast(mut st, tr(st.french, "Copied '$hw'", "« $hw » copié"), now_ns)
             }
         }
         RowActionKind.DictOpenInApp => {
             let w = if st.dict.entry.headword.len() > 0 { st.dict.entry.headword.clone() } else { st.dict.query.clone() }
             if w.len() > 0 {
-                let u = dict_open_url_for(w, st.platform)
+                let u = dict_open_url_for(w, st.platform, st.french)
                 app_hide(mut st, host)
                 open_url(u)
             }
@@ -304,7 +304,7 @@ priv fn app_dict_handle_click(mut st: LauncherState, host: HostHandle, px: f32, 
         return ()
     }
     let syn_n = dict_syn_total(st.dict.entry)
-    let tab_opt = hit_test_dict_tab(px, py, syn_n)
+    let tab_opt = hit_test_dict_tab(px, py, syn_n, st.french)
     if tab_opt is .Some(tab) {
         st.dict.tab = tab
         st.scroll_y = 0.0

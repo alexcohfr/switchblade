@@ -5,8 +5,8 @@ priv const BT_DOT: f32 = 6.0
 
 /// The device list as the view draws, hit-tests, scrolls and steps it: sectioned at rest, flat while
 /// a query filters it.
-priv fn bluetooth_viewport(bt: BluetoothState, query: str) -> ListViewport {
-    ListViewport { top: LIST_TOP, h: LIST_BOTTOM - LIST_TOP, row_h: ROW_H, count: bt.filtered.len(), sections: BluetoothState.sections(bt, query) }
+priv fn bluetooth_viewport(bt: BluetoothState, query: str, french: bool = false) -> ListViewport {
+    ListViewport { top: LIST_TOP, h: LIST_BOTTOM - LIST_TOP, row_h: ROW_H, count: bt.filtered.len(), sections: BluetoothState.sections(bt, query, french) }
 }
 
 priv fn hit_test_bluetooth_row(bt: BluetoothState, query: str, px: f32, py: f32, scroll_y: f32) -> Option<u64> {
@@ -35,7 +35,7 @@ priv fn bluetooth_emit_row(mut vs: LauncherViewState, d: BluetoothDevice, ry: f3
 
     // Lay out from the trailing edge, reserving space only for accessories we actually draw.
     let right = ROW_PILL_X + ROW_PILL_W - INSET_OUTER
-    let parts = BluetoothDevice.row_parts(d)
+    let parts = BluetoothDevice.row_parts(d, vs.french)
     for i in 0..parts.len() {
         let part = parts[parts.len() - 1 - i]
         let ink = if is_sel { Ink.Title } else { Ink.Quiet }
@@ -60,44 +60,44 @@ priv fn bluetooth_emit_row(mut vs: LauncherViewState, d: BluetoothDevice, ry: f3
     view_ink_text(mut vs, title, clip, d.name, TYPE_ROW, 1, 0, if is_sel { Ink.Title } else { Ink.Text }, st)
 }
 
-priv fn bluetooth_primer(detail_denied: bool, platform: Platform) -> PermissionPrimer {
+priv fn bluetooth_primer(detail_denied: bool, platform: Platform, french: bool = false) -> PermissionPrimer {
     PermissionPrimer {
         symbol: "dot.radiowaves.left.and.right",
-        headline: if detail_denied { "Bluetooth Access Denied" } else { "Bluetooth Access Needed" },
+        headline: if detail_denied { tr(french, "Bluetooth Access Denied", "Accès Bluetooth refusé") } else { tr(french, "Bluetooth Access Needed", "Accès Bluetooth requis") },
         detail: if detail_denied {
-            if platform.is_windows() { "Allow Bluetooth access in Settings to list and connect your paired devices." } else { "Allow Bluetooth in Privacy & Security to list and connect your paired devices." }
+            if platform.is_windows() { tr(french, "Allow Bluetooth access in Settings to list and connect your paired devices.", "Autorisez l’accès Bluetooth dans Paramètres pour lister et connecter vos appareils associés.") } else { tr(french, "Allow Bluetooth in Privacy & Security to list and connect your paired devices.", "Autorisez Bluetooth dans Confidentialité et sécurité pour lister et connecter vos appareils associés.") }
         } else {
-            "Switchblade lists your paired devices and connects or disconnects them locally."
+            tr(french, "Switchblade lists your paired devices and connects or disconnects them locally.", "Switchblade liste vos appareils associés et les connecte ou déconnecte localement.")
         },
         button: if detail_denied {
-            if platform.is_windows() { "Open Bluetooth Settings  ↵" } else { "Open Privacy Settings  ↵" }
+            if platform.is_windows() { tr(french, "Open Bluetooth Settings  ↵", "Ouvrir les réglages Bluetooth  ↵") } else { tr(french, "Open Privacy Settings  ↵", "Ouvrir les réglages de confidentialité  ↵") }
         } else {
-            "Continue  ↵"
+            tr(french, "Continue  ↵", "Continuer  ↵")
         },
         danger: detail_denied,
     }
 }
 
-priv fn bluetooth_empty_headline(bt: BluetoothState, query: str) -> str {
+priv fn bluetooth_empty_headline(bt: BluetoothState, query: str, french: bool = false) -> str {
     match bt.status {
-        BluetoothStatus.Unsupported => "Bluetooth unavailable",
-        BluetoothStatus.PowerOff => "Bluetooth is off",
-        BluetoothStatus.Loading | BluetoothStatus.Idle => "Reading devices…",
-        _ => if query.len() > 0 { "No matching devices" } else { "No paired devices" },
+        BluetoothStatus.Unsupported => tr(french, "Bluetooth unavailable", "Bluetooth indisponible"),
+        BluetoothStatus.PowerOff => tr(french, "Bluetooth is off", "Bluetooth est désactivé"),
+        BluetoothStatus.Loading | BluetoothStatus.Idle => tr(french, "Reading devices…", "Lecture des appareils…"),
+        _ => if query.len() > 0 { tr(french, "No matching devices", "Aucun appareil correspondant") } else { tr(french, "No paired devices", "Aucun appareil associé") },
     }
 }
 
-priv fn bluetooth_empty_message(bt: BluetoothState, query: str, platform: Platform) -> str {
+priv fn bluetooth_empty_message(bt: BluetoothState, query: str, platform: Platform, french: bool = false) -> str {
     match bt.status {
-        BluetoothStatus.Unsupported => if platform.is_windows() { "No Bluetooth radio detected on this PC" } else { "Bluetooth device controls are not supported on Linux yet" },
-        BluetoothStatus.PowerOff => if platform.is_windows() { "Turn on Bluetooth in Windows Settings or Quick Settings" } else { "Turn on Bluetooth in Control Center or System Settings" },
-        BluetoothStatus.Loading | BluetoothStatus.Idle => "Reading paired Bluetooth devices",
+        BluetoothStatus.Unsupported => if platform.is_windows() { tr(french, "No Bluetooth radio detected on this PC", "Aucune radio Bluetooth détectée sur ce PC") } else { tr(french, "Bluetooth device controls are not supported on Linux yet", "Le contrôle des appareils Bluetooth n’est pas encore pris en charge sous Linux") },
+        BluetoothStatus.PowerOff => if platform.is_windows() { tr(french, "Turn on Bluetooth in Windows Settings or Quick Settings", "Activez Bluetooth dans les paramètres Windows ou les paramètres rapides") } else { tr(french, "Turn on Bluetooth in Control Center or System Settings", "Activez Bluetooth dans le Centre de contrôle ou Réglages Système") },
+        BluetoothStatus.Loading | BluetoothStatus.Idle => tr(french, "Reading paired Bluetooth devices", "Lecture des appareils Bluetooth associés"),
         _ => if query.len() > 0 {
-            "Try another device name or clear your filter"
+            tr(french, "Try another device name or clear your filter", "Essayez un autre nom ou effacez le filtre")
         } else if platform.is_windows() {
-            "Pair a Bluetooth device in Windows Settings"
+            tr(french, "Pair a Bluetooth device in Windows Settings", "Associez un appareil Bluetooth dans les paramètres Windows")
         } else {
-            "Pair a Bluetooth device in System Settings"
+            tr(french, "Pair a Bluetooth device in System Settings", "Associez un appareil Bluetooth dans Réglages Système")
         },
     }
 }
@@ -118,19 +118,19 @@ priv fn render_bluetooth_view(
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
     let cnt = bt.filtered.len()
-    view_emit_mode_header(mut vs, query, query_w_pt, "Search Bluetooth devices…", 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
+    view_emit_mode_header(mut vs, query, query_w_pt, tr(vs.french, "Search Bluetooth devices…", "Rechercher des appareils Bluetooth…"), 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
 
     let needs_perm = bt.status is BluetoothStatus.NeedsPermission || bt.status is BluetoothStatus.Denied
     if needs_perm {
-        view_emit_permission_primer(mut vs, bluetooth_primer(bt.status is BluetoothStatus.Denied, platform), full_clip)
+        view_emit_permission_primer(mut vs, bluetooth_primer(bt.status is BluetoothStatus.Denied, platform, vs.french), full_clip)
     } else if cnt == 0 {
         view_emit_empty_state(mut vs, EmptyState {
             symbol: "dot.radiowaves.left.and.right",
-            headline: bluetooth_empty_headline(bt, query),
-            message: bluetooth_empty_message(bt, query, platform),
+            headline: bluetooth_empty_headline(bt, query, vs.french),
+            message: bluetooth_empty_message(bt, query, platform, vs.french),
         }, full_clip)
     } else {
-        let lv = bluetooth_viewport(bt, query)
+        let lv = bluetooth_viewport(bt, query, vs.french)
         let list_clip = lv.clip(scroll_y, 0.0, PANEL_W)
         view_emit_list_sections(mut vs, lv, scroll_y, list_clip)
         for row_i: u64 in lv.first_row(scroll_y)..lv.end_row(scroll_y) {

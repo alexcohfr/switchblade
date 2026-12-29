@@ -125,6 +125,27 @@ test "stock_parse_chart_json handles fallback fields, rounding, bounds, and erro
         == Option<str>.Some("OK\tNEG\tNEG\tUSD\t\t-13\t0\t-13\t-13\t-13\t-13\t0\t0\t\n")
 }
 
+test "French stock card renders localized prices, volume and labels" {
+    let rec = stock_parse_chart_json(stock_test_sample_json(), "AMZN", 0) ?? {
+        assert false
+        ""
+    }
+    let q = stock_parse_tsv(rec, 1000) ?? StockQuote {}
+    let sv = LauncherViewState.new()
+    sv.french = true
+    provide { TextMeasure.Proportional } {
+        view_emit_stock_card(mut sv, GlassConfig {}, stock_build_root_row(q, "AMZN", true), q, StockRange.D1, vt_full())
+    }
+    let rendered = bytes_into_str(sv.text)
+    assert rendered.contains("262,47 $")
+    assert rendered.contains("▲ +4,12 $ (+1,59 %)")
+    assert rendered.contains("Préc. 258,35 $")
+    assert rendered.contains("257,90 $ – 264,10 $")
+    assert rendered.contains("42,8 M")
+    assert rendered.contains("PLAGE DU JOUR") && rendered.contains("VOLUME")
+    assert !rendered.contains("$262.47")
+}
+
 test "stock_parse_chart_json strips control chars, truncates UTF-8 at 256 bytes, and downsamples to 48 points" {
     let long_name = "${std.text.repeat("a", 255)}é"
     let ctrl_json = "{\"chart\":{\"result\":[{\"meta\":{\"shortName\":\"${long_name}\",\"exchangeName\":\"NY\\u0007\\u001f\\u007fSE\",\"regularMarketPrice\":5.0}}]}}"

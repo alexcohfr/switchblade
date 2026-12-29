@@ -35,10 +35,16 @@ priv fn pane_make(spec: PaneSpec) -> SettingsPane {
     }
 }
 
-/// Curated OS Settings routes for `platform`. Windows routes live in `panes_win.blood`.
-priv fn settings_panes_for(platform: Platform) -> Vec<SettingsPane> {
+/// Curated OS Settings routes for `platform`. Windows routes live in `panes_win.blood`. With `french`
+/// on, titles and keywords are French (keywords also carry accentless folds and the English ones) while
+/// slugs, symbols and URLs stay those of the English catalog.
+priv fn settings_panes_for(platform: Platform, french: bool = false) -> Vec<SettingsPane> {
     if platform.is_linux() { return [] }
-    if platform.is_windows() { windows_settings_panes() } else { builtin_settings_panes() }
+    let raw = if platform.is_windows() { windows_settings_panes() } else { builtin_settings_panes() }
+    if !french { return raw }
+    let out: Vec<SettingsPane> = Vec.with_capacity(raw.len())
+    for p in raw { out.push(pane_localized(p, platform.is_windows())) }
+    out
 }
 
 priv fn windows_settings_url_allowed(url: str) -> bool {
@@ -135,7 +141,7 @@ priv fn rank_root_panes_with(
     if panes.len() > 0 {
         rank_root_panes_list(mut ranked, panes, usage, overrides, q_low, terms, min_lex, ctx)
     } else {
-        rank_root_panes_list(mut ranked, settings_panes_for(ctx.platform), usage, overrides, q_low, terms, min_lex, ctx)
+        rank_root_panes_list(mut ranked, settings_panes_for(ctx.platform, ctx.french), usage, overrides, q_low, terms, min_lex, ctx)
     }
 }
 
@@ -172,7 +178,7 @@ priv fn suggest_root_panes(mut out: Vec<DisplayRow>, panes: Vec<SettingsPane>, u
     if panes.len() > 0 {
         suggest_root_panes_list(mut out, panes, usage, overrides, ctx)
     } else {
-        suggest_root_panes_list(mut out, settings_panes_for(ctx.platform), usage, overrides, ctx)
+        suggest_root_panes_list(mut out, settings_panes_for(ctx.platform, ctx.french), usage, overrides, ctx)
     }
 }
 

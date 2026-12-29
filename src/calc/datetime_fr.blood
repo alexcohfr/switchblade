@@ -1,0 +1,76 @@
+/// French bilingual entry point for datetime answers and the language gate used by `eval_datetime`.
+namespace switchblade
+
+priv fn dt_fr_has_non_ascii(raw: str) -> bool {
+    let i: u64 = 0
+    while i < raw.len() {
+        if raw.byte(i) >= 0x80 { return true }
+        i = i + 1
+    }
+    false
+}
+
+priv fn dt_fr_marker_word(w: str) -> bool {
+    match w {
+        "aujourd" | "aujourdhui" | "demain" | "apres-demain" | "apres" | "hier" | "avant-hier" | "avant" |
+        "dans" | "depuis" | "jusqu" | "entre" | "combien" | "quelle" | "quel" | "numero" | "duree" |
+        "difference" | "maintenant" | "partir" | "heure" | "heures" | "midi" | "minuit" |
+        "semaine" | "semaines" | "mois" | "jour" | "jours" | "annee" | "annees" | "an" | "ans" |
+        "ouvre" | "ouvres" | "ouvrable" | "ouvrables" | "minute" | "minutes" | "locale" | "actuelle" |
+        "bissextile" | "noel" | "toussaint" | "reveillon" | "nouvel" | "saint" | "valentin" | "sylvestre" |
+        "lundi" | "mardi" | "mercredi" | "jeudi" | "vendredi" | "samedi" | "dimanche" |
+        "janvier" | "fevrier" | "mars" | "avril" | "mai" | "juin" | "juillet" | "aout" |
+        "septembre" | "octobre" | "novembre" | "decembre" | "demi" | "quart" => true,
+        _ => false,
+    }
+}
+
+/// True when a query carries French accents or distinctive French datetime vocabulary.
+priv fn dt_fr_looks_french(raw: str) -> bool {
+    if dt_fr_has_non_ascii(raw) { return true }
+    let s = dt_fr_squash(raw)
+    if s.len() == 0 { return false }
+    let words = dt_fr_words(s)
+    for w in words {
+        if dt_fr_marker_word(w) { return true }
+    }
+    // Compact clock pattern: digits followed by h, e.g. "15h", "15h30", "9 h 30".
+    let i: u64 = 0
+    while i < s.len() {
+        if dt_digit(s.byte(i)) {
+            let j = i
+            while j < s.len() && dt_digit(s.byte(j)) { j = j + 1 }
+            while j < s.len() && s.byte(j) == ' ' { j = j + 1 }
+            if j < s.len() && s.byte(j) == 'h' {
+                if j + 1 == s.len() || s.byte(j + 1) == ' ' || s.byte(j + 1) == 'h' || dt_digit(s.byte(j + 1)) {
+                    return true
+                }
+            }
+        }
+        i = i + 1
+    }
+    false
+}
+
+priv fn dt_eval_french(raw_q: str, now_s: i64, local_offset_s: i64, target_offset_s: Option<i64>, french_ui: bool) -> Option<DateTimeAnswer> {
+    let q: str = dt_fr_squash(raw_q)
+    if q.len() == 0 { return .None }
+    let today: i64 = dt_floor_div(now_s + local_offset_s, DT_DAY_S)
+    if dt_fr_eval_now_clock(q, now_s, local_offset_s) is .Some(a) { return .Some(a) }
+    if dt_fr_eval_today_word(q, today, french_ui) is .Some(a) { return .Some(a) }
+    if dt_fr_eval_info(q, today) is .Some(a) { return .Some(a) }
+    if dt_fr_eval_relative(q, today, now_s, local_offset_s) is .Some(a) { return .Some(a) }
+    if dt_fr_eval_before_after(q, today) is .Some(a) { return .Some(a) }
+    if dt_fr_eval_between(q, today) is .Some(a) { return .Some(a) }
+    if dt_fr_eval_date_at_clock(q, today) is .Some(a) { return .Some(a) }
+    if dt_fr_eval_operators(q, today) is .Some(a) { return .Some(a) }
+    if dt_fr_parse_date_expr(q, today, DtYearBias.Current) is .Some((z, standalone)) {
+        if standalone {
+            if dt_fr_format_date_card(z, today) is .Some(a) { return .Some(a) }
+        }
+    }
+    if dt_fr_eval_duration(q) is .Some(a) { return .Some(a) }
+    if dt_fr_eval_zone_convert(q, now_s, local_offset_s, target_offset_s) is .Some(a) { return .Some(a) }
+    if dt_fr_eval_world_clock(q, now_s, local_offset_s) is .Some(a) { return .Some(a) }
+    dt_fr_eval_bare_clock(q)
+}

@@ -12,16 +12,16 @@ priv fn app_record_calc_history_row(mut st: LauncherState, row: DisplayRow, now_
 
 /// The ⌘K action list for a selected history entry: copy, paste, copy expression & answer, then a
 /// destructive delete/clear group.
-priv fn build_calc_history_view_actions(h: CalcHistory, selected: u64) -> Vec<RowAction> {
+priv fn build_calc_history_view_actions(h: CalcHistory, selected: u64, french: bool = false) -> Vec<RowAction> {
     if selected >= h.filtered.len() { return [] }
     let out: Vec<RowAction> = [
-        act_make(RowActionKind.CopyResult, "Copy Answer", "doc.on.doc", "↵"),
-        act_make(RowActionKind.PasteClip, "Paste Answer", "doc.on.clipboard", "⌘↵"),
-        act_make(RowActionKind.CopyName, "Copy Expression & Answer", "textformat", "⌘⇧C"),
+        act_make(RowActionKind.CopyResult, tr(french, "Copy Answer", "Copier la réponse"), "doc.on.doc", "↵"),
+        act_make(RowActionKind.PasteClip, tr(french, "Paste Answer", "Coller la réponse"), "doc.on.clipboard", "⌘↵"),
+        act_make(RowActionKind.CopyName, tr(french, "Copy Expression & Answer", "Copier l’expression et la réponse"), "textformat", "⌘⇧C"),
     ]
     let g: u64 = out.len()
-    out.push(act_make(RowActionKind.CalcHistoryDelete, "Delete Entry", "trash", "⌘⌫"))
-    out.push(act_make(RowActionKind.CalcHistoryClear, "Clear Calculator History", "trash.slash", ""))
+    out.push(act_make(RowActionKind.CalcHistoryDelete, tr(french, "Delete Entry", "Supprimer l’entrée"), "trash", "⌘⌫"))
+    out.push(act_make(RowActionKind.CalcHistoryClear, tr(french, "Clear Calculator History", "Effacer l’historique des calculs"), "trash.slash", ""))
     act_mark_group(mut out, g)
     out
 }
@@ -41,7 +41,7 @@ priv fn app_exec_calc_history_action(mut st: LauncherState, host: HostHandle, ac
     match act {
         RowActionKind.CopyResult => if has_sel {
             let it = st.calc_history.items[st.calc_history.filtered[idx]].clone()
-            app_copy_to_clipboard(mut st, host, it.copy_text, "Copied ${it.copy_text}", now_ns)
+            app_copy_to_clipboard(mut st, host, it.copy_text, tr(st.french, "Copied ${it.copy_text}", "Copié : ${it.copy_text}"), now_ns)
             host_haptic(host, HapticKind.Alignment)
         }
         RowActionKind.PasteClip => if has_sel {
@@ -50,7 +50,7 @@ priv fn app_exec_calc_history_action(mut st: LauncherState, host: HostHandle, ac
         }
         RowActionKind.CopyName => if has_sel {
             let it = st.calc_history.items[st.calc_history.filtered[idx]].clone()
-            app_copy_to_clipboard(mut st, host, it.full_text(), "Copied ${it.expr}", now_ns)
+            app_copy_to_clipboard(mut st, host, it.full_text(), tr(st.french, "Copied ${it.expr}", "Copié : ${it.expr}"), now_ns)
             host_haptic(host, HapticKind.Alignment)
         }
         RowActionKind.CalcHistoryDelete => if has_sel {

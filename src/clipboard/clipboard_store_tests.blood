@@ -367,10 +367,11 @@ test "clipboard delete, clear unpinned, and pin roll back and keep attachments w
                 // Live run with empty home also refuses to report deletion.
                 ClipStoreSpyCtl.reset(true)
                 st.home = ""
+                st.french = true
                 clip_save_test_select(mut st, txt_id)
                 app_exec_clip_action(mut st, host, RowActionKind.DeleteClip, 40)
                 assert ClipboardHistory.encode_tsv(st.clipboard) == before_tsv
-                assert st.overlay.toast == CLIP_SAVE_FAILED_TOAST
+                assert st.overlay.toast == "Impossible d’enregistrer l’historique du presse-papiers"
                 assert ClipStoreSpyCtl.snapshot().writes.len() == 0
                 assert ClipStoreSpyCtl.snapshot().unlinks.len() == 0
 

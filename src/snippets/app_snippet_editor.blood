@@ -39,13 +39,13 @@ priv fn app_snip_editor_commit(mut st: LauncherState, host: HostHandle, now_ns: 
         let all = st.catalog.snippets
         let i = SnippetStore.index_of(all, original.id) ?? all.items.len()
         if i >= all.items.len() || all.items[i] != original {
-            st.overlay.snip_ed.note = "This snippet changed. Reopen it before editing."
+            st.overlay.snip_ed.note = tr(st.french, "This snippet changed. Reopen it before editing.", "Cet extrait a été modifié. Rouvrez-le avant de le modifier.")
             st.dirty = true
             return ()
         }
         i
     } else { 0 }
-    match snippet_edit_verdict(st.catalog.snippets, st.overlay.snip_ed) {
+    match snippet_edit_verdict(st.catalog.snippets, st.overlay.snip_ed, st.french) {
         SnippetEditVerdict.Save { keyword, name, symbol, content } => {
             let next = st.catalog.snippets.clone()
             let (id, change, key_move) = match st.overlay.snip_ed.editing {
@@ -63,7 +63,7 @@ priv fn app_snip_editor_commit(mut st: LauncherState, host: HostHandle, now_ns: 
                 .None => (SnippetStore.add(mut next, SnippetInput { keyword: keyword.clone(), name: name.clone(), symbol: symbol.clone(), content: content.clone() }), SnippetChange.Append, Option<(str, str)>.None)
             }
             if !app_commit_snippets(mut st, host, move next, change) {
-                st.overlay.snip_ed.note = "Couldn't save. Check whether snippets.tsv changed or is read-only."
+                st.overlay.snip_ed.note = tr(st.french, "Couldn't save. Check whether snippets.tsv changed or is read-only.", "Impossible d’enregistrer. Vérifiez si snippets.tsv a été modifié ou s’il est en lecture seule.")
                 st.dirty = true
                 return ()
             }
@@ -83,7 +83,7 @@ priv fn app_snip_editor_commit(mut st: LauncherState, host: HostHandle, now_ns: 
                 app_sync_query_metrics(mut st, host)
                 app_refilter_snippets(mut st, .Some(id))
             }
-            app_set_toast(mut st, if keyword.len() > 0 { "Saved snippet $keyword" } else { "Saved snippet $name" }, now_ns)
+            app_set_toast(mut st, tr(st.french, if keyword.len() > 0 { "Saved snippet $keyword" } else { "Saved snippet $name" }, if keyword.len() > 0 { "Extrait enregistré : $keyword" } else { "Extrait enregistré : $name" }), now_ns)
         }
         SnippetEditVerdict.Refused { field, note } => {
             st.overlay.snip_ed.field = field
@@ -116,7 +116,7 @@ priv fn app_snip_editor_key(mut st: LauncherState, host: HostHandle, key: u32, m
     } else if m.cmd && key == 'c' {
         let txt = SnippetEditorState.selected_text(st.overlay.snip_ed)
         if txt.len() > 0 { host_write_clipboard(host, txt) }
-        app_set_toast(mut st, "Copied", now_ns)
+        app_set_toast(mut st, tr(st.french, "Copied", "Copié"), now_ns)
     } else if m.cmd && key == 'v' {
         let pasted = host_read_clipboard_context(host)
         if pasted.len() > 0 { SnippetEditorState.insert_text(mut st.overlay.snip_ed, pasted) }

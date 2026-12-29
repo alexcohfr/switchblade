@@ -94,9 +94,9 @@ priv fn timer_unit_secs(s: str, at: u64, end: u64) -> Option<i64> {
     if end <= at { return Option<i64>.Some(60) }
     let word = std.text.lower(s[at..end])
     match word {
-        "s" | "sec" | "secs" | "second" | "seconds" => Option<i64>.Some(1),
-        "m" | "min" | "mins" | "minute" | "minutes" => Option<i64>.Some(60),
-        "h" | "hr" | "hrs" | "hour" | "hours" => Option<i64>.Some(3600),
+        "s" | "sec" | "secs" | "second" | "seconds" | "seconde" | "secondes" => Option<i64>.Some(1),
+        "m" | "min" | "mins" | "minute" | "minutes" | "mn" => Option<i64>.Some(60),
+        "h" | "hr" | "hrs" | "hour" | "hours" | "heure" | "heures" => Option<i64>.Some(3600),
         _ => Option<i64>.None,
     }
 }
@@ -223,8 +223,25 @@ priv fn timer_label_of(s: str, at: u64) -> str {
     if rest.len() == 0 { return "" }
     rest[0..utf8_floor(rest, TIMER_LABEL_MAX_BYTES)].clone()
 }
-/// A timer named inline in the Root query, which must say `timer`, `countdown` or `pomodoro` first so
-/// a plain `5m pasta` search still finds the pasta app.
+/// Byte length of a leading timer keyword ("timer ", "minuteur ", "compte à rebours "…), or 0.
+priv fn timer_keyword_len(low: str) -> u64 {
+    for prefix in ["timer ", "countdown ", "minuteur ", "chronomètre ", "chronometre ", "compte à rebours ", "compte a rebours ", "compte-a-rebours "] {
+        if std.text.starts_with(low, prefix) { return prefix.len() }
+    }
+    0
+}
+
+/// Skip a French "de " right after the keyword ("minuteur de 5 minutes").
+priv fn timer_skip_fr_de(t: str, at: u64) -> u64 {
+    if at + 3 <= t.len() && (t.byte(at) == 'd' || t.byte(at) == 'D') && (t.byte(at + 1) == 'e' || t.byte(at + 1) == 'E') && t.byte(at + 2) == ' ' {
+        skip_spaces(t, at + 3)
+    } else {
+        at
+    }
+}
+
+/// A timer named inline in the Root query, which must say `timer`, `countdown`, `minuteur` or
+/// `pomodoro` first so a plain `5m pasta` search still finds the pasta app.
 priv fn timer_parse_query(query: str) -> Option<TimerSpec> {
     let t = std.text.trim(query)
     if t.len() == 0 { return Option<TimerSpec>.None }
@@ -236,15 +253,12 @@ priv fn timer_parse_query(query: str) -> Option<TimerSpec> {
         at = 8
         keyword = true
         pomodoro = true
-    } else if std.text.starts_with(low, "timer ") {
-        at = 6
-        keyword = true
-    } else if std.text.starts_with(low, "countdown ") {
-        at = 10
-        keyword = true
+    } else {
+        let klen = timer_keyword_len(low)
+        if klen > 0 { at = klen; keyword = true }
     }
     if !keyword { return Option<TimerSpec>.None }
-    let start: u64 = skip_spaces(t, at)
+    let start: u64 = timer_skip_fr_de(t, skip_spaces(t, at))
     if timer_read_span(t, start) is .Some((secs, end)) {
         let label = timer_label_of(t, end)
         let name = if pomodoro && label.len() == 0 { "Pomodoro" } else { label }
@@ -265,7 +279,7 @@ priv fn timer_parse_bare_spec(q: str) -> Option<TimerSpec> {
     if t.len() == 0 { return Option<TimerSpec>.None }
     let low = std.text.lower(t)
     let pomodoro: bool = low == "pomodoro" || std.text.starts_with(low, "pomodoro ")
-    let keyword: bool = std.text.starts_with(low, "timer ") || std.text.starts_with(low, "countdown ")
+    let keyword: bool = timer_keyword_len(low) > 0
     if pomodoro || keyword {
         return timer_parse_query(t)
     }
@@ -289,11 +303,7 @@ priv fn timer_presets() -> Vec<TimerSpec> {
 
 /// The Root inline answer for `spec`: Phase 2 turns it into a `DisplayRow` whose Enter starts it.
 priv fn timer_build_root_row(spec: TimerSpec) -> TimerRootPreview {
-    let dur = timer_format_duration(spec.secs)
-    let label = std.text.trim(spec.label)
-    let copy_text: str = if label.len() > 0 { "timer $dur $label" } else { "timer $dur" }
-    let title: str = if label.len() > 0 { "$dur · $label" } else { dur.clone() }
-    TimerRootPreview { title, subtitle: "Chimes and notifies when done", copy_text }
+    timer_build_root_row_lang(spec, false)
 }
 
 /// Start a timer and return its id; a blank label reads as Timer and `secs` is clamped to 1s .. 24h.
@@ -530,7 +540,7 @@ priv fn timer_item_progress(it: TimerItem, now_s: i64) -> f32 {
 
 /// Four synthetic timers for demo screenshots spanning Done, short (45s), medium (11:42, selected),
 /// and long paused (1:15:00) so the asinh Optical Horizon and every timer state shine together.
-pub fn TimersState.demo(now_s: i64) -> TimersState {
+pub fn TimersState.demo(now_s: i64, french: bool = false) -> TimersState {
     let st = TimersState.new()
     st.items.push(TimerItem {
         id: 1,
@@ -544,7 +554,7 @@ pub fn TimersState.demo(now_s: i64) -> TimersState {
     })
     st.items.push(TimerItem {
         id: 2,
-        label: "Roast",
+        label: tr(french, "Roast", "Rôti"),
         total_s: 5400,
         started_s: now_s - 900,
         ends_s: now_s + 4500,
@@ -554,7 +564,7 @@ pub fn TimersState.demo(now_s: i64) -> TimersState {
     })
     st.items.push(TimerItem {
         id: 3,
-        label: "Pasta",
+        label: tr(french, "Pasta", "Pâtes"),
         total_s: 720,
         started_s: now_s - 18,
         ends_s: now_s + 702,
@@ -564,7 +574,7 @@ pub fn TimersState.demo(now_s: i64) -> TimersState {
     })
     st.items.push(TimerItem {
         id: 4,
-        label: "Tea",
+        label: tr(french, "Tea", "Thé"),
         total_s: 180,
         started_s: now_s - 135,
         ends_s: now_s + 45,
@@ -579,11 +589,11 @@ pub fn TimersState.demo(now_s: i64) -> TimersState {
 }
 
 /// Single active running timer fixture for headless proof captures.
-pub fn TimersState.demo_single(now_s: i64) -> TimersState {
+pub fn TimersState.demo_single(now_s: i64, french: bool = false) -> TimersState {
     let st = TimersState.new()
     st.items.push(TimerItem {
         id: 1,
-        label: "Pasta",
+        label: tr(french, "Pasta", "Pâtes"),
         total_s: 720,
         started_s: now_s - 258,
         ends_s: now_s + 462,

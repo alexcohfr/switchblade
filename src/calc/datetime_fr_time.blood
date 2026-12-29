@@ -1,0 +1,626 @@
+/// French times, durations and time zones: clocks, relative time shifts, zone names and conversions.
+namespace switchblade
+
+/// French place names folded to the canonical zone keys of `dt_zone`.
+priv fn dt_fr_zone(name_in: str) -> Option<DtZone> {
+    let name = std.text.trim(name_in)
+    if name.len() == 0 { return .None }
+    let canon: Option<str> = match name {
+        "londres" => .Some("london"),
+        "royaume uni" | "angleterre" | "ecosse" | "grande bretagne" => .Some("uk"),
+        "irlande" => .Some("dublin"),
+        "italie" => .Some("italy"),
+        "venise" => .Some("venice"),
+        "allemagne" => .Some("germany"),
+        "francfort" => .Some("frankfurt"),
+        "espagne" => .Some("spain"),
+        "barcelone" => .Some("barcelona"),
+        "pays bas" | "hollande" => .Some("netherlands"),
+        "suisse" => .Some("switzerland"),
+        "geneve" => .Some("geneva"),
+        "autriche" => .Some("austria"),
+        "vienne" => .Some("vienna"),
+        "belgique" => .Some("belgium"),
+        "bruxelles" => .Some("brussels"),
+        "suede" => .Some("sweden"),
+        "norvege" => .Some("norway"),
+        "danemark" => .Some("denmark"),
+        "copenhague" => .Some("copenhagen"),
+        "pologne" => .Some("poland"),
+        "varsovie" => .Some("warsaw"),
+        "tchequie" | "republique tcheque" => .Some("czech republic"),
+        "hongrie" => .Some("hungary"),
+        "croatie" => .Some("croatia"),
+        "finlande" => .Some("finland"),
+        "grece" => .Some("greece"),
+        "athenes" => .Some("athens"),
+        "roumanie" => .Some("romania"),
+        "bucarest" => .Some("bucharest"),
+        "bulgarie" => .Some("bulgaria"),
+        "ukraine" | "kiev" => .Some("kyiv"),
+        "turquie" => .Some("turkey"),
+        "islande" => .Some("iceland"),
+        "reykjavik" => .Some("reykjavik"),
+        "portugal" | "lisbonne" => .Some("portugal"),
+        "maroc" => .Some("morocco"),
+        "afrique du sud" | "le cap" => .Some("south africa"),
+        "egypte" | "le caire" => .Some("egypt"),
+        "arabie saoudite" | "riyad" => .Some("saudi arabia"),
+        "emirats arabes unis" => .Some("uae"),
+        "russie" | "moscou" => .Some("moscow"),
+        "inde" => .Some("india"),
+        "bangalore" | "bengaluru" => .Some("bangalore"),
+        "new delhi" | "delhi" => .Some("delhi"),
+        "sri lanka" => .Some("sri lanka"),
+        "nepal" | "katmandou" => .Some("kathmandu"),
+        "bangladesh" | "dacca" => .Some("dhaka"),
+        "thailande" => .Some("thailand"),
+        "vietnam" | "hanoi" | "ho chi minh" => .Some("vietnam"),
+        "indonesie" | "jakarta" => .Some("indonesia"),
+        "singapour" => .Some("singapore"),
+        "malaisie" => .Some("malaysia"),
+        "philippines" | "manille" => .Some("philippines"),
+        "taiwan" | "taipei" => .Some("taiwan"),
+        "hong kong" => .Some("hong kong"),
+        "chine" => .Some("china"),
+        "pekin" => .Some("beijing"),
+        "japon" => .Some("japan"),
+        "coree du sud" | "coree" => .Some("south korea"),
+        "australie" => .Some("australia"),
+        "nouvelle zelande" => .Some("new zealand"),
+        "montreal" => .Some("montreal"),
+        "quebec" => .Some("montreal"),
+        "mexique" => .Some("mexico city"),
+        "colombie" => .Some("colombia"),
+        "perou" => .Some("peru"),
+        "bresil" => .Some("brazil"),
+        "argentine" => .Some("argentina"),
+        "porto rico" => .Some("puerto rico"),
+        "philadelphie" => .Some("philadelphia"),
+        "californie" => .Some("california"),
+        "floride" => .Some("florida"),
+        "georgie" => .Some("georgia"),
+        "hawai" => .Some("hawaii"),
+        "alaska" => .Some("alaska"),
+        "etats unis" | "usa" => .Some("new york"),
+        "pacific" | "pacifique" => .Some("pacific"),
+        "est" => .Some("et"),
+        "cote est" => .Some("et"),
+        "cote ouest" => .Some("pt"),
+        "heure de l est" => .Some("et"),
+        "heure du pacifique" => .Some("pt"),
+        "heure centrale" => .Some("ct"),
+        "heure des montagnes" => .Some("mt"),
+        _ => .None,
+    }
+    if canon is .Some(c) { return dt_zone(c) }
+    dt_zone(name)
+}
+
+/// French display name for a canonical zone label, keeping unchanged names as-is.
+priv fn dt_fr_zone_label(name: str) -> str {
+    match name {
+        "London" => "Londres",
+        "Pacific Time" => "Heure du Pacifique",
+        "Mountain Time" => "Heure des Rocheuses",
+        "Central Time" => "Heure du Centre",
+        "Eastern Time" => "Heure de l'Est",
+        "Philadelphia" => "Philadelphie",
+        "Hawaii" => "Hawaï",
+        "Mexico City" => "Mexico",
+        "Montreal" => "Montréal",
+        "Puerto Rico" => "Porto Rico",
+        "Colombia" => "Colombie",
+        "Peru" => "Pérou",
+        "Brazil" => "Brésil",
+        "Argentina" => "Argentine",
+        "Iceland" => "Islande",
+        "Italy" => "Italie",
+        "Venice" => "Venise",
+        "Germany" => "Allemagne",
+        "Frankfurt" => "Francfort",
+        "Spain" => "Espagne",
+        "Barcelona" => "Barcelone",
+        "Netherlands" => "Pays-Bas",
+        "Switzerland" => "Suisse",
+        "Geneva" => "Genève",
+        "Austria" => "Autriche",
+        "Vienna" => "Vienne",
+        "Belgium" => "Belgique",
+        "Brussels" => "Bruxelles",
+        "Sweden" => "Suède",
+        "Norway" => "Norvège",
+        "Denmark" => "Danemark",
+        "Copenhagen" => "Copenhague",
+        "Poland" => "Pologne",
+        "Warsaw" => "Varsovie",
+        "Hungary" => "Hongrie",
+        "Croatia" => "Croatie",
+        "Finland" => "Finlande",
+        "Greece" => "Grèce",
+        "Athens" => "Athènes",
+        "Romania" => "Roumanie",
+        "Bulgaria" => "Bulgarie",
+        "Turkey" => "Turquie",
+        "Morocco" => "Maroc",
+        "South Africa" => "Afrique du Sud",
+        "Egypt" => "Égypte",
+        "Cairo" => "Le Caire",
+        "Saudi Arabia" => "Arabie saoudite",
+        "Moscow" => "Moscou",
+        "Dubai" => "Dubaï",
+        "India" => "Inde",
+        "Nepal" => "Népal",
+        "Thailand" => "Thaïlande",
+        "Indonesia" => "Indonésie",
+        "Singapore" => "Singapour",
+        "Malaysia" => "Malaisie",
+        "China" => "Chine",
+        "Beijing" => "Pékin",
+        "Japan" => "Japon",
+        "South Korea" => "Corée du Sud",
+        "Seoul" => "Séoul",
+        "Australia" => "Australie",
+        "New Zealand" => "Nouvelle-Zélande",
+        _ => name.clone(),
+    }
+}
+
+/// Place part of a French world-clock question, or None.
+priv fn dt_fr_world_place(q_raw: str) -> Option<str> {
+    let q: str = if dt_fr_after(q_raw, "l heure ") is .Some(r) { "heure ${r}" } else { q_raw.clone() }
+    let pfxs: [str; 34] = [
+        "quelle heure est il maintenant a ", "quelle heure est il maintenant au ", "quelle heure est il maintenant en ",
+        "quelle heure est il a ", "quelle heure est il au ", "quelle heure est il en ",
+        "quelle heure il est a ", "quelle heure il est au ", "quelle heure il est en ",
+        "il est quelle heure a ", "il est quelle heure au ", "il est quelle heure en ",
+        "a quelle heure est il a ", "a quelle heure est il au ", "a quelle heure est il en ",
+        "quelle heure a ", "quelle heure au ", "quelle heure en ",
+        "heure locale a ", "heure locale au ", "heure locale en ",
+        "heure actuelle a ", "heure actuelle au ", "heure actuelle en ",
+        "heure maintenant a ", "heure maintenant au ", "heure maintenant en ",
+        "heure a ", "heure au ", "heure en ",
+        "heure de ", "heure du ", "heure d ", "heure ",
+    ]
+    for pfx in pfxs {
+        if dt_fr_after(q, pfx) is .Some(p) {
+            let t = std.text.trim(p)
+            if t.len() > 0 { return .Some(t.clone()) }
+        }
+    }
+    let sfxs: [str; 3] = [" heure locale", " heure actuelle", " heure"]
+    for sfx in sfxs {
+        if q.len() > sfx.len() && std.text.ends_with(q, sfx) {
+            let p = std.text.trim(q[0..(q.len() - sfx.len())])
+            if p.len() > 0 { return .Some(p.clone()) }
+        }
+    }
+    .None
+}
+
+priv fn dt_fr_eval_world_clock(q: str, now_s: i64, local_offset_s: i64) -> Option<DateTimeAnswer> {
+    let name = dt_fr_world_place(q) ?? return .None
+    let z = dt_fr_zone(name) ?? return .None
+    let offset: i64 = dt_offset_at(z, now_s)
+    let local: i64 = now_s + offset
+    let day: i64 = dt_floor_div(local, DT_DAY_S)
+    let clock: str = dt_hm24(dt_floor_mod(local, DT_DAY_S))
+    let (y, _, _) = civil_from_days(day)
+    let gap: i64 = offset - local_offset_s
+    let relation: str = if gap == 0 {
+        "même heure qu'ici"
+    } else if gap > 0 {
+        "${dt_fr_duration_hm(gap)} d'avance"
+    } else {
+        "${dt_fr_duration_hm(gap)} de retard"
+    }
+    let title: str = "$clock  ·  ${dt_fr_short_date(day)}"
+    let subtitle: str = "${dt_fr_zone_label(z.name)} (${dt_utc_label(offset)})  ·  $relation"
+    let copy_text: str = "$clock, ${dt_fr_short_date(day)} $y"
+    .Some(DateTimeAnswer { title: title.clone(), subtitle: subtitle.clone(), copy_text: copy_text.clone(), category: "World Clock" })
+}
+
+/// "midi", "minuit", "15h", "15h30", "15 h 30", "15 heures 30", plus English am/pm and HH:MM forms.
+priv fn dt_fr_parse_clock(s: str) -> Option<DtClock> {
+    if std.text.starts_with(s, "midi") && (s.len() == 4 || (s.len() > 4 && s.byte(4) == ' ')) {
+        return .Some(DtClock { minutes: 720, end: 4 })
+    }
+    if std.text.starts_with(s, "minuit") && (s.len() == 6 || (s.len() > 6 && s.byte(6) == ' ')) {
+        return .Some(DtClock { minutes: 0, end: 6 })
+    }
+    if dt_parse_clock(s) is .Some(c) { return .Some(c) }
+    let num = dt_parse_digits(s, 0) ?? return .None
+    if num.digits > 2 { return .None }
+    let h: i64 = num.value
+    if h > 23 { return .None }
+    let first = skip_spaces(s, num.end)
+    if first >= s.len() { return .None }
+    let j: u64 = 0
+    if dt_starts_word(s, first, "heures") {
+        j = first + 6
+    } else if dt_starts_word(s, first, "heure") {
+        j = first + 5
+    } else if s.byte(first) == 'h' {
+        j = first + 1
+    } else {
+        return .None
+    }
+    let k = skip_spaces(s, j)
+    let minute: i64 = 0
+    let end: u64 = j
+    if k < s.len() && dt_digit(s.byte(k)) {
+        let mnum = dt_parse_digits(s, k) ?? return .None
+        if mnum.digits > 2 || mnum.value > 59 { return .None }
+        minute = mnum.value
+        end = mnum.end
+    }
+    if end < s.len() && s.byte(end) != ' ' && s.byte(end) != 'h' { return .None }
+    .Some(DtClock { minutes: h * 60 + minute, end })
+}
+
+priv fn dt_starts_word(s: str, at: u64, word: str) -> bool {
+    if at + word.len() > s.len() { return false }
+    if !std.text.eq_ignore_ascii_case(s[at..(at + word.len())], word) { return false }
+    let after = at + word.len()
+    after == s.len() || s.byte(after) == ' '
+}
+
+/// Minutes for forms like "2 heures 30", "1h30" or "30 heures", plus consumed length.
+priv fn dt_fr_hm_minutes(s: str) -> Option<(i64, u64)> {
+    let num = dt_parse_digits(s, 0) ?? return .None
+    if num.digits > 4 { return .None }
+    let h: i64 = num.value
+    let first = skip_spaces(s, num.end)
+    if first >= s.len() { return .None }
+    let j: u64 = 0
+    if dt_starts_word(s, first, "heures") {
+        j = first + 6
+    } else if dt_starts_word(s, first, "heure") {
+        j = first + 5
+    } else if s.byte(first) == 'h' {
+        j = first + 1
+    } else {
+        return .None
+    }
+    let p = skip_spaces(s, j)
+    let minute: i64 = 0
+    let end: u64 = j
+    if p < s.len() && dt_digit(s.byte(p)) {
+        let mnum = dt_parse_digits(s, p) ?? return .None
+        if mnum.digits > 2 || mnum.value > 59 { return .None }
+        minute = mnum.value
+        end = mnum.end
+    }
+    if end < s.len() && s.byte(end) != ' ' && s.byte(end) != 'h' { return .None }
+    .Some((h * 60 + minute, end))
+}
+
+/// Duration in minutes for sub-day expressions ("1h30", "2 heures et demie", "demi heure") and its label.
+priv fn dt_fr_parse_duration_minutes(s_raw: str) -> Option<(i64, str)> {
+    let s = std.text.trim(s_raw)
+    if s == "une demi heure" || s == "demi heure" { return .Some((30, "30 min")) }
+    if s == "un quart d heure" || s == "quart d heure" || s == "un quart dheure" { return .Some((15, "15 min")) }
+    if s == "une heure et demie" || s == "un heure et demie" { return .Some((90, dt_fr_duration_hm(5400))) }
+    if dt_fr_hm_minutes(s) is .Some((mins, end)) {
+        let rest = std.text.trim(s[end..s.len()])
+        if rest == "" {
+            return .Some((mins, dt_fr_duration_hm(mins * 60)))
+        }
+        if rest == "et demie" || rest == "et demi" {
+            let total = mins + 30
+            return .Some((total, dt_fr_duration_hm(total * 60)))
+        }
+        if rest == "et quart" {
+            let total = mins + 15
+            return .Some((total, dt_fr_duration_hm(total * 60)))
+        }
+        return .None
+    }
+    let words = dt_fr_words(s)
+    let nw = words.len()
+    if nw == 3 || nw == 4 {
+        let n = dt_fr_number(words[0]) ?? return .None
+        let u = dt_fr_unit_of(words[1]) ?? return .None
+        if u is DtUnit.Hour {
+            if nw == 4 && words[2] == "et" && (words[3] == "demie" || words[3] == "demi") {
+                let total = n * 60 + 30
+                return .Some((total, dt_fr_duration_hm(total * 60)))
+            }
+            if nw == 4 && words[2] == "et" && words[3] == "quart" {
+                let total = n * 60 + 15
+                return .Some((total, dt_fr_duration_hm(total * 60)))
+            }
+            if (nw == 3 || (nw == 4 && (words[3] == "minutes" || words[3] == "minute"))) {
+                let m = dt_fr_number(words[2]) ?? return .None
+                let total = n * 60 + m
+                return .Some((total, dt_fr_duration_hm(total * 60)))
+            }
+        }
+    }
+    .None
+}
+
+/// Local time-of-day answer after a sub-day shift.
+priv fn dt_fr_shift_time_answer(delta_s: i64, phrase: str, now_s: i64, local_offset_s: i64) -> Option<DateTimeAnswer> {
+    let res: i64 = now_s + local_offset_s + delta_s
+    let day: i64 = dt_floor_div(res, DT_DAY_S)
+    if day < dt_min_day() || day > dt_max_day() { return .None }
+    let tod: i64 = dt_floor_mod(res, DT_DAY_S)
+    let hm: str = dt_hm24(tod)
+    let stamp: str = "${dt_ymd(day)} $hm"
+    let title: str = "${dt_fr_long_date(day)} $hm"
+    let sub: str = "$phrase  ·  $stamp"
+    .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: stamp.clone(), category: "Date" })
+}
+
+priv fn dt_fr_clock_part(s_raw: str) -> Option<DtClock> {
+    let s = std.text.trim(s_raw)
+    let c = dt_fr_parse_clock(s) ?? return .None
+    if std.text.trim(s[c.end..s.len()]).len() != 0 { return .None }
+    .Some(c)
+}
+
+priv fn dt_fr_duration_answer(c1: DtClock, c2: DtClock) -> DateTimeAnswer {
+    let span: i64 = c2.minutes - c1.minutes
+    if span < 0 { span = span + 1440 }
+    let title: str = dt_fr_duration_hm(span * 60)
+    let sub: str = "${dt_fr_clock24(c1.minutes)} → ${dt_fr_clock24(c2.minutes)}  ·  $title"
+    DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: title.clone(), category: "Duration" }
+}
+
+/// "combien d'heures entre 14h et 17h30", "durée entre 9h et 12h", "de 9h à 12h30".
+priv fn dt_fr_eval_duration(q: str) -> Option<DateTimeAnswer> {
+    let headers: [str; 8] = [
+        "combien de temps", "combien d heures", "combien de minutes", "combien de duree",
+        "duree totale", "duree", "difference", "temps",
+    ]
+    if q.len() > 6 && std.text.starts_with(q, "entre ") {
+        let rest = q[6..q.len()]
+        if std.text.find_sub_in(rest, 0, rest.len(), " et ") is .Some(apos) {
+            let c1 = dt_fr_clock_part(rest[0..apos]) ?? return .None
+            let c2 = dt_fr_clock_part(rest[(apos + 4)..rest.len()]) ?? return .None
+            return .Some(dt_fr_duration_answer(c1, c2))
+        }
+    }
+    if std.text.find_sub_in(q, 0, q.len(), " entre ") is .Some(pos) {
+        let lhs = std.text.trim(q[0..pos])
+        let ok: bool = false
+        for h in headers {
+            if lhs == h { ok = true }
+        }
+        if ok {
+            let rest = q[(pos + 7)..q.len()]
+            if std.text.find_sub_in(rest, 0, rest.len(), " et ") is .Some(apos) {
+                let c1 = dt_fr_clock_part(rest[0..apos]) ?? return .None
+                let c2 = dt_fr_clock_part(rest[(apos + 4)..rest.len()]) ?? return .None
+                return .Some(dt_fr_duration_answer(c1, c2))
+            }
+        }
+    }
+    let from_a: Option<str> = if dt_fr_after(q, "duree de ") is .Some(r) { .Some(r) }
+        else if dt_fr_after(q, "duree du ") is .Some(r) { .Some(r) }
+        else if dt_fr_after(q, "de ") is .Some(r) { .Some(r) }
+        else { .None }
+    if from_a is .Some(rest) {
+        if std.text.find_sub_in(rest, 0, rest.len(), " a ") is .Some(pos) {
+            let c1 = dt_fr_clock_part(rest[0..pos]) ?? return .None
+            let c2 = dt_fr_clock_part(rest[(pos + 3)..rest.len()]) ?? return .None
+            return .Some(dt_fr_duration_answer(c1, c2))
+        }
+    }
+    .None
+}
+
+priv fn dt_fr_tail_strip_heure(tail_raw: str) -> str {
+    let tail = std.text.trim(tail_raw)
+    let pfxs: [str; 7] = [
+        "heure locale de ", "heure locale du ", "heure locale d ", "heure de ", "heure du ", "heure d ", "heure ",
+    ]
+    for pfx in pfxs {
+        if dt_fr_after(tail, pfx) is .Some(r) { return r }
+    }
+    tail.clone()
+}
+
+priv fn dt_fr_conv_sep_len(s: str, at: u64) -> u64 {
+    if at + 2 <= s.len() && s.byte(at) == '-' && s.byte(at + 1) == '>' { return 2 }
+    if at + 3 <= s.len() && std.text.eq_ignore_ascii_case(s[at..(at + 3)], " a ") { return 3 }
+    if at + 4 <= s.len() && (std.text.eq_ignore_ascii_case(s[at..(at + 4)], " au ")
+        || std.text.eq_ignore_ascii_case(s[at..(at + 4)], " en ")) { return 4 }
+    if at + 5 <= s.len() && std.text.eq_ignore_ascii_case(s[at..(at + 5)], " sur ") { return 5 }
+    if at + 6 <= s.len() && (std.text.eq_ignore_ascii_case(s[at..(at + 6)], " vers ")
+        || std.text.eq_ignore_ascii_case(s[at..(at + 6)], " pour ")) { return 6 }
+    0
+}
+
+priv fn dt_fr_split_zones(rest: str) -> Option<DtZonePair> {
+    let found: Option<DtZonePair> = .None
+    let p: u64 = 0
+    while p < rest.len() {
+        let sep: u64 = dt_fr_conv_sep_len(rest, p)
+        if sep > 0 {
+            let left = dt_fr_tail_strip_heure(rest[0..p])
+            let right = dt_fr_tail_strip_heure(rest[(p + sep)..rest.len()])
+            let a: Option<DtZone> = dt_fr_zone(left)
+            let b: Option<DtZone> = dt_fr_zone(right)
+            if a is .Some(from) {
+                if b is .Some(to) {
+                    found = .Some(DtZonePair { from, to })
+                    break ()
+                }
+            }
+        }
+        p = p + 1
+    }
+    found
+}
+
+/// Wall-clock conversion for a French "<clock> ... zones" query.
+priv fn dt_fr_eval_zone_convert(q: str, now_s: i64, local_offset_s: i64, target_offset_s: Option<i64>) -> Option<DateTimeAnswer> {
+    let c = dt_fr_parse_clock(q) ?? return .None
+    let tail0 = std.text.trim(q[c.end..q.len()])
+    if tail0.len() == 0 { return .None }
+    let explicit_heure: bool = false
+    let tail: str = tail0.clone()
+    let heure_pfxs: [str; 7] = [
+        "heure locale de ", "heure locale du ", "heure locale d ", "heure de ", "heure du ", "heure d ", "heure ",
+    ]
+    for pfx in heure_pfxs {
+        if dt_fr_after(tail, pfx) is .Some(r) {
+            explicit_heure = true
+            tail = r
+            break ()
+        }
+    }
+    let had_prep: bool = false
+    let prep_pfxs: [str; 6] = ["a ", "au ", "en ", "vers ", "pour ", "sur "]
+    for pfx in prep_pfxs {
+        if dt_fr_after(tail, pfx) is .Some(r) {
+            had_prep = true
+            tail = r
+            break ()
+        }
+    }
+    if !had_prep {
+        if dt_fr_after(tail, "de ") is .Some(r) { tail = r }
+        else if dt_fr_after(tail, "d ") is .Some(r) { tail = r }
+    }
+    let zones = dt_fr_split_zones(tail)
+    if zones is .Some(zp) {
+        let from = zp.from
+        let to = zp.to
+        let from_name = dt_fr_zone_label(from.name)
+        let to_name = dt_fr_zone_label(to.name)
+        let guess: i64 = dt_offset_at(from, now_s)
+        let day: i64 = dt_floor_div(now_s + guess, DT_DAY_S)
+        let wall: i64 = day * DT_DAY_S + c.minutes * 60
+        let from_off: i64 = dt_offset_at(from, wall - guess)
+        let at: i64 = wall - from_off
+        let to_off: i64 = dt_offset_at(to, at)
+        let to_local: i64 = at + to_off
+        let shift: i64 = dt_floor_div(to_local, DT_DAY_S) - day
+        let mark: str = if shift > 0 { " +${shift}j" } else if shift < 0 { " ${shift}j" } else { "" }
+        let answer: str = "${dt_fr_clock24(dt_floor_mod(to_local, DT_DAY_S) / 60)} $to_name$mark"
+        let subtitle: str = "${dt_fr_clock24(c.minutes)} $from_name  →  $to_name (${dt_fr_signed_hm(to_off - from_off)})"
+        return .Some(DateTimeAnswer { title: answer.clone(), subtitle: subtitle.clone(), copy_text: answer.clone(), category: "Time Zone" })
+    }
+    if had_prep {
+        let to = dt_fr_zone(tail) ?? return .None
+        let from = DtZone { name: "Heure locale", std_offset_s: local_offset_s, rule: DtRule.Fixed }
+        let guess: i64 = dt_offset_at(from, now_s)
+        let day: i64 = dt_floor_div(now_s + guess, DT_DAY_S)
+        let wall: i64 = day * DT_DAY_S + c.minutes * 60
+        let from_off: i64 = target_offset_s ?? local_offset_s
+        let at: i64 = wall - from_off
+        let to_off: i64 = dt_offset_at(to, at)
+        let to_local: i64 = at + to_off
+        let shift: i64 = dt_floor_div(to_local, DT_DAY_S) - day
+        let mark: str = if shift > 0 { " +${shift}j" } else if shift < 0 { " ${shift}j" } else { "" }
+        let to_name = dt_fr_zone_label(to.name)
+        let answer: str = "${dt_fr_clock24(dt_floor_mod(to_local, DT_DAY_S) / 60)} $to_name$mark"
+        let subtitle: str = "${dt_fr_clock24(c.minutes)} ${from.name}  →  $to_name (${dt_fr_signed_hm(to_off - from_off)})"
+        return .Some(DateTimeAnswer { title: answer.clone(), subtitle: subtitle.clone(), copy_text: answer.clone(), category: "Time Zone" })
+    }
+    if explicit_heure {
+        let z = dt_fr_zone(tail) ?? return .None
+        let off: i64 = dt_offset_at(z, now_s)
+        let zname = dt_fr_zone_label(z.name)
+        let answer: str = "${dt_fr_clock24(c.minutes)} $zname"
+        let subtitle: str = "Heure de $zname  ·  ${dt_utc_label(off)}"
+        return .Some(DateTimeAnswer { title: answer.clone(), subtitle: subtitle.clone(), copy_text: answer.clone(), category: "Time" })
+    }
+    .None
+}
+
+priv fn dt_fr_clock_spoken(minutes: i64) -> str {
+    let h: i64 = minutes / 60
+    let m: i64 = minutes % 60
+    if minutes == 0 { "minuit" }
+    else if minutes == 720 { "midi" }
+    else if m == 0 { "$h h" }
+    else if m < 10 { "$h h 0$m" }
+    else { "$h h $m" }
+}
+
+/// A bare French clock like "15h" or "15h30".
+priv fn dt_fr_eval_bare_clock(q: str) -> Option<DateTimeAnswer> {
+    let c = dt_fr_parse_clock(q) ?? return .None
+    if c.end != q.len() { return .None }
+    let title: str = dt_fr_clock24(c.minutes)
+    let spoken: str = dt_fr_clock_spoken(c.minutes)
+    .Some(DateTimeAnswer { title: title.clone(), subtitle: spoken.clone(), copy_text: title.clone(), category: "Time" })
+}
+
+/// Current local time for "heure", "quelle heure est-il" without a place.
+priv fn dt_fr_eval_now_clock(q: str, now_s: i64, local_offset_s: i64) -> Option<DateTimeAnswer> {
+    let forms: [str; 12] = [
+        "heure", "heure actuelle", "heure locale", "heure courante", "heure maintenant",
+        "quelle heure", "quelle heure est il", "quelle heure il est", "il est quelle heure",
+        "l heure", "quelle heure est il maintenant", "il est quelle heure maintenant",
+    ]
+    let matched: bool = false
+    for f in forms {
+        if q == f { matched = true }
+    }
+    if !matched { return .None }
+    let local: i64 = now_s + local_offset_s
+    let day: i64 = dt_floor_div(local, DT_DAY_S)
+    let clock: str = dt_hm24(dt_floor_mod(local, DT_DAY_S))
+    let (y, _, _) = civil_from_days(day)
+    let title: str = "$clock  ·  ${dt_fr_short_date(day)}"
+    let subtitle: str = "Heure locale (${dt_utc_label(local_offset_s)})"
+    let copy_text: str = "$clock, ${dt_fr_short_date(day)} $y"
+    .Some(DateTimeAnswer { title: title.clone(), subtitle: subtitle.clone(), copy_text: copy_text.clone(), category: "World Clock" })
+}
+
+/// Today's date for unambiguous French phrases, and for bare "date" only when French UI is on.
+priv fn dt_fr_eval_today_word(q: str, today: i64, french_ui: bool) -> Option<DateTimeAnswer> {
+    let forms: [str; 13] = [
+        "date du jour", "date d aujourd hui", "date actuelle", "date aujourd hui", "quelle date",
+        "quelle est la date", "quelle est la date du jour", "nous sommes quelle date",
+        "on est quelle date", "quel jour sommes nous", "on est quel jour", "date du jour actuelle",
+        "le combien sommes nous",
+    ]
+    for f in forms {
+        if q == f { return dt_fr_format_date_card(today, today) }
+    }
+    if french_ui && (q == "date" || q == "la date") {
+        return dt_fr_format_date_card(today, today)
+    }
+    .None
+}
+
+priv fn dt_fr_date_clock_answer(lhs: str, rhs: str, today: i64) -> Option<DateTimeAnswer> {
+    let (z, _) = dt_fr_parse_date_expr(lhs, today, DtYearBias.Current) ?? return .None
+    let c = dt_fr_parse_clock(rhs) ?? return .None
+    if c.end != rhs.len() { return .None }
+    let hm: str = dt_fr_clock24(c.minutes)
+    let ymd: str = dt_ymd(z)
+    let title: str = "${dt_fr_long_date(z)} à $hm"
+    let sub: str = "${dt_fr_display_phrase(lhs)} à ${dt_fr_clock_spoken(c.minutes)}  ·  $ymd $hm"
+    let copy_text: str = "$ymd $hm"
+    .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: copy_text.clone(), category: "Date" })
+}
+
+/// "demain à 14h30", "aujourd'hui à 9h", "25 décembre 2026 à 14h30".
+priv fn dt_fr_eval_date_at_clock(q: str, today: i64) -> Option<DateTimeAnswer> {
+    if std.text.find_sub_in(q, 0, q.len(), " a ") is .Some(pos) {
+        let lhs = std.text.trim(q[0..pos])
+        let rhs = std.text.trim(q[(pos + 3)..q.len()])
+        if dt_fr_date_clock_answer(lhs, rhs, today) is .Some(a) { return .Some(a) }
+    }
+    let last_space: Option<u64> = .None
+    let i: u64 = 0
+    while i < q.len() {
+        if q.byte(i) == ' ' { last_space = .Some(i) }
+        i = i + 1
+    }
+    if last_space is .Some(pos) {
+        if pos > 0 && pos + 1 < q.len() {
+            let lhs = std.text.trim(q[0..pos])
+            let rhs = std.text.trim(q[(pos + 1)..q.len()])
+            return dt_fr_date_clock_answer(lhs, rhs, today)
+        }
+    }
+    .None
+}

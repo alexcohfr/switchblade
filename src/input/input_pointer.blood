@@ -42,7 +42,7 @@ priv fn drag_band_hit_control(st: LauncherState, vs: LauncherViewState, px: f32,
     if st.mode is ViewMode.Root {
         hit_test_scope_pill(vs, px, py) || (st.panel.knobs_open && (hit_test_footer_knobs(px, py) || (hit_test_footer_glass(px, py, st.panel.glass, st.panel.glass_slots) is Option.Some)))
     } else if st.mode is ViewMode.Camera {
-        hit_test_camera_device_pill(px, py, cam_device_label(st.live.cam, st.overlay.toast).len())
+        hit_test_camera_device_pill(px, py, cam_device_label_lang(st.live.cam, st.overlay.toast, st.french).len())
     } else if st.mode is ViewMode.Dictionary {
         hit_test_dict_back_pill(px, py, st.dict.history.len() > 0)
     } else {
@@ -401,7 +401,7 @@ priv fn app_handle_mouse_down(mut st: LauncherState, mut vs: LauncherViewState, 
                     app_camera_activate_scan(mut st, host, now_ns)
                 } else if is_live && hit_test_camera_snap_btn(px, py) {
                     app_snap_camera(mut st, host, CameraSnapMode.CopyOnly, now_ns)
-                } else if hit_test_camera_actions_btn(px, py, is_live) || hit_test_camera_device_pill(px, py, cam_device_label(st.live.cam, st.overlay.toast).len()) {
+                } else if hit_test_camera_actions_btn(px, py, is_live) || hit_test_camera_device_pill(px, py, cam_device_label_lang(st.live.cam, st.overlay.toast, st.french).len()) {
                     app_open_actions(mut st, host)
                 }
             }
@@ -441,14 +441,14 @@ priv fn app_handle_mouse_down(mut st: LauncherState, mut vs: LauncherViewState, 
             ViewMode.Chat => {
                 if app_chat_picker_click(mut st, host, px, py, now_ns) {
                     ()
-                } else if hit_test_chat_model_pill(px, py, st.chat) {
+                } else if hit_test_chat_model_pill(px, py, st.chat, st.french) {
                     app_chat_picker_open(mut st)
-                } else if hit_test_chat_chip_dismiss(px, py, st.chat) {
+                } else if hit_test_chat_chip_dismiss(px, py, st.chat, st.french) {
                     if ChatState.is_adopted(st.chat) {
                         if !ChatState.is_live(st.chat) {
                             let had_turns = st.chat.turns.len() > 0
                             app_reset_adopted_chat(mut st)
-                            if had_turns { app_set_toast(mut st, "Stopped steering", now_ns) }
+                            if had_turns { app_set_toast(mut st, tr(st.french, "Stopped steering", "Guidage arrêté"), now_ns) }
                         }
                     } else {
                         app_dismiss_chat_ctx(mut st)
@@ -461,7 +461,7 @@ priv fn app_handle_mouse_down(mut st: LauncherState, mut vs: LauncherViewState, 
                     if code.len() > 0 {
                         host_write_clipboard(host, code)
                         st.chat.copied_fence_idx = Option<u32>.Some(fidx)
-                        app_set_toast(mut st, "Copied code", now_ns)
+                        app_set_toast(mut st, tr(st.french, "Copied code", "Code copié"), now_ns)
                     }
                 } else if hit_test_footer_actions(px, py) {
                     app_open_actions(mut st, host)
@@ -536,7 +536,7 @@ priv fn app_persist_glass_slot(mut st: LauncherState, host: HostHandle, slot_num
     save_glass_slot(st.home, slot_num, st.panel.glass)
     save_glass_config(st.home, st.panel.glass)
     host_sync_glass(host, st.panel.glass, st.panel.glass_slots)
-    app_set_toast(mut st, "Saved to Custom $slot_num", now_ns)
+    app_set_toast(mut st, tr(st.french, "Saved to Custom $slot_num", "Enregistré dans Personnalisé $slot_num"), now_ns)
 }
 
 priv fn app_handle_menu(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, ev: ui.HostEvent, now_ns: u64) needs { AppServices, std.sys.Fs, std.sys.Process, std.sys.Clock, std.sys.Random } {
@@ -555,7 +555,7 @@ priv fn app_handle_menu(mut st: LauncherState, mut vs: LauncherViewState, host: 
         HostMenuEvent.GlassCopy => {
             st.panel.glass = host_read_glass(host, st.panel.glass)
             host_write_clipboard(host, GlassConfig.copy_summary(st.panel.glass))
-            app_set_toast(mut st, "Copied glass values", now_ns)
+            app_set_toast(mut st, tr(st.french, "Copied glass values", "Valeurs du verre copiées"), now_ns)
         }
         HostMenuEvent.GlassPreset => {
             let pid = ev.b.to_u64()
@@ -613,7 +613,7 @@ priv fn app_handle_menu(mut st: LauncherState, mut vs: LauncherViewState, host: 
             app_set_query_plain(mut st, col.hex)
             LauncherViewState.snap_selection(mut vs)
             app_refresh_results(mut st, mut vs, host)
-            app_set_toast(mut st, "Picked & copied ${col.hex}", now_ns)
+            app_set_toast(mut st, tr(st.french, "Picked & copied ${col.hex}", "Couleur ${col.hex} copiée"), now_ns)
         }
         HostMenuEvent.ColorCancelled => {
             st.visible = true

@@ -16,8 +16,14 @@ priv fn hit_test_window_row(px: f32, py: f32, scroll_y: f32, count: u64) -> Opti
     hit_test_list_row(windows_list_viewport(count), px, py, scroll_y)
 }
 
-priv fn windows_status_badge(w: OpenWindow) -> str {
-    if w.minimized { "Minimized" } else if w.hidden_app { "Hidden" } else { "" }
+priv fn windows_status_badge(w: OpenWindow, french: bool = false) -> str {
+    if w.minimized {
+        tr(french, "Minimized", "Réduite")
+    } else if w.hidden_app {
+        tr(french, "Hidden", "Masquée")
+    } else {
+        ""
+    }
 }
 
 priv fn windows_emit_row(mut vs: LauncherViewState, w: OpenWindow, ry: f32, is_sel: bool, clip: ui.Rect) needs { TextMeasure } {
@@ -35,7 +41,7 @@ priv fn windows_emit_row(mut vs: LauncherViewState, w: OpenWindow, ry: f32, is_s
         )
     }
     let right = PANEL_W - SPINE_X
-    let badge = windows_status_badge(w)
+    let badge = windows_status_badge(w, vs.french)
     let badge_w: f32 = if badge.len() > 0 { (view_text_w(badge, TYPE_MICRO, 1) + 16.0).ceil() } else { 0.0 }
     if badge_w > 0.0 {
         let br = ui.Rect { x: right - badge_w, y: ry + (ROW_H - WINS_BADGE_H) * 0.5, w: badge_w, h: WINS_BADGE_H }
@@ -91,12 +97,16 @@ priv fn windows_emit_row(mut vs: LauncherViewState, w: OpenWindow, ry: f32, is_s
     }
 }
 
-priv fn windows_empty_message(w: WindowsState, query: str) -> str {
+priv fn windows_empty_message(w: WindowsState, query: str, french: bool = false) -> str {
     match w.status {
-        WindowsStatus.Idle => "Open an application window to see it here",
-        WindowsStatus.Loading => "Reading open windows",
-        WindowsStatus.Unsupported => "Window switching is currently available on macOS",
-        WindowsStatus.Ready => if query.len() > 0 { "Try another window title or app name" } else { "No open application windows found" },
+        WindowsStatus.Idle => tr(french, "Open an application window to see it here", "Ouvrez une fenêtre d’application pour la voir ici"),
+        WindowsStatus.Loading => tr(french, "Reading open windows", "Lecture des fenêtres ouvertes"),
+        WindowsStatus.Unsupported => tr(french, "Window switching is currently available on macOS", "Le changement de fenêtre est actuellement disponible sur macOS"),
+        WindowsStatus.Ready => if query.len() > 0 {
+            tr(french, "Try another window title or app name", "Essayez un autre titre de fenêtre ou nom d’application")
+        } else {
+            tr(french, "No open application windows found", "Aucune fenêtre d’application ouverte trouvée")
+        },
     }
 }
 
@@ -118,22 +128,23 @@ priv fn render_windows_view(
         return ()
     }
     let cnt = w.filtered.len()
+    let fr = vs.french
     let ph = if w.same_app_pid != 0 {
-        "Filter app windows…"
+        tr(fr, "Filter app windows…", "Filtrer les fenêtres de l’application…")
     } else if w.cmd_tab_hold {
-        "Release ⌘ to switch, or ⌘F to search…"
+        tr(fr, "Release ⌘ to switch, or ⌘F to search…", "Relâchez ⌘ pour basculer, ou ⌘F pour rechercher…")
     } else {
-        "Search open windows…"
+        tr(fr, "Search open windows…", "Rechercher parmi les fenêtres ouvertes…")
     }
     view_emit_counted_header(mut vs, query, query_w_pt, ph, cnt, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
 
     if cnt == 0 {
-        let msg = windows_empty_message(w, query)
+        let msg = windows_empty_message(w, query, fr)
         let head = match w.status {
-            WindowsStatus.Unsupported => "Window switcher unavailable",
-            WindowsStatus.Loading => "Reading open windows…",
-            WindowsStatus.Ready => if query.len() > 0 { "No matching windows" } else { "No open windows" },
-            WindowsStatus.Idle => "No open windows",
+            WindowsStatus.Unsupported => tr(fr, "Window switcher unavailable", "Sélecteur de fenêtres indisponible"),
+            WindowsStatus.Loading => tr(fr, "Reading open windows…", "Lecture des fenêtres ouvertes…"),
+            WindowsStatus.Ready => if query.len() > 0 { tr(fr, "No matching windows", "Aucune fenêtre correspondante") } else { tr(fr, "No open windows", "Aucune fenêtre ouverte") },
+            WindowsStatus.Idle => tr(fr, "No open windows", "Aucune fenêtre ouverte"),
         }
         view_emit_empty_state(mut vs, EmptyState { symbol: "macwindow", headline: head, message: msg }, full_clip)
     } else {
@@ -166,6 +177,6 @@ priv fn render_windows_view(
             footer_actions_hint(),
         ]
     }
-    let foot_lbl = if w.same_app_pid != 0 { "App Windows" } else { "Windows" }
+    let foot_lbl = if w.same_app_pid != 0 { tr(fr, "App Windows", "Fenêtres de l’application") } else { tr(fr, "Windows", "Fenêtres") }
     view_emit_footer(mut vs, FooterLeft { symbol: "macwindow", label: foot_lbl }, toast, hints, full_clip)
 }

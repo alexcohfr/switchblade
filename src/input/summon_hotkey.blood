@@ -89,7 +89,7 @@ priv fn summon_hotkey_display_label(platform: Platform, hk: SummonHotkey) -> str
 /// Settings › Hotkeys row value for the current launcher state.
 priv fn summon_hotkey_settings_label(st: LauncherState) -> str {
     if st.platform.is_linux() { return "" }
-    if !st.panel.active_hotkey_registered { return "None (unavailable)" }
+    if !st.panel.active_hotkey_registered { return tr(st.french, "None (unavailable)", "Aucun (indisponible)") }
     let hk = st.panel.active_summon_hotkey
     if st.platform.is_macos() && hk is SummonHotkey.Custom { .. } {
         return app_hotkey_label(st, summon_hotkey_raw_label(hk))
@@ -280,7 +280,7 @@ priv fn app_apply_summon_hotkey(mut st: LauncherState, host: HostHandle, next: S
         st.overrides.summon_hotkey = next
         app_sync_hotkey_cmds(mut st)
         let lbl = summon_hotkey_compact_label(st.platform, target)
-        let msg = if next is SummonHotkey.Auto { "Summon hotkey reset to $lbl" } else if disabled_sp { "Summon set to ⌘Space (Spotlight ⌘Space disabled)" } else { "Summon hotkey set to $lbl" }
+        let msg = tr(st.french, if next is SummonHotkey.Auto { "Summon hotkey reset to $lbl" } else if disabled_sp { "Summon set to ⌘Space (Spotlight ⌘Space disabled)" } else { "Summon hotkey set to $lbl" }, if next is SummonHotkey.Auto { "Raccourci d’invocation rétabli sur $lbl" } else if disabled_sp { "Invocation réglée sur ⌘Space (raccourci ⌘Space de Spotlight désactivé)" } else { "Raccourci d’invocation réglé sur $lbl" })
         return .Ok(msg)
     }
     let sp_active = if st.platform.is_macos() { host_spotlight_cmd_space_active() } else { false }
@@ -296,20 +296,20 @@ priv fn app_apply_summon_hotkey(mut st: LauncherState, host: HostHandle, next: S
         if !host_register_summon_hotkey(host, next_kc.to_u64(), next_mods) {
             let restored = prev_reg && host_register_summon_hotkey(host, prev_kc.to_u64(), prev_mods)
             st.panel.active_hotkey_registered = restored
-            return .Err(if restored { "$next_lbl is already in use" } else { "No summon shortcut available" })
+            return .Err(tr(st.french, if restored { "$next_lbl is already in use" } else { "No summon shortcut available" }, if restored { "$next_lbl est déjà utilisé" } else { "Aucun raccourci d’invocation disponible" }))
         }
         st.panel.active_summon_hotkey = target
         st.panel.active_hotkey_registered = true
         st.overrides.summon_hotkey = next
         app_sync_hotkey_cmds(mut st)
-        return .Ok(if next is SummonHotkey.Auto { "Summon hotkey reset to $next_lbl" } else { "Summon hotkey set to $next_lbl" })
+        return .Ok(tr(st.french, if next is SummonHotkey.Auto { "Summon hotkey reset to $next_lbl" } else { "Summon hotkey set to $next_lbl" }, if next is SummonHotkey.Auto { "Raccourci d’invocation rétabli sur $next_lbl" } else { "Raccourci d’invocation réglé sur $next_lbl" }))
     }
     let want_cmd = target is SummonHotkey.CmdSpace
     if want_cmd && sp_active && !host_set_spotlight_cmd_space(false) {
         st.panel.spotlight_owns_cmd_space = host_spotlight_cmd_space_active()
         if open_settings_on_spotlight_fail { host_open_keyboard_shortcuts() }
         app_sync_hotkey_cmds(mut st)
-        return .Err("Turn off Spotlight’s ⌘Space shortcut in System Settings")
+        return .Err(tr(st.french, "Turn off Spotlight’s ⌘Space shortcut in System Settings", "Désactivez le raccourci ⌘Space de Spotlight dans Réglages Système"))
     }
     if want_cmd { st.panel.spotlight_owns_cmd_space = false }
     host_unregister_summon_hotkey(host)
@@ -318,7 +318,7 @@ priv fn app_apply_summon_hotkey(mut st: LauncherState, host: HostHandle, next: S
         st.panel.active_hotkey_registered = true
         st.overrides.summon_hotkey = next
         app_sync_hotkey_cmds(mut st)
-        let msg = if next is SummonHotkey.Auto { "Summon hotkey reset to $next_lbl" } else if want_cmd && sp_active { "Summon set to ⌘Space (Spotlight ⌘Space disabled)" } else { "Summon hotkey set to $next_lbl" }
+        let msg = tr(st.french, if next is SummonHotkey.Auto { "Summon hotkey reset to $next_lbl" } else if want_cmd && sp_active { "Summon set to ⌘Space (Spotlight ⌘Space disabled)" } else { "Summon hotkey set to $next_lbl" }, if next is SummonHotkey.Auto { "Raccourci d’invocation rétabli sur $next_lbl" } else if want_cmd && sp_active { "Invocation réglée sur ⌘Space (raccourci ⌘Space de Spotlight désactivé)" } else { "Raccourci d’invocation réglé sur $next_lbl" })
         return .Ok(msg)
     }
     if want_cmd && sp_active {
@@ -329,7 +329,7 @@ priv fn app_apply_summon_hotkey(mut st: LauncherState, host: HostHandle, next: S
     st.panel.active_summon_hotkey = prev
     st.panel.active_hotkey_registered = restored
     app_sync_hotkey_cmds(mut st)
-    .Err(if restored { "$next_lbl is held by another app — staying on $prev_lbl" } else { "$next_lbl is unavailable — no summon shortcut active" })
+    .Err(tr(st.french, if restored { "$next_lbl is held by another app — staying on $prev_lbl" } else { "$next_lbl is unavailable — no summon shortcut active" }, if restored { "$next_lbl est utilisé par une autre app — maintien de $prev_lbl" } else { "$next_lbl est indisponible — aucun raccourci d’invocation actif" }))
 }
 
 /// Restore the previously active summon chord after a failed `overrides.tsv` write.
@@ -360,7 +360,7 @@ priv fn app_set_summon_hotkey(mut st: LauncherState, host: HostHandle, next: Sum
     if OverrideStore.find_hotkey_key(st.overrides, kc, mods) is .Some(key) {
         let (title, _, _) = hotkey_row_label(st, key)
         let chord = summon_hotkey_compact_label(st.platform, target)
-        app_set_toast(mut st, "$chord is already assigned to $title", now_ns)
+        app_set_toast(mut st, tr(st.french, "$chord is already assigned to $title", "$chord est déjà attribué à $title"), now_ns)
         return ()
     }
     match app_apply_summon_hotkey(mut st, host, next, true) {
@@ -374,20 +374,22 @@ priv fn app_set_summon_hotkey(mut st: LauncherState, host: HostHandle, next: Sum
 
 /// ⌘K actions for the Settings › Hotkeys › Summon Hotkey row.
 priv fn build_summon_hotkey_actions(st: LauncherState) -> Vec<RowAction> {
+    let f = st.french
     let out: Vec<RowAction> = [
-        act_make_kw(RowActionKind.SummonRecord, ActionSpec { title: "Record Hotkey", symbol: "keyboard", shortcut: "↵", keywords: "change record custom summon hotkey shortcut keybind" }),
+        act_bi(f, RowActionKind.SummonRecord, ("Record Hotkey", "Enregistrer un raccourci"), "keyboard", "↵", "change record custom summon hotkey shortcut keybind modifier enregistrer definir personnalise invocation raccourci clavier"),
     ]
     if st.platform.is_windows() {
-        out.push(act_with_divider(act_make(RowActionKind.SummonOptSpace, "Use Alt+Space", "command.square", "")))
-        out.push(act_make(RowActionKind.SummonCmdSpace, "Use Ctrl+Space", "command.square", ""))
+        out.push(act_with_divider(act_bi(f, RowActionKind.SummonOptSpace, ("Use Alt+Space", "Utiliser Alt+Space"), "command.square", "")))
+        out.push(act_bi(f, RowActionKind.SummonCmdSpace, ("Use Ctrl+Space", "Utiliser Ctrl+Space"), "command.square", ""))
     } else {
         let cmd_title = if st.panel.spotlight_owns_cmd_space { "Use ⌘Space (Disable Spotlight)" } else { "Use ⌘Space" }
-        out.push(act_with_divider(act_make(RowActionKind.SummonCmdSpace, cmd_title, "command.square", "")))
-        out.push(act_make(RowActionKind.SummonOptSpace, "Use ⌥Space", "command.square", ""))
-        out.push(act_make(RowActionKind.SummonCtrlSpace, "Use ⌃Space", "command.square", ""))
+        let cmd_fr = if st.panel.spotlight_owns_cmd_space { "Utiliser ⌘Space (désactiver Spotlight)" } else { "Utiliser ⌘Space" }
+        out.push(act_with_divider(act_bi(f, RowActionKind.SummonCmdSpace, (cmd_title, cmd_fr), "command.square", "")))
+        out.push(act_bi(f, RowActionKind.SummonOptSpace, ("Use ⌥Space", "Utiliser ⌥Space"), "command.square", ""))
+        out.push(act_bi(f, RowActionKind.SummonCtrlSpace, ("Use ⌃Space", "Utiliser ⌃Space"), "command.square", ""))
     }
     if !(st.overrides.summon_hotkey is SummonHotkey.Auto) {
-        out.push(act_with_divider(act_make_kw(RowActionKind.SummonReset, ActionSpec { title: "Reset to Default", symbol: "arrow.counterclockwise", shortcut: "⌘⌫", keywords: "reset default auto clear restore summon hotkey" })))
+        out.push(act_with_divider(act_bi(f, RowActionKind.SummonReset, ("Reset to Default", "Rétablir le raccourci par défaut"), "arrow.counterclockwise", "⌘⌫", "reset default auto clear restore summon hotkey reinitialiser defaut effacer retablir invocation raccourci")))
     }
     out
 }

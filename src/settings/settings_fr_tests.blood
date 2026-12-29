@@ -1,0 +1,182 @@
+/// French locale tests for Settings and the first-run walkthrough: titles, section tabs, bilingual
+/// search, value labels, snapshot copy and rendered views. English defaults stay untouched.
+namespace switchblade
+
+priv fn fr_has_run(vs: LauncherViewState, want: str) -> bool {
+    let txt = bytes_into_str(vs.text)
+    let found: bool = false
+    for i: u64 in 0..vs.buffers.runs.len() {
+        let t = vs.buffers.runs[i]
+        if txt[t.byte_off.to_u64()..(t.byte_off.to_u64() + t.byte_len.to_u64())] == want { found = true }
+    }
+    found
+}
+
+test "French Settings titles, sections and value labels translate while English and stored values stay put" {
+    assert SettingRow.LoginItem.title() == "Launch at Login" && SettingRow.ClipRetention.title() == "Retention"
+    assert settings_row_title(SettingRow.LoginItem, Platform.MacOS, true) == "Lancer à l’ouverture"
+    assert settings_row_title(SettingRow.LoginItem, Platform.Windows, true) == "Démarrer avec Windows"
+    assert settings_row_title(SettingRow.MenuBarIcon, Platform.Windows, false) == "Show Tray Icon"
+    assert settings_row_title(SettingRow.MenuBarIcon, Platform.Windows, true) == "Afficher l’icône de notification"
+    assert settings_row_title(SettingRow.CmdTabSwitcher, Platform.MacOS, true) == "Remplacer ⌘Tab"
+    assert settings_row_title(SettingRow.CmdTabSwitcher, Platform.Windows, true) == "Remplacer le sélecteur Alt+Tab"
+    assert settings_row_title(SettingRow.ClipEnterAction, Platform.MacOS, true) == "Touche Retour"
+    assert settings_row_title(SettingRow.ClipEnterAction, Platform.Windows, true) == "Touche Entrée"
+    assert settings_row_title(SettingRow.GlassKnobs, Platform.Windows, true) == "Arrière-plan"
+    assert settings_row_title(SettingRow.GlassKnobs, Platform.MacOS, true) == "Réglages du verre"
+    assert SettingsSection.General.title() == "General" && SettingsSection.General.title_for(true) == "Général"
+    assert SettingsSection.Clipboard.title_for(true) == "Presse-papiers" && SettingsSection.Labs.title_for(true) == "Labo"
+    assert SettingsSection.Updates.title_for(true) == "Mises à jour" && SettingsSection.Permissions.title_for(true) == "Autorisations"
+    assert SettingsSection.Hotkeys.title_for(false) == "Hotkeys"
+
+    assert settings_appearance_label(AppearanceMode.System, false) == "System"
+    assert settings_appearance_label(AppearanceMode.System, true) == "Système"
+    assert settings_appearance_label(AppearanceMode.Dark, true) == "Sombre" && settings_appearance_label(AppearanceMode.Light, true) == "Clair"
+    assert settings_ui_scale_label("large", false) == "Large (115%)" && settings_ui_scale_label("large", true) == "Grande (115 %)"
+    assert settings_ui_scale_label("xlarge", true) == "Très grande (130 %)" && settings_ui_scale_label("small", true) == "Petite (90 %)"
+    assert settings_glass_label(GlassPreset.Dusk, false) == "Dusk" && settings_glass_label(GlassPreset.Dusk, true) == "Crépuscule"
+    assert settings_glass_label(GlassPreset.Mist, true) == "Brume" && settings_glass_label(GlassPreset.Custom2, true) == "Perso 2"
+    assert settings_backdrop_label(GlassBackdrop.Auto, false) == "Auto" && settings_backdrop_label(GlassBackdrop.Acrylic, true) == "Acrylique"
+    assert ClipRetention.Quarter.label_lang(false) == "3 Months" && ClipRetention.Quarter.label_lang(true) == "3 mois"
+    assert ClipRetention.Forever.label_lang(true) == "Toujours"
+    assert ClipMaxItems.TwoThousand.label_lang(false) == "2,000" && ClipMaxItems.TwoThousand.label_lang(true) == "2 000"
+    assert ClipMaxBytes.Mb512.label_lang(false) == "512 MB" && ClipMaxBytes.Mb512.label_lang(true) == "512 Mo"
+    assert ClipMaxBytes.Unlimited.label_lang(true) == "Illimité"
+    assert ClipEnterAction.Paste.label_lang(false) == "Paste to App" && ClipEnterAction.Paste.label_lang(true) == "Coller dans l’app"
+    assert ClipEnterAction.Copy.label_lang(true) == "Copier"
+    assert settings_perm_label(PermState.NotAsked, false) == "Allow" && settings_perm_label(PermState.NotAsked, true) == "Autoriser"
+    assert settings_perm_label(PermState.Denied, true) == "Refusé" && settings_perm_label(PermState.Unavailable, true) == "Indisponible"
+    assert settings_accent_name(AccentPreset.Copper, false) == "Copper" && settings_accent_name(AccentPreset.Copper, true) == "Cuivre"
+    assert settings_update_pill_label("Up to date", false) == "Up to date" && settings_update_pill_label("Up to date", true) == "À jour"
+    assert settings_update_pill_label("Install 1.2.0", true) == "Installer 1.2.0"
+    assert settings_oc_conn_label(OcConnState.Connected, true) == "Connecté"
+    assert settings_widgets_label(WidgetConfig { slots: [] }) == "Off" && settings_widgets_label_for(WidgetConfig { slots: [] }, true) == "Désactivé"
+    assert settings_ignored_apps_text(0, true) == "Aucune" && settings_ignored_apps_text(3, true) == "3 apps"
+    assert settings_ignored_patterns_text(1, true) == "1 motif" && settings_ignored_patterns_text(4, true) == "4 motifs"
+    assert settings_apps_hidden_label(0, true) == "Toutes affichées" && settings_aliases_count_label(2, true) == "2 alias"
+    assert settings_oc_password_state_label(true, true) == "Défini" && settings_oc_password_state_label(false, true) == "Non défini"
+    // Stored policy values (the slugs and enums) are unchanged by the French labels.
+    assert normalize_ui_scale("default") == "default" && normalize_app_icon("vamp") == "vamp"
+}
+
+test "French search finds rows by French and English words while English mode stays English-only" {
+    let fr_clip = settings_visible_rows_locale("conservation", Platform.MacOS, true)
+    assert fr_clip.len() >= 1 && fr_clip[0] == SettingRow.ClipRetention
+    let fr_storage = settings_visible_rows_locale("stockage", Platform.MacOS, true)
+    assert fr_storage.len() >= 1 && fr_storage[0] == SettingRow.ClipMaxBytes
+    assert settings_visible_rows_locale("lancement", Platform.MacOS, true) == [SettingRow.LoginItem]
+    let fr_updates = settings_visible_rows_locale("mises", Platform.MacOS, true)
+    assert fr_updates.any(|r: SettingRow| -> bool { r == SettingRow.AutoUpdates }) && fr_updates.any(|r: SettingRow| -> bool { r == SettingRow.CheckUpdates })
+    let fr_tabs = settings_visible_rows_locale("presse-papiers", Platform.MacOS, true)
+    assert fr_tabs.any(|r: SettingRow| -> bool { r == SettingRow.ClipboardHistory }) && fr_tabs.any(|r: SettingRow| -> bool { r == SettingRow.ClipInSearch })
+    // English words still find rows while the UI is French; French words do not leak into English mode.
+    assert settings_visible_rows_locale("clipboard retention", Platform.MacOS, true) == [SettingRow.ClipRetention]
+    assert settings_visible_rows_locale("lancement", Platform.MacOS, false).len() == 0
+
+    // Root deep-link scoring reads both languages too.
+    let terms = split_query_terms("conservation")
+    let info = setting_parse_query(terms)
+    let fr_hit = setting_score_row(SettingRow.ClipRetention.meta(), Platform.MacOS, terms, info, true)
+    let en_hit = setting_score_row(SettingRow.ClipRetention.meta(), Platform.MacOS, terms, info, false)
+    assert fr_hit.lexical_cb > 0 && fr_hit.hl_mask64 != 0
+    assert en_hit.lexical_cb > 0 && en_hit.hl_mask64 == 0
+    let terms_fr = split_query_terms("lancement")
+    let info_fr = setting_parse_query(terms_fr)
+    assert setting_score_row(SettingRow.LoginItem.meta(), Platform.MacOS, terms_fr, info_fr, true).lexical_cb > 0
+    assert setting_score_row(SettingRow.ClipboardHistory.meta(), Platform.MacOS, terms_fr, info_fr, true).lexical_cb == 0
+    // French qualifiers work beside the English ones and are not counted as search terms.
+    assert setting_is_qualifier("reglages") && setting_is_qualifier("réglages") && setting_is_qualifier("paramètres")
+    let qual_terms = split_query_terms("reglages conservation")
+    let qual_info = setting_parse_query(qual_terms)
+    assert qual_info.qual_n == 1 && qual_info.spec_n == 1
+    assert setting_score_row(SettingRow.ClipRetention.meta(), Platform.MacOS, qual_terms, qual_info, true).lexical_cb > 0
+    // Root rows carry French titles, subtitle and kind label when ctx.french is on.
+    let rc = RankReceipt { rank_key: 0, stratum: 1 }
+    let root_fr = row_from_setting_rc(SettingRow.ClipRetention, Platform.MacOS, false, rc, true)
+    assert root_fr.title == "Conservation" && root_fr.subtitle == "Réglages Switchblade › Presse-papiers" && root_fr.kind_label == "Réglage d’app"
+    let root_en = row_from_setting_rc(SettingRow.ClipRetention, Platform.MacOS, false, rc, false)
+    assert root_en.title == "Retention" && root_en.subtitle == "Switchblade Settings › Clipboard" && root_en.kind_label == "App Setting"
+}
+
+test "French snapshot carries French labels and keeps platform gates and sort order" {
+    let st = test_launcher(ViewMode.Root, true)
+    st.french = true
+    let snap = settings_snapshot(st)
+    assert snap.french
+    assert snap.appearance == "Système"
+    assert snap.glass == settings_glass_label(st.panel.glass.preset, true) && snap.glass.len() > 0
+    assert snap.clip_retention == "3 mois" && snap.clip_max_items == "2 000"
+    assert snap.clip_max_bytes == "512 Mo" && snap.clip_enter_action == "Coller dans l’app"
+    assert snap.ui_scale_label == "Par défaut (100 %)"
+    let en = settings_snapshot(test_launcher(ViewMode.Root, true))
+    assert !en.french && en.appearance == "System" && en.clip_retention == "3 Months" && en.clip_enter_action == "Paste to App"
+    assert en.rows.len() == snap.rows.len() && en.rows[0] == snap.rows[0]
+
+    let searching = test_launcher(ViewMode.Settings, true)
+    searching.french = true
+    searching.query = "conservation"
+    assert settings_state_rows(searching) == [SettingRow.ClipRetention]
+}
+
+test "French Settings view draws translated tabs, rows, header and footer, and onboarding copy" {
+    provide { TextMeasure.Fixed } {
+        let full = ui.Rect { x: 0.0, y: 0.0, w: PANEL_W, h: PANEL_H }
+        let st = test_launcher(ViewMode.Settings, true)
+        st.french = true
+        st.panel.settings.tab = SettingsSection.General
+        let snap = settings_snapshot(st)
+        let vs = LauncherViewState.new()
+        vs.french = true
+        render_settings_view(mut vs, snap, "", 0.0, FrameOptions { mode: ViewMode.Settings }, 0, 0.0, GlassConfig {}, "", full)
+        assert fr_has_run(vs, "Filtrer les réglages…") && !fr_has_run(vs, "Filter settings…")
+        assert fr_has_run(vs, "Réglages")
+        assert fr_has_run(vs, "Général") && fr_has_run(vs, "Apparence") && fr_has_run(vs, "Lancer à l’ouverture") && fr_has_run(vs, "Devise par défaut")
+        assert !fr_has_run(vs, "Launch at Login")
+        let none = LauncherViewState.new()
+        none.french = true
+        render_settings_view(mut none, SettingsSnapshot { rows: [], tabs: settings_sections_for(Platform.MacOS), filtering: true, french: true, accent: AccentPreset.Sapphire, glass: "Dusk", knobs_open: false, dock_icon: false, clip_recording: false, screen_share_private: false, ax_trusted: false }, "zzz", 21.0, FrameOptions { mode: ViewMode.Settings }, 0, 0.0, GlassConfig {}, "", full)
+        assert fr_has_run(none, "Aucun réglage correspondant") && fr_has_run(none, "0 résultats")
+
+        // Onboarding pages render French copy and the French step label while footer hints stay keys.
+        let expected: Vec<str> = [
+            "Un lanceur rapide et natif écrit en Blood.",
+            "Des réponses instantanées, sans attente.",
+            "Collez et développez partout.",
+            "À votre goût.",
+        ]
+        for ix: u64 in 0..4 {
+            let onb = test_launcher(ViewMode.Onboarding, true)
+            onb.french = true
+            onb.catalog.emojis = builtin_emojis()
+            onb.onboarding.ix = ix
+            onb.onboarding.query = onb_sample(2)
+            onb.onboarding.answer = onb_eval(onb_sample(2), onb.catalog.emojis, onb.catalog.usage, 1795608000, 0)
+            let board = LauncherViewState.new()
+            board.french = true
+            let _ = render_onboarding_view(mut board, onb, FrameOptions { mode: ViewMode.Onboarding, headless: true }, full)
+            assert fr_has_run(board, expected[ix])
+            assert fr_has_run(board, "Étape ${ix + 1} sur 4")
+        }
+        assert onb_step_label(0, false) == "Step 1 of 4" && onb_step_label_for(0, false, true) == "Étape 1 sur 4"
+        assert onb_step_label_for(2, true, true) == "Étape 3 sur 3"
+        assert onb_primary_label(OnbStep.Deploy, OnbPagePos.Step, false) == "Continue"
+        assert onb_size_label(0, false) == "Small" && onb_size_label(0, true) == "Petite" && onb_size_label(2, true) == "Grande"
+        let no_emojis: Vec<EmojiEntry> = []
+        let fb = onb_eval_memo("???", no_emojis, UsageStore.new(), 1795608000, 0, DevToolMemo {}, true)
+        assert fb.title == "Aucune réponse instantanée" && fb.detail == "Essayez un calcul, une date, une unité ou une émotion"
+        let en_fb = onb_eval_memo("???", no_emojis, UsageStore.new(), 1795608000, 0, DevToolMemo {}, false)
+        assert en_fb.title == "No instant answer"
+        // French demo chips are French and each answers through the same engines.
+        assert onb_sample_for(0, false) == onb_sample(0) && onb_sample_for(0, true) == "aujourd'hui + 14 jours"
+        assert onb_sample_for(1, true) == "15 % de 240" && onb_sample_for(2, true) == "rire" && onb_sample_for(3, true) == "72 °F en °C"
+        let em = builtin_emojis()
+        let pct = onb_eval_memo(onb_sample_for(1, true), em, UsageStore.new(), 1795608000, 0, DevToolMemo {}, true)
+        assert pct.kind == "Calculatrice" && pct.title == "36"
+        let date = onb_eval_memo(onb_sample_for(0, true), em, UsageStore.new(), 1795608000, 0, DevToolMemo {}, true)
+        assert date.kind == "Date" && date.title.len() > 0
+        let feel = onb_eval_memo(onb_sample_for(2, true), em, UsageStore.new(), 1795608000, 0, DevToolMemo {}, true)
+        assert feel.kind == "Émoji" && feel.emoji.len() > 0
+        let conv = onb_eval_memo(onb_sample_for(3, true), em, UsageStore.new(), 1795608000, 0, DevToolMemo {}, true)
+        assert conv.kind == "Conversion" && conv.title.len() > 0
+    }
+}

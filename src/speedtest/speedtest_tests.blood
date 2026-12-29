@@ -344,10 +344,10 @@ test "Speedtest inspect, hover and click use rendered footer geometry in every s
 }
 
 test "Speedtest on Windows never mentions networkQuality, starts without the macOS pack, and fits its failure copy" {
-    let win_adv = speedtest_missing_advice(Platform.Windows)
+    let win_adv = speedtest_missing_advice(Platform.Windows, false)
     assert !win_adv.contains("networkQuality") && win_adv.contains("winget install Ookla.Speedtest.CLI")
-    assert speedtest_missing_advice(Platform.MacOS).contains("networkQuality")
-    assert speedtest_missing_advice(Platform.Linux).contains("networkQuality")
+    assert speedtest_missing_advice(Platform.MacOS, false).contains("networkQuality")
+    assert speedtest_missing_advice(Platform.Linux, false).contains("networkQuality")
     provide { std.sys.Host } {
         provide { AppTest } {
             let host = HostHandle { raw: 0 }

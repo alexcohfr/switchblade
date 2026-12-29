@@ -1,0 +1,301 @@
+/// French copy and locale helpers for Settings and the first-run walkthrough: section and row titles,
+/// bilingual search keywords, and the value labels the Settings rows show. Internal keys, slugs and
+/// stored values never pass through here.
+namespace switchblade
+
+/// The Settings tab strip title in French.
+pub fn settings_section_title_fr(s: SettingsSection) -> str {
+    match s {
+        .General => "Général"
+        .Search => "Recherche"
+        .Appearance => "Apparence"
+        .Hotkeys => "Raccourcis"
+        .Clipboard => "Presse-papiers"
+        .Extensions => "Extensions"
+        .OpenCode => "OpenCode"
+        .Permissions => "Autorisations"
+        .Updates => "Mises à jour"
+        .Labs => "Labo"
+    }
+}
+
+/// Locale-aware section title: English keeps `SettingsSection.title`.
+pub fn settings_section_title(s: SettingsSection, french: bool) -> str {
+    if french { settings_section_title_fr(s) } else { s.title() }
+}
+
+/// The French title of a Settings row on `platform` (Windows keeps its own wording for four rows).
+pub fn settings_row_title_fr(r: SettingRow, platform: Platform) -> str {
+    if platform.is_windows() {
+        match r {
+            .LoginItem => return "Démarrer avec Windows"
+            .MenuBarIcon => return "Afficher l’icône de notification"
+            .CmdTabSwitcher => return "Remplacer le sélecteur Alt+Tab"
+            .ClipEnterAction => return "Touche Entrée"
+            .GlassKnobs => return "Arrière-plan"
+            _ => ()
+        }
+    }
+    match r {
+        .LoginItem => "Lancer à l’ouverture"
+        .MenuBarIcon => "Afficher l’icône de la barre de menus"
+        .DockIcon => "Afficher l’icône dans le Dock"
+        .MeetingNotifications => "Rappels de réunion"
+        .SnippetsAutoExpand => "Développer les extraits automatiquement"
+        .DefaultCurrency => "Devise par défaut"
+        .WindowGaps => "Espacement des fenêtres"
+        .ScreenShare => "Masquer pendant le partage d’écran"
+        .ImportLauncher => "Importer depuis Raycast ou Alfred"
+        .FilesInSearch => "Afficher les fichiers dans la recherche"
+        .ClipInSearch => "Presse-papiers dans la recherche"
+        .LabsHideRowTypes => "Masquer les types de lignes"
+        .LabsInlineGhost => "Autocomplétion intégrée"
+        .Applications => "Applications"
+        .Aliases => "Alias"
+        .FallbackCommands => "Commandes de secours"
+        .Appearance => "Apparence"
+        .Glass => "Verre"
+        .Accent => "Accent"
+        .UiScale => "Taille de l’interface"
+        .LabsFocusedSearch => "Panneau par défaut"
+        .Widgets => "Widgets"
+        .AppIcon => "Icône de l’app"
+        .SummonHotkey => "Raccourci d’ouverture"
+        .CmdTabSwitcher => "Remplacer ⌘Tab"
+        .Hyperkey => "Touche Hyper"
+        .ClipboardHistory => "Historique du presse-papiers"
+        .ClipEnterAction => "Touche Retour"
+        .LinkPreviews => "Aperçus des liens"
+        .ClipRetention => "Conservation"
+        .ClipMaxItems => "Taille de l’historique"
+        .ClipMaxBytes => "Limite de stockage"
+        .ClipIgnoredApps => "Applications ignorées"
+        .ClipIgnoredPatterns => "Motifs ignorés"
+        .ClipIgnoreSecrets => "Ignorer les clés API et secrets"
+        .ExtensionsFolder => "Dossier des extensions"
+        .AiCommandsModel => "Modèle IA par défaut"
+        .OpenCodeUrl => "URL du serveur"
+        .OpenCodePassword => "Mot de passe du serveur"
+        .OpenCodeCliHint => "Configurer via la CLI"
+        .Accessibility => "Accessibilité"
+        .Camera => "Caméra"
+        .Calendar => "Calendrier"
+        .Contacts => "Contacts"
+        .AutoUpdates => "Mises à jour automatiques"
+        .CheckUpdates => "Rechercher des mises à jour"
+        .SendFeedback => "Envoyer un avis"
+        .LabsExpandMotion => "Animation de déploiement"
+        .GlassKnobs => "Réglages du verre"
+        .LabsGifMode => "Mode GIF"
+    }
+}
+
+/// Locale-aware row title: English keeps `SettingMeta.title_on` / `SettingRow.title_for`.
+pub fn settings_meta_title(m: SettingMeta, platform: Platform, french: bool) -> str {
+    if french { settings_row_title_fr(m.row, platform) } else { m.title_on(platform) }
+}
+
+pub fn settings_row_title(r: SettingRow, platform: Platform, french: bool) -> str {
+    if french { settings_row_title_fr(r, platform) } else { r.title_for(platform) }
+}
+
+/// French search keywords for a row, without accents-free duplicates of every word the title already
+/// carries. Accentless variants are spelled out so ASCII-only typing finds them.
+pub fn settings_row_keywords_fr(r: SettingRow, platform: Platform) -> str {
+    if platform.is_windows() {
+        match r {
+            .MenuBarIcon => return "barre des taches barre des tâches zone de notification icone icône tray plateau notification afficher masquer"
+            .CmdTabSwitcher => return "alt tab selecteur sélecteur fenetres fenêtres application remplacer"
+            .Hyperkey => return "touche hyper verrouillage majuscules controle contrôle alt maj shift win modificateur"
+            .GlassKnobs => return "arriere-plan arrière-plan mica acrylique onglets transparence flou verre apparence"
+            _ => ()
+        }
+    }
+    match r {
+        .LoginItem => "lancer lancement demarrage démarrage ouverture ouvrir connexion session automatiquement"
+        .MenuBarIcon => "barre de menus barre des menus icone icône menu statut plateau tray afficher general général"
+        .DockIcon => "dock icone icône application afficher"
+        .MeetingNotifications => "reunions réunions rappels notifications calendrier agenda alertes general général"
+        .SnippetsAutoExpand => "extraits expansion automatique auto developper développer declencheur déclencheur saisie texte global"
+        .DefaultCurrency => "devise par defaut défaut monnaie conversion change taux euro dollar general général"
+        .WindowGaps => "fenetres fenêtres espacement espaces marges tuilage disposition bordure general général"
+        .ScreenShare => "partage ecran écran masquer confidentialite confidentialité enregistrement capture general général"
+        .ImportLauncher => "importer importation migration raycast alfred extraits liens rapides general général"
+        .FilesInSearch => "fichiers dossiers documents recherche afficher masquer"
+        .ClipInSearch => "presse-papiers presse papiers historique elements éléments colle copier recherche afficher"
+        .LabsHideRowTypes => "types de lignes masquer etiquettes étiquettes application commande minimal bruit recherche"
+        .LabsInlineGhost => "completion complétion autocompletion autocomplétion integree intégrée suggestion apercu aperçu fantome fantôme recherche"
+        .Applications => "applications app afficher masquer visible alias recherche"
+        .Aliases => "alias surnom raccourci nom abreviation abréviation mot-cle mot-clé recherche"
+        .FallbackCommands => "commandes de secours secours remplacement resultats résultats recherche web google github ia liens rapides ordre"
+        .Appearance => "apparence theme thème sombre clair mode systeme système auto automatique nuit jour"
+        .Glass => "verre effet de verre transparence preset predefini prédéfini brume crepuscule crépuscule obsidienne carbone opaque personnalise personnalisé apparence"
+        .Accent => "accent couleur couleurs theme thème teinte saphir monochrome cuivre sarcelle apparence"
+        .UiScale => "taille interface echelle échelle zoom police texte plus grand compact moyen grand apparence"
+        .LabsFocusedSearch => "panneau par defaut défaut etendre étendre agrandir reduit réduit compact ouvert demarrage démarrage focus recherche capsule barre apparence"
+        .Widgets => "widgets widget racine cartes personnaliser reordonner réordonner actions prix meteo météo horloge minuteur presse-papiers lecture en cours apparence"
+        .AppIcon => "icone icône application variante badge finition vamp velvet fil thread apparence"
+        .SummonHotkey => "raccourci ouverture appel convocation touche commande cmd option alt ctrl controle contrôle espace personnaliser enregistrer basculer raccourcis"
+        .CmdTabSwitcher => "cmd tab commande fenetres fenêtres selecteur sélecteur remplacer basculer raccourcis"
+        .Hyperkey => "touche hyper verrouillage majuscules caps lock capslock controle contrôle option commande modificateur remapper raccourcis"
+        .ClipboardHistory => "presse-papiers presse papiers historique enregistrement enregistrer pause coller collection"
+        .ClipEnterAction => "touche entree entrée retour coller copier comportement defaut défaut"
+        .LinkPreviews => "apercus aperçus liens lien apercu aperçu url carte metadonnees métadonnées github"
+        .ClipRetention => "conservation duree durée garder clips expiration expirer jours mois annee année historique"
+        .ClipMaxItems => "taille historique limite nombre elements éléments clips"
+        .ClipMaxBytes => "limite stockage espace disque octets mo go images illimite illimité"
+        .ClipIgnoredApps => "applications ignorees ignorées ignorer exclure sauter identifiant bundle app"
+        .ClipIgnoredPatterns => "motifs ignores ignorés motif joker wildcard glob secret jeton exclure"
+        .ClipIgnoreSecrets => "ignorer cles clés api secrets jetons identifiants prives privés pem exclure"
+        .ExtensionsFolder => "dossier extensions paquets packs plugins manifeste toml installer activer desactiver désactiver"
+        .OpenCodeUrl => "serveur url hote hôte distant point de terminaison api port cli"
+        .OpenCodePassword => "mot de passe serveur authentification base utilisateur secret connexion identifiant"
+        .OpenCodeCliHint => "configurer via cli ligne de commande terminal commande"
+        .AiCommandsModel => "modele modèle ia commandes fournisseur llm corriger orthographe grammaire reecrire réécrire expliquer defaut défaut"
+        .Accessibility => "autorisation accessibilite accessibilité coller frappe clavier confidentialite confidentialité"
+        .Camera => "autorisation camera webcam confidentialite confidentialité miroir"
+        .Calendar => "autorisation calendrier agenda evenements événements"
+        .Contacts => "autorisation contacts carnet adresses personnes anniversaires"
+        .AutoUpdates => "mises a jour mises à jour automatiques telechargement téléchargement installation version"
+        .CheckUpdates => "mises a jour mise a jour verification vérification installer version"
+        .SendFeedback => "avis commentaires signaler bug probleme problème github assistance"
+        .LabsExpandMotion => "laboratoire labo experience expérience animer hauteur ressort instantane instantané transition"
+        .GlassKnobs => "verre reglages réglages flou opacite opacité liseré bordure givre apparence labo"
+        .LabsGifMode => "laboratoire labo experience expérience gif gifs animes animés meme reaction réaction video vidéo convertir"
+    }
+}
+
+/// Search keywords for a row in the active language. French keeps the English keywords too, so an
+/// English or a French word both find the row while the UI is French.
+pub fn settings_meta_keywords(m: SettingMeta, platform: Platform, french: bool) -> str {
+    let en = m.keywords_on(platform)
+    if !french { return en }
+    let fr = settings_row_keywords_fr(m.row, platform)
+    if fr.len() == 0 { en } else { "$fr $en" }
+}
+
+pub fn settings_accent_name(a: AccentPreset, french: bool) -> str {
+    if !french { return a.name() }
+    match a {
+        AccentPreset.Sapphire => "Saphir"
+        AccentPreset.Monochrome => "Monochrome"
+        AccentPreset.Copper => "Cuivre"
+        AccentPreset.Teal => "Sarcelle"
+    }
+}
+
+pub fn settings_appearance_label(a: AppearanceMode, french: bool) -> str {
+    if !french { return a.label() }
+    match a {
+        AppearanceMode.System => "Système"
+        AppearanceMode.Dark => "Sombre"
+        AppearanceMode.Light => "Clair"
+    }
+}
+
+pub fn settings_ui_scale_label(slug: str, french: bool) -> str {
+    let en = ui_scale_label(slug)
+    if !french { return en }
+    match ui_scale_ix(slug) ?? 1 {
+        0 => "Petite (90 %)"
+        2 => "Grande (115 %)"
+        3 => "Très grande (130 %)"
+        _ => "Par défaut (100 %)"
+    }
+}
+
+pub fn settings_glass_label(p: GlassPreset, french: bool) -> str {
+    if !french { return glass_preset_name(p) }
+    match p {
+        GlassPreset.Dusk => "Crépuscule"
+        GlassPreset.Obsidian => "Obsidienne"
+        GlassPreset.Carbon => "Carbone"
+        GlassPreset.Mist => "Brume"
+        GlassPreset.Solid => "Opaque"
+        GlassPreset.Custom1 => "Perso 1"
+        GlassPreset.Custom2 => "Perso 2"
+        GlassPreset.Custom3 => "Perso 3"
+        GlassPreset.Custom4 => "Perso 4"
+        GlassPreset.Custom5 => "Perso 5"
+        GlassPreset.Custom6 => "Perso 6"
+        GlassPreset.Custom => "Perso"
+    }
+}
+
+pub fn settings_backdrop_label(b: GlassBackdrop, french: bool) -> str {
+    if !french { return glass_backdrop_name(b) }
+    match b {
+        GlassBackdrop.Auto => "Automatique"
+        GlassBackdrop.Mica => "Mica"
+        GlassBackdrop.Acrylic => "Acrylique"
+        GlassBackdrop.Tabbed => "Onglets"
+        GlassBackdrop.None => "Aucun"
+    }
+}
+
+pub fn settings_perm_label(p: PermState, french: bool) -> str {
+    if !french { return p.label() }
+    match p {
+        PermState.NotAsked => "Autoriser"
+        PermState.Granted => "Accordé"
+        PermState.Denied => "Refusé"
+        PermState.Restricted => "Restreint"
+        PermState.Limited => "Limité"
+        PermState.Unavailable => "Indisponible"
+    }
+}
+
+pub fn settings_apps_hidden_label(n: u64, french: bool) -> str {
+    if !french { return apps_hidden_label(n) }
+    if n == 0 { "Toutes affichées" } else { "$n masquées" }
+}
+
+pub fn settings_aliases_count_label(n: u64, french: bool) -> str {
+    if !french { return aliases_count_label(n) }
+    if n == 0 { "Aucun" } else if n == 1 { "1 alias" } else { "$n alias" }
+}
+
+pub fn settings_ignored_apps_text(n: u64, french: bool) -> str {
+    if !french { return settings_ignored_label(n) }
+    if n == 0 { "Aucune" } else if n == 1 { "1 app" } else { "$n apps" }
+}
+
+pub fn settings_ignored_patterns_text(n: u64, french: bool) -> str {
+    if !french { return settings_ignored_patterns_label(n) }
+    if n == 0 { "Aucun" } else if n == 1 { "1 motif" } else { "$n motifs" }
+}
+
+priv fn settings_oc_password_state_label(set: bool, french: bool) -> str {
+    if !french { return oc_password_state_label(set) }
+    if set { "Défini" } else { "Non défini" }
+}
+
+pub fn settings_contacts_perm_label(state: PermState, platform: Platform, french: bool) -> str {
+    if !french { return contacts_perm_label(state, platform) }
+    if platform.is_windows() && state is PermState.Granted { return "Prêt" }
+    if platform.is_windows() && state is PermState.NotAsked { return "Vérifier" }
+    settings_perm_label(state, true)
+}
+
+pub fn settings_update_pill_label(pill: str, french: bool) -> str {
+    if !french || pill.len() == 0 { return pill.clone() }
+    if pill == "Up to date" { return "À jour" }
+    if pill == "Checking…" { return "Vérification…" }
+    if pill == "Downloading…" { return "Téléchargement…" }
+    if pill == "Installing…" { return "Installation…" }
+    if pill == "Retry" { return "Réessayer" }
+    if pill.starts_with("Install ") { return "Installer ${pill[8..pill.len()]}" }
+    pill.clone()
+}
+
+pub fn settings_oc_conn_label(c: OcConnState, french: bool) -> str {
+    if !french { return oc_conn_label(c) }
+    match c {
+        OcConnState.Unknown => ""
+        OcConnState.Connected => "Connecté"
+        OcConnState.NoModels => "Aucun modèle"
+        OcConnState.AuthRequired => "Mot de passe requis"
+        OcConnState.OfflineInstalled => "Hors ligne"
+        OcConnState.OfflineMissing => "Non installé"
+    }
+}

@@ -255,3 +255,9 @@ test "TabsState.demo is six public developer tabs across Brave and Safari" {
     assert st.items[1].host == "blood-lang.dev"
     assert st.items[4].host == "localhost"
 }
+
+test "French tab empty states translate while English defaults stay intact" {
+    let ready = TabsState.demo()
+    assert tabs_empty_message(ready, "zzz", Platform.MacOS, true) == "Essayez un autre titre, un autre hôte ou un autre navigateur"
+    assert tabs_empty_message(ready, "zzz", Platform.MacOS) == "Try another title, host, or browser name"
+}

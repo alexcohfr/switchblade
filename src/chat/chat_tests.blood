@@ -749,3 +749,16 @@ test "⌫ on an empty composer pops the chip then leaves Chat; Esc stops a live 
         }
     }
 }
+
+test "French UI localizes chips, tool summaries, errors and retry notes" {
+    let ctx = ContextAttachment { status: AxStatus.Ready, app_name: "Brave", selected_text: "Bonjour", attached: true }
+    assert ContextAttachment.chip_label(ctx, true) == "Sélection · Brave · 7 caractères"
+    assert ChatState.steering_chip_label(ChatState { adopted_sid: "s1", adopted_title: "Travail" }, true) == "Guidage · Travail"
+    assert chat_format_tool_summary(["bash", "websearch"], true) == "1 Exécution, 1 Recherche web"
+    let cs = ChatState.new(1)
+    let _ = ChatState.begin_turn(mut cs, "Salut", 1)
+    assert ChatState.apply_event(mut cs, OcEvent.Retry { attempt: 2, message: "busy" }, 2, true)
+    assert cs.retry_note == "Nouvelle tentative (2) · busy"
+    assert ChatState.apply_event(mut cs, OcEvent.Error { code: 503, msg: "" }, 3, true)
+    assert cs.error_msg == "Échec de la requête (503)"
+}

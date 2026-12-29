@@ -83,9 +83,11 @@ priv fn quicklink_url_with_args(link: Quicklink, arg: str, fields: Vec<TemplateF
 }
 
 /// The row title for a search: `Search GitHub for "switchblade"`, or the bare name for a blank argument.
-priv fn quicklink_search_title(link: Quicklink, arg: str) -> str {
+priv fn quicklink_search_title(link: Quicklink, arg: str, french: bool = false) -> str {
     let trimmed: str = std.text.trim(arg)
-    if trimmed.len() == 0 { link.name.clone() } else { "Search ${link.name} for \"$trimmed\"" }
+    if trimmed.len() == 0 { link.name.clone() }
+    else if french { "Rechercher « $trimmed » sur ${link.name}" }
+    else { "Search ${link.name} for \"$trimmed\"" }
 }
 
 priv fn quicklink_key(link: Quicklink) -> str {
@@ -353,9 +355,9 @@ priv fn quicklink_launch_cmd(url: str, link_app: str, platform: Platform, cat: C
 }
 
 /// Demo-mode toast after opening a link: names the app when the link has one.
-priv fn quicklink_opened_toast(link: Quicklink) -> str {
+priv fn quicklink_opened_toast(link: Quicklink, french: bool) -> str {
     let app = std.text.trim(link.app)
-    if app.len() == 0 { "Opened ${link.name}" } else { "Opened ${link.name} in $app" }
+    if app.len() == 0 { tr(french, "Opened ${link.name}", "${link.name} ouvert") } else { tr(french, "Opened ${link.name} in $app", "${link.name} ouvert dans $app") }
 }
 
 /// The built-in quicklinks plus made-up custom links that open in a named app, for `--demo`.

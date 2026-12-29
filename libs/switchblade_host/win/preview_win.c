@@ -31,6 +31,7 @@
 
 #include "switchblade_abi.h"
 #include "preview_core.h"
+#include "language_win.h"
 
 // Public lifecycle hooks used by panel_win.c and the focused C test.
 void switchblade_win_preview_close(void);
@@ -250,15 +251,19 @@ static void preview_facts(const wchar_t *path, PreviewFacts *f) {
 
 static void preview_size_label(uint64_t bytes, wchar_t *out, size_t cap) {
     if (cap == 0u) return;
+    bool fr = sb_win_french();
     if (bytes < 1024u) {
-        swprintf(out, cap, L"%llu B", (unsigned long long)bytes);
+        swprintf(out, cap, fr ? L"%llu o" : L"%llu B", (unsigned long long)bytes);
     } else if (bytes < 1024u * 1024u) {
-        swprintf(out, cap, L"%.1f KB", (double)bytes / 1024.0);
+        swprintf(out, cap, fr ? L"%.1f Kio" : L"%.1f KB", (double)bytes / 1024.0);
     } else if (bytes < 1024u * 1024u * 1024u) {
-        swprintf(out, cap, L"%.1f MB", (double)bytes / (1024.0 * 1024.0));
+        swprintf(out, cap, fr ? L"%.1f Mio" : L"%.1f MB", (double)bytes / (1024.0 * 1024.0));
     } else {
-        swprintf(out, cap, L"%.1f GB", (double)bytes / (1024.0 * 1024.0 * 1024.0));
+        swprintf(out, cap, fr ? L"%.1f Gio" : L"%.1f GB", (double)bytes / (1024.0 * 1024.0 * 1024.0));
     }
+    out[cap - 1] = 0;
+    wchar_t *dot = fr ? wcschr(out, L'.') : NULL;
+    if (dot) *dot = L',';
 }
 
 static void preview_time_label(FILETIME ft, wchar_t *out, size_t cap) {
@@ -266,6 +271,12 @@ static void preview_time_label(FILETIME ft, wchar_t *out, size_t cap) {
     out[0] = 0;
     SYSTEMTIME utc, st;
     if (!FileTimeToSystemTime(&ft, &utc) || !SystemTimeToTzSpecificLocalTime(NULL, &utc, &st)) return;
+    if (sb_win_french()) {
+        swprintf(out, cap, L"%02u/%02u/%04u %02u:%02u",
+                 (unsigned)st.wDay, (unsigned)st.wMonth, (unsigned)st.wYear,
+                 (unsigned)st.wHour, (unsigned)st.wMinute);
+        return;
+    }
     swprintf(out, cap, L"%04u-%02u-%02u %02u:%02u",
              (unsigned)st.wYear, (unsigned)st.wMonth, (unsigned)st.wDay,
              (unsigned)st.wHour, (unsigned)st.wMinute);
@@ -282,18 +293,20 @@ static bool preview_is_light_theme(void) {
 }
 
 static wchar_t *preview_build_subtitle(SbPreviewKind kind, bool is_dir, const PreviewFacts *f) {
+    bool fr = sb_win_french();
     wchar_t size[64] = {0};
     wchar_t date[64] = {0};
     if (!is_dir) preview_size_label(f->size, size, sizeof(size) / sizeof(size[0]));
     if (f->has_time) preview_time_label(f->mtime, date, sizeof(date) / sizeof(date[0]));
     wchar_t buf[256] = {0};
     if (is_dir) {
-        if (f->has_time) swprintf(buf, 256u, L"Folder \u00b7 %ls", date);
-        else swprintf(buf, 256u, L"Folder");
+        const wchar_t *folder = fr ? L"Dossier" : L"Folder";
+        if (f->has_time) swprintf(buf, 256u, L"%ls \u00b7 %ls", folder, date);
+        else swprintf(buf, 256u, L"%ls", folder);
     } else if (f->has_time) {
-        swprintf(buf, 256u, L"%ls \u00b7 %ls \u00b7 %ls", sbp_kind_label(kind), size, date);
+        swprintf(buf, 256u, L"%ls \u00b7 %ls \u00b7 %ls", sbp_kind_label(kind, fr), size, date);
     } else {
-        swprintf(buf, 256u, L"%ls \u00b7 %ls", sbp_kind_label(kind), size);
+        swprintf(buf, 256u, L"%ls \u00b7 %ls", sbp_kind_label(kind, fr), size);
     }
     return preview_wcsdup(buf);
 }
@@ -492,8 +505,10 @@ static bool preview_list_folder(const wchar_t *path, wchar_t **out, bool *trunca
     }
     FindClose(h);
     WBuf body = {0};
-    if (!wbuf_appendf(&body, L"%llu item%ls%ls\n\n", (unsigned long long)total,
-                      total == 1u ? L"" : L"s", total > listed ? L" (first 200 shown)" : L"")) {
+    bool fr = sb_win_french();
+    const wchar_t *limit = fr ? L" (200 premiers affichés)" : L" (first 200 shown)";
+    if (!wbuf_appendf(&body, fr ? L"%llu élément%ls%ls\n\n" : L"%llu item%ls%ls\n\n", (unsigned long long)total,
+                      (total == 1u || (fr && !total)) ? L"" : L"s", total > listed ? limit : L"")) {
         wbuf_free(&body);
         wbuf_free(&listing);
         return false;
@@ -511,21 +526,22 @@ static bool preview_list_folder(const wchar_t *path, wchar_t **out, bool *trunca
 
 static wchar_t *preview_meta_text(SbPreviewKind kind, const wchar_t *note, const PreviewFacts *f) {
     WBuf b = {0};
-    if (!wbuf_appendf(&b, L"%ls\n\n", sbp_kind_label(kind))) goto fail;
+    bool fr = sb_win_french();
+    if (!wbuf_appendf(&b, L"%ls\n\n", sbp_kind_label(kind, fr))) goto fail;
     if (f->size > 0u) {
         wchar_t sz[64];
         preview_size_label(f->size, sz, sizeof(sz) / sizeof(sz[0]));
-        if (!wbuf_appendf(&b, L"Size: %ls\n", sz)) goto fail;
+        if (!wbuf_appendf(&b, fr ? L"Taille : %ls\n" : L"Size: %ls\n", sz)) goto fail;
     }
     if (f->has_time) {
         wchar_t dt[64];
         preview_time_label(f->mtime, dt, sizeof(dt) / sizeof(dt[0]));
-        if (!wbuf_appendf(&b, L"Modified: %ls\n", dt)) goto fail;
+        if (!wbuf_appendf(&b, fr ? L"Modifié le : %ls\n" : L"Modified: %ls\n", dt)) goto fail;
     }
     if (!wbuf_append(&b, L"\n")) goto fail;
     if (note && !wbuf_append(&b, note)) goto fail;
     if (note && !wbuf_append(&b, L"\n")) goto fail;
-    if (!wbuf_append(&b, L"\nSwitchblade previews this file read-only and never runs it.\n")) goto fail;
+    if (!wbuf_append(&b, fr ? L"\nSwitchblade ouvre cet aperçu en lecture seule et n’exécute jamais le fichier.\n" : L"\nSwitchblade previews this file read-only and never runs it.\n")) goto fail;
     return b.p;
 fail:
     wbuf_free(&b);
@@ -805,6 +821,7 @@ static bool preview_load_content(PreviewContent *c, const wchar_t *path,
                                 FILE_ATTRIBUTE_RECALL_ON_OPEN)) != 0u;
     bool is_dir = (attrs & FILE_ATTRIBUTE_DIRECTORY) != 0u;
     SbPreviewKind kind = is_dir ? SBP_KIND_OTHER : sbp_kind_for(path);
+    bool fr = sb_win_french();
     // Never hydrate an online-only file just to show a transient preview; only allow a cached
     // shell thumbnail for visual formats.
     if (cloud_only && (is_dir || (kind != SBP_KIND_IMAGE && kind != SBP_KIND_PDF &&
@@ -829,7 +846,7 @@ static bool preview_load_content(PreviewContent *c, const wchar_t *path,
     if (is_dir) {
         c->kind = SBP_CONTENT_FOLDER;
         if (!preview_list_folder(path, &c->body, &c->body_truncated)) {
-            c->body = preview_wcsdup(L"Folder is empty or cannot be read.");
+            c->body = preview_wcsdup(fr ? L"Dossier vide ou illisible." : L"Folder is empty or cannot be read.");
             c->body_truncated = false;
         }
         if (!c->body) goto fail;
@@ -842,7 +859,7 @@ static bool preview_load_content(PreviewContent *c, const wchar_t *path,
             return true;
         }
         c->kind = SBP_CONTENT_META;
-        c->body = preview_meta_text(kind, L"The image could not be decoded safely.", &facts);
+        c->body = preview_meta_text(kind, fr ? L"Impossible de décoder l’image en toute sécurité." : L"The image could not be decoded safely.", &facts);
         if (!c->body) goto fail;
         return true;
     }
@@ -867,21 +884,21 @@ static bool preview_load_content(PreviewContent *c, const wchar_t *path,
             }
             free(text);
             c->kind = SBP_CONTENT_META;
-            c->body = preview_meta_text(kind, L"Binary file; showing metadata.", &facts);
+            c->body = preview_meta_text(kind, fr ? L"Fichier binaire : seules les métadonnées sont affichées." : L"Binary file; showing metadata.", &facts);
             if (!c->body) goto fail;
             return true;
         }
         c->kind = SBP_CONTENT_META;
-        c->body = preview_meta_text(kind, L"The file could not be read.", &facts);
+        c->body = preview_meta_text(kind, fr ? L"Impossible de lire ce fichier." : L"The file could not be read.", &facts);
         if (!c->body) goto fail;
         return true;
     }
-    const wchar_t *note = L"No inline renderer for this format.";
-    if (kind == SBP_KIND_PDF) note = L"PDF pages are not rendered in this build; showing document metadata.";
-    else if (kind == SBP_KIND_ARCHIVE) note = L"Archive contents are not extracted.";
-    else if (kind == SBP_KIND_MEDIA) note = L"Playback is not started.";
-    else if (kind == SBP_KIND_DOCUMENT) note = L"Document metadata only.";
-    else if (kind == SBP_KIND_EXECUTABLE) note = L"Executable metadata only. Nothing is launched.";
+    const wchar_t *note = fr ? L"Aucun aperçu disponible pour ce format." : L"No inline renderer for this format.";
+    if (kind == SBP_KIND_PDF) note = fr ? L"Cette version affiche uniquement les métadonnées du PDF." : L"PDF pages are not rendered in this build; showing document metadata.";
+    else if (kind == SBP_KIND_ARCHIVE) note = fr ? L"Le contenu de l’archive reste compressé." : L"Archive contents are not extracted.";
+    else if (kind == SBP_KIND_MEDIA) note = fr ? L"Lecture désactivée." : L"Playback is not started.";
+    else if (kind == SBP_KIND_DOCUMENT) note = fr ? L"Métadonnées du document uniquement." : L"Document metadata only.";
+    else if (kind == SBP_KIND_EXECUTABLE) note = fr ? L"Métadonnées uniquement. Le programme reste fermé." : L"Executable metadata only. Nothing is launched.";
     c->kind = SBP_CONTENT_META;
     c->body = preview_meta_text(kind, note, &facts);
     if (!c->body) goto fail;
@@ -1061,7 +1078,8 @@ static void preview_render(Preview *p, HDC dc, uint32_t *bits, int w, int h, int
     SetBkMode(dc, TRANSPARENT);
     SetTextColor(dc, title_col);
     RECT tr = {pad, text_top, w - pad, text_top + title_h};
-    DrawTextW(dc, p->content.title ? p->content.title : L"Preview", -1, &tr,
+    bool french = sb_win_french();
+    DrawTextW(dc, p->content.title ? p->content.title : (french ? L"Aperçu" : L"Preview"), -1, &tr,
               DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
     SelectObject(dc, preview_pick_font(p->font_small));
     SetTextColor(dc, sub_col);
@@ -1082,10 +1100,10 @@ static void preview_render(Preview *p, HDC dc, uint32_t *bits, int w, int h, int
     SelectObject(dc, preview_pick_font(p->font_small));
     SetTextColor(dc, foot_col);
     RECT fl = {pad, h - footer_h, w / 2, h - 4};
-    DrawTextW(dc, p->content.body_truncated ? L"Preview limited to a safe excerpt" : L"", -1, &fl,
+    DrawTextW(dc, p->content.body_truncated ? (french ? L"Aperçu limité à un extrait" : L"Preview limited to a safe excerpt") : L"", -1, &fl,
               DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX | DT_END_ELLIPSIS);
     RECT fr = {w / 2, h - footer_h, w - pad, h - 4};
-    DrawTextW(dc, L"Space or Esc closes  \u00b7  Ctrl+Y toggles", -1, &fr,
+    DrawTextW(dc, french ? L"Fermer : Espace ou Échap  ·  Aperçu : Ctrl+Y" : L"Space or Esc closes  \u00b7  Ctrl+Y toggles", -1, &fr,
               DT_RIGHT | DT_VCENTER | DT_SINGLELINE | DT_NOPREFIX);
     SelectObject(dc, old_font);
     GdiFlush();
@@ -1268,7 +1286,7 @@ static bool preview_window_create(void) {
     if (!preview_bounds_for_panel(&b)) return false;
     HWND owner = g_preview.panel;
     HWND hwnd = CreateWindowExW(WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE,
-                                SBP_CLASS, L"Switchblade Preview", WS_POPUP,
+                                SBP_CLASS, sb_win_french() ? L"Aperçu Switchblade" : L"Switchblade Preview", WS_POPUP,
                                 b.x, b.y, b.w, b.h, owner, NULL, GetModuleHandleW(NULL), NULL);
     if (!hwnd) return false;
     BOOL dark = g_preview.light_theme ? FALSE : TRUE;

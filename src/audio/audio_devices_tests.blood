@@ -152,6 +152,8 @@ test "cache freshness and feedback target avoid stale hits and use floating HUD 
     assert audio_switch_toast(AudioSwitchOutcome.AlreadyDefault, AudioDirection.Input, "Shure MV7") == "Already input: Shure MV7"
     assert audio_switch_toast(AudioSwitchOutcome.Unavailable, AudioDirection.Output, "Studio Display Speakers 2") == "Output unavailable: Studio Display Speakers 2"
     assert audio_switch_toast(AudioSwitchOutcome.Failed, AudioDirection.Input, "Shure MV7") == "Couldn't switch input to Shure MV7"
+    assert audio_switch_toast(AudioSwitchOutcome.Failed, AudioDirection.Input, "Shure MV7", true) == "Impossible de basculer l’entrée sur Shure MV7"
+    assert audio_switch_toast(AudioSwitchOutcome.AlreadyDefault, AudioDirection.Output, "AirPods Pro", true) == "Déjà en sortie : AirPods Pro"
 }
 
 test "Audio hotkeys and control commands follow the selected Root result when another output disappears" {
@@ -596,6 +598,7 @@ test "audio_paired_device_index matches dual-direction devices by UID hash or na
     assert audio_switch_both_toast(AudioSwitchOutcome.AlreadyDefault, AudioSwitchOutcome.AlreadyDefault, "AirPods Pro") == "Already output & input: AirPods Pro"
     assert audio_switch_both_toast(AudioSwitchOutcome.Switched, AudioSwitchOutcome.Failed, "AirPods Pro") == "Output: AirPods Pro (couldn't switch input)"
     assert audio_switch_both_toast(AudioSwitchOutcome.Failed, AudioSwitchOutcome.Switched, "AirPods Pro") == "Input: AirPods Pro (couldn't switch output)"
+    assert audio_switch_both_toast(AudioSwitchOutcome.Switched, AudioSwitchOutcome.Failed, "AirPods Pro", true) == "Sortie : AirPods Pro (impossible de basculer l’entrée)"
 
     provide { std.sys.Host } {
         provide { AppTest } {

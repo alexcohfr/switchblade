@@ -13,6 +13,27 @@ priv fn iu_add(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandl
     app_handle_key(mut st, mut vs, host, KEY_RETURN, 0, now_ns + 1)
 }
 
+test "French ignore-list labels and undo preserve the pattern and shortcut" {
+    provide { std.sys.Host, AppTest } {
+        let host = HostHandle { raw: 0 }
+        let vs = LauncherViewState.new()
+        let st = tabs_state(Platform.MacOS)
+        st.visible = true
+        st.french = true
+        vs.french = true
+        app_open_ignored_patterns_page(mut st)
+        iu_add(mut st, mut vs, host, "token-*", 100)
+        app_handle_key(mut st, mut vs, host, KEY_BACKSPACE, 0, 110)
+        assert st.overlay.toast == "« token-* » retiré · ⌘Z pour annuler"
+        let snap = tabs_snapshot(mut vs, st)
+        assert snap.audit_warnings.len() == 0 && vt_find_run(vs, "Annuler") is .Some
+        let fields = app_text_fields(st, vs)
+        assert fields.len() == 1 && fields[0].label == "Motif"
+        app_handle_key(mut st, mut vs, host, 'z', MOD_CMD, 120)
+        assert st.overrides.ignored_patterns == ["token-*"] && st.overlay.toast == "« token-* » rétabli"
+    }
+}
+
 test "Ignored Patterns: extra Backspace removes last entry, Cmd+Z restores it and persists to overrides.tsv" {
     provide { std.sys.Host, AppTest } {
         provide { switchblade_host.DesktopHost, Store.Live } {

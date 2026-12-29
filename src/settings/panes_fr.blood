@@ -1,0 +1,128 @@
+/// French titles and search keywords for the curated macOS and Windows Settings panes. Slugs, symbols
+/// and URLs come from the English catalog; only the visible title and search words change.
+namespace switchblade
+
+/// `(title, keywords)` for a macOS System Settings pane slug.
+priv fn pane_fr_mac(slug: str) -> (str, str) {
+    match slug {
+        "wifi" => ("Réglages Wi-Fi", "wifi sans fil reseau internet point d’acces partage de connexion")
+        "bluetooth" => ("Réglages Bluetooth", "bluetooth airpods casque ecouteurs appairage appareil sans fil")
+        "network" => ("Réglages Réseau", "reseau ethernet vpn dns proxy tailscale adresse ip")
+        "sound" => ("Réglages Son", "son audio sortie entree micro haut-parleurs volume")
+        "displays" => ("Réglages Écrans", "ecrans moniteur ecran resolution luminosite night shift true tone frequence rafraichissement")
+        "wallpaper" => ("Réglages Fond d’écran", "fond d’ecran arriere-plan bureau photo ecran")
+        "appearance" => ("Réglages Apparence", "apparence mode sombre clair accent couleur theme verre liquide")
+        "notifications" => ("Réglages Notifications", "notifications alertes bannieres badges")
+        "focus" => ("Réglages Concentration", "concentration ne pas deranger travail sommeil focus")
+        "general" => ("Réglages Général", "general a propos de macos mise a jour logicielle")
+        "software-update" => ("Mise à jour logicielle", "mise a jour logicielle macos mise a niveau version os")
+        "storage" => ("Réglages Stockage", "stockage disque espace ssd libre capacite")
+        "airdrop" => ("AirDrop et Handoff", "airdrop handoff continuite presse-papiers universel")
+        "login-items" => ("Ouverture et extensions", "ouverture elements d’ouverture demarrage lancement arriere-plan agents")
+        "accessibility" => ("Réglages Accessibilité", "accessibilite autorisations voiceover zoom curseur")
+        "privacy" => ("Confidentialité et sécurité", "confidentialite securite autorisations permissions filevault gatekeeper pare-feu")
+        "screen-recording" => ("Confidentialité de l’enregistrement d’écran", "enregistrement d’ecran capture autorisation confidentialite")
+        "camera-privacy" => ("Confidentialité de la caméra", "camera webcam confidentialite autorisation")
+        "mic-privacy" => ("Confidentialité du microphone", "microphone micro audio confidentialite autorisation")
+        "full-disk" => ("Accès complet au disque", "acces complet au disque confidentialite autorisation terminal")
+        "input-monitoring" => ("Confidentialité de la saisie clavier", "surveillance des entrees clavier confidentialite autorisation karabiner")
+        "location" => ("Services de localisation", "localisation position gps meteo confidentialite autorisation")
+        "dock" => ("Réglages Bureau et Dock", "bureau dock stage manager coins actifs mission control")
+        "battery" => ("Réglages Batterie", "batterie alimentation mode economie d’energie recharge")
+        "lock-screen" => ("Réglages Écran verrouillé", "ecran verrouille economiseur d’ecran veille mot de passe delai")
+        "touch-id" => ("Touch ID et mot de passe", "touch id empreinte digitale mot de passe connexion securite")
+        "keyboard" => ("Réglages Clavier", "clavier raccourcis repetition touches sources de saisie dictee")
+        "trackpad" => ("Réglages Trackpad", "trackpad pave tactile gestes tapoter pour cliquer vitesse de defilement")
+        "mouse" => ("Réglages Souris", "souris curseur pointeur suivi defilement")
+        "printers" => ("Imprimantes et scanners", "imprimantes scanners impression file d’attente papier")
+        "date-time" => ("Réglages Date et heure", "date heure fuseau horaire horloge 24 heures")
+        "sharing" => ("Réglages Partage", "partage ssh connexion a distance partage d’ecran smb nom d’hote")
+        "apple-id" => ("Compte Apple et iCloud", "compte apple identifiant icloud drive synchronisation localiser")
+        "users" => ("Utilisateurs et groupes", "utilisateurs groupes administrateur connexion mot de passe invite")
+        "screen-time" => ("Temps d’écran", "temps d’ecran temps d’arret limites d’app utilisation")
+        "siri" => ("Apple Intelligence et Siri", "siri spotlight apple intelligence voix")
+        "time-machine" => ("Time Machine", "time machine sauvegarde restauration disque instantane")
+        "passwords" => ("Réglages Mots de passe", "mots de passe trousseau cles d’acces remplissage automatique")
+        _ => ("", "")
+    }
+}
+
+/// `(title, keywords)` for a Windows 11 Settings pane slug.
+priv fn pane_fr_win(slug: str) -> (str, str) {
+    match slug {
+        "wifi" => ("Réglages Wi-Fi", "wifi sans fil hotspot internet reseau")
+        "bluetooth" => ("Bluetooth et appareils", "bluetooth appairage casque ecouteurs appareils sans fil")
+        "network" => ("Réseau et Internet", "reseau ethernet dns proxy ip internet etat")
+        "ethernet" => ("Réglages Ethernet", "ethernet lan filaire reseau cable ip dns")
+        "vpn" => ("Réglages VPN", "vpn reseau prive virtuel tunnel wireguard tailscale")
+        "proxy" => ("Réglages Proxy", "proxy http socks pac reseau serveur")
+        "mobile-hotspot" => ("Point d’accès mobile", "point d’acces mobile partage de connexion wifi internet")
+        "displays" => ("Réglages Affichage", "affichage ecran ecrans resolution echelle luminosite moniteur hdr frequence de rafraichissement")
+        "night-light" => ("Éclairage nocturne", "eclairage nocturne lumiere bleue ecran chaud filtre soir")
+        "graphics" => ("Réglages Graphiques", "graphiques gpu acceleration materielle affichage performances")
+        "sound" => ("Réglages Son", "son audio volume microphone haut-parleurs sortie entree")
+        "volume-mixer" => ("Mélangeur de volume", "melangeur de volume application audio par app son")
+        "notifications" => ("Notifications", "notifications alertes bannieres toasts ne pas deranger")
+        "focus" => ("Concentration et Ne pas déranger", "concentration heures calmes ne pas deranger notifications silence")
+        "power" => ("Alimentation et batterie", "alimentation batterie energie veille ecran delai mise en veille hibernation")
+        "storage" => ("Réglages Stockage", "stockage disque espace ssd capacite analyse nettoyage temp")
+        "multitasking" => ("Multitâche", "multitache accrochage fenetres dispositions alt tab bureaux virtuels")
+        "clipboard" => ("Réglages Presse-papiers", "presse-papiers historique synchronisation coller")
+        "remote-desktop" => ("Bureau à distance", "bureau a distance rdp connexion hote partage d’ecran")
+        "optional-features" => ("Fonctionnalités facultatives", "fonctionnalites facultatives composants windows openssh wsl ajouter supprimer")
+        "activation" => ("Activation", "activation licence cle de produit edition windows")
+        "troubleshoot" => ("Résoudre les problèmes", "resoudre les problemes diagnostics reparer depannage")
+        "recovery" => ("Récupération", "recuperation reinitialiser ce pc restaurer demarrage avance bios uefi")
+        "general" => ("À propos de ce PC", "a propos ordinateur windows version systeme appareil caracteristiques renommer")
+        "apps" => ("Applications installées", "applications desinstaller supprimer programmes fonctionnalites")
+        "default-apps" => ("Applications par défaut", "applications par defaut navigateur messagerie associations de fichiers protocole")
+        "startup-apps" => ("Applications de démarrage", "applications de demarrage ouverture lancement demarrage automatique")
+        "developers" => ("Pour les développeurs", "developpeur parametres developpeur mode developpeur sudo fin de tache powershell terminal")
+        "mouse" => ("Réglages Souris", "souris curseur pointeur vitesse defilement sensibilite bouton principal")
+        "touchpad" => ("Réglages Pavé tactile", "pave tactile trackpad gestes tapoter pour cliquer defilement")
+        "keyboard" => ("Saisie et clavier", "clavier saisie correction automatique disposition touches raccourcis")
+        "printers" => ("Imprimantes et scanners", "imprimantes scanners impression file d’attente papier appareil")
+        "wallpaper" => ("Arrière-plan", "fond d’ecran arriere-plan personnalisation image")
+        "appearance" => ("Couleurs", "couleurs apparence mode sombre clair accent transparence theme")
+        "themes" => ("Thèmes", "themes personnalisation sons curseur fond d’ecran")
+        "lock-screen" => ("Écran de verrouillage", "ecran de verrouillage fond d’ecran economiseur delai etat")
+        "start-menu" => ("Menu Démarrer", "menu demarrer epingles recommandes dossiers disposition personnalisation")
+        "taskbar" => ("Barre des tâches", "barre des taches plateau zone de notification alignement icones")
+        "fonts" => ("Polices", "polices caractere typographie installer police taille")
+        "signin-options" => ("Options de connexion", "options de connexion windows hello pin empreinte visage mot de passe cle d’acces")
+        "backup" => ("Sauvegarde Windows", "sauvegarde restaurer onedrive synchroniser dossiers parametres")
+        "date-time" => ("Date et heure", "date heure fuseau horaire horloge synchronisation ntp")
+        "region-language" => ("Langue et région", "langue region localisation clavier format pays")
+        "accessibility" => ("Accessibilité", "accessibilite ergonomie narrateur loupe sous-titres contraste taille du texte")
+        "privacy" => ("Confidentialité et sécurité", "confidentialite securite autorisations")
+        "windows-security" => ("Sécurité Windows", "securite windows defender antivirus pare-feu virus protection")
+        "camera-privacy" => ("Confidentialité de la caméra", "camera webcam confidentialite autorisation acces")
+        "mic-privacy" => ("Confidentialité du microphone", "microphone micro audio confidentialite autorisation acces")
+        "location" => ("Confidentialité des positions", "localisation position gps confidentialite autorisation services")
+        "software-update" => ("Windows Update", "windows update mises a jour logiciel mise a niveau correctif version")
+        _ => ("", "")
+    }
+}
+
+/// Rebuild pane `p` with a French title and French search keywords (plus their accentless folds and
+/// the English keywords). Slugs, symbols and URLs are kept as they are.
+priv fn pane_localized(p: SettingsPane, windows: bool) -> SettingsPane {
+    let key = if p.slug.starts_with("pane:") { p.slug[5..p.slug.len()].clone() } else { p.slug.clone() }
+    let (fr_title, fr_kw) = if windows { pane_fr_win(key) } else { pane_fr_mac(key) }
+    let title = if fr_title.len() > 0 { fr_title.clone() } else { p.title.clone() }
+    let combined = "${p.keywords_lower} ${std.text.lower(p.title)} $fr_kw ${french_fold(fr_title)}"
+    let kws = split_query_terms(combined)
+    let ws: Vec<u64> = []
+    for k in kws { ws.push(compute_word_starts(k)) }
+    SettingsPane {
+        slug: p.slug.clone(),
+        title: title.clone(),
+        title_lower: fr_cmd_lower(title),
+        ws_mask: compute_word_starts(title),
+        keywords_lower: combined,
+        kws_lower: kws,
+        kws_ws: ws,
+        symbol: p.symbol.clone(),
+        url: p.url.clone(),
+    }
+}

@@ -104,7 +104,7 @@ priv fn app_on_apps_ready(mut st: LauncherState, mut vs: LauncherViewState, host
         }
         if st.rt.apps_reload_toast {
             st.rt.apps_reload_toast = false
-            app_set_toast(mut st, "Reloaded ${st.catalog.cat.apps.len()} apps", now_ns)
+            app_set_toast(mut st, tr(st.french, "Reloaded ${st.catalog.cat.apps.len()} apps", "Applications rechargées : ${st.catalog.cat.apps.len()}"), now_ns)
             st.dirty = true
         }
         if st.visible && st.mode is ViewMode.Root {
@@ -177,7 +177,7 @@ priv fn app_run_file_scan(host: HostHandle, mut st: LauncherState, mut vs: Launc
             let now = std.sys.Clock.now()
             host_log(mut st.logs, "switchblade: file refresh worker ${(publish - started) / 1000}us, publish ${(now - publish) / 1000}us")
             if feedback is .Some(generation) && st.overlay.feedback.generation == generation && st.visible {
-                app_set_toast(mut st, "Reindexed apps & ${format_u64_commas(SearchIndex.len(st.idx))} files", now)
+                app_set_toast(mut st, tr(st.french, "Reindexed apps & ${format_u64_commas(SearchIndex.len(st.idx))} files", "Applications et ${format_u64_commas(SearchIndex.len(st.idx))} fichiers réindexés"), now)
             }
         }
         .Err => host_log(mut st.logs, "switchblade: file refresh failed")

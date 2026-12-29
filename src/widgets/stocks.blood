@@ -49,25 +49,51 @@ priv fn stock_range_label(r: StockRange) -> str {
     }
 }
 
-priv fn stock_range_caption(r: StockRange) -> str {
-    match r {
-        StockRange.D1 => "Today"
-        StockRange.W1 => "Past week"
-        StockRange.M1 => "Past month"
-        StockRange.M3 => "Past 3 months"
-        StockRange.Y1 => "Past year"
-        StockRange.Y5 => "Past 5 years"
+priv fn stock_error_message_lang(msg: str, french: bool = false) -> str {
+    if !french { return msg.clone() }
+    match msg {
+        "Quote unavailable" | "No market price" => "Cours indisponible"
+        "Ticker not found" => "Symbole introuvable"
+        "Ticker not found in demo fixtures" => "Symbole introuvable dans les données de démo"
+        "Fetching live quote…" => "Chargement du cours en direct…"
+        _ => msg.clone()
     }
 }
 
-priv fn stock_range_axis_labels(r: StockRange) -> [str; 4] {
+priv fn stock_range_caption_lang(r: StockRange, french: bool) -> str {
     match r {
-        StockRange.D1 => ["9:30a", "11:30a", "1:30p", "4:00p"]
-        StockRange.W1 => ["5d ago", "3d ago", "Yesterday", "Now"]
-        StockRange.M1 => ["4w ago", "3w ago", "1w ago", "Now"]
-        StockRange.M3 => ["3m ago", "2m ago", "1m ago", "Now"]
-        StockRange.Y1 => ["1y ago", "8m ago", "4m ago", "Now"]
-        StockRange.Y5 => ["5y ago", "3y ago", "1y ago", "Now"]
+        StockRange.D1 => tr(french, "Today", "Aujourd’hui")
+        StockRange.W1 => tr(french, "Past week", "Semaine écoulée")
+        StockRange.M1 => tr(french, "Past month", "Mois écoulé")
+        StockRange.M3 => tr(french, "Past 3 months", "3 derniers mois")
+        StockRange.Y1 => tr(french, "Past year", "Année écoulée")
+        StockRange.Y5 => tr(french, "Past 5 years", "5 dernières années")
+    }
+}
+
+priv fn stock_range_caption(r: StockRange) -> str {
+    stock_range_caption_lang(r, false)
+}
+
+priv fn stock_range_axis_labels(r: StockRange, french: bool = false) -> [str; 4] {
+    if french {
+        match r {
+            StockRange.D1 => ["9:30", "11:30", "13:30", "16:00"]
+            StockRange.W1 => ["il y a 5 j", "il y a 3 j", "Hier", "Maintenant"]
+            StockRange.M1 => ["il y a 4 sem.", "il y a 3 sem.", "il y a 1 sem.", "Maintenant"]
+            StockRange.M3 => ["il y a 3 mois", "il y a 2 mois", "il y a 1 mois", "Maintenant"]
+            StockRange.Y1 => ["il y a 1 an", "il y a 8 mois", "il y a 4 mois", "Maintenant"]
+            StockRange.Y5 => ["il y a 5 ans", "il y a 3 ans", "il y a 1 an", "Maintenant"]
+        }
+    } else {
+        match r {
+            StockRange.D1 => ["9:30a", "11:30a", "1:30p", "4:00p"]
+            StockRange.W1 => ["5d ago", "3d ago", "Yesterday", "Now"]
+            StockRange.M1 => ["4w ago", "3w ago", "1w ago", "Now"]
+            StockRange.M3 => ["3m ago", "2m ago", "1m ago", "Now"]
+            StockRange.Y1 => ["1y ago", "8m ago", "4m ago", "Now"]
+            StockRange.Y5 => ["5y ago", "3y ago", "1y ago", "Now"]
+        }
     }
 }
 
@@ -152,9 +178,16 @@ priv fn stock_currency_prefix(ccy: str) -> str {
 }
 
 /// Format an integer cent value (`26247` -> `"$262.47"`, `1234567` -> `"$12,345.67"`).
-priv fn stock_fmt_price(cents: i64, ccy: str) -> str {
+priv fn stock_fmt_price_lang(cents: i64, ccy: str, french: bool = false) -> str {
     let sign = if cents < 0 { "-" } else { "" }
-    "${sign}${stock_currency_prefix(ccy)}${stock_fmt_amount(cents)}"
+    let en = "${sign}${stock_currency_prefix(ccy)}${stock_fmt_amount(cents)}"
+    if !french { return en }
+    conv_fr_value(en, true)
+}
+
+/// English stock price, kept for callers that do not know the UI language.
+priv fn stock_fmt_price(cents: i64, ccy: str) -> str {
+    stock_fmt_price_lang(cents, ccy, false)
 }
 
 priv fn stock_fmt_amount(cents: i64) -> str {
@@ -174,27 +207,36 @@ priv fn stock_fmt_amount(cents: i64) -> str {
 }
 
 /// Format share/coin trading volume cleanly (`42840000` -> `"42.8M"`, `1250000000` -> `"1.25B"`).
-priv fn stock_fmt_volume(vol: i64) -> str {
+priv fn stock_fmt_volume_lang(vol: i64, french: bool = false) -> str {
     if vol <= 0 { return "—" }
-    if vol >= 1000000000 {
+    let raw = if vol >= 1000000000 {
         let t = (vol / 10000000)
         let w = t / 100
         let f = t % 100
         let fs = if f < 10 { "0${f}" } else { "${f}" }
-        "${w}.${fs}B"
+        let unit = if french { " Md" } else { "B" }
+        "${w}.${fs}$unit"
     } else if vol >= 1000000 {
         let t = (vol / 100000)
-        "${t / 10}.${t % 10}M"
+        let unit = if french { " M" } else { "M" }
+        "${t / 10}.${t % 10}$unit"
     } else if vol >= 1000 {
         let t = (vol / 100)
-        "${t / 10}.${t % 10}K"
+        let unit = if french { " k" } else { "K" }
+        "${t / 10}.${t % 10}$unit"
     } else {
         "${vol}"
     }
+    if french { conv_fr_value(raw, false) } else { raw }
+}
+
+/// English volume formatter, kept for callers that do not know the UI language.
+priv fn stock_fmt_volume(vol: i64) -> str {
+    stock_fmt_volume_lang(vol, false)
 }
 
 /// Format daily/range change (`"▲ +$4.12 (+1.59%)"` / `"▼ -$1.05 (-0.40%)"`) plus `(is_up, is_down)`.
-priv fn stock_fmt_delta(price_c: i64, prev_c: i64, ccy: str) -> (str, bool, bool) {
+priv fn stock_fmt_delta_lang(price_c: i64, prev_c: i64, ccy: str, french: bool = false) -> (str, bool, bool) {
     let diff = price_c - prev_c
     let is_up = diff > 0
     let is_down = diff < 0
@@ -209,9 +251,15 @@ priv fn stock_fmt_delta(price_c: i64, prev_c: i64, ccy: str) -> (str, bool, bool
     let pf = pct_x100 % 100
     let pfx_sign = if is_up { "+" } else if is_down { "-" } else { "" }
     let pf_s = if pf < 10 { "0${pf}" } else { "${pf}" }
-    let amt = stock_fmt_price(abs_diff, ccy)
+    let amt = stock_fmt_price_lang(abs_diff, ccy, french)
     let arrow = if is_up { "▲ " } else if is_down { "▼ " } else { "" }
-    ("${arrow}${pfx_sign}${amt} (${pfx_sign}${pw}.${pf_s}%)", is_up, is_down)
+    let pct = if french { "${pfx_sign}${pw},${pf_s} %" } else { "${pfx_sign}${pw}.${pf_s}%" }
+    ("${arrow}${pfx_sign}${amt} ($pct)", is_up, is_down)
+}
+
+/// English change formatter, kept for callers that do not know the UI language.
+priv fn stock_fmt_delta(price_c: i64, prev_c: i64, ccy: str) -> (str, bool, bool) {
+    stock_fmt_delta_lang(price_c, prev_c, ccy, false)
 }
 
 /// Friendly Yahoo Finance quote URL for `sym`.
@@ -323,20 +371,21 @@ priv fn stock_demo_quote(sym: str, range: StockRange, now_s: i64) -> StockQuote 
 }
 
 /// Contextual ⌘K actions for an inline `$TICKER` stock quote row.
-priv fn build_stock_root_actions() -> Vec<RowAction> {
+priv fn build_stock_root_actions(french: bool = false) -> Vec<RowAction> {
     [
-        act_make(RowActionKind.CopyResult, "Copy Price", "doc.on.doc", "↵"),
-        act_make(RowActionKind.OpenUrl, "Open on Yahoo Finance", "arrow.up.right.square", "⌘↵"),
+        act_bi(french, RowActionKind.CopyResult, ("Copy Price", "Copier le cours"), "doc.on.doc", "↵"),
+        act_bi(french, RowActionKind.OpenUrl, ("Open on Yahoo Finance", "Ouvrir sur Yahoo Finance"), "arrow.up.right.square", "⌘↵"),
     ]
 }
 
 /// Build the leading `DisplayRow` for a `$TICKER` stock lookup in Root search.
-priv fn stock_build_root_row(q: StockQuote, sym: str) -> DisplayRow {
+priv fn stock_build_root_row(q: StockQuote, sym: str, french: bool = false) -> DisplayRow {
     let url = stock_yahoo_url(sym)
+    let fetching = tr(french, "Fetching live quote…", "Chargement du cours en direct…")
     match q.status {
         StockStatus.Ready => {
-            let price = stock_fmt_price(q.price_cents, q.currency)
-            let (delta, _, _) = stock_fmt_delta(q.price_cents, q.prev_close_cents, q.currency)
+            let price = stock_fmt_price_lang(q.price_cents, q.currency, french)
+            let (delta, _, _) = stock_fmt_delta_lang(q.price_cents, q.prev_close_cents, q.currency, french)
             DisplayRow {
                 kind: DisplayRowKind.Stock,
                 title: price.clone(),
@@ -351,7 +400,7 @@ priv fn stock_build_root_row(q: StockQuote, sym: str) -> DisplayRow {
         StockStatus.Loading => DisplayRow {
             kind: DisplayRowKind.Stock,
             title: "…",
-            subtitle: "Fetching live quote…",
+            subtitle: fetching.clone(),
             answer_from: sym.clone(),
             kind_label: sym.clone(),
             copy_text: sym.clone(),
@@ -361,7 +410,7 @@ priv fn stock_build_root_row(q: StockQuote, sym: str) -> DisplayRow {
         StockStatus.Error => DisplayRow {
             kind: DisplayRowKind.Stock,
             title: "—",
-            subtitle: if q.error_msg.len() > 0 { q.error_msg.clone() } else { "Quote unavailable" },
+            subtitle: if q.error_msg.len() > 0 { stock_error_message_lang(q.error_msg, french) } else { tr(french, "Quote unavailable", "Cours indisponible") },
             answer_from: sym.clone(),
             kind_label: sym.clone(),
             copy_text: sym.clone(),
@@ -371,7 +420,7 @@ priv fn stock_build_root_row(q: StockQuote, sym: str) -> DisplayRow {
         StockStatus.Idle => DisplayRow {
             kind: DisplayRowKind.Stock,
             title: "…",
-            subtitle: "Fetching live quote…",
+            subtitle: fetching,
             answer_from: sym.clone(),
             kind_label: sym.clone(),
             copy_text: sym.clone(),

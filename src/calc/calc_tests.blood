@@ -13,6 +13,14 @@ priv fn calc_is_none(query: str) -> bool {
     eval_calc(query) is .None
 }
 
+priv fn calc_matches_fr(query: str, expected_fmt: str, expected_expr: str) -> bool {
+    if eval_calc(query, true) is .Some(a) {
+        a.formatted == expected_fmt && a.expr == expected_expr
+    } else {
+        false
+    }
+}
+
 test "basic arithmetic, precedence, parentheses, and unary signs" {
     assert calc_matches("12*8+3", "99", "12*8+3")
     assert calc_matches("1 + 2 * 3", "7", "1 + 2 * 3")
@@ -454,6 +462,55 @@ test "magnitude suffixes shift the decimal point before parsing" {
     assert calc_matches(".0005k + 0", "0.5", ".0005k + 0")
     assert calc_matches("1.0015k + 0", "1001.5", "1.0015k + 0")
     assert calc_is_none(".k + 0")
+}
+
+test "French calculator accepts decimal commas, percent de phrases and semicolon arguments" {
+    assert calc_matches_fr("1,5 + 1", "2,5", "1,5 + 1")
+    assert calc_matches_fr("7 / 2", "3,5", "7 / 2")
+    assert calc_matches_fr("1,001k + 0", "1001", "1,001k + 0")
+    assert calc_matches_fr("1,000 / 8", "0,125", "1,000 / 8")
+    assert calc_matches_fr("20 % de 150", "30", "20 % de 150")
+    assert calc_matches_fr("20% de 150", "30", "20% de 150")
+    assert calc_matches_fr("15 % de 80", "12", "15 % de 80")
+    assert calc_matches_fr("15,5 % de 100", "15,5", "15,5 % de 100")
+    assert calc_matches_fr("100 + 15 %", "115", "100 + 15 %")
+    assert calc_matches_fr("20 % de 350k", "70000", "20 % de 350k")
+    assert calc_matches_fr("20 %", "0,2", "20 %")
+    assert calc_matches_fr("10 % 3", "1", "10 % 3")
+    assert calc_matches_fr("2^-1", "0,5", "2^-1")
+    assert calc_matches_fr("sqrt(2,25)", "1,5", "sqrt(2,25)")
+    assert calc_matches_fr("min(1,5; 2)", "1,5", "min(1,5; 2)")
+    assert calc_matches_fr("max(1,5; 2,5; 0,5)", "2,5", "max(1,5; 2,5; 0,5)")
+    assert calc_matches_fr("min(1, 2)", "1", "min(1, 2)")
+    assert calc_matches_fr("2^1000", "1,071509e301", "2^1000")
+    assert calc_matches_fr("25 is what % of 200", "12,5%", "25 is what % of 200")
+    assert eval_calc("1,5", true) is .None
+    assert eval_calc("42", true) is .None
+    assert eval_calc("2024-11-25", true) is .None
+    assert eval_calc("1,5 +", true) is .None
+    assert eval_calc("20 % de", true) is .None
+    assert eval_calc("min(1,5)", true) is .None
+    assert eval_calc("1,2.3 + 1", true) is .None
+    // English keeps its own decimal point and ignores the French keywords.
+    assert calc_matches("7 / 2", "3.5", "7 / 2")
+    assert calc_matches("min(1, 2)", "1", "min(1, 2)")
+    assert calc_is_none("20 % de 150")
+    assert calc_is_none("1;2 + 1")
+    assert calc_is_none("1,5 + 1")
+}
+
+test "French display formatting localizes decimals and thousands without changing ambiguous tokens" {
+    assert calc_display_text("22.2222 °C", true) == "22,2222 °C"
+    assert calc_display_text("€45,567.13", true) == "€45 567,13"
+    assert calc_display_text("$9,100.00", true) == "$9 100,00"
+    assert calc_display_text("2.0736", true) == "2,0736"
+    assert calc_display_text("1.071509e301", true) == "1,071509e301"
+    assert calc_display_text("2,5", true) == "2,5"
+    assert calc_display_text("1.2.3.4", true) == "1.2.3.4"
+    assert calc_display_text("min(1, 2)", true) == "min(1, 2)"
+    assert calc_display_text("2024-11-25", true) == "2024-11-25"
+    assert calc_display_text("1.234,56", true) == "1 234,56"
+    assert calc_display_text("22.2222 °C", false) == "22.2222 °C"
 }
 
 test "non-finite powers do not collapse to finite results in outer expressions" {

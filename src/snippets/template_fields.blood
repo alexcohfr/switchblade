@@ -282,9 +282,9 @@ pub fn TemplateFormState.open_snippet(mut form: TemplateFormState, s: Snippet, c
 
 /// Root normally supplies the query via its inline chip. Copy URL can start from the list
 /// without one, so ask for it after the named fields and keep it separate from their values.
-pub fn TemplateFormState.open_quicklink(mut form: TemplateFormState, ql: Quicklink, query: str, copy_only: bool, move spec: TemplateSpec) {
+priv fn tpl_open_quicklink(mut form: TemplateFormState, ql: Quicklink, query: str, copy_only: bool, move spec: TemplateSpec, french: bool) {
     if quicklink_takes_query(ql) && query.len() == 0 {
-        spec.fields.push(TemplateField { name: "Search query" })
+        spec.fields.push(TemplateField { name: tr(french, "Search query", "Recherche") })
     }
     let target = TemplateTarget.Quicklink { ql: ql.clone(), query: query.clone(), copy_only }
     tpl_open_spec(mut form, move target, move spec)

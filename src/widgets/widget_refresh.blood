@@ -62,8 +62,10 @@ pub fn WeatherState.begin_request(mut w: WeatherState, city: str, now_s: i64) ->
 /// Mirrors WX_IMPERIAL / WX_BACKGROUND in `weather_net.blood`. Even an empty city
 /// must fail closed on a background cache miss, never fall through to IP lookup.
 pub fn WeatherState.request_flags(w: WeatherState, background: bool) -> u64 {
-    let units: u64 = if w.units is WeatherUnits.Imperial { 1 } else { 0 }
-    if background { units + 2 } else { units }
+    let flags: u64 = if w.units is WeatherUnits.Imperial { WX_IMPERIAL } else { 0 }
+    if w.french { flags |= WX_FRENCH_FLAG }
+    if background { flags |= WX_BACKGROUND }
+    flags
 }
 
 priv fn weather_should_prefetch(config: WidgetConfig, wx: WeatherState, mode: ViewMode, now_s: i64) -> bool {
@@ -77,7 +79,7 @@ priv fn weather_should_prefetch(config: WidgetConfig, wx: WeatherState, mode: Vi
 priv fn app_weather_apply_record(mut st: LauncherState, raw: str, now_s: i64, now_ns: u64) needs { Store } {
     if raw.len() == 0 || !st.weather.pending { return () }
     st.scenery.gpu.dirty = true
-    if WeatherState.complete(mut st.weather, raw) {
+    if WeatherState.complete(mut st.weather, raw) && st.previous_weather is .None {
         save_weather_cache_tsv(st.home, st.weather.cache_tsv(raw))
         let q = std.text.trim(st.weather.query_city)
         let wx_lat = st.live.http.wx.lat
@@ -113,7 +115,7 @@ priv fn app_start_weather(mut st: LauncherState, host: HostHandle, city: str, no
             let lbl = if st.weather.saved_label.len() > 0 { st.weather.saved_label.clone() } else { city.clone() }
             weather_net_request_place(mut st.live.http, host, city, saved_lat, saved_lon, lbl, flags, now_s)
         } else if city.len() > 0 && weather_exact_known_place(st.suggest, city) is .Some(place) {
-            let lbl = place.label()
+            let lbl = place.label_lang(st.french)
             weather_net_request_place(mut st.live.http, host, city, place.lat, place.lon, lbl, flags, now_s)
         } else {
             weather_net_request(mut st.live.http, host, city, flags, now_s, tz_s)
@@ -125,9 +127,18 @@ priv fn app_start_weather(mut st: LauncherState, host: HostHandle, city: str, no
     if !background || st.mode is ViewMode.Weather { st.dirty = true }
 }
 
+priv fn app_restore_weather(mut st: LauncherState, host: HostHandle) needs { Http } {
+    if st.previous_weather is .None { return () }
+    wx_net_cancel_active(mut st.live.http, host)
+    if std.mem.replace(mut st.previous_weather, .None) is .Some(saved) {
+        st.weather = saved
+        st.scenery.gpu.dirty = true
+    }
+}
+
 priv fn app_request_weather(mut st: LauncherState, host: HostHandle, city: str) needs { Http, std.sys.Clock } {
     if !st.is_live() {
-        st.weather = WeatherState.demo_in(st.weather.units)
+        st.weather = WeatherState.demo_in(st.weather.units, st.french)
         let trimmed = std.text.trim(city)
         if trimmed.len() > 0 {
             st.weather.query_city = trimmed.clone()

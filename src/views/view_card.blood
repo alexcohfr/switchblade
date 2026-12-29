@@ -91,11 +91,11 @@ priv fn view_card_line(mut vs: LauncherViewState, r: ui.Rect, y: f32, txt: str, 
 priv fn view_emit_card_hints(mut vs: LauncherViewState, y: f32, keys: Vec<str>, labels: Vec<str>, clip: ui.Rect) needs { TextMeasure } {
     let n = keys.len()
     let total: f32 = 0.0
-    for i: u64 in 0..n { total = total + mini_keycaps_w_for(keys[i], vs.linux_keys) + 6.0 + view_text_w(labels[i], TYPE_UI, 1) }
+    for i: u64 in 0..n { total = total + mini_keycaps_w_for(keys[i], vs.linux_keys, vs.french) + 6.0 + view_text_w(labels[i], TYPE_UI, 1) }
     if n > 1 { total = total + (n - 1).to_f32() * FOOTER_GAP }
     let x = (PANEL_W - total) * 0.5
     for i: u64 in 0..n {
-        let cap_w = mini_keycaps_w_for(keys[i], vs.linux_keys)
+        let cap_w = mini_keycaps_w_for(keys[i], vs.linux_keys, vs.french)
         let _ = view_emit_mini_keycaps(mut vs, x + cap_w, y + 1.0, keys[i], clip, LAYER_OV, false)
         let lw = view_text_w(labels[i], TYPE_UI, 1)
         view_ink_text(mut vs, ui.Rect { x: x + cap_w + 6.0, y, w: lw + 4.0, h: 20.0 }, clip, labels[i], TYPE_UI, 1, RUN_OV, Ink.Faint, State.Selected)
@@ -117,15 +117,17 @@ priv fn view_card_well(mut vs: LauncherViewState, b: ui.Rect, clip: ui.Rect) {
 /// The primer's subline: `Copied`, the copied emoji drawn inline, then why the grant is needed.
 priv fn view_emit_ax_subline(mut vs: LauncherViewState, r: ui.Rect, y: f32, copied: str, emoji: bool, clip: ui.Rect) needs { TextMeasure } {
     if emoji {
-        let wa = view_text_w("Copied", TYPE_UI, 0)
-        let tail = "· Needed to paste into other apps"
+        let copied_lbl = tr(vs.french, "Copied", "Copié")
+        let wa = view_text_w(copied_lbl, TYPE_UI, 0)
+        let tail = tr(vs.french, "· Needed to paste into other apps", "· Nécessaire pour coller dans d’autres apps")
         let wb = view_text_w(tail, TYPE_UI, 0)
         let x0 = r.x + (r.w - (wa + 4.0 + 15.0 + 4.0 + wb)) * 0.5
-        view_ink_text(mut vs, ui.Rect { x: x0, y, w: wa + 4.0, h: 20.0 }, clip, "Copied", TYPE_UI, 0, RUN_OV, Ink.Quiet, State.Rest)
+        view_ink_text(mut vs, ui.Rect { x: x0, y, w: wa + 4.0, h: 20.0 }, clip, copied_lbl, TYPE_UI, 0, RUN_OV, Ink.Quiet, State.Rest)
         view_emit_icon(mut vs, ui.Rect { x: x0 + wa + 4.0, y: y + 2.5, w: 15.0, h: 15.0 }, clip, copied, ICON_EMOJI | RUN_OV, 0, 13.0, IconTint.Native)
         view_ink_text(mut vs, ui.Rect { x: x0 + wa + 23.0, y, w: wb + 4.0, h: 20.0 }, clip, tail, TYPE_UI, 0, RUN_OV, Ink.Quiet, State.Rest)
     } else {
-        view_card_line(mut vs, r, y, "Copied · Enable Switchblade in Privacy → Accessibility", TYPE_UI, 0, Ink.Quiet, State.Rest, clip)
+        let line = tr(vs.french, "Copied · Enable Switchblade in Privacy → Accessibility", "Copié · Activez Switchblade dans Confidentialité → Accessibilité")
+        view_card_line(mut vs, r, y, line, TYPE_UI, 0, Ink.Quiet, State.Rest, clip)
     }
 }
 
@@ -133,19 +135,23 @@ priv fn view_emit_ax_subline(mut vs: LauncherViewState, r: ui.Rect, y: f32, copi
 /// `.app` icons and a muted `Default`. The selection pill sits on its row with no glide.
 priv fn view_emit_open_with_card(mut vs: LauncherViewState, r: ui.Rect, ow: OpenWithState, shown: u64, clip: ui.Rect) needs { TextMeasure } {
     view_emit_card_frame(mut vs, r, clip)
-    view_card_line(mut vs, r, r.y + 14.0, "Open In…", TYPE_HEADLINE, 2, Ink.Title, State.Rest, clip)
+    let title = tr(vs.french, "Open In…", "Ouvrir dans…")
+    view_card_line(mut vs, r, r.y + 14.0, title, TYPE_HEADLINE, 2, Ink.Title, State.Rest, clip)
     view_card_line(mut vs, r, r.y + 36.0, ow.file_name, TYPE_UI, 0, Ink.Quiet, State.Rest, clip)
     let field = open_with_input_rect(shown)
     view_card_well(mut vs, field, clip)
     view_emit_icon(mut vs, ui.Rect { x: field.x + 10.0, y: field.y + 9.0, w: 14.0, h: 14.0 }, clip, "magnifyingglass", ICON_SF_SYMBOL | RUN_OV, 1, 12.0, IconTint.Role { ink: Ink.Faint, state: State.Rest })
     let has_q = ow.query.len() > 0
-    view_ink_text(mut vs, field.inset_xy(32.0, (field.h - 20.0) * 0.5), clip, if has_q { ow.query } else { "Filter apps…" }, TYPE_UI, 0, 0 | RUN_OV, if has_q { Ink.Title } else { Ink.Faint }, State.Rest)
+    let placeholder = tr(vs.french, "Filter apps…", "Filtrer les apps…")
+    view_ink_text(mut vs, field.inset_xy(32.0, (field.h - 20.0) * 0.5), clip, if has_q { ow.query } else { placeholder }, TYPE_UI, 0, 0 | RUN_OV, if has_q { Ink.Title } else { Ink.Faint }, State.Rest)
     let total = ow.filtered.len()
     if total == 0 {
         let row = open_with_row_rect(0, 1)
-        view_ink_text(mut vs, row.offset(0.0, (row.h - 20.0) * 0.5).with_h(20.0), clip, "No matching apps", TYPE_UI, 0, 1 | RUN_OV, Ink.Faint, State.Rest)
+        let none_lbl = tr(vs.french, "No matching apps", "Aucune app correspondante")
+        view_ink_text(mut vs, row.offset(0.0, (row.h - 20.0) * 0.5).with_h(20.0), clip, none_lbl, TYPE_UI, 0, 1 | RUN_OV, Ink.Faint, State.Rest)
     } else {
         let start = open_with_window_start(ow.selected, total, shown)
+        let default_lbl = tr(vs.french, "Default", "Par défaut")
         for i: u64 in 0..shown {
             let fi = start + i
             if fi >= total { break () }
@@ -159,14 +165,15 @@ priv fn view_emit_open_with_card(mut vs: LauncherViewState, r: ui.Rect, ow: Open
                 view_card_pill(mut vs, row.inset_xy(0.0, 2.0), GlassTone.ChipActive, GlassTone.Hairline, clip)
             }
             view_emit_icon(mut vs, ui.Rect { x: row.x + 10.0, y: row.y + 6.0, w: 20.0, h: 20.0 }, clip, app.app_path, ICON_FILE_PATH | RUN_OV, 0, 0.0, IconTint.Native)
-            let def_w: f32 = if app.is_default { view_text_w("Default", TYPE_MICRO, 0) + 12.0 } else { 0.0 }
+            let def_w: f32 = if app.is_default { view_text_w(default_lbl, TYPE_MICRO, 0) + 12.0 } else { 0.0 }
             view_ink_text(mut vs, ui.Rect { x: row.x + 40.0, y: row.y + 6.0, w: row.w - 52.0 - def_w, h: 20.0 }, clip, app.name, TYPE_UI, 0, 0 | RUN_OV, if is_sel { Ink.Title } else { Ink.Text }, if is_sel { State.Selected } else { State.Rest })
             if app.is_default {
-                view_ink_text(mut vs, ui.Rect { x: row.right() - def_w - 6.0, y: row.y + 7.0, w: def_w, h: 18.0 }, clip, "Default", TYPE_MICRO, 0, 2 | RUN_OV, if is_sel { Ink.Quiet } else { Ink.Faint }, if is_sel { State.Selected } else { State.Rest })
+                view_ink_text(mut vs, ui.Rect { x: row.right() - def_w - 6.0, y: row.y + 7.0, w: def_w, h: 18.0 }, clip, default_lbl, TYPE_MICRO, 0, 2 | RUN_OV, if is_sel { Ink.Quiet } else { Ink.Faint }, if is_sel { State.Selected } else { State.Rest })
             }
         }
     }
-    view_emit_card_hints(mut vs, r.bottom() - 32.0, ["↑↓", "↵", "⎋"], ["Select", "Open", "Close"], clip)
+    let hint_labels: Vec<str> = [tr(vs.french, "Select", "Sélectionner"), tr(vs.french, "Open", "Ouvrir"), tr(vs.french, "Close", "Fermer")]
+    view_emit_card_hints(mut vs, r.bottom() - 32.0, ["↑↓", "↵", "⎋"], hint_labels, clip)
 }
 
 /// The card `card` names over everything else in the frame.
@@ -177,22 +184,30 @@ priv fn view_emit_panel_card(mut vs: LauncherViewState, card: PanelCard, open_wi
         PanelCard.AxPrimer { copied, emoji, window_mgmt } => {
             view_emit_card_frame(mut vs, r, full_clip)
             view_emit_card_badge(mut vs, r, "accessibility", full_clip)
-            view_card_line(mut vs, r, r.y + 54.0, if window_mgmt { "Allow Accessibility for Windows" } else { "Allow Accessibility to Paste" }, TYPE_HEADLINE, 2, Ink.Title, State.Rest, full_clip)
+            let headline = if window_mgmt {
+                tr(vs.french, "Allow Accessibility for Windows", "Autoriser l’accessibilité pour les fenêtres")
+            } else {
+                tr(vs.french, "Allow Accessibility to Paste", "Autoriser l’accessibilité pour coller")
+            }
+            view_card_line(mut vs, r, r.y + 54.0, headline, TYPE_HEADLINE, 2, Ink.Title, State.Rest, full_clip)
             if window_mgmt {
-                view_card_line(mut vs, r, r.y + 80.0, "Enable Switchblade in Privacy → Accessibility", TYPE_UI, 0, Ink.Quiet, State.Rest, full_clip)
+                let sub = tr(vs.french, "Enable Switchblade in Privacy → Accessibility", "Activez Switchblade dans Confidentialité → Accessibilité")
+                view_card_line(mut vs, r, r.y + 80.0, sub, TYPE_UI, 0, Ink.Quiet, State.Rest, full_clip)
             } else {
                 view_emit_ax_subline(mut vs, r, r.y + 80.0, copied, emoji, full_clip)
             }
             let cr = ax_primer_cancel_rect()
             view_card_pill(mut vs, cr, GlassTone.ChipActive, GlassTone.Hairline, full_clip)
-            view_ink_text(mut vs, cr.offset(0.0, (cr.h - 20.0) * 0.5).with_h(20.0), full_clip, "Not Now", TYPE_BODY, 1, 1 | RUN_OV, Ink.Quiet, State.Rest)
+            let not_now = tr(vs.french, "Not Now", "Plus tard")
+            view_ink_text(mut vs, cr.offset(0.0, (cr.h - 20.0) * 0.5).with_h(20.0), full_clip, not_now, TYPE_BODY, 1, 1 | RUN_OV, Ink.Quiet, State.Rest)
             let br = ax_primer_btn_rect()
             let bw = ControlWeight.Tint
             view_control_pill(mut vs, br, full_clip, RADIUS_INNER, LAYER_OV, bw)
-            let lw = view_text_w("Open Settings", TYPE_BODY, 2)
-            let cap_w = mini_keycaps_w_for("↵", vs.linux_keys)
+            let open_lbl = tr(vs.french, "Open Settings", "Ouvrir les réglages")
+            let lw = view_text_w(open_lbl, TYPE_BODY, 2)
+            let cap_w = mini_keycaps_w_for("↵", vs.linux_keys, vs.french)
             let lx = br.x + (br.w - (lw + 6.0 + cap_w)) * 0.5
-            view_ink_text(mut vs, ui.Rect { x: lx, y: br.y + (br.h - 20.0) * 0.5, w: lw + 4.0, h: 20.0 }, full_clip, "Open Settings", TYPE_BODY, 2, RUN_OV, bw.ink(), State.Rest)
+            view_ink_text(mut vs, ui.Rect { x: lx, y: br.y + (br.h - 20.0) * 0.5, w: lw + 4.0, h: 20.0 }, full_clip, open_lbl, TYPE_BODY, 2, RUN_OV, bw.ink(), State.Rest)
             let _ = view_emit_mini_keycaps(mut vs, lx + lw + 6.0 + cap_w, br.y + (br.h - 18.0) * 0.5, "↵", full_clip, LAYER_OV, false)
         }
         PanelCard.OpenWith { shown } => view_emit_open_with_card(mut vs, r, open_with, shown, full_clip)

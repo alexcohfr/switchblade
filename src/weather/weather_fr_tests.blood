@@ -1,0 +1,235 @@
+/// French Weather localisation tests: command phrases, place labels, conditions, dates, metric
+/// defaults, geocoding requests and English preservation.
+namespace switchblade
+
+test "French weather phrases extract cities, keep articles, and ignore ordinary searches" {
+    assert weather_phrase_city("météo Paris") == Option<str>.Some("Paris")
+    assert weather_phrase_city("meteo a paris") == Option<str>.Some("paris")
+    assert weather_phrase_city("Météo à Paris") == Option<str>.Some("Paris")
+    assert weather_phrase_city("météo à La Rochelle") == Option<str>.Some("La Rochelle")
+    assert weather_phrase_city("météo Le Havre") == Option<str>.Some("Le Havre")
+    assert weather_phrase_city("météo Les Sables-d’Olonne") == Option<str>.Some("Les Sables-d’Olonne")
+    assert weather_phrase_city("weather in Paris") == Option<str>.Some("Paris")
+    assert weather_phrase_city("Paris météo") == Option<str>.Some("Paris")
+    assert weather_phrase_city("prévisions météo Paris") == Option<str>.Some("Paris")
+    assert weather_phrase_city("quel temps fait-il à Paris") == Option<str>.Some("Paris")
+    assert weather_phrase_city("Quel temps fait-il à Paris ?") == Option<str>.Some("Paris")
+    assert weather_phrase_city("Quel temps fera-t-il demain à Nantes ?") == Option<str>.Some("Nantes")
+    assert weather_phrase_city("météo demain") == Option<str>.Some("")
+    assert weather_phrase_city("météo demain à La Rochelle") == Option<str>.Some("La Rochelle")
+    assert weather_phrase_city("météo à Lyon aujourd’hui") == Option<str>.Some("Lyon")
+    assert weather_phrase_city("temps à Paris") == Option<str>.Some("Paris")
+    assert weather_phrase_city("météo") == Option<str>.Some("")
+    assert weather_phrase_city("weather") == Option<str>.Some("")
+    assert weather_phrase_city("quel temps") == Option<str>.Some("")
+
+    // Non-weather queries must never be swallowed.
+    assert weather_phrase_city("quel jour") is .None
+    assert weather_phrase_city("quelle heure") is .None
+    assert weather_phrase_city("il fait") is .None
+    assert weather_phrase_city("il fait beau") is .None
+    assert weather_phrase_city("temps de cuisson") is .None
+    assert weather_phrase_city("temps partiel") is .None
+    assert weather_phrase_city("Paris") is .None
+    assert weather_phrase_city("") is .None
+
+    assert weather_search_city("météo à La Rochelle") == "La Rochelle"
+    assert weather_search_city("météo Le Havre") == "Le Havre"
+    assert weather_search_city("Paris") == "Paris"
+    assert weather_search_city("quel jour") == "quel jour"
+}
+
+test "French conditions, wind cardinals, dates and place labels localize while English stays intact" {
+    let (sun, sun_sym, _) = weather_cond_info_lang(0u16, true, true)
+    assert sun == "Ensoleillé" && sun_sym == "sun.max.fill"
+    let (clear, _, _) = weather_cond_info_lang(0u16, false, true)
+    assert clear == "Dégagé"
+    let (partly, _, _) = weather_cond_info_lang(2u16, true, true)
+    assert partly == "Partiellement nuageux"
+    let (rain, _, _) = weather_cond_info_lang(63u16, true, true)
+    assert rain == "Pluie"
+    let (storm, _, _) = weather_cond_info_lang(95u16, true, true)
+    assert storm == "Orage"
+    let (en_sun, _, _) = weather_cond_info_lang(0u16, true, false)
+    assert en_sun == "Sunny"
+
+    assert weather_wind_cardinal_lang(0u16, true) == "N"
+    assert weather_wind_cardinal_lang(45u16, true) == "NE"
+    assert weather_wind_cardinal_lang(90u16, true) == "E"
+    assert weather_wind_cardinal_lang(180u16, true) == "S"
+    assert weather_wind_cardinal_lang(225u16, true) == "SO"
+    assert weather_wind_cardinal_lang(270u16, true) == "O"
+    assert weather_wind_cardinal_lang(315u16, true) == "NO"
+    assert weather_wind_cardinal(270u16) == "W"
+    assert weather_fmt_wind_lang(124, 270u16, WeatherUnits.Imperial, true) == "12 mph O"
+    assert weather_fmt_wind(124, 270u16, WeatherUnits.Imperial) == "12 mph W"
+
+    assert weather_day_label_lang("2026-11-26", 0, true) == "Aujourd’hui"
+    assert weather_day_label_lang("2026-11-27", 1, true) == "Ven."
+    assert weather_day_label_lang("2026-11-29", 3, true) == "Dim."
+    assert weather_day_label_lang("2026-11-27", 1, false) == "Fri"
+    assert weather_hour_label_lang("2026-11-26T14:00", 0, true) == "Maintenant"
+    assert weather_hour_label_lang("2026-11-26T14:00", 1, true) == "14h"
+    assert weather_hour_label_lang("2026-11-26T00:00", 1, true) == "0h"
+    assert weather_hour_label_lang("2026-11-26T14:00", 0, false) == "Now"
+    assert weather_hour_label_lang("2026-11-26T14:00", 1, false) == "2p"
+
+    let london = WxPlace { name: "London", admin1: "England", country: "United Kingdom", country_code: "GB", lat: 51.5, lon: -0.12 }
+    assert london.label_lang(true) == "Londres, Angleterre"
+    assert london.detail_lang(true) == "Angleterre, Royaume-Uni"
+    assert london.label() == "London, England"
+    assert london.detail() == "England, United Kingdom"
+
+    let paris = WxPlace { name: "Paris", admin1: "Île-de-France", country: "France", country_code: "FR", lat: 48.85, lon: 2.35 }
+    assert paris.label_lang(true) == "Paris, Île-de-France"
+
+    let tokyo = WxPlace { name: "Tokyo", admin1: "Tokyo", country: "Japan", country_code: "JP", lat: 35.6, lon: 139.6 }
+    assert tokyo.detail_lang(true) == "Japon" && tokyo.label_lang(true) == "Tokyo, Japon"
+    let sg = WxPlace { name: "Singapore", admin1: "Singapore", country: "Singapore", country_code: "SG", lat: 1.35, lon: 103.82 }
+    assert sg.detail_lang(true) == "" && sg.label_lang(true) == "Singapour"
+    let ny = WxPlace { name: "New York", admin1: "New York", country: "United States", country_code: "US", lat: 40.7, lon: -74.0 }
+    assert ny.label_lang(true) == "New York, États-Unis"
+    let la = WxPlace { name: "Los Angeles", admin1: "California", country: "United States", country_code: "US", lat: 34.05, lon: -118.24 }
+    assert la.label_lang(true) == "Los Angeles, Californie"
+}
+
+test "French forecast parses 24-hour labels, French weekdays, metric units and localized summaries" {
+    let w = WeatherState.new()
+    WeatherState.set_language(mut w, true)
+    WeatherState.apply_prefs(mut w, "", "-\tUS")
+    assert w.french && w.units is WeatherUnits.Metric
+    WeatherState.parse_tsv(mut w, "NOW\tParis, Île-de-France\t180\t170\t2\t1\t55\t120\t225\t0\t1795608000\nHR\t2026-11-26T14:00\t180\t2\t10\nHR\t2026-11-26T15:00\t190\t1\t5\nDAY\t2026-11-26\t200\t110\t2\t10\nDAY\t2026-11-27\t210\t120\t61\t60\n")
+    assert w.status is WeatherStatus.Ready && w.units is WeatherUnits.Metric
+    assert w.hourly[0].label == "Maintenant" && w.hourly[1].label == "15h"
+    assert w.daily[0].day_label == "Aujourd’hui" && w.daily[1].day_label == "Ven."
+    assert WeatherState.root_preview(w) == "18°C Partiellement nuageux · Max:20°C Min:11°C · Paris"
+    assert WeatherState.summary_text(w) == "Paris, Île-de-France : 18°C Partiellement nuageux (Ressenti 17°C, Humidité 55 %, Vent 12 km/h SO)"
+
+    // A picked unit still overrides the French metric default.
+    let picked = WeatherState.new()
+    WeatherState.set_language(mut picked, true)
+    WeatherState.apply_prefs(mut picked, "Paris\nunits\tF\n", "-\tFR")
+    assert picked.units is WeatherUnits.Imperial && picked.units_picked
+
+    // English defaults and error strings stay unchanged.
+    let en = WeatherState.new()
+    WeatherState.apply_prefs(mut en, "", "-\tUS")
+    assert en.units is WeatherUnits.Imperial && !en.french
+    WeatherState.parse_tsv(mut en, "NOW\tAustin, Texas\t742\t735\t0\t1\t48\t85\t180\t1\t1795608000\nHR\t2026-11-26T14:00\t742\t0\t0\nDAY\t2026-11-26\t780\t560\t0\t0\n")
+    assert en.hourly[0].label == "Now" && en.daily[0].day_label == "Today"
+    assert std.text.starts_with(WeatherState.summary_text(en), "Austin, Texas: 74°F Sunny (Feels like 74°F, Humidity 48%, Wind 9 mph S)")
+
+    let err = WeatherState.new()
+    WeatherState.set_language(mut err, true)
+    WeatherState.parse_tsv(mut err, "ERR\tLocation not found: Atlantis\n")
+    assert err.error_msg == "Ville introuvable : Atlantis"
+    WeatherState.parse_tsv(mut err, "ERR\tUnable to look up Atlantis\n")
+    assert err.error_msg == "Impossible de rechercher Atlantis"
+    WeatherState.parse_tsv(mut err, "ERR\tUnable to reach weather service\n")
+    assert err.error_msg == "Impossible de joindre le service météo"
+    WeatherState.parse_tsv(mut err, "ERR\tUnable to determine location\n")
+    assert err.error_msg == "Impossible de déterminer la position"
+    WeatherState.parse_tsv(mut err, "")
+    assert err.error_msg == "Météo indisponible"
+    assert weather_error_fr("Weather unavailable") == "Météo indisponible"
+    assert weather_error_fr("unknown") == "unknown"
+}
+
+test "French demo uses metric temperatures and localized labels" {
+    let d = WeatherState.demo_in(WeatherUnits.Metric, true)
+    assert d.french && d.units is WeatherUnits.Metric
+    assert d.location_label == "San Francisco, Californie"
+    assert d.temp_x10 == 179 && d.units is WeatherUnits.Metric
+    assert d.hourly[0].label == "Maintenant" && d.hourly[1].label == "13h"
+    assert d.daily[0].day_label == "Aujourd’hui" && d.daily[1].day_label == "Ven."
+    assert WeatherState.root_preview(d) == "18°C Partiellement nuageux · Max:20°C Min:11°C · San Francisco"
+
+    let en = WeatherState.demo_in(WeatherUnits.Imperial)
+    assert !en.french && en.location_label == "San Francisco, California"
+    assert en.hourly[0].label == "Now" && en.daily[0].day_label == "Today"
+    assert std.text.starts_with(WeatherState.root_preview(en), "64°F Partly Cloudy · H:68°F L:52°F · San Francisco")
+}
+
+test "French local suggestions match accents and localized names while preserving articles" {
+    let marseille = weather_local_suggestions_lang("marseille", true)
+    assert marseille.len() >= 1 && marseille[0].name == "Marseille"
+    assert marseille[0].label_lang(true) == "Marseille, Provence-Alpes-Côte d’Azur"
+
+    let geneve = weather_local_suggestions_lang("geneve", true)
+    assert geneve.len() >= 1 && geneve[0].name == "Geneva" && geneve[0].label_lang(true) == "Genève, Suisse"
+    let londres = weather_local_suggestions_lang("londres", true)
+    assert londres.len() >= 1 && londres[0].name == "London" && londres[0].label_lang(true) == "Londres, Angleterre"
+
+    let rochelle = weather_local_suggestions_lang("la rochelle", true)
+    assert rochelle.len() >= 1 && rochelle[0].name == "La Rochelle"
+    let havre = weather_local_suggestions_lang("le havre", true)
+    assert havre.len() >= 1 && havre[0].name == "Le Havre"
+    let sables = weather_local_suggestions_lang("les sables", true)
+    assert sables.len() >= 1 && sables[0].name == "Les Sables-d’Olonne"
+
+    let sg = WeatherSuggestState {}
+    assert weather_exact_known_place(sg, "météo Paris") is .Some(p) && p.name == "Paris" && p.country_code == "FR"
+    assert weather_exact_known_place(sg, "météo à La Rochelle") is .Some(lr) && lr.name == "La Rochelle"
+    assert weather_exact_known_place(sg, "météo Les Sables-d’Olonne") is .Some(ls) && ls.name == "Les Sables-d’Olonne"
+    assert weather_exact_known_place(sg, "quel jour") is .None
+    assert weather_exact_known_place(sg, "Paris") is .Some(paris) && paris.country_code == "FR"
+
+    // English ranking keeps its existing source names.
+    let en_paris = weather_local_suggestions("paris")
+    assert en_paris.len() >= 1 && en_paris[0].name == "Paris"
+    assert weather_demo_suggestions_lang("londres", true).len() == 1
+    assert weather_demo_suggestions_lang("london", false).len() == 1
+}
+
+test "French weather network requests use French geocoding and localized fallback labels" {
+    let wx = WeatherNetState {}
+    let spec = weather_net_begin(mut wx, "Paris", WX_FRENCH_FLAG, 1000) ?? { assert false; HttpSpec { url: "" } }
+    assert wx.french && std.text.contains(spec.url, "language=fr")
+    let seq = wx.seq
+    let london_json = "{\"results\":[{\"latitude\":51.5072,\"longitude\":-0.1276,\"name\":\"London\",\"admin1\":\"England\",\"country\":\"United Kingdom\"}]}"
+    match weather_net_step(mut wx, seq, wx_test_resp(200, london_json, 0), 1000, 0) {
+        WxStep.Send { spec, .. } => {
+            assert std.text.starts_with(spec.url, "https://api.open-meteo.com/v1/forecast?")
+            assert wx.label == "Londres, Angleterre"
+        }
+        _ => assert false
+    }
+
+    // Open-Meteo failure falls back to Nominatim with accept-language=fr.
+    let wx2 = WeatherNetState {}
+    let _ = weather_net_begin(mut wx2, "Atlantis", WX_FRENCH_FLAG, 1000)
+    let s2 = wx2.seq
+    match weather_net_step(mut wx2, s2, wx_test_err(), 1000, 0) {
+        WxStep.Send { spec, .. } => assert std.text.ends_with(spec.url, "&accept-language=fr")
+        _ => assert false
+    }
+
+    // IP fallback localises its position label.
+    let wx3 = WeatherNetState {}
+    let _ = weather_net_begin(mut wx3, "", WX_FRENCH_FLAG, 2000)
+    let s3 = wx3.seq
+    let ip_local = "{\"success\":true,\"latitude\":48.85,\"longitude\":2.35,\"city\":\"\",\"region\":\"\"}"
+    match weather_net_step(mut wx3, s3, wx_test_resp(200, ip_local, 0), 2000, 0) {
+        WxStep.Send { .. } => assert wx3.label == "Ma position"
+        _ => assert false
+    }
+    assert std.text.contains(wx_spec_geo_suggest_lang("Paris", true).url, "language=fr&format=json")
+
+    // English requests and fallbacks stay unchanged.
+    let wx_en = WeatherNetState {}
+    let en_spec = weather_net_begin(mut wx_en, "Paris", 0, 1000) ?? { assert false; HttpSpec { url: "" } }
+    assert !wx_en.french && std.text.contains(en_spec.url, "language=en")
+    assert us_spec_uses_en()
+    let ip_en = wx_parse_ip_geo_lang(ip_local, true, false)
+    assert ip_en is .Some(le) && le.label == "Local"
+    let ip_fr = wx_parse_ip_geo_lang(ip_local, true, true)
+    assert ip_fr is .Some(lf) && lf.label == "Ma position"
+    assert weather_net_begin(mut wx_en, "", 0, 2000) is .Some
+    assert wx_en.french == false
+}
+
+priv fn us_spec_uses_en() -> bool {
+    let wx = WeatherNetState {}
+    let spec = weather_net_begin(mut wx, "Paris", 0, 1000) ?? return false
+    std.text.contains(spec.url, "language=en")
+}

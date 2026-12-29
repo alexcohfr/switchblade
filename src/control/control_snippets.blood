@@ -33,7 +33,7 @@ priv fn ctl_mutate_snippets(
                 symbol: SnipEdField { text: json_str(req, "symbol") },
                 content: SnipEdField { text: content },
             }
-            let id = match snippet_edit_verdict(store, ed) {
+            let id = match snippet_edit_verdict(store, ed, false) {
                 SnippetEditVerdict.Refused { note, .. } => return CtlSnippetMutation { reply: ctl_err_json(note) }
                 SnippetEditVerdict.Save { keyword, name, symbol, content } => {
                     let kw_low = std.text.lower(keyword)

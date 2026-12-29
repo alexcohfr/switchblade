@@ -1,0 +1,110 @@
+/// French vocabulary for natural-language calendar drafting: weekdays, months, ordinal days, clocks.
+namespace switchblade
+
+/// Weekday 0=Sunday..6=Saturday from English or French names, including French plurals.
+priv fn cal_weekday_from_word(w: str) -> Option<i64> {
+    match cal_fr_weekday(w) {
+        .Some(v) => .Some(v),
+        .None => dt_weekday_from_name(w),
+    }
+}
+
+/// Full French weekday names and dotted abbreviations only: undotted "sam", "mar", "ven"… collide
+/// with ordinary words and names ("Sam", "mar" as English March) and must stay out of parsing.
+priv fn cal_fr_weekday(w: str) -> Option<i64> {
+    match w {
+        "dimanche" | "dimanches" | "dim." => .Some(0),
+        "lundi" | "lundis" | "lun." => .Some(1),
+        "mardi" | "mardis" | "mar." => .Some(2),
+        "mercredi" | "mercredis" | "mer." => .Some(3),
+        "jeudi" | "jeudis" | "jeu." => .Some(4),
+        "vendredi" | "vendredis" | "ven." => .Some(5),
+        "samedi" | "samedis" | "sam." => .Some(6),
+        _ => .None,
+    }
+}
+
+/// Month 1..12 from English or French names and common French abbreviations.
+priv fn cal_month_from_word(w: str) -> Option<u64> {
+    match cal_fr_month(w) {
+        .Some(m) => .Some(m),
+        .None => dt_month_from_name(w),
+    }
+}
+
+priv fn cal_fr_month(w: str) -> Option<u64> {
+    match w {
+        "janvier" | "janv" | "janv." => .Some(1),
+        "février" | "fevrier" | "févr" | "fevr" | "févr." | "fevr." => .Some(2),
+        "mars" => .Some(3),
+        "avril" | "avr" | "avr." => .Some(4),
+        "mai" => .Some(5),
+        "juin" => .Some(6),
+        "juillet" | "juil" | "juil." => .Some(7),
+        "août" | "aout" => .Some(8),
+        "septembre" | "sept" | "sept." => .Some(9),
+        "octobre" | "oct" | "oct." => .Some(10),
+        "novembre" | "nov" | "nov." => .Some(11),
+        "décembre" | "decembre" | "déc" | "dec" | "déc." | "dec." => .Some(12),
+        _ => .None,
+    }
+}
+
+/// A day of the month from "31", "31st" or French "1er", "2e", "3ème".
+priv fn cal_day_number(w: str) -> Option<u64> {
+    if w.len() == 0 { return .None }
+    let num = dt_parse_digits(w, 0) ?? return .None
+    if num.digits > 2 || num.value < 1 || num.value > 31 { return .None }
+    let sfx = w[num.end..w.len()]
+    if sfx == "" || sfx == "st" || sfx == "nd" || sfx == "rd" || sfx == "th"
+        || sfx == "er" || sfx == "e" || sfx == "eme" || sfx == "ème" {
+        .Some(num.value.to_u64())
+    } else {
+        .None
+    }
+}
+
+/// One lowercase word as a minute of the day: English clocks, French "14h", "14h30", "midi", "minuit".
+priv fn cal_clock_word_any(w: str) -> Option<i64> {
+    if w == "noon" || w == "midi" { return .Some(720) }
+    if w == "midnight" || w == "minuit" { return .Some(0) }
+    let first = dt_parse_digits(w, 0) ?? return .None
+    if first.end < w.len() && w.byte(first.end) == 'h' {
+        if first.digits > 2 || first.value > 23 { return .None }
+        let rest = w[(first.end + 1)..w.len()]
+        if rest.len() == 0 { return .Some(first.value * 60) }
+        if rest.len() <= 2 && std.text.is_ascii_digit(rest.byte(0)) {
+            let m = dt_parse_digits(rest, 0) ?? return .None
+            if m.end == rest.len() && m.value < 60 { return .Some(first.value * 60 + m.value) }
+        }
+        return .None
+    }
+    let c = dt_parse_clock(w) ?? return .None
+    if c.end == w.len() { .Some(c.minutes) } else { .None }
+}
+
+/// Whether a lowercase word can introduce a "for <duration>" clause in English or French.
+priv fn cal_is_for_word(w: str) -> bool {
+    w == "for" || w == "pendant" || w == "pour" || w == "durant" || w == "durée" || w == "duree"
+}
+
+/// Whether a lowercase word can introduce a time ("at 3pm", "à 15h", "de 14h").
+priv fn cal_is_time_lead(w: str) -> bool {
+    w == "at" || w == "from" || w == "@" || w == "à" || w == "a" || w == "de" || w == "vers" || w == "dès" || w == "des" || w == "entre"
+}
+
+/// Whether a lowercase word can introduce an explicit date ("on 31 Dec", "le 31 décembre").
+priv fn cal_is_date_lead(w: str) -> bool {
+    w == "on" || w == "le"
+}
+
+/// Whether this platform has a calendar event provider to create events in.
+pub fn calendar_create_capable(platform: Platform) -> bool {
+    !platform.is_linux()
+}
+
+/// Platform-aware Root event draft: French or English triggers only where creation is supported.
+priv fn parse_calendar_root_query_for_platform(query: str, now_s: i64, tz_offset_s: i64, platform: Platform) -> Option<CalendarDraft> {
+    if !calendar_create_capable(platform) { return Option<CalendarDraft>.None }
+    parse_calendar_root_query(query, now_s, tz_offset_s)
+}

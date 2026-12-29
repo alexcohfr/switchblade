@@ -228,10 +228,10 @@ priv fn ti_field_key(
         if picked.len() > 0 { host_write_clipboard(host, picked) }
         if key == 'x' {
             let (ns, nc, na) = ti_replace_sel(s, c, a, "")
-            app_set_toast(mut st, "Cut", now_ns)
+            app_set_toast(mut st, tr(st.french, "Cut", "Coupé"), now_ns)
             return .Edited { text: ns, caret: nc, anchor: na }
         }
-        app_set_toast(mut st, "Copied", now_ns)
+        app_set_toast(mut st, tr(st.french, "Copied", "Copié"), now_ns)
         return .Handled
     }
     .Ignored
@@ -292,7 +292,7 @@ priv fn query_search_rect(st: LauncherState, vs: LauncherViewState) -> Option<ui
             && !top_is_ans
             && (st.scope is SearchScope.Root)
             && should_show_ask_hint(st.query, st.rows.len())
-        let w = if ask_on { PANEL_W - SPINE_X * 2.0 - view_ask_hint_w_for(vs.linux_keys) - 16.0 } else { PANEL_W - SPINE_X * 2.0 }
+        let w = if ask_on { PANEL_W - SPINE_X * 2.0 - view_ask_hint_w_for_lang(vs.linux_keys, vs.french) - 16.0 } else { PANEL_W - SPINE_X * 2.0 }
         return .Some(ui.Rect.new(SPINE_X, 11.0, w, 34.0))
     }
     if ql_picker_open(st) || settings_has_page(st) { return .None }
@@ -409,7 +409,7 @@ priv fn app_commit_query_edit(
     st.input.query_cursor = nc
     st.input.query_anchor = na
     st.input.query_sel_all = false
-    if st.mode is ViewMode.Root { dt_sync_memo(mut st.input.dt_memo, st.query) }
+    if st.mode is ViewMode.Root { dt_sync_memo(mut st.input.dt_memo, st.query, st.french) }
     if st.query.len() == 0 { st.panel.labs_root_expanded = false }
     let _ = app_clear_system_confirm(mut st)
     app_clear_toast(mut st)
@@ -521,9 +521,9 @@ priv fn app_try_query_edit_key(
         if picked.len() > 0 { host_write_clipboard(host, picked) }
         if key == 'x' {
             app_commit_query_edit(mut st, mut vs, host, ti_replace_sel(st.query, st.input.query_cursor, st.input.query_anchor, ""))
-            app_set_toast(mut st, "Cut", now_ns)
+            app_set_toast(mut st, tr(st.french, "Cut", "Coupé"), now_ns)
         } else {
-            app_set_toast(mut st, "Copied", now_ns)
+            app_set_toast(mut st, tr(st.french, "Copied", "Copié"), now_ns)
         }
         return true
     }
@@ -558,10 +558,11 @@ priv fn push_opt_text_field(mut out: Vec<TextFieldSpec>, rect: Option<ui.Rect>, 
 priv fn app_text_fields(st: LauncherState, vs: LauncherViewState) -> Vec<TextFieldSpec> needs { TextMeasure } {
     let out: Vec<TextFieldSpec> = []
     if !st.visible { return out }
+    let fr = st.french
     match st.overlay.card {
         PanelCard.AxPrimer { .. } => return out
         PanelCard.OpenWith { shown } => {
-            push_text_field(mut out, open_with_input_rect(shown), "Filter apps")
+            push_text_field(mut out, open_with_input_rect(shown), tr(fr, "Filter apps", "Filtrer les applications"))
             return out
         }
         PanelCard.None => ()
@@ -573,69 +574,69 @@ priv fn app_text_fields(st: LauncherState, vs: LauncherViewState) -> Vec<TextFie
     }
     if st.overlay.actions.recording() { return out }
     if st.overlay.actions.open {
-        push_text_field(mut out, actions_search_rect(st.overlay.actions), "Filter actions")
+        push_text_field(mut out, actions_search_rect(st.overlay.actions), tr(fr, "Filter actions", "Filtrer les actions"))
         return out
     }
     if template_form_open(st) {
         let form = st.overlay.tpl_form
         let n = std.num.min(form.fields.len(), form.inputs.len())
-        for i: u64 in 0..n { push_text_field(mut out, tpl_field_rect(i), "Field") }
+        for i: u64 in 0..n { push_text_field(mut out, tpl_field_rect(i), tr(fr, "Field", "Champ")) }
         return out
     }
     if emoji_combo_editor_open(st) {
-        push_text_field(mut out, emoji_combo_input_rect(st.overlay.combo_ed.current.len() > 0), "Combo name")
+        push_text_field(mut out, emoji_combo_input_rect(st.overlay.combo_ed.current.len() > 0), tr(fr, "Combo name", "Nom de la combinaison"))
         return out
     }
     if snip_editor_open(st) {
-        push_text_field(mut out, snip_ed_field_rect(SnippetField.Name), "Name")
-        push_text_field(mut out, snip_ed_field_rect(SnippetField.Keyword), "Keyword")
-        push_text_field(mut out, snip_ed_field_rect(SnippetField.Content), "Text")
-        push_text_field(mut out, snip_ed_field_rect(SnippetField.Symbol), "Symbol")
+        push_text_field(mut out, snip_ed_field_rect(SnippetField.Name), tr(fr, "Name", "Nom"))
+        push_text_field(mut out, snip_ed_field_rect(SnippetField.Keyword), tr(fr, "Keyword", "Mot-clé"))
+        push_text_field(mut out, snip_ed_field_rect(SnippetField.Content), tr(fr, "Text", "Texte"))
+        push_text_field(mut out, snip_ed_field_rect(SnippetField.Symbol), tr(fr, "Symbol", "Symbole"))
         return out
     }
     if win_layout_editor_open(st) {
-        push_text_field(mut out, win_layout_input_rect(), "Layout name")
+        push_text_field(mut out, win_layout_input_rect(), tr(fr, "Layout name", "Nom de la disposition"))
         return out
     }
     match st.mode {
         ViewMode.Onboarding => {
-            if st.onb_step() is OnbStep.TryIt { push_text_field(mut out, onb_field_rect(), "Try It") }
+            if st.onb_step() is OnbStep.TryIt { push_text_field(mut out, onb_field_rect(), tr(fr, "Try It", "Essayer")) }
         }
         ViewMode.Root => {
             if root_has_staged_create_event(st) {
-                push_text_field(mut out, calendar_input_rect(vs), "Event description")
+                push_text_field(mut out, calendar_input_rect(vs), tr(fr, "Event description", "Description de l’événement"))
             } else {
-                push_opt_text_field(mut out, query_search_rect(st, vs), "Search")
+                push_opt_text_field(mut out, query_search_rect(st, vs), tr(fr, "Search", "Rechercher"))
             }
         }
         ViewMode.Settings => match st.panel.settings.page {
-            SettingsPage.None => push_opt_text_field(mut out, vs.mode_search, "Filter settings")
-            SettingsPage.IgnoredApps { .. } => push_text_field(mut out, settings_page_input_rect(), "App identifier")
-            SettingsPage.IgnoredPatterns { .. } => push_text_field(mut out, settings_page_input_rect(), "Pattern")
-            SettingsPage.OpenCodeUrl { .. } => push_text_field(mut out, settings_page_input_rect(), "Server URL")
-            SettingsPage.AiModel { .. } => push_text_field(mut out, settings_page_input_rect(), SettingRow.AiCommandsModel.title())
-            SettingsPage.OpenCodePassword { has_existing, .. } => push_text_field(mut out, settings_pw_input_rect(has_existing), "Password")
-            SettingsPage.Applications { .. } => push_opt_text_field(mut out, vs.mode_search, "Search applications")
-            SettingsPage.Currency { .. } => push_opt_text_field(mut out, vs.mode_search, "Search currencies")
+            SettingsPage.None => push_opt_text_field(mut out, vs.mode_search, tr(fr, "Filter settings", "Filtrer les réglages"))
+            SettingsPage.IgnoredApps { .. } => push_text_field(mut out, settings_page_input_rect(), tr(fr, "App identifier", "Identifiant de l’application"))
+            SettingsPage.IgnoredPatterns { .. } => push_text_field(mut out, settings_page_input_rect(), tr(fr, "Pattern", "Motif"))
+            SettingsPage.OpenCodeUrl { .. } => push_text_field(mut out, settings_page_input_rect(), tr(fr, "Server URL", "URL du serveur"))
+            SettingsPage.AiModel { .. } => push_text_field(mut out, settings_page_input_rect(), settings_row_title(SettingRow.AiCommandsModel, st.platform, fr))
+            SettingsPage.OpenCodePassword { has_existing, .. } => push_text_field(mut out, settings_pw_input_rect(has_existing), tr(fr, "Password", "Mot de passe"))
+            SettingsPage.Applications { .. } => push_opt_text_field(mut out, vs.mode_search, tr(fr, "Search applications", "Rechercher des applications"))
+            SettingsPage.Currency { .. } => push_opt_text_field(mut out, vs.mode_search, tr(fr, "Search currencies", "Rechercher des devises"))
             SettingsPage.Aliases { .. } | SettingsPage.Fallbacks { .. } | SettingsPage.Hyperkey { .. } => ()
         }
         ViewMode.Quicklinks => {
             if ql_picker_open(st) {
-                push_opt_text_field(mut out, vs.mode_search, "Search applications")
+                push_opt_text_field(mut out, vs.mode_search, tr(fr, "Search applications", "Rechercher des applications"))
             } else if st.overlay.ql_editor.editing {
-                push_text_field(mut out, ql_editor_field_rect(QuicklinkField.Keyword), "Keyword")
-                push_text_field(mut out, ql_editor_field_rect(QuicklinkField.Name), "Name")
-                push_text_field(mut out, ql_editor_field_rect(QuicklinkField.Url), "Link")
+                push_text_field(mut out, ql_editor_field_rect(QuicklinkField.Keyword), tr(fr, "Keyword", "Mot-clé"))
+                push_text_field(mut out, ql_editor_field_rect(QuicklinkField.Name), tr(fr, "Name", "Nom"))
+                push_text_field(mut out, ql_editor_field_rect(QuicklinkField.Url), tr(fr, "Link", "Lien"))
             } else {
-                push_opt_text_field(mut out, vs.mode_search, "Search")
+                push_opt_text_field(mut out, vs.mode_search, tr(fr, "Search", "Rechercher"))
             }
         }
-        ViewMode.Translate => push_text_field(mut out, tr_text_rect(false), "Source")
+        ViewMode.Translate => push_text_field(mut out, tr_text_rect(false), tr(fr, "Source", "Texte source"))
         ViewMode.Chat => {
-            if !st.chat.picker.open { push_opt_text_field(mut out, vs.mode_search, "Search") }
+            if !st.chat.picker.open { push_opt_text_field(mut out, vs.mode_search, tr(fr, "Search", "Rechercher")) }
         }
         ViewMode.Camera | ViewMode.AppIcon | ViewMode.SystemMonitor | ViewMode.Speedtest | ViewMode.Uninstall => ()
-        _ => push_opt_text_field(mut out, vs.mode_search, "Search")
+        _ => push_opt_text_field(mut out, vs.mode_search, tr(fr, "Search", "Rechercher"))
     }
     out
 }

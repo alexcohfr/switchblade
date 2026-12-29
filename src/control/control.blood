@@ -63,6 +63,29 @@ priv fn ctl_mode_name(m: ViewMode) -> str {
 /// Parse a `ViewMode` name or alias shared across CLI `--mode`, `ctl mode`, MCP, and `dev-session.tsv`.
 pub fn ViewMode.parse(raw: str) -> Option<ViewMode> {
     match std.text.lower(std.text.trim(raw)) {
+        "accueil" => .Some(ViewMode.Root)
+        "presse-papiers" | "presse-papier" | "presse papiers" => .Some(ViewMode.Clipboard)
+        "émoji" | "émojis" | "emojis" => .Some(ViewMode.Emoji)
+        "caméra" | "miroir" => .Some(ViewMode.Camera)
+        "processus" => .Some(ViewMode.Processes)
+        "météo" | "meteo" => .Some(ViewMode.Weather)
+        "agenda" | "calendrier" => .Some(ViewMode.Schedule)
+        "discussion" | "demander" => .Some(ViewMode.Chat)
+        "son" => .Some(ViewMode.Audio)
+        "extrait" | "extraits" => .Some(ViewMode.Snippets)
+        "liens rapides" | "liens-rapides" => .Some(ViewMode.Quicklinks)
+        "dictionnaire" | "définir" | "definir" => .Some(ViewMode.Dictionary)
+        "minuteur" | "minuteurs" | "minuterie" => .Some(ViewMode.Timers)
+        "onglet" | "onglets" => .Some(ViewMode.Tabs)
+        "fenêtre" | "fenêtres" | "fenetre" | "fenetres" => .Some(ViewMode.Windows)
+        "calculs" | "historique des calculs" => .Some(ViewMode.CalcHistory)
+        "stockage" | "disque" => .Some(ViewMode.Storage)
+        "réglages" | "reglages" | "préférences" | "paramètres" | "parametres" => .Some(ViewMode.Settings)
+        "icône" | "icone" => .Some(ViewMode.AppIcon)
+        "moniteur" => .Some(ViewMode.SystemMonitor)
+        "traduire" | "traducteur" | "traduction" => .Some(ViewMode.Translate)
+        "bienvenue" => .Some(ViewMode.Onboarding)
+        "test de débit" | "test de debit" => .Some(ViewMode.Speedtest)
         "root" | "main" | "home" => .Some(ViewMode.Root), "clipboard" | "clip" => .Some(ViewMode.Clipboard),
         "gif" | "gifs" => .Some(ViewMode.Gif),
         "speedtest" => .Some(ViewMode.Speedtest),
@@ -278,7 +301,7 @@ priv fn ctl_mutate_quicklinks(
                 .None => (json_str(req, "name"), json_str(req, "symbol"), json_str(req, "app"))
             }
             let nm = if std.text.trim(nm_in).len() > 0 { nm_in } else { kw.clone() }
-            let (nx, err) = quicklinks_upsert(links, orig, QuicklinkInput { keyword: kw.clone(), name: nm.clone(), url: json_str(req, "url"), symbol: sym_in, app: app_in })
+            let (nx, err) = quicklinks_upsert(links, orig, QuicklinkInput { keyword: kw.clone(), name: nm.clone(), url: json_str(req, "url"), symbol: sym_in, app: app_in }, false)
             if err.len() > 0 { return CtlQuicklinkMutation { reply: ctl_err_json(err) } }
             if prev is .Some { renamed = quicklink_rename_pair(orig, kw) }
             let rep = ctl_ok_saved_quicklink(nx, kw)
@@ -299,7 +322,7 @@ priv fn ctl_mutate_quicklinks(
             let nm_in = json_trimmed(req, "name")
             let kw = if kw_in.len() > 0 { kw_in } else { sug_kw }
             let nm = if nm_in.len() > 0 { nm_in } else { sug_nm }
-            let (nx, err) = quicklinks_upsert(links, "", QuicklinkInput { keyword: kw.clone(), name: nm.clone(), url: sug_url.clone(), symbol: sug_sym.clone(), app: "" })
+            let (nx, err) = quicklinks_upsert(links, "", QuicklinkInput { keyword: kw.clone(), name: nm.clone(), url: sug_url.clone(), symbol: sug_sym.clone(), app: "" }, false)
             if err.len() > 0 { return CtlQuicklinkMutation { reply: ctl_err_json(err) } }
             let rep = ctl_ok_saved_quicklink(nx, kw)
             (nx, kw.clone(), kw, rep)
@@ -341,11 +364,11 @@ priv fn ctl_search_limit(req: std.json.Value) -> u64 {
 }
 
 priv fn ctl_find_exact_cmd(cmds: Vec<SystemCmd>, query: str) -> Option<(CmdId, bool)> {
-    let low = std.text.lower(std.text.trim(query))
+    let low = fr_cmd_lower(std.text.trim(query))
     for i: u64 in 0..cmds.len() {
         let c = cmds[i]
         let by_slug = std.text.lower(c.slug) == low
-        if by_slug || c.title_lower == low {
+        if by_slug || c.title_lower == low || (c.english_title.len() > 0 && std.text.lower(c.english_title) == low) {
             return .Some((CmdId { raw: i.to_u32() }, by_slug))
         }
     }
@@ -356,7 +379,7 @@ priv fn ctl_live_root_rows(st: LauncherState, q: str, limit: u64, include_clips:
     let now_s = now_epoch_s()
     let allow_priv = st.demo || st.rt.allow_private
     let memo = if allow_priv { st.input.dt_memo.clone() } else { DevToolMemo {} }
-    dt_sync_memo(mut memo, q)
+    dt_sync_memo(mut memo, q, st.french)
     let ctx = app_build_root_query_ctx(st, q, SearchScope.Root, limit, now_s, memo)
     if !allow_priv { ctx.context_sel = "" }
     let rows = if allow_priv {
@@ -365,7 +388,7 @@ priv fn ctl_live_root_rows(st: LauncherState, q: str, limit: u64, include_clips:
         build_root_rows_borrowed(st.catalog.cat, st.idx, st.catalog.cmds, st.catalog.emojis, st.catalog.quicklinks, [], st.catalog.scripts.items, st.live.procs, st.catalog.panes, [], st.catalog.exts.items, st.live.rates.table, st.catalog.usage, st.overrides, q, SearchScope.Root, ctx)
     }
     if include_clips {
-        inject_root_clipboard_hits(mut rows, st.clipboard, st.overrides.clip_in_search, q, now_s, limit)
+        inject_root_clipboard_hits_lang(mut rows, st.clipboard, st.overrides.clip_in_search, q, now_s, limit, st.french)
         inject_root_contact_hits(mut rows, st.live.contacts, st.overrides.contacts_opened, st.platform, q, limit)
     }
     rows
@@ -534,7 +557,7 @@ priv fn ctl_dispatch_live(
                 if m.renamed is .Some(pair) { app_migrate_quicklink_key(mut st, host, move pair) }
                 app_refresh_catalog_targets(mut st, host, now_ns)
                 if st.mode is ViewMode.Quicklinks { app_refilter_quicklinks(mut st, m.select_kw) }
-                if m.toast_kw.len() > 0 && st.visible { app_set_toast(mut st, "Saved quicklink \"${m.toast_kw}\"", now_ns) }
+                if m.toast_kw.len() > 0 && st.visible { app_set_toast(mut st, tr(st.french, "Saved quicklink \"${m.toast_kw}\"", "Lien rapide « ${m.toast_kw} » enregistré"), now_ns) }
                 st.dirty = true
             }
             m.reply
@@ -574,7 +597,7 @@ priv fn ctl_dispatch_live(
                 if st.is_live() { let url = st.overrides.opencode_url.clone(); let _ = app_oc_set_url(mut st, host, url, now_ns) }
                 if st.visible {
                     let eff = opencode_effective_url(st.overrides.opencode_url)
-                    app_set_toast(mut st, if st.overrides.opencode_url.len() > 0 { "OpenCode URL set to $eff" } else { "OpenCode URL reset to auto-discovery" }, now_ns)
+                    app_set_toast(mut st, if st.overrides.opencode_url.len() > 0 { tr(st.french, "OpenCode URL set to $eff", "URL d’OpenCode : $eff") } else { tr(st.french, "OpenCode URL reset to auto-discovery", "Détection automatique d’OpenCode rétablie") }, now_ns)
                 }
                 st.dirty = true
             }
@@ -587,7 +610,7 @@ priv fn ctl_dispatch_live(
                 st.live.http.oc_pw_cached = configured
                 if st.is_live() { app_oc_on_password_changed(mut st, host, now_ns) }
                 if st.visible {
-                    app_set_toast(mut st, if configured { "OpenCode password saved" } else { "OpenCode password cleared" }, now_ns)
+                    app_set_toast(mut st, if configured { tr(st.french, "OpenCode password saved", "Mot de passe OpenCode enregistré") } else { tr(st.french, "OpenCode password cleared", "Mot de passe OpenCode effacé") }, now_ns)
                 }
                 st.dirty = true
             }
@@ -597,16 +620,17 @@ priv fn ctl_dispatch_live(
     }
 }
 
-priv fn ctl_offline_search_rows(home: str, req: std.json.Value, platform: Platform) -> Vec<DisplayRow> needs { AppServices, std.sys.Fs, std.sys.Clock, std.sys.Random } {
+priv fn ctl_offline_search_rows(home: str, req: std.json.Value, platform: Platform, french: bool = false) -> Vec<DisplayRow> needs { AppServices, std.sys.Fs, std.sys.Clock, std.sys.Random } {
     let q = json_str(req, "query")
     let memo = DevToolMemo {}
-    dt_sync_memo(mut memo, q)
+    dt_sync_memo(mut memo, q, french)
     let links = merge_quicklinks_tsv(load_quicklinks_tsv_raw(home))
     let snips = load_snippet_store(home)
     let rates = rates_decode_cache_tsv(load_rates_cache_tsv(home)).table
     let now_s = now_epoch_s()
     let tz_offset_s = host_tz_offset_s()
     let ctx = RootQueryContext {
+        french,
         now_s,
         tz_offset_s,
         dt_target_tz_offset_s: dt_query_target_offset_s(q, now_s, tz_offset_s),
@@ -620,7 +644,7 @@ priv fn ctl_offline_search_rows(home: str, req: std.json.Value, platform: Platfo
     ov.fallbacks_set = saved_ov.fallbacks_set
     ov.default_currency = saved_ov.default_currency.clone()
     build_root_rows_borrowed(
-        CatalogIndex.new(), SearchIndex.from_entries([]), builtin_commands_for(platform), [],
+        CatalogIndex.new(), SearchIndex.from_entries([]), builtin_commands_localized(platform, french), [],
         links, snips.items, [], [], [], [], [], rates, UsageStore.new(), ov, q, SearchScope.Root, ctx,
     )
 }
@@ -696,7 +720,7 @@ priv fn ctl_offline_mutate_snippets(home: str, op: ControlOp, req: std.json.Valu
 }
 
 /// Offline control fallback when Switchblade.app is not running: config-backed quicklinks/snippets, OpenCode URL/password, active browser tab, and status.
-priv fn ctl_dispatch_offline(home: str, raw_json: str) -> str needs { AppServices, std.sys.Fs, std.sys.Clock, std.sys.Random } {
+priv fn ctl_dispatch_offline(home: str, raw_json: str, french: bool = false) -> str needs { AppServices, std.sys.Fs, std.sys.Clock, std.sys.Random } {
     let req = json_parse(raw_json) ?? return ctl_err_json("invalid json request")
     let op_str = json_str(req, "op")
     let parsed_op = control_parse_op(op_str)
@@ -746,7 +770,7 @@ priv fn ctl_dispatch_offline(home: str, raw_json: str) -> str needs { AppService
             let (_, _, _, reply) = ctl_apply_opencode_password(home, req, true)
             reply
         }
-        ControlOp.Search => ctl_ok_json(ctl_rows_json(ctl_offline_search_rows(home, req, Platform.detect()))),
+        ControlOp.Search => ctl_ok_json(ctl_rows_json(ctl_offline_search_rows(home, req, Platform.detect(), french))),
         ControlOp.Commands => ctl_ok_json(deep_link_catalog_json(Platform.detect())),
         ControlOp.Inspect | ControlOp.Screenshot | ControlOp.LogsTail | ControlOp.Quit
             | ControlOp.Show | ControlOp.Hide | ControlOp.Pin | ControlOp.Reload | ControlOp.ReloadShaders | ControlOp.DevSet

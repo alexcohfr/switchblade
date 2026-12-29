@@ -4,7 +4,7 @@ namespace switchblade
 
 /// One-line preview of `content` expanded with a fixed sample clock. The clipboard and selection
 /// placeholders become bracketed labels, so live data never appears in the editor.
-priv fn snippet_editor_preview_line(content: str) -> str {
+priv fn snippet_editor_preview_line(content: str, french: bool) -> str {
     let sample_now: i64 = days_from_civil(2026, 1, 15) * 86400 + 14 * 3600 + 5 * 60
     let ctx = SnippetExpandContext {
         now_s: sample_now,
@@ -19,18 +19,18 @@ priv fn snippet_editor_preview_line(content: str) -> str {
     }
     let expanded = snippet_expand_with_args(content, ctx, spec.fields, examples).text
     let single = std.text.replace(std.text.replace(expanded, "\r\n", " "), "\n", " ↵ ")
-    "Preview: $single"
+    tr(french, "Preview: $single", "Aperçu : $single")
 }
 
 /// What hovering placeholder chip `i` (in SNIP_ED_TOKENS order) explains.
-priv fn snippet_editor_token_help(i: u64) -> str {
+priv fn snippet_editor_token_help(i: u64, french: bool) -> str {
     match i {
-        0 => "Today · format=\"EEE, MMM d\" · offset=+1w",
-        1 => "Now · format=\"h:mm a\" · offset=+1h",
-        2 => "Weekday · format=\"EEE\" · offset=+1d",
-        3 => "Inserts the clipboard text when you use the snippet",
-        4 => "Inserts selected text when you use the snippet",
-        5 => "Places the caret here after inserting",
+        0 => tr(french, "Today · format=\"EEE, MMM d\" · offset=+1w", "Aujourd’hui · format=\"EEE, MMM d\" · offset=+1w"),
+        1 => tr(french, "Now · format=\"h:mm a\" · offset=+1h", "Maintenant · format=\"h:mm a\" · offset=+1h"),
+        2 => tr(french, "Weekday · format=\"EEE\" · offset=+1d", "Jour de la semaine · format=\"EEE\" · offset=+1d"),
+        3 => tr(french, "Inserts the clipboard text when you use the snippet", "Insère le texte du presse-papiers quand vous utilisez l’extrait"),
+        4 => tr(french, "Inserts selected text when you use the snippet", "Insère le texte sélectionné quand vous utilisez l’extrait"),
+        5 => tr(french, "Places the caret here after inserting", "Place le curseur ici après l’insertion"),
         _ => "",
     }
 }
@@ -51,7 +51,7 @@ priv fn snip_placeholder_intent(content: str, at: u64, word: str) -> bool {
 
 /// A quiet, non-blocking note for the first malformed known placeholder in `content`, or "" when
 /// all built-in placeholders and named fields parse.
-priv fn snippet_editor_placeholder_issue(content: str) -> str {
+priv fn snippet_editor_placeholder_issue(content: str, french: bool) -> str {
     let i: u64 = 0
     while i < content.len() {
         if content.byte(i) != '{' {
@@ -79,12 +79,12 @@ priv fn snippet_editor_placeholder_issue(content: str) -> str {
             let tok = content[i..end].clone()
             let shown = if trunc { tok } else { "$tok…" }
             if word == "date" || word == "time" || word == "day" {
-                return "$shown won't expand. Use format=\"…\" or offset=+1d."
+                return tr(french, "$shown won't expand. Use format=\"…\" or offset=+1d.", "$shown ne sera pas développé. Utilisez format=\"…\" ou offset=+1d.")
             }
-            if word == "argument" { return "Give the field a name: {argument name=\"Name\"}" }
-            if word == "clipboard" { return "$shown won't expand. Write {clipboard} or {clipboard | trim}." }
+            if word == "argument" { return tr(french, "Give the field a name: {argument name=\"Name\"}", "Donnez un nom au champ : {argument name=\"Nom\"}") }
+            if word == "clipboard" { return tr(french, "$shown won't expand. Write {clipboard} or {clipboard | trim}.", "$shown ne sera pas développé. Écrivez {clipboard} ou {clipboard | trim}.") }
             let exact = "{".concat(word).concat("}")
-            return "$shown won't expand. Write $exact exactly."
+            return tr(french, "$shown won't expand. Write $exact exactly.", "$shown ne sera pas développé. Écrivez exactement $exact.")
         }
         i = i + 1
     }

@@ -33,6 +33,14 @@ Linux needs glibc 2.38 or newer (`getconf GNU_LIBC_VERSION`). Make the AppImage 
 > [!WARNING]
 > Uninstall normally moves apps to the Trash, but Homebrew removals are permanent. The optional Deep Clean runs Homebrew’s `--zap`, which can also delete data that isn’t on the list you reviewed.
 
+## Français
+
+Switchblade suit la langue du système au démarrage. Pour forcer le français ou l’anglais, lancez le programme avec `SWITCHBLADE_LANGUAGE=fr` ou `SWITCHBLADE_LANGUAGE=en`. Les démos utilisent l’anglais par défaut.
+
+Dans la barre de recherche, essayez `météo à La Rochelle`, `72 °F en °C`, `500 Mo en Go`, `1 500 dollars en euros`, `15 % de 240`, `demain à 14h30` ou `minuteur 5 minutes`. En français, la virgule sépare les décimales et l’espace sépare les milliers. Utilisez `;` entre les arguments d’une fonction.
+
+Validez une recherche météo avec Entrée pour consulter une ville sans remplacer votre lieu habituel. Pour changer le lieu enregistré, choisissez une ville dans Météo. Essayez aussi `:café` pour un émoji, `$AAPL` pour un cours boursier ou `traduire Bonjour en anglais` pour préparer une traduction à confirmer. Les commandes anglaises et les identifiants `switchblade ctl` restent disponibles.
+
 ## Build
 
 ```sh

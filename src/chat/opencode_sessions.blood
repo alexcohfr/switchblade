@@ -311,20 +311,20 @@ priv fn oc_parse_root_trigger(query: str) -> Option<str> {
 }
 
 /// Subtitle for a Root session row: `<repo> · Working` / `<repo> · Needs Permission` / `<repo> · 4m ago`.
-priv fn oc_session_subtitle(s: OpenCodeSession, now_s: i64) -> str {
+priv fn oc_session_subtitle(s: OpenCodeSession, now_s: i64, french: bool = false) -> str {
     let state_lbl = match s.status {
-        OcStatus.Permission => "Needs Permission"
-        OcStatus.Busy => "Working"
-        OcStatus.Idle => if s.updated_ms > 0 { clip_relative_time(s.updated_ms / 1000, now_s) } else { "Idle" }
+        OcStatus.Permission => tr(french, "Needs Permission", "Approbation requise")
+        OcStatus.Busy => tr(french, "Working", "En cours")
+        OcStatus.Idle => if s.updated_ms > 0 { clip_relative_time(s.updated_ms / 1000, now_s) } else { tr(french, "Idle", "Inactif") }
     }
     if s.dir_name.len() > 0 { "${s.dir_name} · $state_lbl" } else { state_lbl }
 }
 
-priv fn row_from_oc_session(s: OpenCodeSession, now_s: i64, rc: RankReceipt) -> DisplayRow {
+priv fn row_from_oc_session(s: OpenCodeSession, now_s: i64, rc: RankReceipt, french: bool = false) -> DisplayRow {
     DisplayRow {
         kind: DisplayRowKind.OpenCodeSession,
         title: s.title.clone(),
-        subtitle: oc_session_subtitle(s, now_s),
+        subtitle: oc_session_subtitle(s, now_s, french),
         kind_label: "OpenCode",
         copy_text: s.id.clone(),
         uri_key: "oc:${s.id}",
@@ -340,9 +340,9 @@ priv fn row_from_oc_session(s: OpenCodeSession, now_s: i64, rc: RankReceipt) -> 
 @budget(max_heap_allocs: 0)
 priv fn oc_status_word(status: OcStatus) -> str {
     match status {
-        OcStatus.Permission => "permission approval waiting"
-        OcStatus.Busy => "working busy running"
-        OcStatus.Idle => "idle"
+        OcStatus.Permission => "permission approval waiting approbation autorisation attente"
+        OcStatus.Busy => "working busy running en cours travail actif occupation"
+        OcStatus.Idle => "idle inactif inactivité repos"
     }
 }
 
@@ -406,6 +406,7 @@ priv fn rank_root_oc_sessions(
     terms: Vec<str>,
     min_lex: i64,
     ctx: RootQueryContext,
+    french: bool = false,
 ) -> u64 {
     if sessions.len() == 0 { return 0 }
     let ordered = sessions.clone()
@@ -421,7 +422,7 @@ priv fn rank_root_oc_sessions(
                 let post = 24000 + st_bonus - i.to_i64()
                 let rk = pack_rank_key(6, post, 5000, st_bonus, 60000 - i)
                 let rc = RankReceipt { rank_key: rk, stratum: 6, prior_cb: 24000, health_cb: st_bonus, lexical_cb: 5000 }
-                pinned_inline.push(row_from_oc_session(s, ctx.now_s, rc))
+                pinned_inline.push(row_from_oc_session(s, ctx.now_s, rc, french))
                 hits = hits + 1
             }
             return hits
@@ -438,7 +439,7 @@ priv fn rank_root_oc_sessions(
                 let rk = pack_rank_key(6, post, mr.lexical_cb, st_bonus, 60000 - i)
                 let rc = RankReceipt { rank_key: rk, stratum: 6, prior_cb: 20000, health_cb: st_bonus, lexical_cb: mr.lexical_cb, hl_mask64: mr.hl_mask64, class: mr.class }
                 if res_would_enter(matched, rk, ctx.limit) {
-                    res_insert_ranked(mut matched, row_from_oc_session(s, ctx.now_s, rc), ctx.limit)
+                    res_insert_ranked(mut matched, row_from_oc_session(s, ctx.now_s, rc, french), ctx.limit)
                 }
                 hits = hits + 1
             }
@@ -462,7 +463,7 @@ priv fn rank_root_oc_sessions(
             let rk = pack_rank_key(stratum, post, mr.lexical_cb, st_boost, tie)
             let rc = RankReceipt { rank_key: rk, stratum, prior_cb: 1080, health_cb: st_boost, frecency_cb: frec, lexical_cb: mr.lexical_cb, affinity_cb: aff, hl_mask64: mr.hl_mask64, class: mr.class }
             if res_would_enter(ranked, rk, ctx.limit) {
-                res_insert_ranked(mut ranked, row_from_oc_session(s, ctx.now_s, rc), ctx.limit)
+                res_insert_ranked(mut ranked, row_from_oc_session(s, ctx.now_s, rc, french), ctx.limit)
             }
             hits = hits + 1
         }
@@ -489,7 +490,7 @@ priv fn oc_primary_active_session(sessions: Vec<OpenCodeSession>) -> Option<Open
 
 /// Live OpenCode Root widget summary `(badge, title, trail, icon_ink)` when any session is
 /// waiting on permission (`"Needs approval"`) or working (`"Working"` / `"2 working"`).
-priv fn oc_widget_summary(sessions: Vec<OpenCodeSession>) -> Option<(str, str, str, Ink)> {
+priv fn oc_widget_summary(sessions: Vec<OpenCodeSession>, french: bool = false) -> Option<(str, str, str, Ink)> {
     let perm_n: u64 = 0
     let busy_n: u64 = 0
     for s in sessions {
@@ -501,9 +502,9 @@ priv fn oc_widget_summary(sessions: Vec<OpenCodeSession>) -> Option<(str, str, s
     }
     let top = oc_primary_active_session(sessions) ?? return .None
     if perm_n > 0 {
-        .Some(("Needs approval", top.title.clone(), top.dir_name.clone(), Ink.Warn))
+        .Some((tr(french, "Needs approval", "Approbation requise"), top.title.clone(), top.dir_name.clone(), Ink.Warn))
     } else {
-        let badge = if busy_n <= 1 { "Working" } else { "$busy_n working" }
+        let badge = if busy_n <= 1 { tr(french, "Working", "En cours") } else { tr(french, "$busy_n working", "$busy_n en cours") }
         .Some((badge, top.title.clone(), top.dir_name.clone(), Ink.Ok))
     }
 }

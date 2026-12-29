@@ -1,0 +1,339 @@
+/// French localization for the built-in command list. Slugs, actions, support, symbols and English
+/// text stay untouched; French synonyms (with and without accents) are searchable in both languages.
+namespace switchblade
+
+priv struct FrCmdText {
+    title: str
+    subtitle: str
+    keywords: str
+}
+
+priv fn fr_text(title: str, subtitle: str, keywords: str) -> FrCmdText {
+    FrCmdText { title: title.clone(), subtitle: subtitle.clone(), keywords: keywords.clone() }
+}
+
+/// Lowercase ASCII and Latin-1 accented uppercase letters, preserving byte length for highlighting.
+priv fn fr_cmd_lower(s: str) -> str {
+    let out = std.bytes.Bytes.with_capacity(s.len())
+    let i = 0
+    while i < s.len() {
+        let b = s.byte(i)
+        if b == 0xC3 && i + 1 < s.len() {
+            let b2 = s.byte(i + 1)
+            out.push_byte(b)
+            if (b2 >= 0x80 && b2 <= 0x96) || (b2 >= 0x98 && b2 <= 0x9E) {
+                out.push_byte(b2 + 0x20)
+            } else {
+                out.push_byte(b2)
+            }
+            i = i + 2
+        } else if b == 0xC5 && i + 1 < s.len() && s.byte(i + 1) == 0x92 {
+            out.push_byte(0xC5)
+            out.push_byte(0x93)
+            i = i + 2
+        } else if b < 0x80 {
+            out.push_byte(std.text.ascii_lower(b))
+            i = i + 1
+        } else {
+            out.push_byte(b)
+            i = i + 1
+        }
+    }
+    std.bytes.to_str(out.view_of()) ?? ""
+}
+
+priv fn fr_cmd_kw_add(mut kws: Vec<str>, kw: str) {
+    if kw.len() == 0 { return }
+    for k in kws {
+        if k == kw { return }
+    }
+    kws.push(kw.clone())
+}
+
+/// French title, subtitle and accented keyword list for one native command, mirroring the
+/// platform-specific wording of `builtin_commands_for`.
+priv fn fr_cmd_text(action: SystemAction, slug: str, platform: Platform) -> FrCmdText {
+    if slug == CMD_SLUG_QUIT_ALL_APPS {
+        return fr_text("Quitter toutes les applications", "Fermer proprement toutes les applications ouvertes", "quitter fermer toutes applications ouvertes proprement lot")
+    }
+    if slug == CMD_SLUG_QUIT_ALL_OTHER_APPS {
+        return fr_text("Quitter toutes les applications sauf l'active", "Fermer proprement toutes les applications sauf celle au premier plan", "quitter fermer toutes autres applications sauf active premier plan")
+    }
+    match action {
+        SystemAction.OpenClipboard => fr_text("Presse-papiers", "Rechercher le texte et les images copiés", "presse-papiers presse papier historique copié copier coller récent")
+        SystemAction.OpenEmoji => fr_text("Émoji", "Rechercher et copier des émojis", "émoji émojis émoticône émoticônes smiley symboles icônes")
+        SystemAction.OpenCamera => fr_text("Caméra", "Prévisualiser et prendre une photo", "caméra webcam miroir selfie photo capture vidéo")
+        SystemAction.OpenProcesses => fr_text("Processus", "Inspecter les processus et les ports en écoute", "processus tuer forcer quitter port pid processeur mémoire")
+        SystemAction.OpenWeather => fr_text("Météo", "Conditions actuelles et prévisions", "météo prévisions température pluie soleil vent humidité")
+        SystemAction.OpenSchedule => if platform.is_windows() {
+            fr_text("Agenda", "Événements et réunions Outlook à venir", "agenda calendrier réunions événements aujourd'hui demain rendez-vous outlook")
+        } else {
+            fr_text("Agenda", "Événements et réunions à venir", "agenda calendrier réunions événements aujourd'hui demain rendez-vous")
+        }
+        SystemAction.SearchFiles => fr_text("Rechercher des fichiers", "Parcourir et rechercher tous les fichiers indexés", "fichiers dossier documents parcourir portée")
+        SystemAction.OpenChat => fr_text("Demander à l'IA", "Réponse rapide en lecture seule via OpenCode", "ia intelligence artificielle chat opencode assistant question demander")
+        SystemAction.OpenDictionary => fr_text("Dictionnaire et thésaurus", "Définitions, synonymes et origines des mots", "dictionnaire définir définition thésaurus synonymes contraires étymologie origine mot sens")
+        SystemAction.OpenTimers => fr_text("Minuteurs et comptes à rebours", "Lancer des comptes à rebours et des minuteurs Pomodoro", "minuteur minuteurs compte à rebours chronomètre pomodoro alarme réveil horloge")
+        SystemAction.OpenTabs => fr_text("Onglets du navigateur", "Rechercher et basculer entre les onglets ouverts", "onglets navigateur brave chrome safari arc fenêtre url")
+        SystemAction.OpenWindows => fr_text("Basculer de fenêtre", "Rechercher et basculer entre les fenêtres ouvertes", "fenêtre fenêtres basculer changeur focus activer alt tab")
+        SystemAction.OpenStorage => fr_text("Stockage", "Explorer l'utilisation du disque par dossier et fichier", "stockage disque espace utilisation analyseur gros fichiers dossiers taille libre")
+        SystemAction.MediaPlayPause => if platform.is_linux() {
+            fr_text("Lecture / Pause", "Basculer la lecture dans Spotify, le navigateur ou le lecteur multimédia", "lecture pause média musique spotify chanson piste basculer")
+        } else {
+            fr_text("Lecture / Pause", "Basculer la lecture dans Musique, Spotify ou le navigateur", "lecture pause média musique spotify chanson piste basculer")
+        }
+        SystemAction.MediaNext => fr_text("Piste suivante", "Passer à la piste suivante", "suivant passer piste chanson musique média")
+        SystemAction.MediaPrev => fr_text("Piste précédente", "Revenir à la piste précédente", "précédent retour piste chanson musique média")
+        SystemAction.MediaCopyTrack => fr_text("Copier la lecture en cours", "Copier le titre et l'artiste de la piste en cours", "lecture en cours copier chanson piste musique spotify titre artiste")
+        SystemAction.PickColor => fr_text("Prélever une couleur", "Échantillonner une couleur n'importe où à l'écran", "couleur pipette échantillonneur hex rgb hsl oklch palette")
+        SystemAction.OpenGlassSettings => fr_text("Réglages du verre", "Ajuster l'opacité, l'arrière-plan, le contour et le givre", "verre vitre flou opacité thème apparence arrière-plan contraste")
+        SystemAction.OpenWidgets => fr_text("Widgets", "Personnaliser l’accueil et suivre le cours d’une action ou d’une cryptomonnaie", "widgets accueil root personnaliser barre cours bourse action crypto météo minuteurs presse-papiers")
+        SystemAction.SleepDisplays => fr_text("Mettre les écrans en veille", "Éteindre les moniteurs", "écran veille moniteur affichage éteindre")
+        SystemAction.LockScreen => if platform.is_windows() {
+            fr_text("Verrouiller l'écran", "Verrouiller votre PC", "verrouiller session ordinateur écran sécurité")
+        } else if platform.is_linux() {
+            fr_text("Verrouiller l'écran", "Verrouiller votre session", "verrouiller session ordinateur écran sécurité")
+        } else {
+            fr_text("Verrouiller l'écran", "Verrouiller votre Mac", "verrouiller session ordinateur écran sécurité")
+        }
+        SystemAction.StartScreenSaver => if platform.is_windows() {
+            fr_text("Lancer l'économiseur d'écran", "Lancer l'économiseur d'écran Windows", "économiseur écran veille inactivité")
+        } else {
+            fr_text("Lancer l'économiseur d'écran", "Lancer l'économiseur d'écran de macOS", "économiseur écran veille inactivité")
+        }
+        SystemAction.ToggleDarkMode => if platform.is_windows() {
+            fr_text("Basculer le mode sombre", "Basculer le thème des applications et du système", "mode sombre mode clair apparence thème système")
+        } else {
+            fr_text("Basculer le mode sombre", "Basculer l'apparence de macOS", "mode sombre mode clair apparence thème système")
+        }
+        SystemAction.EmptyTrash => if platform.is_windows() {
+            fr_text("Vider la corbeille", "Supprimer définitivement les éléments de la corbeille", "corbeille poubelle supprimer effacer nettoyer")
+        } else {
+            fr_text("Vider la corbeille", "Vider définitivement la corbeille du Finder", "corbeille poubelle supprimer effacer nettoyer")
+        }
+        SystemAction.ReindexFiles => fr_text("Réindexer applications et fichiers", "Analyser à nouveau les applications et reconstruire l'index des fichiers", "réindexer actualiser rafraîchir recharger analyser index fichiers applications catalogue")
+        SystemAction.ReloadApps => if platform.is_windows() {
+            fr_text("Recharger les applications", "Analyser à nouveau le menu Démarrer et les applications du Store", "recharger actualiser rafraîchir analyser applications paquets icônes menu démarrer store")
+        } else if platform.is_linux() {
+            fr_text("Recharger les applications", "Analyser à nouveau les applications du bureau", "recharger actualiser rafraîchir analyser applications paquets icônes")
+        } else {
+            fr_text("Recharger les applications", "Analyser à nouveau les paquets d'applications macOS", "recharger actualiser rafraîchir analyser applications paquets icônes")
+        }
+        SystemAction.ResetAllRanking => fr_text("Réinitialiser tout le classement", "Effacer tout l'historique d'apprentissage et des requêtes", "réinitialiser classement effacer historique apprentissage oublier")
+        SystemAction.UnhideItems => fr_text("Rétablir les éléments masqués", "Restaurer toutes les applications masquées et les fichiers exclus", "rétablir restaurer masqué caché applications exclure fichiers")
+        SystemAction.OpenAudio => fr_text("Son et volume", "Basculer entre les périphériques d'entrée et de sortie et régler le volume", "son audio volume muet enceinte micro microphone entrée sortie casque écouteurs haut-parleur")
+        SystemAction.OpenBluetooth => fr_text("Bluetooth", "Connecter et déconnecter les appareils Bluetooth associés", "bluetooth casque écouteurs enceinte souris clavier trackpad sans fil batterie connecter déconnecter")
+        SystemAction.AudioToggleMute => fr_text("Activer ou couper le son", "Couper ou réactiver le son du système", "muet sourdine couper son silence volume audio")
+        SystemAction.AudioVolumeUp => fr_text("Augmenter le volume", "Augmenter le volume du système de 10 %", "volume monter augmenter plus fort son audio")
+        SystemAction.AudioVolumeDown => fr_text("Baisser le volume", "Baisser le volume du système de 10 %", "volume baisser diminuer moins fort son audio")
+        SystemAction.AudioNextOutput => fr_text("Périphérique de sortie suivant", "Passer à la sortie audio suivante", "audio son suivant sortie enceinte casque écouteurs")
+        SystemAction.AudioNextInput => fr_text("Périphérique d'entrée suivant", "Passer à l'entrée audio suivante", "audio son suivant entrée micro microphone")
+        SystemAction.ScreenOcr => fr_text("OCR de l'écran", "Sélectionner une zone de l'écran et copier le texte", "ocr écran texte capture capture d'écran copier extraire lire")
+        SystemAction.OpenSnippets => fr_text("Extraits", "Rechercher et coller des modèles de texte réutilisables", "extraits modèle texte macro développer raccourci")
+        SystemAction.CreateSnippet => fr_text("Créer un extrait", "Enregistrer un modèle de texte réutilisable", "nouveau ajouter extrait modèle mot-clé expansion")
+        SystemAction.OpenPasteDeck => fr_text("Pile de collage", "Éplucher et coller les éléments en file d'attente dans l'ordre FIFO", "pile collage file attente fifo cartes presse-papiers multiple")
+        SystemAction.ImportLauncher => fr_text("Importer depuis Raycast ou Alfred", "Prévisualiser les extraits et les liens rapides", "migrer importer extraits liens rapides json")
+        SystemAction.EditQuicklinks => fr_text("Liens rapides", "Parcourir, ajouter et modifier des liens rapides dans Switchblade", "liens rapides config url favoris raccourcis modifier ajouter")
+        SystemAction.SaveCurrentPage => fr_text("Enregistrer la page actuelle comme lien rapide", "Enregistrer l'onglet actif du navigateur comme lien rapide", "enregistrer page actuelle site onglet navigateur lien rapide favori url")
+        SystemAction.OpenScriptsFolder => if platform.is_windows() {
+            fr_text("Ouvrir le dossier des scripts", "Ouvrir le dossier scripts de Switchblade dans l'Explorateur", "scripts dossier commandes automatisation personnalisé")
+        } else {
+            fr_text("Ouvrir le dossier des scripts", "Ouvrir ~/.config/switchblade/scripts dans le Finder", "scripts dossier commandes automatisation personnalisé")
+        }
+        SystemAction.ReloadScripts => if platform.is_windows() {
+            fr_text("Recharger les scripts", "Analyser à nouveau le dossier scripts de Switchblade", "recharger actualiser analyser scripts commandes")
+        } else {
+            fr_text("Recharger les scripts", "Analyser à nouveau ~/.config/switchblade/scripts", "recharger actualiser analyser scripts commandes")
+        }
+        SystemAction.ToggleSummonHotkey => if platform.is_windows() {
+            fr_text("Changer le raccourci d'invocation", "Basculer entre Ctrl+Espace et Alt+Espace", "invocation raccourci hotkey utiliser désactiver spotlight espace basculer")
+        } else {
+            fr_text("Changer le raccourci d'invocation", "Basculer entre ⌘Espace et ⌥Espace", "invocation raccourci hotkey utiliser désactiver spotlight espace basculer")
+        }
+        SystemAction.RestoreSpotlightHotkey => fr_text("Rétablir Spotlight ⌘Espace", "Réactiver Spotlight sur ⌘Espace et passer Switchblade sur ⌥Espace", "rétablir restaurer spotlight espace annuler activer défaut raccourci")
+        SystemAction.ToggleDockIcon => fr_text("Afficher ou masquer l'icône du Dock", "Afficher ou masquer Switchblade dans le Dock de macOS", "dock icône masquer afficher application réglages apparence")
+        SystemAction.ToggleMenuBarIcon => if platform.is_windows() {
+            fr_text("Afficher ou masquer l'icône de la zone de notification", "Afficher ou masquer Switchblade dans la zone de notification", "zone de notification icône tray barre des tâches masquer afficher réglages apparence")
+        } else {
+            fr_text("Afficher ou masquer l'icône de la barre des menus", "Afficher ou masquer Switchblade dans la barre des menus de macOS", "barre des menus menubar icône statut masquer afficher réglages apparence")
+        }
+        SystemAction.OpenAppIconStudio => fr_text("Icône de l'application", "Choisir l'icône Vamp ou Velvet", "icône application vamp velvet finition badge studio")
+        SystemAction.CopyLatestDownload => if platform.is_windows() {
+            fr_text("Copier le dernier téléchargement", "Copier le fichier le plus récent de Téléchargements", "copier dernier téléchargement récent fichier téléchargements dossier")
+        } else {
+            fr_text("Copier le dernier téléchargement", "Copier le fichier le plus récent de ~/Downloads", "copier dernier téléchargement récent fichier téléchargements dossier")
+        }
+        SystemAction.OpenLatestDownload => if platform.is_windows() {
+            fr_text("Ouvrir le dernier téléchargement", "Ouvrir le fichier le plus récent de Téléchargements", "ouvrir dernier téléchargement récent fichier téléchargements dossier lancer")
+        } else {
+            fr_text("Ouvrir le dernier téléchargement", "Ouvrir le fichier le plus récent de ~/Downloads", "ouvrir dernier téléchargement récent fichier téléchargements dossier lancer")
+        }
+        SystemAction.OpenSettings => if platform.is_linux() {
+            fr_text("Réglages Switchblade", "Couleur d’accentuation, presse-papiers, mises à jour et fonctions expérimentales", "réglages paramètres préférences thème accent confidentialité autorisations dock")
+        } else {
+            fr_text("Réglages Switchblade", "Apparence, confidentialité et autorisations", "réglages paramètres préférences thème accent confidentialité autorisations dock")
+        }
+        SystemAction.OpenOnboarding => fr_text("Visite de bienvenue", "Rejouer le tour interactif de découverte", "bienvenue visite découverte introduction guide premier lancement tutoriel")
+        SystemAction.CheckUpdates => fr_text("Rechercher des mises à jour", "Mises à jour désactivées dans les versions locales", "mise à jour mises à jour version mise à niveau nouvelle version")
+        SystemAction.InstallUpdate => fr_text("Installer la mise à jour", "Redémarrer Switchblade pour installer la mise à jour", "installer mise à jour mise à niveau redémarrer version")
+        SystemAction.Confetti => fr_text("Confettis", "Inonder l'écran de sang depuis le haut, puis laisser s'écouler", "confettis fête célébrer célébration sang pluie couler")
+        SystemAction.SendFeedback => fr_text("Envoyer un commentaire", "Ouvrir le formulaire d'issue GitHub avec les détails de version", "commentaire avis bug signaler problème github assistance support")
+        SystemAction.QuitSwitchblade => fr_text("Quitter Switchblade", "Fermer Switchblade", "quitter fermer sortir switchblade")
+        SystemAction.Restart => if platform.is_macos() {
+            fr_text("Redémarrer", "Redémarrer votre Mac", "redémarrer redémarrage mac système alimentation ordinateur")
+        } else {
+            fr_text("Redémarrer", "Redémarrer votre ordinateur", "redémarrer redémarrage mac système alimentation ordinateur")
+        }
+        SystemAction.ShutDown => if platform.is_macos() {
+            fr_text("Éteindre", "Éteindre votre Mac", "éteindre arrêter extinction alimentation mac système ordinateur")
+        } else {
+            fr_text("Éteindre", "Éteindre votre ordinateur", "éteindre arrêter extinction alimentation mac système ordinateur")
+        }
+        SystemAction.LogOut => if platform.is_windows() {
+            fr_text("Se déconnecter", "Se déconnecter de votre compte Windows", "déconnecter déconnexion fermer session compte utilisateur")
+        } else if platform.is_linux() {
+            fr_text("Se déconnecter", "Fermer votre session de bureau", "déconnecter déconnexion fermer session compte utilisateur")
+        } else {
+            fr_text("Se déconnecter", "Fermer la session de votre compte utilisateur", "déconnecter déconnexion fermer session compte utilisateur")
+        }
+        SystemAction.Sleep => if platform.is_macos() {
+            fr_text("Mettre en veille", "Mettre votre Mac en veille", "veille mettre suspendre pause alimentation système")
+        } else {
+            fr_text("Mettre en veille", "Mettre votre ordinateur en veille", "veille mettre suspendre pause alimentation système")
+        }
+        SystemAction.EjectAllDisks => if platform.is_macos() {
+            fr_text("Éjecter tous les disques", "Démonter et éjecter les disques externes et les images disque", "éjecter disques démonter lecteurs volumes usb externe carte sd")
+        } else {
+            fr_text("Éjecter tous les disques", "Démonter et éjecter les lecteurs amovibles", "éjecter disques démonter lecteurs volumes usb externe carte sd")
+        }
+        SystemAction.ToggleMicMute => fr_text("Activer ou couper le micro", "Couper ou réactiver le microphone par défaut", "micro microphone muet sourdine parler voix audio entrée")
+        SystemAction.KeepAwake => if platform.is_windows() {
+            fr_text("Empêcher la veille", "Votre PC peut se mettre en veille en cas d'inactivité", "empêcher veille caféiné café rester éveillé garder éveillé")
+        } else {
+            fr_text("Empêcher la veille", "Votre Mac peut se mettre en veille en cas d'inactivité", "empêcher veille caféiné café rester éveillé garder éveillé")
+        }
+        SystemAction.ToggleHiddenFiles => if platform.is_windows() {
+            fr_text("Afficher ou masquer les fichiers cachés", "Afficher ou masquer les fichiers cachés dans l'Explorateur", "afficher masquer fichiers cachés points de départ finder explorateur")
+        } else {
+            fr_text("Afficher ou masquer les fichiers cachés", "Afficher ou masquer les fichiers cachés dans le Finder", "afficher masquer fichiers cachés points de départ finder explorateur")
+        }
+        SystemAction.ShowDesktop => if platform.is_windows() {
+            fr_text("Afficher le bureau", "Afficher le bureau", "afficher bureau mission control révéler réduire fenêtres")
+        } else {
+            fr_text("Afficher le bureau", "Afficher le bureau via Mission Control", "afficher bureau mission control révéler réduire fenêtres")
+        }
+        SystemAction.HideOtherApps => fr_text("Masquer toutes les applications sauf l'active", "Masquer toutes les applications ouvertes sauf celle au premier plan", "masquer toutes autres applications sauf premier plan focus nettoyer fenêtres")
+        SystemAction.UnhideAllApps => fr_text("Tout afficher", "Afficher les fenêtres de toutes les applications masquées", "afficher tout rétablir applications restaurer fenêtres")
+        SystemAction.RestartFrontmostApp => fr_text("Redémarrer l'application active", "Quitter et relancer l'application au premier plan", "redémarrer relancer active premier plan application")
+        SystemAction.DismissNotifications => fr_text("Fermer les notifications", "Effacer les bannières actives du Centre de notifications", "fermer effacer notifications bannières alertes centre de notifications")
+        SystemAction.OpenTrash => if platform.is_windows() {
+            fr_text("Ouvrir la corbeille", "Afficher les fichiers supprimés dans l'Explorateur", "ouvrir corbeille poubelle recyclage déchets supprimé dossier")
+        } else if platform.is_linux() {
+            fr_text("Ouvrir la corbeille", "Ouvrir le dossier Corbeille", "ouvrir corbeille poubelle recyclage déchets supprimé dossier")
+        } else {
+            fr_text("Ouvrir la corbeille", "Ouvrir la corbeille dans le Finder", "ouvrir corbeille poubelle recyclage déchets supprimé dossier")
+        }
+        SystemAction.OpenMenuItems => if platform.is_windows() {
+            fr_text("Rechercher dans les menus", "Rechercher et exécuter les commandes des menus de la fenêtre active", "menus menu barre de menus commandes application premier plan exécuter")
+        } else {
+            fr_text("Rechercher dans les menus", "Rechercher et activer les éléments de la barre de menus de l'application active", "menus menu barre de menus commandes application premier plan exécuter")
+        }
+        SystemAction.JoinNextMeeting => if platform.is_windows() {
+            fr_text("Rejoindre la prochaine réunion", "Ouvrir le prochain lien de réunion Outlook dans Meet, Zoom ou Teams", "rejoindre suivant réunion appel visio conférence meet zoom teams facetime calendrier outlook")
+        } else {
+            fr_text("Rejoindre la prochaine réunion", "Ouvrir le prochain appel vidéo du calendrier dans Meet, Zoom, Teams ou FaceTime", "rejoindre suivant réunion appel visio conférence meet zoom teams facetime calendrier outlook")
+        }
+        SystemAction.CreateEvent => if platform.is_windows() {
+            fr_text("Créer un événement", "Ajouter un événement Outlook au calendrier en langage naturel", "créer nouveau ajouter calendrier événement agenda réunion rendez-vous outlook")
+        } else {
+            fr_text("Créer un événement", "Ajouter un événement au calendrier en langage naturel", "créer nouveau ajouter calendrier événement agenda réunion rendez-vous outlook")
+        }
+        SystemAction.OpenCalcHistory => fr_text("Historique de la calculatrice", "Parcourir, copier et coller les calculs et conversions récents", "calculatrice historique calculs conversions devise crypto résultats")
+        SystemAction.WindowLeftHalf => fr_text("Moitié gauche", "Placer la fenêtre active sur la moitié gauche (½ → ⅔ → ⅓)", "fenêtre tuile aligner redimensionner gauche moitié partager disposition")
+        SystemAction.WindowRightHalf => fr_text("Moitié droite", "Placer la fenêtre active sur la moitié droite (½ → ⅔ → ⅓)", "fenêtre tuile aligner redimensionner droite moitié partager disposition")
+        SystemAction.WindowTopHalf => fr_text("Moitié haute", "Placer la fenêtre active sur la moitié supérieure (½ → ⅔ → ⅓)", "fenêtre tuile aligner redimensionner haut moitié supérieure disposition")
+        SystemAction.WindowBottomHalf => fr_text("Moitié basse", "Placer la fenêtre active sur la moitié inférieure (½ → ⅔ → ⅓)", "fenêtre tuile aligner redimensionner bas moitié inférieure disposition")
+        SystemAction.WindowFirstThird => fr_text("Premier tiers", "Placer la fenêtre active sur le tiers le plus à gauche", "fenêtre tuile aligner redimensionner premier gauche tiers colonne")
+        SystemAction.WindowCenterThird => fr_text("Tiers central", "Placer la fenêtre active sur le tiers central", "fenêtre tuile aligner redimensionner centre milieu tiers colonne")
+        SystemAction.WindowLastThird => fr_text("Dernier tiers", "Placer la fenêtre active sur le tiers le plus à droite", "fenêtre tuile aligner redimensionner dernier droite tiers colonne")
+        SystemAction.WindowFirstTwoThirds => fr_text("Deux premiers tiers", "Placer la fenêtre active sur les deux tiers de gauche", "fenêtre tuile aligner redimensionner deux premiers gauche tiers large")
+        SystemAction.WindowLastTwoThirds => fr_text("Deux derniers tiers", "Placer la fenêtre active sur les deux tiers de droite", "fenêtre tuile aligner redimensionner deux derniers droite tiers large")
+        SystemAction.WindowTopLeftQuarter => fr_text("Quart supérieur gauche", "Placer la fenêtre active dans le coin supérieur gauche", "fenêtre tuile aligner redimensionner haut supérieur gauche coin quart")
+        SystemAction.WindowTopRightQuarter => fr_text("Quart supérieur droit", "Placer la fenêtre active dans le coin supérieur droit", "fenêtre tuile aligner redimensionner haut supérieur droit coin quart")
+        SystemAction.WindowBottomLeftQuarter => fr_text("Quart inférieur gauche", "Placer la fenêtre active dans le coin inférieur gauche", "fenêtre tuile aligner redimensionner bas inférieur gauche coin quart")
+        SystemAction.WindowBottomRightQuarter => fr_text("Quart inférieur droit", "Placer la fenêtre active dans le coin inférieur droit", "fenêtre tuile aligner redimensionner bas inférieur droit coin quart")
+        SystemAction.WindowMaximize => fr_text("Maximiser", "Remplir la zone d'affichage utilisable avec la fenêtre active", "fenêtre tuile aligner redimensionner maximiser plein zoom agrandir")
+        SystemAction.WindowAlmostMaximize => fr_text("Presque maximiser", "Redimensionner la fenêtre active à 90 % en la centrant", "fenêtre tuile aligner redimensionner presque maximiser quatre-vingt-dix centré")
+        SystemAction.WindowMaximizeWidth => fr_text("Maximiser la largeur", "Étirer la fenêtre active horizontalement sur tout l'écran", "fenêtre tuile aligner redimensionner maximiser largeur horizontal étirer")
+        SystemAction.WindowMaximizeHeight => fr_text("Maximiser la hauteur", "Étirer la fenêtre active verticalement sur tout l'écran", "fenêtre tuile aligner redimensionner maximiser hauteur vertical étirer")
+        SystemAction.WindowCenter => fr_text("Centrer", "Centrer la fenêtre active sur son écran sans la redimensionner", "fenêtre déplacer aligner centre milieu position")
+        SystemAction.WindowReasonableSize => fr_text("Taille raisonnable", "Redimensionner et centrer la fenêtre active à des dimensions confortables", "fenêtre redimensionner raisonnable confortable défaut standard centré")
+        SystemAction.WindowRestore => fr_text("Restaurer", "Restaurer la fenêtre active à son cadre précédent", "fenêtre restaurer annuler précédent retour arrière")
+        SystemAction.WindowNextDisplay => fr_text("Écran suivant", "Déplacer la fenêtre active vers l'écran suivant", "fenêtre déplacer envoyer suivant écran externe secondaire")
+        SystemAction.WindowPreviousDisplay => fr_text("Écran précédent", "Déplacer la fenêtre active vers l'écran précédent", "fenêtre déplacer envoyer précédent écran externe secondaire")
+        SystemAction.WindowMakeLarger => fr_text("Agrandir", "Agrandir la fenêtre active symétriquement", "fenêtre redimensionner agrandir plus grand étirer augmenter")
+        SystemAction.WindowMakeSmaller => fr_text("Réduire", "Rétrécir la fenêtre active symétriquement", "fenêtre redimensionner réduire plus petit diminuer")
+        SystemAction.WindowMoveUp => fr_text("Déplacer vers le haut", "Décaler la fenêtre active vers le haut", "fenêtre déplacer décaler glisser haut nord")
+        SystemAction.WindowMoveDown => fr_text("Déplacer vers le bas", "Décaler la fenêtre active vers le bas", "fenêtre déplacer décaler glisser bas sud")
+        SystemAction.WindowMoveLeft => fr_text("Déplacer vers la gauche", "Décaler la fenêtre active vers la gauche", "fenêtre déplacer décaler glisser gauche ouest")
+        SystemAction.WindowMoveRight => fr_text("Déplacer vers la droite", "Décaler la fenêtre active vers la droite", "fenêtre déplacer décaler glisser droite est")
+        SystemAction.WindowToggleFullscreen => if platform.is_windows() {
+            fr_text("Activer ou quitter le plein écran", "Maximiser ou restaurer la fenêtre active", "fenêtre basculer plein écran natif entrer quitter zoom maximiser")
+        } else {
+            fr_text("Activer ou quitter le plein écran", "Activer ou quitter le plein écran natif sur la fenêtre active", "fenêtre basculer plein écran natif entrer quitter zoom maximiser")
+        }
+        SystemAction.OpenContacts => fr_text("Contacts", "Rechercher des contacts, anniversaires et actions rapides", "contacts personnes carnet d'adresses téléphone e-mail vcard anniversaire")
+        SystemAction.OpenSystemMonitor => fr_text("Moniteur système", "Processeur, mémoire, disque, batterie et réseau", "moniteur système activité statistiques utilisation processeur mémoire ram charge disque stockage batterie réseau débit processus")
+        SystemAction.OpenTranslator => fr_text("Traduire", "Traduire du texte côte à côte", "traduire traducteur traduction langue langues interpréter français anglais espagnol allemand italien japonais chinois")
+        SystemAction.EditAiModel => fr_text("Définir le modèle IA des commandes par défaut", "Modifier ou réinitialiser le modèle par défaut dans les réglages OpenCode", "ia modèle modèles défaut changer configurer réinitialiser opencode fournisseur variante llm réglages")
+        SystemAction.OpenGif => fr_text("GIF", "Rechercher vos GIF ou transformer un lien en GIF", "gif gifs meme réaction animé convertir vidéo twitter youtube bibliothèque")
+        SystemAction.SearchScreenshots => fr_text("Rechercher des captures d'écran", "Trouver les captures d'écran sur le disque par nom ou par texte", "captures capture écran capture d'écran png trouver images")
+    }
+}
+
+/// Built-in commands with translated display text when `french` is true. Slugs, actions, support,
+/// confirmation rules and symbols match `builtin_commands_for(platform)`; keywords always carry
+/// both English and French (accented and unaccented) terms so either language finds every command.
+pub fn builtin_commands_localized(platform: Platform, french: bool) -> Vec<SystemCmd> {
+    let base = builtin_commands_for(platform)
+    let out: Vec<SystemCmd> = Vec.with_capacity(base.len())
+    for cmd in base {
+        let c = cmd.clone()
+        let english_title = c.title.clone()
+        let fr = fr_cmd_text(c.action, c.slug, platform)
+        let title = if french { fr.title.clone() } else { c.title.clone() }
+        let kws: Vec<str> = Vec.with_capacity(c.kws_lower.len() + 24)
+        for kw in c.kws_lower.clone() { fr_cmd_kw_add(mut kws, kw) }
+        for kw in split_query_terms(fr.keywords) {
+            fr_cmd_kw_add(mut kws, kw)
+            fr_cmd_kw_add(mut kws, french_fold(kw))
+        }
+        for kw in split_query_terms(fr_cmd_lower(english_title)) {
+            if kw.len() >= 3 {
+                fr_cmd_kw_add(mut kws, kw)
+                fr_cmd_kw_add(mut kws, french_fold(kw))
+            }
+        }
+        for kw in split_query_terms(fr_cmd_lower(fr.title)) {
+            if kw.len() >= 2 {
+                fr_cmd_kw_add(mut kws, kw)
+                fr_cmd_kw_add(mut kws, french_fold(kw))
+            }
+        }
+        let ws: Vec<u64> = []
+        for i: u64 in 0..kws.len() { ws.push(compute_word_starts(kws[i])) }
+        c.english_title = english_title
+        c.title = title.clone()
+        c.title_lower = fr_cmd_lower(title)
+        c.ws_mask = compute_word_starts(c.title)
+        c.keywords_lower = std.text.join(kws, " ")
+        c.kws_lower = kws
+        c.kws_ws = ws
+        if french {
+            c.subtitle = fr.subtitle.clone()
+            if c.action is SystemAction.KeepAwake { c.run_label = "Empêcher la veille" }
+        }
+        out.push(c)
+    }
+    out
+}

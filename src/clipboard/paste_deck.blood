@@ -452,30 +452,30 @@ priv fn paste_deck_eval_pose(deck: PasteDeckState, stack_len: u64, reduced_motio
 }
 
 /// Contextual `⌘K` actions while Paste Deck is open.
-priv fn build_paste_deck_actions(stack_len: u64, filtered: bool, avail: u64, deck: PasteDeckState) -> Vec<RowAction> {
+priv fn build_paste_deck_actions(stack_len: u64, filtered: bool, avail: u64, deck: PasteDeckState, french: bool) -> Vec<RowAction> {
     let out: Vec<RowAction> = []
     if deck.together_open && stack_len > 0 {
-        out.push(act_make(RowActionKind.DeckPasteTogetherConfirm, "Paste Combined Text", "doc.on.clipboard", "↵"))
+        out.push(act_make(RowActionKind.DeckPasteTogetherConfirm, tr(french, "Paste Combined Text", "Coller le texte combiné"), "doc.on.clipboard", "↵"))
         if deck.together_format is PasteTogetherFormat.Newline {
-            out.push(act_make(RowActionKind.DeckPasteTogetherMarkdown, "Switch to Markdown List", "list.bullet.rectangle", "⇥"))
+            out.push(act_make(RowActionKind.DeckPasteTogetherMarkdown, tr(french, "Switch to Markdown List", "Passer en liste Markdown"), "list.bullet.rectangle", "⇥"))
         } else {
-            out.push(act_make(RowActionKind.DeckPasteTogetherLines, "Switch to Newlines", "text.alignleft", "⇥"))
+            out.push(act_make(RowActionKind.DeckPasteTogetherLines, tr(french, "Switch to Newlines", "Passer aux retours à la ligne"), "text.alignleft", "⇥"))
         }
-        out.push(act_with_divider(act_make(RowActionKind.DeckPasteTogetherCancel, "Cancel Preview", "xmark", "⎋")))
-        out.push(act_make(RowActionKind.DeckClose, "Return to Clipboard List", "list.bullet", "⌘D"))
+        out.push(act_with_divider(act_make(RowActionKind.DeckPasteTogetherCancel, tr(french, "Cancel Preview", "Annuler l’aperçu"), "xmark", "⎋")))
+        out.push(act_make(RowActionKind.DeckClose, tr(french, "Return to Clipboard List", "Retour à la liste du presse-papiers"), "list.bullet", "⌘D"))
         return out
     }
     if stack_len > 0 {
-        out.push(act_make(RowActionKind.StackPasteNext, "Paste Top Card", "doc.on.clipboard", "↵"))
+        out.push(act_make(RowActionKind.StackPasteNext, tr(french, "Paste Top Card", "Coller la première carte"), "doc.on.clipboard", "↵"))
         if stack_len > 1 {
-            out.push(act_make(RowActionKind.DeckSinkTop, "Sink Card to Bottom", "arrow.down.to.line", "⌥↵"))
-            for a in paste_together_menu_actions(true) { out.push(a.clone()) }
+            out.push(act_make(RowActionKind.DeckSinkTop, tr(french, "Sink Card to Bottom", "Renvoyer la carte en bas"), "arrow.down.to.line", "⌥↵"))
+            for a in paste_together_menu_actions(true, french) { out.push(a.clone()) }
         }
-        out.push(act_make(RowActionKind.DeckDropTop, "Drop Top Card from Deck", "minus.circle", "⌫"))
-        out.push(act_make(RowActionKind.StackClear, "Clear Paste Deck", "xmark.square", "⌘⌫"))
+        out.push(act_make(RowActionKind.DeckDropTop, tr(french, "Drop Top Card from Deck", "Retirer la première carte de la pile"), "minus.circle", "⌫"))
+        out.push(act_make(RowActionKind.StackClear, tr(french, "Clear Paste Deck", "Vider la pile de collage"), "xmark.square", "⌘⌫"))
     } else if avail > 0 {
-        out.push(act_make(RowActionKind.DeckQueueTop5, paste_deck_queue_action_label(filtered, avail), "square.stack.3d.up", "↵"))
+        out.push(act_make(RowActionKind.DeckQueueTop5, paste_deck_queue_action_label(filtered, avail, french), "square.stack.3d.up", "↵"))
     }
-    out.push(act_make(RowActionKind.DeckClose, "Return to Clipboard List", "list.bullet", "⌘D"))
+    out.push(act_make(RowActionKind.DeckClose, tr(french, "Return to Clipboard List", "Retour à la liste du presse-papiers"), "list.bullet", "⌘D"))
     out
 }

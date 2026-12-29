@@ -304,7 +304,7 @@ priv fn emoji_catalog_set_combos(mut catalog: Vec<EmojiEntry>, store: EmojiCombo
     catalog.retain(|e: EmojiEntry| -> bool { e.category != EmojiCategory.Combos })
     if store.items.len() == 0 { return () }
     let names: Map<str, str> = Map.with_capacity(catalog.len() * 2)
-    for e in catalog { names.insert(e.glyph.clone(), e.name.clone()) }
+    for e in catalog { names.insert(e.glyph.clone(), e.name_lower.clone()) }
     for i: u64 in 0..store.items.len() {
         let c = store.items[i]
         let kw = emoji_combo_keywords(c.glyphs, names)
@@ -312,9 +312,9 @@ priv fn emoji_catalog_set_combos(mut catalog: Vec<EmojiEntry>, store: EmojiCombo
     }
 }
 
-/// The built-in emoji with `store`'s combos after them.
-priv fn emoji_catalog_with_combos(store: EmojiComboStore) -> Vec<EmojiEntry> {
-    let out = builtin_emojis()
+/// Append saved combinations after translating built-ins so custom names are never localized.
+priv fn emoji_catalog_with_combos(store: EmojiComboStore, french: bool = false) -> Vec<EmojiEntry> {
+    let out = builtin_emojis(french)
     emoji_catalog_set_combos(mut out, store)
     out
 }

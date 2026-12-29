@@ -136,6 +136,8 @@ fi
 if [ -f "$ROOT/assets/Assets.car" ]; then
   copy_if_newer "$ROOT/assets/Assets.car" "$APP/Contents/Resources/Assets.car"
 fi
+mkdir -p "$APP/Contents/Resources/fr.lproj"
+copy_if_newer "$ROOT/assets/fr.lproj/InfoPlist.strings" "$APP/Contents/Resources/fr.lproj/InfoPlist.strings"
 if [ -d "$ROOT/assets/icons" ]; then
   mkdir -p "$APP/Contents/Resources/icons"
   for ic in "$ROOT/assets/icons/"*.png "$ROOT/assets/icons/"*.icns; do
@@ -172,6 +174,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$BUNDLE_VER</string>
   <key>CFBundleVersion</key><string>$BUNDLE_BUILD</string>
+  <key>CFBundleDevelopmentRegion</key><string>en</string>
+  <key>CFBundleLocalizations</key><array><string>en</string><string>fr</string></array>
   <key>LSMinimumSystemVersion</key><string>15.0</string>
   <key>LSUIElement</key><true/>
   <key>CFBundleURLTypes</key>

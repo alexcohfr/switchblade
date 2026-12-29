@@ -110,3 +110,14 @@ test "inject_root_clipboard_hits finds a short word-start match after an earlier
     inject_root_clipboard_hits(mut rows, h, true, "happy", 110, 12)
     assert rows.len() == 1
 }
+
+test "inject_root_clipboard_hits_lang localizes the kind and source subtitle" {
+    let h = ClipboardHistory.new()
+    h.recording = true
+    assert ClipboardHistory.record_image(mut h, "/tmp/shot.png", 800, 600, 1005)
+    assert ClipboardHistory.set_image_ocr(mut h, "/tmp/shot.png", "Error 418 Teapot")
+    let rows: Vec<DisplayRow> = []
+    inject_root_clipboard_hits_lang(mut rows, h, true, "teapot", 1010, 12, true)
+    assert rows.len() == 1 && rows[0].kind_label == "OCR de l’extrait"
+    assert rows[0].subtitle == "Presse-papiers · il y a 5 s"
+}

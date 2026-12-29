@@ -55,6 +55,8 @@ pub struct DisplayRow {
     pub is_pinned: bool = false
     pub entry_id: EntryId = EntryId { raw: 0 }
     pub cmd_id: CmdId = CmdId { raw: 0 }
+    /// Explicit weather city or translation draft, consumed only on activation.
+    pub command_arg: str = ""
     pub run_label: str = ""
     /// Expanded search URLs have no uri_key. Keep their owner even if the catalog reorders.
     pub quicklink_key: str = ""
@@ -99,6 +101,7 @@ pub struct DisplayRow {
 }
 
 pub struct RootQueryContext {
+    pub french: bool = false
     pub now_s: i64 = 0
     pub tz_offset_s: i64 = 0
     pub dt_target_tz_offset_s: Option<i64> = .None
@@ -279,56 +282,58 @@ priv fn res_collect_inline_answers(
         pinned_inline.push(win_direct_path_row(dp))
     }
     if dict_parse_root_trigger(query) is .Some(trig) {
-        pinned_inline.push(dict_build_root_row(trig, ctx.dict_entry, ctx.dict_loading))
+        pinned_inline.push(dict_build_root_row(trig, ctx.dict_entry, ctx.dict_loading, ctx.french))
     }
     if stock_parse_query(query) is .Some(sym) {
-        pinned_inline.push(stock_build_root_row(ctx.stock_quote, sym))
+        pinned_inline.push(stock_build_root_row(ctx.stock_quote, sym, ctx.french))
     }
     if timer_parse_query(query) is .Some(spec) {
-        let prev = timer_build_root_row(spec)
-        pinned_inline.push(row_inline(DisplayRowKind.Timer, prev.title, "Timer", prev.copy_text, subtitle: prev.subtitle, answer_from: "Timer", uri_key: "timer:inline", sf_symbol: "timer", prior_cb: 9850))
+        let prev = timer_build_root_row_lang(spec, ctx.french)
+        let label = tr(ctx.french, "Timer", "Minuteur")
+        pinned_inline.push(row_inline(DisplayRowKind.Timer, prev.title, label.clone(), prev.copy_text, subtitle: prev.subtitle, answer_from: label, uri_key: "timer:inline", sf_symbol: "timer", prior_cb: 9850))
     }
     if PlatformSupport.MacAndWindows.supports(ctx.platform) && tabs_parse_root_trigger(query) is .Some(tq) {
-        let title = if tq.len() > 0 { "Search browser tabs for '$tq'" } else { "Browse open browser tabs" }
-        pinned_inline.push(row_inline(DisplayRowKind.BrowserTab, title, "Browser Tabs", tq, subtitle: "Press ↵ to list & switch open tabs", uri_key: "tabs:inline", sf_symbol: "macwindow", prior_cb: 9750))
+        let title = if tq.len() > 0 { tr(ctx.french, "Search browser tabs for '$tq'", "Rechercher « $tq » dans les onglets") } else { tr(ctx.french, "Browse open browser tabs", "Parcourir les onglets ouverts") }
+        let detail = tr(ctx.french, "Press ↵ to list & switch open tabs", "Appuyez sur ↵ pour afficher les onglets ouverts")
+        pinned_inline.push(row_inline(DisplayRowKind.BrowserTab, title, "Browser Tabs", tq, subtitle: detail, uri_key: "tabs:inline", sf_symbol: "macwindow", prior_cb: 9750))
     }
     match eval_color(query) {
         .Some(col) => pinned_inline.push(row_from_color(col)),
         .None => ()
     }
-    match eval_datetime_with_target(query, ctx.now_s, ctx.tz_offset_s, ctx.dt_target_tz_offset_s) {
+    match eval_datetime_with_target(query, ctx.now_s, ctx.tz_offset_s, ctx.dt_target_tz_offset_s, ctx.french) {
         .Some(dt) => {
             let sym = if dt.category == "Date" { "calendar" } else { "clock" }
             pinned_inline.push(row_inline(DisplayRowKind.DateTime, dt.title, dt.category, dt.copy_text, subtitle: dt.subtitle, sf_symbol: sym))
         }
         .None => ()
     }
-    if ctx.platform is Platform.MacOS {
+    if calendar_create_capable(ctx.platform) {
         if parse_calendar_root_query(query, ctx.now_s, ctx.tz_offset_s) is .Some(draft) {
-            pinned_inline.push(calendar_draft_row(draft, ctx.now_s, ctx.tz_offset_s, false))
+            pinned_inline.push(calendar_draft_row_lang(draft, ctx.now_s, ctx.tz_offset_s, false, ctx.french))
         } else if cal_trigger_len(q_low) > 0 {
-            pinned_inline.push(row_inline(DisplayRowKind.CalendarCreate, "Edit Event Draft", "New Event", cal_strip_trigger(query), subtitle: "Check the title, date and time", uri_key: "calendar:create", sf_symbol: "calendar.badge.plus", prior_cb: 9825))
+            pinned_inline.push(row_inline(DisplayRowKind.CalendarCreate, tr(ctx.french, "Edit Event Draft", "Modifier l’événement"), tr(ctx.french, "New Event", "Nouvel événement"), cal_strip_trigger(query), subtitle: tr(ctx.french, "Check the title, date and time", "Vérifier le titre, la date et l’heure"), uri_key: "calendar:create", sf_symbol: "calendar.badge.plus", prior_cb: 9825))
         }
     }
-    match eval_calc(query) {
+    match eval_calc(query, ctx.french) {
         .Some(ans) => {
             let copy_fmt = ans.formatted.clone()
-            pinned_inline.push(row_inline(DisplayRowKind.Calc, ans.formatted, "Calculator", copy_fmt, answer_from: ans.expr, sf_symbol: "equal"))
+            pinned_inline.push(row_inline(DisplayRowKind.Calc, ans.formatted, tr(ctx.french, "Calculator", "Calculatrice"), copy_fmt, answer_from: ans.expr, sf_symbol: "equal"))
         }
         .None => ()
     }
-    match eval_convert_with(query, rates, default_currency) {
+    match eval_convert_with(query, rates, default_currency, ctx.french) {
         .Some(cv) => pinned_inline.push(row_inline(DisplayRowKind.Convert, cv.title, cv.category, cv.copy_text, subtitle: cv.note, answer_from: cv.subtitle, sf_symbol: "arrow.left.arrow.right")),
-        .None => if eval_convert_crypto_status(query, rates, ctx.crypto_in_flight, default_currency) is .Some((cv, code)) {
+        .None => if eval_convert_crypto_status(query, rates, ctx.crypto_in_flight, default_currency, ctx.french) is .Some((cv, code)) {
             pinned_inline.push(row_inline(DisplayRowKind.Convert, cv.title, cv.category, cv.copy_text, subtitle: cv.note, answer_from: cv.subtitle, uri_key: "crypto:$code", sf_symbol: "arrow.left.arrow.right"))
         }
     }
-    match eval_devtools_memo(query, ctx.now_s, ctx.dt_memo) {
+    match eval_devtools_memo(query, ctx.now_s, ctx.dt_memo, ctx.french) {
         .Some(dt) => pinned_inline.push(row_inline(DisplayRowKind.Convert, dt.title, dt.category, dt.copy_text, subtitle: dt.subtitle, answer_from: dt.source, sf_symbol: dt.symbol, sensitive: dt.sensitive)),
         .None => ()
     }
-    if sel_hits == 0 && eval_inline_transform(query, ctx.context_sel.len() > 0) is .Some(tr) {
-        pinned_inline.push(tr)
+    if sel_hits == 0 && eval_inline_transform(query, ctx.context_sel.len() > 0) is .Some(transform) {
+        pinned_inline.push(transform)
     }
     if parse_kill_query(query) is .Some {
         let phits = filter_processes(procs, query)
@@ -357,9 +362,9 @@ priv fn build_root_rows_borrowed(
     if limit == 0 { return [] }
     let q_trim = std.text.trim(query)
     if q_trim.len() == 0 {
-        return res_build_empty_suggestions(cat, idx, cmds, quicklinks, snippets, scripts, panes, exts, usage, overrides, scope, ctx)
+        return localized_display_rows(res_build_empty_suggestions(cat, idx, cmds, quicklinks, snippets, scripts, panes, exts, usage, overrides, scope, ctx), ctx.french)
     }
-    let q_low = std.text.lower(q_trim)
+    let q_low = fr_cmd_lower(q_trim)
     let alias_owner = if scope is SearchScope.Root && overrides.aliases.len() > 0 { OverrideStore.alias_owner(overrides, q_low) } else { "" }
     let has_alias = alias_owner.len() > 0 && !OverrideStore.is_hidden(overrides, alias_owner)
     if scope is SearchScope.Root {
@@ -375,10 +380,10 @@ priv fn build_root_rows_borrowed(
             }
             if emoji_sc && out.len() < limit {
                 for h in search_emojis(emojis, query, usage, ctx.now_s, limit - out.len()) {
-                    if out.len() < limit { out.push(row_from_emoji(emojis[h.emoji_idx])) }
+                    if out.len() < limit { out.push(row_from_emoji(emojis[h.emoji_idx], ctx.french)) }
                 }
             }
-            return out
+            return localized_display_rows(move out, ctx.french)
         }
     }
 
@@ -404,13 +409,13 @@ priv fn build_root_rows_borrowed(
 
     if scope is SearchScope.Root {
         if rates_cashtag(q_trim) is .Some(coin) {
-            let cv = crypto_quote(coin, rates, ctx.now_s, ctx.crypto_in_flight)
+            let cv = crypto_quote(coin, rates, ctx.now_s, ctx.crypto_in_flight, ctx.french)
             pinned_inline.push(row_inline(DisplayRowKind.Convert, cv.title, cv.category, cv.copy_text,
                 subtitle: cv.note, answer_from: cv.subtitle, uri_key: "crypto:${rates_crypto_code(coin)}", sf_symbol: "chart.line.uptrend.xyaxis"))
         }
         if match_quicklink_prefix(quicklinks, query) is .Some(qm) {
             emitted_qls.push(qm.id.raw)
-            pinned_inline.push(row_from_quicklink_match(qm, 7))
+            pinned_inline.push(row_from_quicklink_match(qm, 7, ctx.french))
             ql_pin_n = 1
         }
         if res_collect_inline_answers(mut pinned_inline, query, q_low, procs, sel_hits, rates, overrides.default_currency, ctx) {
@@ -447,15 +452,35 @@ priv fn build_root_rows_borrowed(
                 catalog_hits = catalog_hits + 1
             }
         }
+        let allow_arg = !single_term && !has_alias && ql_pin_n == 0
+        let weather = if allow_arg { weather_phrase_city(q_trim) } else { Option<str>.None }
+        let translate = allow_arg && (q_low.starts_with("traduire ") || q_low.starts_with("traduis "))
         for i: u64 in 0..cmds.len() {
             let c = cmds[i]
             if OverrideStore.is_hidden(overrides, c.slug) { continue }
+            if c.action is SystemAction.OpenWeather && weather is .Some(city) {
+                let row = row_from_cmd_rc(cmds, CmdId { raw: i.to_u32() }, OverrideStore.is_pinned(overrides, c.slug), RankReceipt {})
+                if city.len() > 0 {
+                    row.title = "${c.title} · $city"
+                    row.command_arg = city.clone()
+                }
+                pinned_inline.push(row)
+                continue
+            }
+            if c.action is SystemAction.OpenTranslator && translate {
+                let row = row_from_cmd_rc(cmds, CmdId { raw: i.to_u32() }, OverrideStore.is_pinned(overrides, c.slug), RankReceipt {})
+                row.command_arg = std.text.trim(q_trim[terms[0].len()..q_trim.len()])
+                row.subtitle = tr(ctx.french, "Review text and languages before translating", "Vérifier le texte et les langues avant de traduire")
+                pinned_inline.push(row)
+                continue
+            }
             let alias_tier = OverrideStore.alias_match_tier(overrides, c.slug, q_low)
             let mr = res_score_titled_keywords(c.title, c.title_lower, c.ws_mask, c.kws_lower, c.kws_ws, terms)
             if alias_tier > 0 || mr.lexical_cb >= min_lex {
                 // "calendar" names the agenda itself. Rank it as a keyword trigger before
                 // top-k pruning, below exact user aliases; other keyword hits stay descriptive.
-                let trigger = c.action is SystemAction.OpenSchedule && q_low == "calendar"
+                let trigger = (c.action is SystemAction.OpenSchedule && (q_low == "calendar" || q_low == "calendrier"))
+                    || (c.action is SystemAction.OpenSettings && setting_is_qualifier(q_low) && q_low != "switchblade")
                 let cand = RankCandidate { mr, prior_cb: 1150, tie: 50000 - i, alias_tier, kw_tier: if trigger { 1 } else { 0 } }
                 if res_rank_candidate(ranked, usage, c.slug, q_low, cand, ctx) is .Some(rc) {
                     res_insert_ranked(mut ranked, row_from_cmd_rc(cmds, CmdId { raw: i.to_u32() }, OverrideStore.is_pinned(overrides, c.slug), rc), limit)
@@ -496,7 +521,7 @@ priv fn build_root_rows_borrowed(
                 }
             }
         }
-        catalog_hits = catalog_hits + rank_root_oc_sessions(mut pinned_inline, mut ranked, oc_sessions, usage, query, q_low, terms, min_lex, ctx)
+        catalog_hits = catalog_hits + rank_root_oc_sessions(mut pinned_inline, mut ranked, oc_sessions, usage, query, q_low, terms, min_lex, ctx, ctx.french)
         catalog_hits = catalog_hits + rank_root_snippets(mut ranked, snippets, usage, overrides, q_low, terms, min_lex, ctx)
         catalog_hits = catalog_hits + rank_root_scripts(mut ranked, scripts, usage, overrides, q_low, terms, min_lex, ctx)
         catalog_hits = catalog_hits + rank_root_extensions(mut ranked, exts, usage, overrides, q_low, terms, min_lex, ctx)
@@ -620,15 +645,15 @@ priv fn build_root_rows_borrowed(
     if scope is SearchScope.Root && !has_inline_answer && q_trim.len() >= 2 && out.len() < limit {
         if q_trim.len() >= 3 {
             if dict_fallback_word(query) is .Some(w) {
-                out.push(dict_fallback_row(w))
+                out.push(dict_fallback_row(w, ctx.french))
             }
         }
-        for fb in fallback_rows(quicklinks, cmds, OverrideStore.fallback_keys(overrides), query) {
+        for fb in fallback_rows(quicklinks, cmds, OverrideStore.fallback_keys(overrides), query, ctx.french) {
             let dup = fb.kind is DisplayRowKind.Quicklink && res_has_u32(emitted_qls, fb.quicklink_id.raw)
             if !dup && out.len() < limit { out.push(fb.clone()) }
         }
     }
-    out
+    localized_display_rows(move out, ctx.french)
 }
 
 pub fn DisplayRow.is_crypto_quote(row: DisplayRow) -> bool {
@@ -665,44 +690,45 @@ priv fn build_actions_for_row(
     query_lower: str,
     now_s: i64,
     platform: Platform,
+    french: bool = false,
 ) -> Vec<RowAction> {
     let base = match row.kind {
         DisplayRowKind.App => match row.app_lifecycle {
-            .Some(verb) => build_app_lifecycle_row_actions(verb)
-            .None => build_app_actions_for(row.is_running && !app_path_is_self(row.copy_text, row.title), row_can_run_as_admin(row, platform))
+            .Some(verb) => build_app_lifecycle_row_actions(verb, french)
+            .None => build_app_actions_for(row.is_running && !app_path_is_self(row.copy_text, row.title), row_can_run_as_admin(row, platform), french)
         }
         DisplayRowKind.Entry => {
             let kind = if row.entry_id.raw.to_u64() < idx.entries.len() { idx.entries[row.entry_id.raw.to_u64()].kind } else { EntryKind.File }
-            let choices = build_entry_actions(kind)
-            if kind is EntryKind.Dir && platform.is_macos() { choices.push(act_make(.AnalyzeStorage, "Analyze Storage", "chart.pie", "")) }
+            let choices = build_entry_actions(kind, french)
+            if kind is EntryKind.Dir && platform.is_macos() { choices.push(act_bi(french, .AnalyzeStorage, ("Analyze Storage", "Analyser le stockage"), "chart.pie", "")) }
             choices
         }
-        DisplayRowKind.Calc => build_calc_root_actions()
+        DisplayRowKind.Calc => build_calc_root_actions(french)
         DisplayRowKind.Convert => {
-            let out: Vec<RowAction> = if row.is_quote_status() { [] } else { build_calc_root_actions() }
-            if row.is_crypto_quote() { act_push_refresh(mut out, RowActionKind.RefreshQuote, "Refresh Price") }
+            let out: Vec<RowAction> = if row.is_quote_status() { [] } else { build_calc_root_actions(french) }
+            if row.is_crypto_quote() { act_push_refresh(mut out, RowActionKind.RefreshQuote, tr(french, "Refresh Price", "Actualiser le cours")) }
             out
         }
-        DisplayRowKind.Stock => build_stock_root_actions()
-        DisplayRowKind.Color => build_color_actions(row.color_contrast)
-        DisplayRowKind.DateTime => build_copy_actions()
-        DisplayRowKind.Dictionary => build_dict_root_actions()
-        DisplayRowKind.Timer => build_timer_root_actions()
-        DisplayRowKind.BrowserTab => build_tab_root_actions()
-        DisplayRowKind.Quicklink => build_quicklink_actions(row.quicklink_takes_arg)
-        DisplayRowKind.Process => build_process_port_actions(row.proc_port)
-        DisplayRowKind.Emoji => build_emoji_actions()
-        DisplayRowKind.Command => if row.ask_prompt.len() > 0 { build_ask_ai_fallback_actions() } else if row.uri_key == DIRECT_PATH_URI_KEY { build_direct_path_actions() } else { build_command_actions(row.run_label) }
-        DisplayRowKind.Snippet => build_snippet_row_actions()
-        DisplayRowKind.Script => build_script_row_actions(ScriptRowSpec { takes_arg: row.script_takes_arg, has_selection: row.script_has_sel })
-        DisplayRowKind.Extension => build_ext_row_actions(row.ext_arg_mode())
+        DisplayRowKind.Stock => build_stock_root_actions(french)
+        DisplayRowKind.Color => build_color_actions(row.color_contrast, french)
+        DisplayRowKind.DateTime => build_copy_actions(french)
+        DisplayRowKind.Dictionary => build_dict_root_actions(french)
+        DisplayRowKind.Timer => build_timer_root_actions(french)
+        DisplayRowKind.BrowserTab => build_tab_root_actions(french)
+        DisplayRowKind.Quicklink => build_quicklink_actions(row.quicklink_takes_arg, french)
+        DisplayRowKind.Process => build_process_port_actions(row.proc_port, french)
+        DisplayRowKind.Emoji => build_emoji_actions(french)
+        DisplayRowKind.Command => if row.ask_prompt.len() > 0 { build_ask_ai_fallback_actions(french) } else if row.uri_key == DIRECT_PATH_URI_KEY { build_direct_path_actions(french) } else { build_command_actions(row.run_label, french) }
+        DisplayRowKind.Snippet => build_snippet_row_actions(french)
+        DisplayRowKind.Script => build_script_row_actions(ScriptRowSpec { takes_arg: row.script_takes_arg, has_selection: row.script_has_sel }, french)
+        DisplayRowKind.Extension => build_ext_row_actions(row.ext_arg_mode(), french)
         DisplayRowKind.PluginInline => []
-        DisplayRowKind.Pane => if row.setting_row is .Some { build_switchblade_setting_actions() } else { build_pane_actions() }
-        DisplayRowKind.Clipboard => build_root_clip_actions()
-        DisplayRowKind.Transform => build_transform_actions(row_transform_pastes(row))
-        DisplayRowKind.OpenCodeSession => build_oc_session_row_actions(row.oc_status)
-        DisplayRowKind.CalendarCreate => build_calendar_create_root_actions()
-        DisplayRowKind.Contact => build_contact_actions_flags(platform, contact_capability(ContactPresence { email: row.contact_has_email, phone: row.contact_has_phone }), true)
+        DisplayRowKind.Pane => if row.setting_row is .Some { build_switchblade_setting_actions(french) } else { build_pane_actions(french) }
+        DisplayRowKind.Clipboard => build_root_clip_actions(french)
+        DisplayRowKind.Transform => build_transform_actions(row_transform_pastes(row), french)
+        DisplayRowKind.OpenCodeSession => build_oc_session_row_actions(row.oc_status, french)
+        DisplayRowKind.CalendarCreate => build_calendar_create_root_actions_lang(french)
+        DisplayRowKind.Contact => build_contact_actions_flags(platform, contact_capability(ContactPresence { email: row.contact_has_email, phone: row.contact_has_phone }), true, french)
     }
     if row_can_pin(row) {
         let is_pin = OverrideStore.is_pinned(overrides, row.uri_key)
@@ -710,26 +736,26 @@ priv fn build_actions_for_row(
         let has_qa = query_lower.len() >= 2 && UsageStore.has_query_affinity(usage, row.uri_key, query_lower, now_s)
         let g_org = base.len()
         if has_qa {
-            base.push(act_make(RowActionKind.ResetQueryRanking, "Reset for \"$query_lower\"", "arrow.counterclockwise", "⌥⌃X"))
+            base.push(act_bi(french, RowActionKind.ResetQueryRanking, ("Reset for \"$query_lower\"", "Réinitialiser pour « $query_lower »"), "arrow.counterclockwise", "⌥⌃X"))
         }
         if has_u {
-            base.push(act_make(RowActionKind.ResetItemRanking, "Reset Ranking", "arrow.counterclockwise.circle", "⌃X"))
+            base.push(act_bi(french, RowActionKind.ResetItemRanking, ("Reset Ranking", "Réinitialiser le classement"), "arrow.counterclockwise.circle", "⌃X"))
         }
-        base.push(act_make(RowActionKind.ToggleFavorite, if is_pin { "Unpin Favorite" } else { "Pin to Favorites" }, if is_pin { "pin.slash" } else { "pin" }, "⌘P"))
-        push_root_bindings(mut base, row, overrides)
+        base.push(act_bi(french, RowActionKind.ToggleFavorite, (if is_pin { "Unpin Favorite" } else { "Pin to Favorites" }, if is_pin { "Retirer des favoris" } else { "Épingler aux favoris" }), if is_pin { "pin.slash" } else { "pin" }, "⌘P"))
+        push_root_bindings(mut base, row, overrides, french)
         act_mark_group(mut base, g_org)
         if row.kind is DisplayRowKind.App || row.kind is DisplayRowKind.Entry {
             let g_hide = base.len()
             let hide_lbl = if row.kind is DisplayRowKind.App { "Hide Application" } else { "Exclude from Search" }
-            base.push(act_make(RowActionKind.HideItem, hide_lbl, "eye.slash", "⌃⌫"))
+            base.push(act_bi(french, RowActionKind.HideItem, (hide_lbl, if row.kind is DisplayRowKind.App { "Masquer l’application" } else { "Exclure de la recherche" }), "eye.slash", "⌃⌫"))
             if platform.is_macos() && (row.kind is DisplayRowKind.App) && !app_path_is_protected_for_uninstall(row.copy_text, row.title) {
-                base.push(act_app_lifecycle_item(AppLifecycleVerb.Uninstall, false))
+                base.push(act_app_lifecycle_item(AppLifecycleVerb.Uninstall, false, french))
             }
             act_mark_group(mut base, g_hide)
         }
     } else if row.uri_key.len() == 0 && (row.kind is DisplayRowKind.Quicklink || row.ask_prompt.len() > 0) {
         let start = base.len()
-        push_root_bindings(mut base, row, overrides)
+        push_root_bindings(mut base, row, overrides, french)
         act_mark_group(mut base, start)
     }
     base

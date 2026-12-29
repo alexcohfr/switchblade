@@ -118,7 +118,7 @@ priv fn app_activate_root_row(mut st: LauncherState, mut vs: LauncherViewState, 
 priv fn app_refresh_processes(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
     app_ensure_processes(mut st, host, now_ns, ProcFetch.Force)
     app_refresh_results(mut st, mut vs, host)
-    app_set_toast(mut st, "Refreshed processes", now_ns)
+    app_set_toast(mut st, tr(st.french, "Refreshed processes", "Processus actualisés"), now_ns)
 }
 
 priv fn app_reset_adopted_chat(mut st: LauncherState) {
@@ -208,7 +208,7 @@ priv fn app_try_global_chord(mut st: LauncherState, mut vs: LauncherViewState, h
     } else if m.shift && key == 'p' {
         if st.rt.dev_mode || st.rt.pin_dev {
             st.rt.pin_dev = !st.rt.pin_dev
-            app_set_toast(mut st, if st.rt.pin_dev { "Dev panel pinned" } else { "Dev panel unpinned" }, now_ns)
+            app_set_toast(mut st, tr(st.french, if st.rt.pin_dev { "Dev panel pinned" } else { "Dev panel unpinned" }, if st.rt.pin_dev { "Panneau de dev épinglé" } else { "Panneau de dev désépinglé" }), now_ns)
             st.dirty = true
         } else {
             app_toggle_mode(mut st, mut vs, host, ViewMode.Processes)
@@ -266,7 +266,7 @@ priv fn app_try_cmd_chord(mut st: LauncherState, mut vs: LauncherViewState, host
             let pid = (key - '0').to_u64()
             match GlassSlots.select(st.panel.glass_slots, pid) {
                 .Some(g) => app_apply_glass_preset(mut st, host, g)
-                .None => app_set_toast(mut st, "Slot ${pid - 3} is empty", now_ns)
+                .None => app_set_toast(mut st, tr(st.french, "Slot ${pid - 3} is empty", "L’emplacement ${pid - 3} est vide"), now_ns)
             }
         } else if st.overlay.dev_inspect.open {
             let target = (key - '1').to_u64()
@@ -334,7 +334,7 @@ priv fn app_handle_escape(mut st: LauncherState, mut vs: LauncherViewState, host
         ()
     } else if st.mode is ViewMode.Chat && ChatState.is_live(st.chat) {
         app_chat_stop(mut st, host, now_ns)
-        app_set_toast(mut st, "Stopped", now_ns)
+        app_set_toast(mut st, tr(st.french, "Stopped", "Arrêté"), now_ns)
     } else if st.mode is ViewMode.Root && st.overlay.dev_inspect.open {
         DevInspectState.close(mut st.overlay.dev_inspect)
         vs.hover_row = .None
@@ -499,7 +499,7 @@ priv fn app_handle_text(mut st: LauncherState, mut vs: LauncherViewState, host: 
                     let (status, name) = host_camera_status(host)
                     CameraState.set_status(mut st.live.cam, status, name)
                     CameraState.set_devices(mut st.live.cam, host_camera_devices(host))
-                    app_set_toast(mut st, if name.len() > 0 { name } else { "Switched camera" }, now_ns)
+                    app_set_toast(mut st, if name.len() > 0 { name } else { tr(st.french, "Switched camera", "Caméra changée") }, now_ns)
                 }
             } else if ch == ' ' {
                 app_snap_camera(mut st, host, CameraSnapMode.CopyOnly, now_ns)
@@ -514,7 +514,7 @@ priv fn app_handle_text(mut st: LauncherState, mut vs: LauncherViewState, host: 
         } else if ch == ' ' && file_preview_space_request(st) {
             let path = st.rows[st.selected].copy_text.clone()
             if !app_quicklook_toggle(mut st, host, path) {
-                app_set_toast(mut st, "Can't preview this ${file_preview_noun(path)}", now_ns)
+                app_set_toast(mut st, tr(st.french, "Can't preview this ${file_preview_noun(path)}", "Aperçu impossible : ${file_preview_noun(path)}"), now_ns)
             }
         } else if st.mode is ViewMode.AppIcon {
             let _ = app_studio3d_key(mut st, mut vs, host, ch.to_u32(), false, now_ns)

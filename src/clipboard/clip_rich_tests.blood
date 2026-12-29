@@ -24,26 +24,37 @@ test "rich flavors ride along with the newest text clip, are dropped whole over 
     assert ClipboardHistory.record(mut h, "Quarterly roadmap", 100)
     assert ClipboardHistory.set_top_rich(mut h, "{\\rtf1 Quarterly roadmap}", "<b>Quarterly roadmap</b>")
     assert clip_has_rich(h.items[0])
-    assert clip_rich_label(h.items[0]) == "Rich Text"
-    assert clip_type_label(h.items[0]) == "Text · Rich Text"
+    assert clip_rich_label(h.items[0], false) == "Rich Text"
+    assert clip_type_label(h.items[0], false) == "Text · Rich Text"
 
     assert ClipboardHistory.set_top_rich(mut h, "{\\rtf1 Quarterly roadmap}", "")
-    assert clip_rich_label(h.items[0]) == "Rich Text"
+    assert clip_rich_label(h.items[0], false) == "Rich Text"
 
     let big = std.text.repeat("a", CLIP_RICH_MAX_BYTES + 1)
     assert ClipboardHistory.set_top_rich(mut h, big, "<i>roadmap</i>")
     assert h.items[0].rtf == "" && h.items[0].html == "<i>roadmap</i>"
-    assert clip_rich_label(h.items[0]) == "HTML"
+    assert clip_rich_label(h.items[0], false) == "HTML"
     assert clip_rich_capped(std.text.repeat("b", CLIP_RICH_MAX_BYTES)).len() == CLIP_RICH_MAX_BYTES
     assert clip_rich_capped("  \n") == ""
 
     assert ClipboardHistory.record(mut h, "Quarterly roadmap", 200)
     assert ClipboardHistory.set_top_rich(mut h, "", "")
-    assert !clip_has_rich(h.items[0]) && clip_type_label(h.items[0]) == "Text"
+    assert !clip_has_rich(h.items[0]) && clip_type_label(h.items[0], false) == "Text"
 
     assert ClipboardHistory.record_image(mut h, "/tmp/switchblade-demo/rich.png", 64, 64, 300)
     assert !ClipboardHistory.set_top_rich(mut h, "{\\rtf1 x}", "<p>x</p>")
-    assert h.items[0].rtf == "" && clip_rich_label(h.items[0]) == ""
+    assert h.items[0].rtf == "" && clip_rich_label(h.items[0], false) == ""
+}
+
+test "rich and kind labels render in French" {
+    let h = cr_history()
+    assert ClipboardHistory.record(mut h, "Feuille de route", 100)
+    assert ClipboardHistory.set_top_rich(mut h, "{\\rtf1 Feuille}", "<b>Feuille</b>")
+    assert clip_rich_label(h.items[0], true) == "Texte enrichi"
+    assert clip_type_label(h.items[0], true) == "Texte · Texte enrichi"
+    let acts = build_clipboard_actions_full_lang(h.items[0], 2, true)
+    assert acts.any(|a: RowAction| -> bool { a.title == "Coller en texte brut" })
+    assert acts.any(|a: RowAction| -> bool { a.title == "Ouvrir la pile de collage (2)" })
 }
 
 test "rich flavors survive the TSV round trip while older rows and plain clips keep loading" {

@@ -104,7 +104,7 @@ priv fn app_dev_inspect_ensure(mut st: LauncherState, now_s: i64) -> bool {
     if dev_inspect_cache_matches(st.overlay.dev_inspect, st.query, eff_now_s, tz) {
         return st.overlay.dev_inspect.cache_model is .Some
     }
-    let built = dev_inspect_build_tz(st.query, eff_now_s, tz)
+    let built = dev_inspect_build_tz(st.query, eff_now_s, tz, st.french)
     let has_model = built is .Some
     if built is .Some(m) {
         let is_code = m.kind_badge == "JWT" || m.kind_badge == "JSON"
@@ -142,7 +142,7 @@ priv fn app_dev_inspect_model(st: LauncherState) -> Option<DevInspectModel> {
             .None => .None
         }
     }
-    dev_inspect_build_tz(st.query, now_s, st.rt.tz_offset_s)
+    dev_inspect_build_tz(st.query, now_s, st.rt.tz_offset_s, st.french)
 }
 
 priv fn app_hit_dev_inspect_row(st: LauncherState, px: f32, py: f32) -> Option<u64> {
@@ -154,7 +154,7 @@ priv fn app_hit_dev_inspect_row(st: LauncherState, px: f32, py: f32) -> Option<u
             .None => .None
         }
     }
-    let m = dev_inspect_build_tz(st.query, now_s, st.rt.tz_offset_s) ?? return .None
+    let m = dev_inspect_build_tz(st.query, now_s, st.rt.tz_offset_s, st.french) ?? return .None
     hit_test_dev_inspect_row(m.fields, px, py, sy)
 }
 
@@ -219,9 +219,9 @@ priv fn app_dev_inspect_copy_selected(mut st: LauncherState, host: HostHandle, n
         let f = m.fields[sel]
         if host_write_clipboard_as(host, f.copy_value, ClipboardWriteKind.Standard) {
             host_haptic(host, HapticKind.Alignment)
-            toast_msg = "Copied ${f.label}"
+            toast_msg = tr(st.french, "Copied ${f.label}", "${f.label} copié")
         } else {
-            toast_msg = "Couldn’t copy to clipboard"
+            toast_msg = tr(st.french, "Couldn’t copy to clipboard", "Impossible de copier dans le presse-papiers")
         }
     }
     if new_sy != sy {
@@ -244,9 +244,9 @@ priv fn app_dev_inspect_copy_all(mut st: LauncherState, host: HostHandle, now_ns
     if st.overlay.dev_inspect.cache_model is .Some(m) && m.copy_all.len() > 0 {
         if host_write_clipboard_as(host, m.copy_all, ClipboardWriteKind.Standard) {
             host_haptic(host, HapticKind.Alignment)
-            toast_msg = "Copied ${m.body_title}"
+            toast_msg = tr(st.french, "Copied ${m.body_title}", "${m.body_title} copié")
         } else {
-            toast_msg = "Couldn’t copy to clipboard"
+            toast_msg = tr(st.french, "Couldn’t copy to clipboard", "Impossible de copier dans le presse-papiers")
         }
     }
     if toast_msg.len() > 0 { app_set_toast(mut st, toast_msg, now_ns) }
@@ -501,7 +501,7 @@ priv fn render_dev_inspector_with_body(
         FooterHint { label: "Copy All", keys: ["⌘", "⇧", "C"] },
         FooterHint { label: "Back", keys: ["Esc"] },
     ]
-    view_emit_footer(mut vs, FooterLeft { symbol: dev_inspect_symbol(m.kind_badge), label: "${m.kind_badge} Inspector" }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: dev_inspect_symbol(m.kind_badge), label: tr(vs.french, "${m.kind_badge} Inspector", "Inspecteur ${m.kind_badge}") }, toast, hints, full_clip)
 }
 
 /// Render the split-pane Dev Inspector using the cached model and body when fresh, falling back
@@ -533,7 +533,7 @@ priv fn app_render_dev_inspector_cached(
             .None => false
         }
     }
-    if dev_inspect_build_tz(st.query, now_s, st.rt.tz_offset_s) is .Some(dev_m) {
+    if dev_inspect_build_tz(st.query, now_s, st.rt.tz_offset_s, st.french) is .Some(dev_m) {
         let sopts = SearchInputOptions { sel_all: options.query_sel_all, hide_caret: st.overlay.actions.open || card_open }
         view_emit_search_input(mut vs, st.query, st.input.query_w, ROOT_SEARCH_PLACEHOLDER, SPINE_X, PANEL_W - SPINE_X * 2.0, sopts, full_clip)
         let body = dev_inspect_build_body(dev_m, DEV_INSPECT_BODY_COLS)

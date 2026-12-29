@@ -189,6 +189,9 @@ test "the camera primer names the next step for each permission state" {
     let (whead, wsub, wbtn) = camera_perm_copy(true, Platform.Windows)
     assert whead == "Camera Access Denied"
     assert wsub.contains("Windows Settings") && wbtn == "Open Camera Settings  ↵"
+    let (frhead, _, frbtn) = camera_perm_copy(false, Platform.MacOS, true)
+    assert frhead == "Accès à la caméra requis" && frbtn == "Continuer  ↵"
+    assert camera_status_headline(CameraStatus.Idle, true) == "Caméra prête"
 }
 
 test "camera_scan_parse_tsv decodes escaped payloads, clamps unit bounds, and rejects malformed rows" {

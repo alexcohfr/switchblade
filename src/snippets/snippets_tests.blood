@@ -417,9 +417,9 @@ test "snippet tokens and the preview label cover the cursor marker" {
     let toks = snippet_tokens("{time format=\"HH:mm\"} {date offset=+1d} {cursor}")
     assert toks.len() == 3
     assert toks[0] == "{date}" && toks[1] == "{time}" && toks[2] == "{cursor}"
-    assert snip_tokens_label("{date} {time} {day} {clipboard} {selection} {cursor}") == "{date}, {time}, {day}, {clipboard} +2"
-    assert snip_tokens_label("{date} {cursor}") == "{date}, {cursor}"
-    assert snip_tokens_label("plain") == "Plain text"
+    assert snip_tokens_label("{date} {time} {day} {clipboard} {selection} {cursor}", false) == "{date}, {time}, {day}, {clipboard} +2"
+    assert snip_tokens_label("{date} {cursor}", false) == "{date}, {cursor}"
+    assert snip_tokens_label("plain", false) == "Plain text"
     assert snippet_preview_line("{cursor}Today") == "Today"
     assert snippet_preview_line("{cursor}") == ""
 }
@@ -564,7 +564,7 @@ test "snippet date patterns expand narrow and short month and weekday widths" {
     assert snippet_expand("{date format=\"MMM EEE\"}", ctx) == "Jan Thu"
     assert snippet_expand("{date format=\"MMMM EEEE\"}", ctx) == "January Thursday"
     let tpl = "{date format=\"MMMMM EEEEE EEEEEE\"}"
-    assert snippet_editor_placeholder_issue(tpl) == ""
+    assert snippet_editor_placeholder_issue(tpl, false) == ""
     assert snippet_expand(tpl, ctx) == "J T Th"
     assert snippet_expand("{date format=\"MMMMM EEEEE EEEEEE\"}", snip_at(2026, 9, 20, 12, 0)) == "S S Su"
     assert snippet_expand("{date format=\"MMMMM EEEEE EEEEEE\"}", snip_at(2026, 12, 22, 12, 0)) == "D T Tu"

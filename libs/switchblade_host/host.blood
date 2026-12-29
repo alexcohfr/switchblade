@@ -35,6 +35,7 @@ pub const SYS_OP_DISMISS_NOTIFICATIONS: u64 = 7
 pub const SYS_OP_LOGIN_ITEM_STATUS: u64 = 18
 pub const SYS_OP_LOGIN_ITEM_ENABLE: u64 = 19
 pub const SYS_OP_LOGIN_ITEM_DISABLE: u64 = 20
+pub const SYS_OP_FRENCH_UI: u64 = 21
 
 /// Window switcher operations for `DesktopHost.windows_action` (mirrors `SWITCHBLADE_WIN_OP_*`).
 pub const WIN_OP_FOCUS: u64 = 1

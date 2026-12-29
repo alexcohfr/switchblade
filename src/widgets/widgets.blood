@@ -90,29 +90,29 @@ priv fn widget_kind_from_slug(s: str) -> Option<WidgetKind> {
     else { Option<WidgetKind>.None }
 }
 
-priv fn widget_kind_title(k: WidgetKind) -> str {
+priv fn widget_kind_title(k: WidgetKind, french: bool = false) -> str {
     match k {
-        WidgetKind.Schedule => "Next Meeting",
-        WidgetKind.Weather => "Live Weather",
-        WidgetKind.Clipboard => "Latest Clip",
-        WidgetKind.OpenCode => "Ask OpenCode",
-        WidgetKind.Timer => "Live Timer",
-        WidgetKind.NowPlaying => "Now Playing",
-        WidgetKind.Price => "Price",
-        WidgetKind.Plugin => "Plugin",
+        WidgetKind.Schedule => tr(french, "Next Meeting", "Prochain rendez-vous")
+        WidgetKind.Weather => tr(french, "Live Weather", "Météo en direct")
+        WidgetKind.Clipboard => tr(french, "Latest Clip", "Dernier presse-papiers")
+        WidgetKind.OpenCode => tr(french, "Ask OpenCode", "Demander à OpenCode")
+        WidgetKind.Timer => tr(french, "Live Timer", "Minuteur en direct")
+        WidgetKind.NowPlaying => tr(french, "Now Playing", "Lecture en cours")
+        WidgetKind.Price => tr(french, "Price", "Cours")
+        WidgetKind.Plugin => "Plugin"
     }
 }
 
-priv fn widget_kind_desc(k: WidgetKind) -> str {
+priv fn widget_kind_desc(k: WidgetKind, french: bool = false) -> str {
     match k {
-        WidgetKind.Schedule => "Your next event in the coming 30 minutes, with Join",
-        WidgetKind.Weather => "Open Weather to set a location · Updates every 15 minutes on Root",
-        WidgetKind.Clipboard => "The last thing you copied",
-        WidgetKind.OpenCode => "Your latest OpenCode chat",
-        WidgetKind.Timer => "Active countdown with one-click Pause",
-        WidgetKind.NowPlaying => "Current track with Play / Pause",
-        WidgetKind.Price => "Type a stock or crypto symbol above to change it",
-        WidgetKind.Plugin => "Live card from an installed plugin",
+        WidgetKind.Schedule => tr(french, "Your next event in the coming 30 minutes, with Join", "Votre prochain événement dans les 30 prochaines minutes, avec Rejoindre")
+        WidgetKind.Weather => tr(french, "Open Weather to set a location · Updates every 15 minutes on Root", "Choisissez un lieu dans Météo · Actualisation toutes les 15 min sur l’accueil")
+        WidgetKind.Clipboard => tr(french, "The last thing you copied", "Le dernier élément copié")
+        WidgetKind.OpenCode => tr(french, "Your latest OpenCode chat", "Votre dernière discussion OpenCode")
+        WidgetKind.Timer => tr(french, "Active countdown with one-click Pause", "Compte à rebours actif avec pause en un clic")
+        WidgetKind.NowPlaying => tr(french, "Current track with Play / Pause", "Piste en cours avec Lecture / Pause")
+        WidgetKind.Price => tr(french, "Type a stock or crypto symbol above to change it", "Saisissez un symbole boursier ou crypto ci-dessus pour le changer")
+        WidgetKind.Plugin => tr(french, "Live card from an installed plugin", "Carte en direct d’un plugin installé")
     }
 }
 
@@ -238,9 +238,10 @@ pub fn WidgetConfig.decode_tsv(raw: str) -> WidgetConfig {
     }
 }
 
-priv fn build_weather_widget(w: WeatherState) -> Option<ActiveWidget> {
+priv fn build_weather_widget(w: WeatherState, french: bool = false) -> Option<ActiveWidget> {
     if !w.has_forecast { return .None }
-    let (cond, sym, ink) = weather_cond_info(w.code, w.is_day)
+    let fr = french || w.french
+    let (cond, sym, ink) = weather_cond_info_lang(w.code, w.is_day, fr)
     let city = if find_sub_from(w.location_label, ",", 0) is .Some(ci) {
         w.location_label[0..ci].clone()
     } else {
@@ -256,7 +257,7 @@ priv fn build_weather_widget(w: WeatherState) -> Option<ActiveWidget> {
         })
 }
 
-priv fn build_now_playing_widget(np: NowPlayingState, now_s: i64) -> Option<ActiveWidget> {
+priv fn build_now_playing_widget(np: NowPlayingState, now_s: i64, french: bool = false) -> Option<ActiveWidget> {
     if !NowPlayingState.is_active(np) { return .None }
     let playing = np.playback is PlaybackState.Playing
     let has_art = np.art_path.len() > 0
@@ -265,9 +266,9 @@ priv fn build_now_playing_widget(np: NowPlayingState, now_s: i64) -> Option<Acti
             symbol: if has_art { np.art_path.clone() } else { "music.note" },
             title: np.title.clone(),
             detail: np.artist.clone(),
-            badge: if playing { "" } else { "Paused" },
+            badge: if playing { "" } else { tr(french, "Paused", "En pause") },
             trail: NowPlayingState.time_label(np, now_s),
-            action_label: if playing { "Pause" } else { "Play" },
+            action_label: if playing { tr(french, "Pause", "Pause") } else { tr(french, "Play", "Lire") },
             action_symbol: if playing { "pause.fill" } else { "play.fill" },
             ongoing: playing,
             icon_ink: Ink.AccentSoft,
@@ -288,10 +289,12 @@ priv fn build_active_root_widgets(
     cat: CatalogIndex,
     now_s: i64,
     tz_offset_s: i64,
+    french: bool = false,
 ) -> Vec<ActiveWidget> {
     let out: Vec<ActiveWidget> = []
+    let fr = french || w.french
     let live_chat = ChatState.is_live(chat)
-    let oc_sum = oc_widget_summary(live.oc_sessions)
+    let oc_sum = oc_widget_summary(live.oc_sessions, fr)
     let force_timer = TimersState.primary_index(live.timers) is .Some
     for slot in live.widgets_cfg.slots {
         // Background OpenCode sessions never override a disabled slot; only a chat live inside
@@ -304,10 +307,10 @@ priv fn build_active_root_widgets(
                 if ScheduleState.soon_event(live.schedule, now_s) is .Some(ev) {
                     let is_bday = ev.is_birthday
                     let ongoing = now_s >= ev.start_s && now_s < ev.end_s
-                    let rel = schedule_relative_badge(ev, now_s)
-                    let clk = sched_fmt_clock(ev.start_s, tz_offset_s)
+                    let rel = sched_relative_badge_lang(ev, now_s, fr)
+                    let clk = sched_format_clock_lang(ev.start_s, tz_offset_s, fr)
                     let jlbl = if !is_bday && !(ev.video_provider is VideoProvider.None) && ev.video_url.len() > 0 {
-                        video_provider_join_label(ev.video_provider)
+                        video_provider_join_label_lang(ev.video_provider, fr)
                     } else { "" }
                     let japp = if jlbl.len() > 0 { video_provider_app_path(ev.video_provider, cat) } else { "" }
                     let jsym = if jlbl.len() > 0 { video_provider_symbol(ev.video_provider) } else { "" }
@@ -316,7 +319,7 @@ priv fn build_active_root_widgets(
                         symbol: if is_bday { "gift.fill" } else { "calendar" },
                         title: ev.title.clone(),
                         detail: "",
-                        badge: if is_bday { "Today" } else if rel.len() > 0 { rel } else { clk },
+                        badge: if is_bday { tr(fr, "Today", "Aujourd’hui") } else if rel.len() > 0 { rel } else { clk },
                         action_label: jlbl.clone(),
                         action_url: ev.video_url.clone(),
                         action_app_path: japp,
@@ -327,7 +330,7 @@ priv fn build_active_root_widgets(
                 }
             }
             WidgetKind.Weather => {
-                if build_weather_widget(w) is .Some(aw) { out.push(aw) }
+                if build_weather_widget(w, fr) is .Some(aw) { out.push(aw) }
             }
             WidgetKind.Clipboard => {
                 if clip.items.len() > 0 {
@@ -345,7 +348,7 @@ priv fn build_active_root_widgets(
                         ClipKind.Text | ClipKind.Color => (ICON_SF_SYMBOL, "doc.on.clipboard")
                     }
                     let title = if it.kind is ClipKind.Image {
-                        if it.img_w > 0 && it.img_h > 0 { "Image ${it.img_w}×${it.img_h}" } else { "Copied image" }
+                        if it.img_w > 0 && it.img_h > 0 { "Image ${it.img_w}×${it.img_h}" } else { tr(fr, "Copied image", "Image copiée") }
                     } else {
                         it.preview.clone()
                     }
@@ -355,16 +358,25 @@ priv fn build_active_root_widgets(
                         icon_kind,
                         title,
                         detail: "",
-                        trail: clip_relative_time(it.copied_at_s, now_s),
+                        trail: clip_relative_time_lang(it.copied_at_s, now_s, fr),
                     })
                 }
             }
             WidgetKind.OpenCode => {
                 if !live_chat && oc_sum is .Some((status, s_title, s_dir, s_ink)) {
+                    let status_fr = if fr {
+                        if status == "Needs approval" { "Approbation requise" }
+                        else if status == "Working" { "En cours" }
+                        else if std.text.ends_with(status, " working") {
+                            let base = status[0..(status.len() - " working".len())]
+                            "${base} en cours"
+                        }
+                        else { status.clone() }
+                    } else { status.clone() }
                     out.push(ActiveWidget {
                         kind: WidgetKind.OpenCode,
                         symbol: "terminal.fill",
-                        title: status.clone(),
+                        title: status_fr,
                         detail: s_title.clone(),
                         badge: OC_WIDGET_BADGE,
                         trail: s_dir.clone(),
@@ -375,16 +387,17 @@ priv fn build_active_root_widgets(
                     let title = if chat.turns.len() > 0 {
                         chat.turns[chat.turns.len() - 1].user_prompt.clone()
                     } else {
-                        "Ask anything"
+                        tr(fr, "Ask anything", "Posez votre question")
                     }
+                    let turn_n = chat.turns.len()
                     let det = if chat.phase == ChatPhase.WaitingFirstToken {
-                        "Thinking…"
+                        tr(fr, "Thinking…", "Réflexion…")
                     } else if chat.phase == ChatPhase.Streaming {
-                        "Streaming…"
-                    } else if chat.turns.len() > 0 {
-                        "${chat.turns.len()} turns"
+                        tr(fr, "Streaming…", "En cours de réponse…")
+                    } else if turn_n > 0 {
+                        if turn_n == 1 { tr(fr, "1 turn", "1 échange") } else { tr(fr, "${turn_n} turns", "${turn_n} échanges") }
                     } else {
-                        "Tab to chat"
+                        tr(fr, "Tab to chat", "Tab pour discuter")
                     }
                     out.push(ActiveWidget {
                         kind: WidgetKind.OpenCode,
@@ -401,7 +414,7 @@ priv fn build_active_root_widgets(
                 if TimersState.primary_index(live.timers) is .Some(ti) {
                     let it = live.timers.items[ti]
                     let left = timer_item_left(it, now_s)
-                    let lbl = if it.label.len() > 0 { it.label.clone() } else { "Timer" }
+                    let lbl = if it.label.len() > 0 { it.label.clone() } else { tr(fr, "Timer", "Minuteur") }
                     match it.run {
                         TimerRun.Running => {
                             out.push(ActiveWidget {
@@ -411,7 +424,7 @@ priv fn build_active_root_widgets(
                                 detail: "",
                                 badge: timer_format_clock(left),
                                 trail: timer_format_duration(it.total_s),
-                                action_label: "Pause",
+                                action_label: tr(fr, "Pause", "Pause"),
                                 action_symbol: "pause.fill",
                                 ongoing: true,
                                 icon_ink: if left <= 10 { Ink.Warn } else { Ink.AccentSoft },
@@ -426,9 +439,9 @@ priv fn build_active_root_widgets(
                                 kind: WidgetKind.Timer,
                                 symbol: "timer",
                                 title: lbl,
-                                detail: "Paused",
+                                detail: tr(fr, "Paused", "En pause"),
                                 badge: timer_format_clock(left),
-                                action_label: "Resume",
+                                action_label: tr(fr, "Resume", "Reprendre"),
                                 action_symbol: "play.fill",
                                 icon_ink: Ink.Quiet,
                                 progress: timer_item_progress(it, now_s),
@@ -440,9 +453,9 @@ priv fn build_active_root_widgets(
                                 kind: WidgetKind.Timer,
                                 symbol: "checkmark.circle.fill",
                                 title: lbl,
-                                detail: "Timer finished · ${timer_format_duration(it.total_s)}",
+                                detail: tr(fr, "Timer finished · ${timer_format_duration(it.total_s)}", "Minuteur terminé · ${timer_format_duration(it.total_s)}"),
                                 badge: "",
-                                action_label: "Dismiss",
+                                action_label: tr(fr, "Dismiss", "Fermer"),
                                 action_symbol: "xmark",
                                 ongoing: true,
                                 icon_ink: Ink.Ok,
@@ -453,9 +466,9 @@ priv fn build_active_root_widgets(
                     }
                 }
             }
-            WidgetKind.Price => out.push(price_widget(live, now_s))
+            WidgetKind.Price => out.push(price_widget(live, now_s, fr))
             WidgetKind.NowPlaying => {
-                if build_now_playing_widget(live.np, now_s) is .Some(aw) { out.push(aw) }
+                if build_now_playing_widget(live.np, now_s, fr) is .Some(aw) { out.push(aw) }
             }
             WidgetKind.Plugin => ()
         }

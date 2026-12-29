@@ -95,24 +95,24 @@ priv fn item_bindings(o: OverrideStore, key: str) -> ItemBindings {
     ItemBindings { key: key.clone(), alias: OverrideStore.get_alias(o, key), hotkey: OverrideStore.get_hotkey(o, key) }
 }
 
-priv fn act_set_alias(edit: bool) -> RowAction {
-    act_make_kw(RowActionKind.SetAlias, ActionSpec { title: if edit { "Edit Alias" } else { "Set Alias" }, symbol: "character.cursor.ibeam", shortcut: "", keywords: "alias set nickname abbreviation short name keyword rename" })
+priv fn act_set_alias(edit: bool, french: bool = false) -> RowAction {
+    act_bi(french, RowActionKind.SetAlias, (if edit { "Edit Alias" } else { "Set Alias" }, if edit { "Modifier l’alias" } else { "Définir un alias" }), "character.cursor.ibeam", "", "alias set nickname abbreviation short name keyword rename nom mot-clé")
 }
 
-priv fn act_delete_alias() -> RowAction {
-    act_make_kw(RowActionKind.ClearAlias, ActionSpec { title: "Delete Alias", symbol: "xmark.circle", shortcut: "", keywords: "remove delete clear unbind alias nickname abbreviation keyword" })
+priv fn act_delete_alias(french: bool = false) -> RowAction {
+    act_bi(french, RowActionKind.ClearAlias, ("Delete Alias", "Supprimer l’alias"), "xmark.circle", "", "remove delete clear unbind alias nickname abbreviation keyword retirer effacer")
 }
 
-priv fn push_root_bindings(mut out: Vec<RowAction>, row: DisplayRow, o: OverrideStore) {
+priv fn push_root_bindings(mut out: Vec<RowAction>, row: DisplayRow, o: OverrideStore, french: bool) {
     let b = item_bindings(o, root_binding_key(row))
     let named = b.alias.len() > 0
-    if row_takes_alias(row) || named { out.push(act_set_alias(named)) }
+    if row_takes_alias(row) || named { out.push(act_set_alias(named, french)) }
     let hotkey = row_takes_hotkey(row) || (row.ask_prompt.len() > 0 && b.hotkey is Option.Some)
     if hotkey {
-        for act in build_hotkey_actions(b.hotkey) { out.push(act.clone()) }
+        for act in build_hotkey_actions(b.hotkey, french) { out.push(act.clone()) }
     }
     if named {
-        let del = act_delete_alias()
+        let del = act_delete_alias(french)
         del.divider_before = !hotkey || b.hotkey is .None
         out.push(del)
     }

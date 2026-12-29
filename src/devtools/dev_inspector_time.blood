@@ -94,9 +94,25 @@ priv fn cron_next_runs(fields: CronFields, now_s: i64, tz_offset_s: i64, count: 
     out
 }
 
-priv fn di_cron_field_desc(f: str, unit: str, is_dow: bool) -> str {
-    if f == "*" || f == "*/1" { return "every $unit" }
-    if f.starts_with("*/") { return "every ${f[2..f.len()]} ${unit}s" }
+priv fn di_cron_field_desc(f: str, unit: str, is_dow: bool, french: bool = false) -> str {
+    if french {
+        let u = match unit { "min" => "minute", "hr" => "heure", "day" => "jour", "month" => "mois", _ => "jour" }
+        if f == "*" || f == "*/1" { return "chaque $u" }
+        if f.starts_with("*/") {
+            let n = f[2..f.len()]
+            if unit == "day" || unit == "month" { return "tous les $n ${u}s" }
+            return "toutes les $n ${u}s"
+        }
+        if is_dow {
+            if f == "1-5" { return "lun–ven" }
+            if f == "0,6" || f == "6,0" { return "sam, dim" }
+            if parse_u64(f) is .Some(d) { return cron_dow_name(d, true) }
+        }
+        return f.clone()
+    }
+    let en_u = match unit { "minute" => "min", "heure" => "hr", "jour" => "day", "mois" => "month", _ => unit }
+    if f == "*" || f == "*/1" { return "every $en_u" }
+    if f.starts_with("*/") { return "every ${f[2..f.len()]} ${en_u}s" }
     if is_dow {
         if f == "1-5" { return "Mon–Fri" }
         if f == "0,6" || f == "6,0" { return "Sat, Sun" }
@@ -105,8 +121,8 @@ priv fn di_cron_field_desc(f: str, unit: str, is_dow: bool) -> str {
     f.clone()
 }
 
-priv fn di_inspect_cron(trimmed: str, now_s: i64, tz_offset_s: i64) -> Option<DevInspectModel> {
-    let ans = eval_cron(trimmed) ?? return .None
+priv fn di_inspect_cron(trimmed: str, now_s: i64, tz_offset_s: i64, french: bool = false) -> Option<DevInspectModel> {
+    let ans = eval_cron(trimmed, french) ?? return .None
     let parts = split_query_terms(trimmed)
     if parts.len() != 5 { return .None }
     let fmin = parts[0]
@@ -116,18 +132,18 @@ priv fn di_inspect_cron(trimmed: str, now_s: i64, tz_offset_s: i64) -> Option<De
     let fdow = parts[4]
     let runs = cron_next_runs(CronFields { minute: fmin.clone(), hour: fhr.clone(), dom: fdom.clone(), month: fmon.clone(), dow: fdow.clone() }, now_s, tz_offset_s, 5)
 
-    let d_min = di_cron_field_desc(fmin, "min", false)
-    let d_hr = di_cron_field_desc(fhr, "hr", false)
-    let d_dom = di_cron_field_desc(fdom, "day", false)
-    let d_mon = di_cron_field_desc(fmon, "month", false)
-    let d_dow = di_cron_field_desc(fdow, "weekday", true)
+    let d_min = di_cron_field_desc(fmin, "min", false, french)
+    let d_hr = di_cron_field_desc(fhr, "hr", false, french)
+    let d_dom = di_cron_field_desc(fdom, "day", false, french)
+    let d_mon = di_cron_field_desc(fmon, "month", false, french)
+    let d_dow = di_cron_field_desc(fdow, "weekday", true, french)
     let fields: Vec<DevInspectField> = [
-        DevInspectField { label: "Summary", value: ans.title.clone(), copy_value: ans.title.clone(), section: "Schedule" },
-        DevInspectField { label: "Minute", value: "$fmin · $d_min", copy_value: fmin.clone(), section: "Fields" },
-        DevInspectField { label: "Hour", value: "$fhr · $d_hr", copy_value: fhr.clone(), section: "Fields" },
-        DevInspectField { label: "Day", value: "$fdom · $d_dom", copy_value: fdom.clone(), section: "Fields" },
-        DevInspectField { label: "Month", value: "$fmon · $d_mon", copy_value: fmon.clone(), section: "Fields" },
-        DevInspectField { label: "Weekday", value: "$fdow · $d_dow", copy_value: fdow.clone(), section: "Fields" },
+        DevInspectField { label: tr(french, "Summary", "Résumé"), value: ans.title.clone(), copy_value: ans.title.clone(), section: tr(french, "Schedule", "Planification") },
+        DevInspectField { label: tr(french, "Minute", "Minute"), value: "$fmin · $d_min", copy_value: fmin.clone(), section: tr(french, "Fields", "Champs") },
+        DevInspectField { label: tr(french, "Hour", "Heure"), value: "$fhr · $d_hr", copy_value: fhr.clone(), section: tr(french, "Fields", "Champs") },
+        DevInspectField { label: tr(french, "Day", "Jour"), value: "$fdom · $d_dom", copy_value: fdom.clone(), section: tr(french, "Fields", "Champs") },
+        DevInspectField { label: tr(french, "Month", "Mois"), value: "$fmon · $d_mon", copy_value: fmon.clone(), section: tr(french, "Fields", "Champs") },
+        DevInspectField { label: tr(french, "Weekday", "Jour de la semaine"), value: "$fdow · $d_dow", copy_value: fdow.clone(), section: tr(french, "Fields", "Champs") },
     ]
 
     let lines: Vec<str> = []
@@ -140,9 +156,9 @@ priv fn di_inspect_cron(trimmed: str, now_s: i64, tz_offset_s: i64) -> Option<De
         lines.push("${i + 1}. ${weekday_name(day)} ${dt_ymd(day)} ${dt_hm24(tod)} $zlbl · ${dt_relative(r, now_s)}")
     }
     let (status_pill, status_tone): (str, u8) = if runs.len() > 0 {
-        ("Next ${dt_relative(runs[0], now_s)}", 1)
+        (tr(french, "Next ${dt_relative(runs[0], now_s)}", "Prochain ${dt_relative(runs[0], now_s)}"), 1)
     } else {
-        ("No upcoming run", 2)
+        (tr(french, "No upcoming run", "Aucune exécution à venir"), 2)
     }
     .Some(DevInspectModel {
             kind_badge: "CRON",
@@ -150,7 +166,7 @@ priv fn di_inspect_cron(trimmed: str, now_s: i64, tz_offset_s: i64) -> Option<De
             status_pill,
             status_tone,
             fields,
-            body_title: "Next 5 Runs",
+            body_title: tr(french, "Next 5 Runs", "5 prochaines exécutions"),
             body_lines: lines.clone(),
             copy_all: di_join_lines(lines),
         })
@@ -184,7 +200,7 @@ priv fn dt_parse_timestamp_or_iso(query: str, now_s: i64) -> Option<(i64, u64)> 
     if t > 253402300799 { .None } else { .Some((t, ms)) }
 }
 
-priv fn di_inspect_timestamp(query: str, now_s: i64, tz_offset_s: i64) -> Option<DevInspectModel> {
+priv fn di_inspect_timestamp(query: str, now_s: i64, tz_offset_s: i64, french: bool = false) -> Option<DevInspectModel> {
     let (epoch_s, ms) = dt_parse_timestamp_or_iso(query, now_s) ?? return .None
     let iso_z = dt_iso_z(epoch_s, ms)
     let utc_txt = dt_utc_text(epoch_s)
@@ -197,20 +213,20 @@ priv fn di_inspect_timestamp(query: str, now_s: i64, tz_offset_s: i64) -> Option
     let day = dt_floor_div(epoch_s, DT_DAY_S)
 
     let fields: Vec<DevInspectField> = [
-        DevInspectField { label: "Local", value: "$loc_txt ($z_lbl)", copy_value: loc_txt.clone(), section: "Formatted" },
-        DevInspectField { label: "UTC ISO-8601", value: iso_z.clone(), copy_value: iso_z.clone(), section: "Formatted" },
-        DevInspectField { label: "Relative", value: rel_txt.clone(), copy_value: rel_txt.clone(), section: "Formatted" },
-        DevInspectField { label: "Epoch Seconds", value: sec_s.clone(), copy_value: sec_s.clone(), section: "Epoch" },
-        DevInspectField { label: "Epoch Milliseconds", value: ms_s.clone(), copy_value: ms_s.clone(), section: "Epoch" },
+        DevInspectField { label: tr(french, "Local", "Local"), value: "$loc_txt ($z_lbl)", copy_value: loc_txt.clone(), section: tr(french, "Formatted", "Formaté") },
+        DevInspectField { label: "UTC ISO-8601", value: iso_z.clone(), copy_value: iso_z.clone(), section: tr(french, "Formatted", "Formaté") },
+        DevInspectField { label: tr(french, "Relative", "Relatif"), value: rel_txt.clone(), copy_value: rel_txt.clone(), section: tr(french, "Formatted", "Formaté") },
+        DevInspectField { label: tr(french, "Epoch Seconds", "Secondes epoch"), value: sec_s.clone(), copy_value: sec_s.clone(), section: "Epoch" },
+        DevInspectField { label: tr(french, "Epoch Milliseconds", "Millisecondes epoch"), value: ms_s.clone(), copy_value: ms_s.clone(), section: "Epoch" },
     ]
     let lines: Vec<str> = [
         "ISO-8601   $iso_z",
         "UTC        $utc_txt",
-        "Local      $loc_txt ($z_lbl)",
-        "Weekday    ${weekday_long_name(day)}",
-        "Relative   $rel_txt",
-        "Seconds    $sec_s",
-        "Millis     $ms_s",
+        tr(french, "Local      $loc_txt ($z_lbl)", "Local      $loc_txt ($z_lbl)"),
+        tr(french, "Weekday    ${weekday_long_name(day)}", "Jour       ${weekday_long_name(day)}"),
+        tr(french, "Relative   $rel_txt", "Relatif    $rel_txt"),
+        tr(french, "Seconds    $sec_s", "Secondes   $sec_s"),
+        tr(french, "Millis     $ms_s", "Millis     $ms_s"),
     ]
     .Some(DevInspectModel {
             kind_badge: "TIMESTAMP",
@@ -218,7 +234,7 @@ priv fn di_inspect_timestamp(query: str, now_s: i64, tz_offset_s: i64) -> Option
             status_pill: rel_txt,
             status_tone: 1,
             fields,
-            body_title: "Timestamp Formats",
+            body_title: tr(french, "Timestamp Formats", "Formats d’horodatage"),
             body_lines: lines.clone(),
             copy_all: di_join_lines(lines),
         })

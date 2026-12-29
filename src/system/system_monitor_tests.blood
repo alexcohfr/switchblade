@@ -199,6 +199,9 @@ test "the demo state is fully populated and deterministic" {
     assert a.tx_hist.len() == SYSMON_HIST_LEN && a.tx_hist == b.tx_hist && a.bat.state is BatState.Charging
     let sum = sysmon_summary(a)
     assert sum.contains("CPU: 24.6%") && sum.contains("Memory: 19.8 GB of 32.0 GB") && sum.contains("Battery: 84% Charging")
+    let sum_fr = sysmon_summary(a, true)
+    assert sum_fr.contains("CPU : 24,6 %") && sum_fr.contains("Mémoire : 19,8 Gio sur 32,0 Gio (pression normale)") && sum_fr.contains("Batterie : 84 % en charge")
+    assert sysmon_fmt_disk(1_200_000_000_000, true) == "1,2 To" && sysmon_fmt_rate(1_258_291, true) == "1,3 Mo/s"
 }
 
 test "Windows System Monitor samples parse into usable CPU, memory and disk counters" {

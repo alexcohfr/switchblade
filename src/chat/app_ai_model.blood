@@ -43,9 +43,9 @@ pub fn AiModelEditor.open(model: str) -> AiModelEditor {
     AiModelEditor { saved: model.clone(), draft: model.clone(), cursor: model.len() }
 }
 
-priv fn ai_model_editor_with_status(model: str, status: OcServerStatus) -> AiModelEditor {
+priv fn ai_model_editor_with_status(model: str, status: OcServerStatus, french: bool = false) -> AiModelEditor {
     let has_cat = status.models.len() > 0 || status.default_model.len() > 0
-    let items = if has_cat { oc_build_model_choices(status, "") } else { [] }
+    let items = if has_cat { oc_build_model_choices(status, "", french) } else { [] }
     let sel: u64 = 0
     for i in 0..items.len() {
         if items[i].ref_str == model { sel = i; break () }
@@ -67,10 +67,10 @@ priv fn ai_model_editor_with_status(model: str, status: OcServerStatus) -> AiMod
     }
 }
 
-priv fn ai_model_refilter(mut ed: AiModelEditor, status: OcServerStatus) {
+priv fn ai_model_refilter(mut ed: AiModelEditor, status: OcServerStatus, french: bool = false) {
     ed.has_catalog = status.models.len() > 0 || status.default_model.len() > 0
     if ed.has_catalog {
-        ed.items = oc_build_model_choices(status, ed.draft)
+        ed.items = oc_build_model_choices(status, ed.draft, french)
         if ed.sel >= ed.items.len() { ed.sel = 0 }
     } else {
         ed.items = []
@@ -84,7 +84,7 @@ priv fn app_set_ai_model_editor(mut st: LauncherState, move editor: AiModelEdito
 }
 
 priv fn app_open_ai_model_page(mut st: LauncherState) {
-    let ed = ai_model_editor_with_status(st.overrides.ai_model, st.live.http.oc.status)
+    let ed = ai_model_editor_with_status(st.overrides.ai_model, st.live.http.oc.status, st.french)
     app_set_ai_model_editor(mut st, ed)
 }
 
@@ -103,7 +103,7 @@ priv fn app_refresh_ai_model_catalog(mut st: LauncherState) {
         ed.has_catalog = status.models.len() > 0 || status.default_model.len() > 0
         ed.default_label = if status.default_model_name.len() > 0 { status.default_model_name.clone() } else { status.default_model.clone() }
         if ed.has_catalog {
-            ed.items = oc_build_model_choices(status, q)
+            ed.items = oc_build_model_choices(status, q, st.french)
             if prev_ref is .Some(want) {
                 ed.sel = for i in 0..ed.items.len() {
                     if ed.items[i].ref_str == want { break i }
@@ -132,7 +132,7 @@ priv fn app_sync_ai_model_page(mut st: LauncherState) {
         } else {
             let ed = editor.clone()
             ed.saved = st.overrides.ai_model.clone()
-            ed.note = "Default changed via CLI. Save to replace it or press Esc to keep it."
+            ed.note = tr(st.french, "Default changed via CLI. Save to replace it or press Esc to keep it.", "Valeur modifiée via la CLI. Enregistrez pour remplacer, ou Échap pour conserver.")
             app_set_ai_model_editor(mut st, ed)
         }
     }
@@ -142,7 +142,7 @@ priv fn app_ai_model_insert(mut st: LauncherState, move ed: AiModelEditor, text:
     let (draft, cursor, anchor) = ti_replace_sel(ed.draft, ed.cursor, ed.anchor, text)
     if draft.len() > AI_MODEL_MAX {
         ed.overflow = true
-        ed.note = "Model ID too long. Use $AI_MODEL_MAX bytes or fewer."
+        ed.note = tr(st.french, "Model ID too long. Use $AI_MODEL_MAX bytes or fewer.", "Identifiant de modèle trop long. Utilisez $AI_MODEL_MAX octets au maximum.")
     } else {
         ed.overflow = false
         ed.draft = draft
@@ -153,7 +153,7 @@ priv fn app_ai_model_insert(mut st: LauncherState, move ed: AiModelEditor, text:
         ed.scroll = 0.0
         ed.browsing = false
         ed.filtered = true
-        ai_model_refilter(mut ed, st.live.http.oc.status)
+        ai_model_refilter(mut ed, st.live.http.oc.status, st.french)
     }
     app_set_ai_model_editor(mut st, ed)
 }
@@ -165,7 +165,7 @@ priv fn app_ai_model_save_choice(mut st: LauncherState, ref_str: str, now_ns: u6
     if note.len() == 0 {
         st.chat.configured_model = st.overrides.ai_model.clone()
         app_close_settings_page(mut st)
-        app_set_toast(mut st, if reset { "AI command model reset to server default" } else { "Default AI command model saved" }, now_ns)
+        app_set_toast(mut st, if reset { tr(st.french, "AI command model reset to server default", "Modèle IA par défaut réinitialisé sur celui du serveur") } else { tr(st.french, "Default AI command model saved", "Modèle IA par défaut enregistré") }, now_ns)
     }
     note
 }
@@ -202,7 +202,7 @@ priv fn app_ai_model_key(mut st: LauncherState, host: HostHandle, move ed: AiMod
             if ed.note.len() == 0 {
                 st.chat.configured_model = st.overrides.ai_model.clone()
                 app_close_settings_page(mut st)
-                app_set_toast(mut st, "Default AI command model saved", now_ns)
+                app_set_toast(mut st, tr(st.french, "Default AI command model saved", "Modèle IA par défaut enregistré"), now_ns)
                 return ()
             }
         }
@@ -215,7 +215,7 @@ priv fn app_ai_model_key(mut st: LauncherState, host: HostHandle, move ed: AiMod
         ed.anchor = 0
     } else if m.cmd && key == 'c' {
         let text = ti_selected_text(ed.draft, ed.cursor, ed.anchor)
-        if text.len() > 0 { app_copy_to_clipboard(mut st, host, text, "Copied model", now_ns) }
+        if text.len() > 0 { app_copy_to_clipboard(mut st, host, text, tr(st.french, "Copied model", "Modèle copié"), now_ns) }
         return ()
     } else if key == KEY_BACKSPACE || key == KEY_DELETE {
         if ed.cursor == ed.anchor {
@@ -287,7 +287,7 @@ priv fn app_open_oc_url_page(mut st: LauncherState) {
     let env = app_oc_env_for(st)
     let ep = oc_resolve_endpoint_cached(st.live.http.oc.auth, env)
     let disc = if st.live.http.oc.status.endpoint.len() > 0 { st.live.http.oc.status.endpoint.clone() } else { ep.base_url }
-    let status_label = oc_conn_label(st.live.http.oc.status.conn)
+    let status_label = oc_conn_label(st.live.http.oc.status.conn, st.french)
     app_set_oc_url_editor(mut st, OcUrlEditor {
         saved: saved.clone(),
         draft: saved.clone(),
@@ -300,7 +300,7 @@ priv fn app_open_oc_url_page(mut st: LauncherState) {
 priv fn app_oc_url_insert(mut st: LauncherState, move ed: OcUrlEditor, text: str) {
     let (draft, cursor, anchor) = ti_replace_sel(ed.draft, ed.cursor, ed.anchor, text)
     if draft.len() > OC_URL_MAX_BYTES {
-        ed.note = "URL is too long (max $OC_URL_MAX_BYTES bytes)."
+        ed.note = tr(st.french, "URL is too long (max $OC_URL_MAX_BYTES bytes).", "URL trop longue (max $OC_URL_MAX_BYTES octets).")
     } else {
         ed.draft = draft
         ed.cursor = cursor
@@ -318,7 +318,7 @@ priv fn app_oc_url_key(mut st: LauncherState, host: HostHandle, move ed: OcUrlEd
     }
     if reset {
         app_close_settings_page(mut st)
-        app_commit_opencode_url(mut st, host, "", "OpenCode URL reset to auto-discovery", now_ns)
+        app_commit_opencode_url(mut st, host, "", tr(st.french, "OpenCode URL reset to auto-discovery", "URL OpenCode réinitialisée en découverte automatique"), now_ns)
         return ()
     }
     if key == KEY_RETURN {
@@ -326,18 +326,18 @@ priv fn app_oc_url_key(mut st: LauncherState, host: HostHandle, move ed: OcUrlEd
         if trimmed.len() == 0 {
             app_close_settings_page(mut st)
             if ed.saved.len() > 0 {
-                app_commit_opencode_url(mut st, host, "", "OpenCode URL reset to auto-discovery", now_ns)
+                app_commit_opencode_url(mut st, host, "", tr(st.french, "OpenCode URL reset to auto-discovery", "URL OpenCode réinitialisée en découverte automatique"), now_ns)
             }
             return ()
         }
         if opencode_url_has_userinfo(trimmed) {
-            ed.note = "Use Server Password instead of user:pass@ in URL"
+            ed.note = tr(st.french, "Use Server Password instead of user:pass@ in URL", "Utilisez le mot de passe du serveur plutôt que user:pass@ dans l’URL")
         } else if normalize_opencode_url(trimmed) is .Some(norm) && (oc_validate_custom_url(norm) is .Some) {
             app_close_settings_page(mut st)
-            app_commit_opencode_url(mut st, host, norm.clone(), "OpenCode URL set to $norm", now_ns)
+            app_commit_opencode_url(mut st, host, norm.clone(), tr(st.french, "OpenCode URL set to $norm", "URL OpenCode définie sur $norm"), now_ns)
             return ()
         } else {
-            ed.note = "Enter a valid http:// or https:// URL without query or fragment"
+            ed.note = tr(st.french, "Enter a valid http:// or https:// URL without query or fragment", "Saisissez une URL http:// ou https:// valide, sans requête ni fragment")
         }
     } else if m.cmd && key == 'v' {
         let pasted = std.text.trim(host_read_paste_line(host))
@@ -348,7 +348,7 @@ priv fn app_oc_url_key(mut st: LauncherState, host: HostHandle, move ed: OcUrlEd
         ed.anchor = 0
     } else if m.cmd && key == 'c' {
         let text = ti_selected_text(ed.draft, ed.cursor, ed.anchor)
-        if text.len() > 0 { app_copy_to_clipboard(mut st, host, text, "Copied URL", now_ns) }
+        if text.len() > 0 { app_copy_to_clipboard(mut st, host, text, tr(st.french, "Copied URL", "URL copiée"), now_ns) }
         return ()
     } else if key == KEY_BACKSPACE || key == KEY_DELETE {
         if ed.cursor == ed.anchor {
@@ -402,7 +402,7 @@ priv fn app_chat_picker_open(mut st: LauncherState) {
     if st.is_live() || st.live.http.oc.status.models.len() > 0 || st.live.http.oc.status.default_model.len() > 0 {
         st.chat.server = st.live.http.oc.status.clone()
     }
-    let items = oc_build_model_choices(st.chat.server, "")
+    let items = oc_build_model_choices(st.chat.server, "", st.french)
     let cur = ChatState.active_model(st.chat)
     let sel: u64 = 0
     for i in 0..items.len() {
@@ -428,12 +428,12 @@ priv fn app_chat_picker_apply(mut st: LauncherState, host: HostHandle, choice: O
         }
     }
     app_chat_picker_close(mut st)
-    app_set_toast(mut st, "Model: ${choice.title}", now_ns)
+    app_set_toast(mut st, tr(st.french, "Model: ${choice.title}", "Modèle : ${choice.title}"), now_ns)
 }
 
 priv fn app_chat_picker_set_query(mut st: LauncherState, q: str) {
     st.chat.picker.query = q.clone()
-    st.chat.picker.items = oc_build_model_choices(st.chat.server, q)
+    st.chat.picker.items = oc_build_model_choices(st.chat.server, q, st.french)
     st.chat.picker.sel = 0
     st.dirty = true
 }
@@ -512,7 +512,7 @@ priv fn view_emit_model_choice_row(
         let tone = if is_sel { GlassTone.ControlLit } else { GlassTone.Card }
         view_fill(mut vs, r, clip, 7.0, view_glass_themed(vs.th, tone))
     }
-    let right_pad: f32 = if c.free { 52.0 } else { 12.0 }
+    let right_pad: f32 = if c.free { if vs.french { 62.0 } else { 52.0 } } else { 12.0 }
     let sub_w: f32 = std.num.min(view_text_w(c.subtitle, TYPE_MICRO, 0) + 8.0, 140.0)
     let title_x: f32 = r.x + 26.0
     let title_w: f32 = std.num.max(r.w - 26.0 - right_pad - sub_w - 8.0, 80.0)
@@ -540,8 +540,9 @@ priv fn view_emit_model_choice_row(
         )
     }
     if c.free {
-        let badge = ui.Rect { x: r.x + r.w - 44.0, y: r.y + (r.h - 18.0) * 0.5, w: 36.0, h: 18.0 }
+        let bw: f32 = if vs.french { 46.0 } else { 36.0 }
+        let badge = ui.Rect { x: r.x + r.w - (if vs.french { 54.0 } else { 44.0 }), y: r.y + (r.h - 18.0) * 0.5, w: bw, h: 18.0 }
         view_fill(mut vs, badge, clip, 5.0, view_glass_themed(vs.th, GlassTone.ChipActive))
-        view_ink_text(mut vs, badge, clip, "Free", 10.0, 1, flags | 1, Ink.Ok, State.Rest)
+        view_ink_text(mut vs, badge, clip, tr(vs.french, "Free", "Gratuit"), 10.0, 1, flags | 1, Ink.Ok, State.Rest)
     }
 }

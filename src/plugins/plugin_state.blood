@@ -263,7 +263,7 @@ priv fn plugin_push_menu_actions(
 }
 
 /// Build the `⌘K` actions list for `ViewMode.Plugin` and record `(action_id, item_id)` targets.
-priv fn build_plugin_actions(mut ps: PluginState, selected: u64) -> Vec<RowAction> {
+priv fn build_plugin_actions(mut ps: PluginState, selected: u64, french: bool = false) -> Vec<RowAction> {
     ps.menu_actions.clear()
     let out: Vec<RowAction> = []
     if ps.last_trap is .None && ps.error_msg.len() == 0 {
@@ -288,10 +288,10 @@ priv fn build_plugin_actions(mut ps: PluginState, selected: u64) -> Vec<RowActio
         }
     }
     if ps.slug.len() > 0 || ps.last_trap is .Some || ps.error_msg.len() > 0 {
-        let reload = act_make(RowActionKind.PluginReload, "Reload Plugin", "arrow.clockwise", "⌘R")
+        let reload = act_make(RowActionKind.PluginReload, tr(french, "Reload Plugin", "Recharger l’extension"), "arrow.clockwise", "⌘R")
         if out.len() > 0 { reload.divider_before = true }
         out.push(reload)
-        out.push(act_make(RowActionKind.PluginResetData, "Reset Plugin Data", "trash", ""))
+        out.push(act_make(RowActionKind.PluginResetData, tr(french, "Reset Plugin Data", "Réinitialiser les données de l’extension"), "trash", ""))
     }
     out
 }

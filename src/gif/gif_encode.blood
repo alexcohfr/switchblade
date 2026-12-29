@@ -57,18 +57,6 @@ priv fn gif_next_level(cur: u64, size: u64, target: u64) -> Option<u64> {
     .Some(GIF_LADDER.len() - 1)
 }
 
-/// `1.4 MB`, `820 KB` or `512 B`.
-priv fn gif_size_label(bytes: u64) -> str {
-    if bytes >= 1_048_576 {
-        let tenths = (bytes * 10 + 524_288) / 1_048_576
-        "${tenths / 10}.${tenths % 10} MB"
-    } else if bytes >= 1024 {
-        "${(bytes + 512) / 1024} KB"
-    } else {
-        "$bytes B"
-    }
-}
-
 /// Seconds for ffmpeg's `-ss` / `-t` and for labels, without trailing zeros: `1.5`, `2.005`, `30`.
 priv fn gif_seconds_arg(ms: u64) -> str {
     let frac = ms % 1000
@@ -215,13 +203,13 @@ pub fn GifJob.begin(mut j: GifJob, req: GifRequest, work_dir: str, target: u64, 
 /// Take the running step's result: its exit code and output, the fxtwitter answer (read from
 /// `post_json()` after a fetch) and the GIF's size on disk (after an encode). Returns the next
 /// step, or `None` once the job is `Done` or `Failed`.
-pub fn GifJob.advance(mut j: GifJob, exit_code: u32, output: str, post_json: str, out_size: u64, platform: Platform) -> Option<GifStep> {
+pub fn GifJob.advance(mut j: GifJob, exit_code: u32, output: str, post_json: str, out_size: u64, platform: Platform, french: bool = false) -> Option<GifStep> {
     if !j.busy() { return .None }
-    if exit_code != 0 { return GifJob.fail(mut j, gif_tool_error(j.tool, exit_code, output, platform)) }
+    if exit_code != 0 { return GifJob.fail(mut j, gif_tool_error(j.tool, exit_code, output, platform, french)) }
     match j.stage {
-        GifStage.Fetching => match gif_parse_fxtwitter(post_json, if j.req.source is GifSource.XPost { media, .. } { media } else { 0 }) {
+        GifStage.Fetching => match gif_parse_fxtwitter(post_json, if j.req.source is GifSource.XPost { media, .. } { media } else { 0 }, french) {
             FxPick.Video { url, index, count } => {
-                j.note = if count > 1 { "video $index of $count" } else { "" }
+                j.note = if count > 1 { tr(french, "video $index of $count", "vidéo $index sur $count") } else { "" }
                 GifJob.download(mut j, url)
             }
             FxPick.Failed { reason } => GifJob.fail(mut j, reason)
@@ -229,7 +217,7 @@ pub fn GifJob.advance(mut j: GifJob, exit_code: u32, output: str, post_json: str
         GifStage.Downloading => GifJob.encode(mut j)
         GifStage.Encoding => {
             j.size = out_size
-            if out_size == 0 { return GifJob.fail(mut j, "ffmpeg didn’t write a GIF.") }
+            if out_size == 0 { return GifJob.fail(mut j, tr(french, "ffmpeg didn’t write a GIF.", "ffmpeg n’a pas écrit de GIF.")) }
             match gif_next_level(j.level, out_size, j.target) {
                 .Some(next) => {
                     j.level = next
@@ -246,21 +234,22 @@ pub fn GifJob.advance(mut j: GifJob, exit_code: u32, output: str, post_json: str
 }
 
 /// What the footer says while the job runs.
-pub fn GifJob.status(j: GifJob) -> str {
+pub fn GifJob.status(j: GifJob, french: bool = false) -> str {
     let lv = gif_level(j.level)
     match j.stage {
-        GifStage.Fetching => "Finding the video in ${j.req.source.label()}’s post…"
-        GifStage.Downloading => if j.note.len() > 0 { "Downloading ${j.note}…" } else { "Downloading…" }
-        GifStage.Encoding => if j.encodes > 1 { "Shrinking to fit ${gif_size_label(j.target)} · ${lv.width}px ${lv.fps} fps…" } else { "Encoding ${lv.width}px · ${lv.fps} fps…" }
-        GifStage.Done => j.summary()
+        GifStage.Fetching => tr(french, "Finding the video in ${j.req.source.label()}’s post…", "Recherche de la vidéo dans le post ${j.req.source.label(french)}…")
+        GifStage.Downloading => if j.note.len() > 0 { tr(french, "Downloading ${j.note}…", "Téléchargement ${j.note}…") } else { tr(french, "Downloading…", "Téléchargement…") }
+        GifStage.Encoding => if j.encodes > 1 { tr(french, "Shrinking to fit ${file_size_label(j.target)} · ${lv.width}px ${lv.fps} fps…", "Réduction pour tenir sous ${file_size_label(j.target, true)} · ${lv.width}px ${lv.fps} i/s…") } else { tr(french, "Encoding ${lv.width}px · ${lv.fps} fps…", "Encodage ${lv.width}px · ${lv.fps} i/s…") }
+        GifStage.Done => j.summary(french)
         GifStage.Failed => j.error.clone()
         GifStage.Idle => ""
     }
 }
 
 /// `1.4 MB · 480px · 15 fps · 256 colors`, plus a warning when even the smallest setting is over target.
-pub fn GifJob.summary(j: GifJob) -> str {
+pub fn GifJob.summary(j: GifJob, french: bool = false) -> str {
     let lv = gif_level(j.level)
-    let base = "${gif_size_label(j.size)} · ${lv.width}px · ${lv.fps} fps · ${lv.colors} colors"
-    if j.fits() { base } else { "$base · over ${gif_size_label(j.target)}, try a shorter range" }
+    let size = file_size_label(j.size, french)
+    let base = tr(french, "$size · ${lv.width}px · ${lv.fps} fps · ${lv.colors} colors", "$size · ${lv.width}px · ${lv.fps} i/s · ${lv.colors} couleurs")
+    if j.fits() { base } else { tr(french, "$base · over ${file_size_label(j.target)}, try a shorter range", "$base · dépasse ${file_size_label(j.target, true)}, essayez une plage plus courte") }
 }

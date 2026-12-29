@@ -152,3 +152,39 @@ test "the Show Files in Search switch drops cached Root files at once and flips 
         assert st.overrides.files_in_search && !OverrideStore.encode_tsv(st.overrides).contains("FS\t")
     }
 }
+
+test "French currency names, bilingual accent-optional search, toast, rendering and accessibility stay aligned" {
+    assert currency_name(0, false) == "US Dollar" && currency_name(0, true) == "Dollar américain"
+    assert currency_name(2, true) == "Livre sterling" && currency_name(11, true) == "Couronne suédoise"
+    assert currency_name(14, true) == "Roupie indonésienne" && currency_name(15, true) == "Forint hongrois"
+    // Search works in English, French, and without accents, with the same order as before.
+    assert currency_matches("rup") == [9, 14]
+    assert currency_matches("roupie") == [9, 14]
+    assert currency_matches("americain") == [0] && currency_matches("américain") == [0]
+    assert currency_matches("livre sterling") == [2]
+    assert currency_matches("suedois") == [11] && currency_matches("suédoise") == [11]
+    assert currency_matches("dollar").len() == 5 && currency_matches("usd") == [0]
+    assert currency_matches("zzz").len() == 0
+
+    provide { TextMeasure.Fixed } {
+        let full = ui.Rect { x: 0.0, y: 0.0, w: PANEL_W, h: PANEL_H }
+        let vs = LauncherViewState.new()
+        vs.french = true
+        render_settings_currency_page(mut vs, GlassConfig {}, "", 0, 0, 0, 0.0, "USD", "", full)
+        assert vt_find_run(vs, "Dollar américain") is .Some && vt_find_run(vs, "US Dollar") is .None
+        let els: Vec<UiElement> = []
+        ui_emit_currency_page("", 0, 0.0, "USD", Option<u64>.None, true, mut els)
+        assert els.len() == currency_page_viewport(16).end_row(0.0)
+        assert els[0].label == "Dollar américain" && els[0].value == "USD" && els[0].ref_id == "settings:currency:usd"
+        let en_els: Vec<UiElement> = []
+        ui_emit_currency_page("", 0, 0.0, "USD", Option<u64>.None, false, mut en_els)
+        assert en_els[0].label == "US Dollar"
+    }
+    provide { std.sys.Host, AppTest } {
+        let st = tabs_state(Platform.MacOS)
+        st.french = true
+        app_open_currency_page(mut st)
+        app_currency_page_choose(mut st, "rou", 1, 100)
+        assert st.overrides.default_currency == "IDR" && st.overlay.toast == "Devise par défaut : Roupie indonésienne"
+    }
+}

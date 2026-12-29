@@ -11,13 +11,13 @@ priv fn hotkey_row_label(st: LauncherState, key: str) -> (str, str, str) {
         }
     }
     if bluetooth_parse_cmd_slug(key) is .Some(target) {
-        let verb = if target.connect { "Connect" } else { "Disconnect" }
+        let verb = if target.connect { tr(st.french, "Connect", "Connecter") } else { tr(st.french, "Disconnect", "Déconnecter") }
         for d in st.live.bt.devices {
             if d.addr48 == target.addr48 { return ("$verb ${d.name}", "", "headphones") }
         }
-        return ("$verb Bluetooth Device", "", "headphones")
+        return ("$verb ${tr(st.french, "Bluetooth Device", "appareil Bluetooth")}", "", "headphones")
     }
-    if audio_device_hotkey_label(st.live.audio, key) is .Some((title, symbol)) {
+    if audio_device_hotkey_label(st.live.audio, key, st.french) is .Some((title, symbol)) {
         return (title, "", symbol)
     }
     alias_item_label(st, key)
@@ -73,7 +73,7 @@ priv fn settings_hotkey_rows(st: LauncherState) -> Vec<HotkeyListRow> {
             st.catalog.exts.items[id.raw.to_u64()].pack_title.clone()
         } else { "" }
         let alias = OverrideStore.get_alias(st.overrides, r.key)
-        let hay = std.text.lower("${r.title} $base $owner $alias ${r.detail()} ${r.kind} ${shortcut_text(st.platform, r.label)} hotkeys shortcut keybind")
+        let hay = std.text.lower("${r.title} $base $owner $alias ${r.detail()} ${r.detail_for(st.french)} ${r.kind} ${hotkey_kind_locale(r.kind, true)} ${shortcut_text(st.platform, r.label)} hotkeys shortcut keybind raccourcis raccourci clavier touche")
         let keep = for t in terms {
             if !hay.contains(t) { break false }
         } else { true }

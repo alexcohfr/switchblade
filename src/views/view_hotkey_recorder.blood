@@ -7,9 +7,23 @@ priv const REC_HINTS_GAP: f32 = 12.0
 
 /// Anchor destructive controls to the left spine and navigation to the right. The recorded target is shared by
 /// hover, pointer dispatch and inspection. Don't leave controls active through the closing fade.
+priv fn rec_caption_fr(label: str) -> str {
+    match label {
+        "Delete" => "Supprimer"
+        "Reset" => "Réinitialiser"
+        "Replace" => "Remplacer"
+        "Cancel" => "Annuler"
+        "Remove" => "Retirer"
+        "Save" => "Enregistrer"
+        _ => label.clone()
+    }
+}
+
+/// `label` stays the stable English identifier in `FooterHit.label`; only the caption is translated.
 priv fn pop_footer_hint(mut vs: LauncherViewState, lay: PopLayout, edge: f32, fy: f32, label: str, keys: str, clip: ui.Rect) -> f32 needs { TextMeasure } {
-    let cw = mini_keycaps_w_for(keys, vs.linux_keys)
-    let lw = view_text_w(label, TYPE_UI, 1)
+    let cw = mini_keycaps_w_for(keys, vs.linux_keys, vs.french)
+    let shown = tr(vs.french, label, rec_caption_fr(label))
+    let lw = view_text_w(shown, TYPE_UI, 1)
     let w = cw + REC_HINT_GAP + lw
     let lx = if label == "Delete" || label == "Remove" { edge } else { edge - w }
     let right = lx + w
@@ -19,7 +33,7 @@ priv fn pop_footer_hint(mut vs: LauncherViewState, lay: PopLayout, edge: f32, fy
         vs.hover_rects.push(hit)
     }
     let hov = vs.actions_open && vs.ptr_in && hit_test_rect(hit, 0.0, vs.ptr_x, vs.ptr_y)
-    view_text(mut vs, lay.place(lx, fy + (REC_LINE_H - 20.0) * 0.5, lw + 4.0, 20.0), clip, label, size: TYPE_UI, weight: 1, align: RUN_OV, ink: if hov { Ink.Title } else { Ink.Faint }, state: State.Selected)
+    view_text(mut vs, lay.place(lx, fy + (REC_LINE_H - 20.0) * 0.5, lw + 4.0, 20.0), clip, shown, size: TYPE_UI, weight: 1, align: RUN_OV, ink: if hov { Ink.Title } else { Ink.Faint }, state: State.Selected)
     let _ = view_emit_mini_keycaps(mut vs, lay.ox + right, lay.oy + fy + (REC_LINE_H - 18.0) * 0.5, keys, clip, LAYER_OV, hov)
     lx
 }
@@ -41,10 +55,10 @@ priv fn view_emit_hotkey_recorder(mut vs: LauncherViewState, rec: HotkeyRecorder
     let chord = rec.chord()
     let y = hotkey_recorder_caps_y(rec)
     if chord.len() > 0 {
-        let right = ((POP_W + mini_keycaps_w_for(chord, vs.linux_keys)) * 0.5).round()
+        let right = ((POP_W + mini_keycaps_w_for(chord, vs.linux_keys, vs.french)) * 0.5).round()
         let _ = view_emit_mini_keycaps(mut vs, lay.ox + right, lay.oy + y, chord, clip, LAYER_OV, rec.held.len() > 0 || rec.pending is .Some)
     } else {
-        view_text(mut vs, lay.place(POP_SPINE_X, y - 1.0, POP_W - POP_SPINE_X * 2.0, 20.0), clip, "Press a shortcut", size: TYPE_UI, align: 1 | RUN_OV, ink: Ink.Quiet)
+        view_text(mut vs, lay.place(POP_SPINE_X, y - 1.0, POP_W - POP_SPINE_X * 2.0, 20.0), clip, tr(vs.french, "Press a shortcut", "Appuyez sur un raccourci"), size: TYPE_UI, align: 1 | RUN_OV, ink: Ink.Quiet)
     }
     if rec.note.len() > 0 {
         let note = lay.place(POP_SPINE_X, y + REC_BODY_STEP - 1.0, POP_W - POP_SPINE_X * 2.0, 20.0)

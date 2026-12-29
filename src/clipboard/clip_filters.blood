@@ -26,19 +26,27 @@ pub struct ClipSearchQuery {
 }
 
 priv fn clip_query_kind(value: str) -> Option<ClipKind> {
-    if value == "text" || value == "txt" {
+    if value == "text" || value == "txt" || value == "texte" {
         Option<ClipKind>.Some(ClipKind.Text)
-    } else if value == "link" || value == "links" || value == "url" {
+    } else if value == "link" || value == "links" || value == "url" || value == "lien" || value == "liens" {
         Option<ClipKind>.Some(ClipKind.Link)
     } else if value == "code" {
         Option<ClipKind>.Some(ClipKind.Code)
-    } else if value == "color" || value == "colour" {
+    } else if value == "color" || value == "colour" || value == "couleur" || value == "couleurs" {
         Option<ClipKind>.Some(ClipKind.Color)
-    } else if value == "image" || value == "images" || value == "img" || value == "photo" {
+    } else if value == "image" || value == "images" || value == "img" || value == "photo" || value == "photos" {
         Option<ClipKind>.Some(ClipKind.Image)
     } else {
         Option<ClipKind>.None
     }
+}
+
+priv fn clip_query_is_today(word: str) -> bool {
+    word == "today" || word == "aujourd'hui" || word == "aujourd’hui" || word == "aujourdhui"
+}
+
+priv fn clip_query_is_yesterday(word: str) -> bool {
+    word == "yesterday" || word == "hier"
 }
 
 /// Split a query into lowercase tokens; double quotes group spaces and backslash escapes the next
@@ -90,18 +98,20 @@ priv fn clip_parse_search_query(query: str) -> ClipSearchQuery {
     }
     for tok in clip_parse_search_tokens(query) {
         if !tok.literal {
-            if tok.word == "today" {
+            if clip_query_is_today(tok.word) {
                 if q.date == ClipDateFilter.Yesterday { q.date_conflict = true }
                 q.date = ClipDateFilter.Today
                 continue
             }
-            if tok.word == "yesterday" {
+            if clip_query_is_yesterday(tok.word) {
                 if q.date == ClipDateFilter.Today { q.date_conflict = true }
                 q.date = ClipDateFilter.Yesterday
                 continue
             }
-            if std.text.starts_with(tok.word, "from:") && tok.word.len() > 5 {
-                q.sources.push(tok.word[5..tok.word.len()].clone())
+            let source_prefix = std.text.starts_with(tok.word, "from:") || std.text.starts_with(tok.word, "de:") || std.text.starts_with(tok.word, "depuis:")
+            let source_cut: u64 = if std.text.starts_with(tok.word, "from:") { 5 } else if std.text.starts_with(tok.word, "de:") { 3 } else { 7 }
+            if source_prefix && tok.word.len() > source_cut {
+                q.sources.push(tok.word[source_cut..tok.word.len()].clone())
                 continue
             }
             if std.text.starts_with(tok.word, "type:") && tok.word.len() > 5 {
