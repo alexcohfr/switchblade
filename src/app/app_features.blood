@@ -91,7 +91,7 @@ priv fn app_timer_preset_spec(spec: TimerSpec, french: bool) -> TimerSpec {
 /// Start a timer from a parsed spec, request silent notification auth once, save, and sync strip.
 priv fn app_start_timer_spec(mut st: LauncherState, host: HostHandle, spec: TimerSpec, now_s: i64, now_ns: u64) needs { AppServices } {
     app_timers_ensure_notify_auth(mut st, host)
-    let start_label = if spec.label.len() > 0 { spec.label.clone() } else { tr(st.french, "Timer", "Minuteur") }
+    let start_label = if spec.label.len() > 0 { spec.label.clone() } else { st.pack.ui(st.french, "Timer", "Minuteur") }
     let _ = TimersState.start(mut st.live.timers, spec.secs, start_label, now_s)
     if st.mode is ViewMode.Timers {
         st.selected = st.live.timers.selected
@@ -121,15 +121,15 @@ priv fn app_exec_timer_action(mut st: LauncherState, host: HostHandle, act: RowA
         }
         RowActionKind.TimerReset => if sel_id > 0 {
             TimersState.reset(mut st.live.timers, sel_id, now_s)
-            app_set_toast(mut st, tr(st.french, "Reset timer", "Minuteur réinitialisé"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Reset timer", "Minuteur réinitialisé"), now_ns)
         }
         RowActionKind.TimerRemove => if sel_id > 0 {
             TimersState.remove(mut st.live.timers, sel_id)
-            app_set_toast(mut st, tr(st.french, "Removed timer", "Minuteur retiré"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Removed timer", "Minuteur retiré"), now_ns)
         }
         RowActionKind.TimerClearDone => {
             TimersState.clear_done(mut st.live.timers)
-            app_set_toast(mut st, tr(st.french, "Cleared finished timers", "Minuteurs terminés effacés"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Cleared finished timers", "Minuteurs terminés effacés"), now_ns)
         }
         _ => ()
     }
@@ -148,20 +148,20 @@ priv fn app_exec_tab_action(mut st: LauncherState, host: HostHandle, act: RowAct
         let quicklink_ok = tabs_host_from_url(tab.url).len() > 0
         if (tab.url.len() == 0 && act is RowActionKind.TabCopyUrl) || (!tab.can_close && act is RowActionKind.TabClose)
             || (act is RowActionKind.SaveCurrentPageQuicklink && !quicklink_ok) {
-            app_set_toast(mut st, tr(st.french, "Browser does not expose this action", "Le navigateur n’expose pas cette action"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Browser does not expose this action", "Le navigateur n’expose pas cette action"), now_ns)
             return ()
         }
         match act {
             RowActionKind.TabFocus => {
                 if live_io && !host_tab_focus(host, tab.bundle, tab.win_idx, tab.tab_idx) {
-                    app_set_toast(mut st, tr(st.french, "Tab unavailable · Refresh the list", "Onglet indisponible · Actualisez la liste"), now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Tab unavailable · Refresh the list", "Onglet indisponible · Actualisez la liste"), now_ns)
                 } else {
                     app_hide(mut st, host)
                 }
             }
             RowActionKind.TabClose => {
                 if live_io && !host_tab_close(host, tab.bundle, tab.win_idx, tab.tab_idx) {
-                    app_set_toast(mut st, tr(st.french, "Tab unavailable · Refresh the list", "Onglet indisponible · Actualisez la liste"), now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Tab unavailable · Refresh the list", "Onglet indisponible · Actualisez la liste"), now_ns)
                     return ()
                 }
                 if live_io && tab.stable_id {
@@ -175,9 +175,9 @@ priv fn app_exec_tab_action(mut st: LauncherState, host: HostHandle, act: RowAct
                     st.live.tabs.selected = st.live.tabs.filtered.len() - 1
                 }
                 st.selected = st.live.tabs.selected
-                app_set_toast(mut st, tr(st.french, "Closed tab", "Onglet fermé"), now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Closed tab", "Onglet fermé"), now_ns)
             }
-            RowActionKind.TabCopyUrl => app_copy_to_clipboard(mut st, host, tab.url, tr(st.french, "Copied tab URL", "URL de l’onglet copiée"), now_ns)
+            RowActionKind.TabCopyUrl => app_copy_to_clipboard(mut st, host, tab.url, st.pack.ui(st.french, "Copied tab URL", "URL de l’onglet copiée"), now_ns)
             RowActionKind.SaveCurrentPageQuicklink => {
                 let tab_vs = LauncherViewState.scratch()
                 app_save_tab_as_quicklink(mut st, mut tab_vs, host, tab, now_ns)

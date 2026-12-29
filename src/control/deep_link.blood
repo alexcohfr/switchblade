@@ -575,7 +575,7 @@ priv fn app_deep_link_rebuild_root_local(mut st: LauncherState, mut vs: Launcher
         st.catalog.cat, st.idx, st.catalog.cmds, st.catalog.emojis, st.catalog.quicklinks,
         st.catalog.snippets.items, st.catalog.scripts.items, st.live.procs, st.catalog.panes,
         st.live.oc_sessions, st.catalog.exts.items, st.live.rates.table, st.catalog.usage,
-        st.overrides, st.query, SearchScope.Root, ctx,
+        st.overrides, st.query, SearchScope.Root, ctx, st.pack,
     )
     inject_root_clipboard_hits_lang(mut st.rows, st.clipboard, st.overrides.clip_in_search, st.query, now_s, MAX_RESULTS, st.french)
     inject_root_contact_hits(mut st.rows, st.live.contacts, st.overrides.contacts_opened, st.platform, st.query, MAX_RESULTS)

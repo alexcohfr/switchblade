@@ -317,9 +317,9 @@ priv fn view_emit_stock_card(
         }
     } else {
         let msg = if q.status is StockStatus.Error {
-            if q.error_msg.len() > 0 { stock_error_message_lang(q.error_msg, vs.french) } else { tr(vs.french, "Quote unavailable", "Cours indisponible") }
+            if q.error_msg.len() > 0 { stock_error_message_lang(q.error_msg, vs.french) } else { vs.pack.ui(vs.french, "Quote unavailable", "Cours indisponible") }
         } else {
-            tr(vs.french, "Loading chart…", "Chargement du graphique…")
+            vs.pack.ui(vs.french, "Loading chart…", "Chargement du graphique…")
         }
         view_ink_text(mut vs, ui.Rect { x: plot.x, y: plot.y + plot.h * 0.5 - 10.0, w: plot.w, h: 20.0 }, clip, msg, TYPE_LABEL, 0, 1, Ink.Faint, State.Rest)
     }
@@ -334,8 +334,8 @@ priv fn view_emit_stock_card(
     let prev_s = if ready && q.prev_close_cents > 0 { stock_fmt_price_lang(q.prev_close_cents, q.currency, vs.french) } else { "—" }
     let w52_rng = if ready && q.w52_lo_cents > 0 { "${stock_fmt_price_lang(q.w52_lo_cents, q.currency, vs.french)} – ${stock_fmt_price_lang(q.w52_hi_cents, q.currency, vs.french)}" } else { "—" }
     let vol_s = if ready { stock_fmt_volume_lang(q.volume, vs.french) } else { "—" }
-    stock_emit_stat_cell(mut vs, lx, stats_y, w_day - 10.0, tr(vs.french, "DAY RANGE", "PLAGE DU JOUR"), day_rng, clip)
-    stock_emit_stat_cell(mut vs, lx + w_day, stats_y, w_prev - 10.0, tr(vs.french, "PREV CLOSE", "CLÔTURE PRÉC."), prev_s, clip)
-    stock_emit_stat_cell(mut vs, lx + w_day + w_prev, stats_y, w_52 - 10.0, tr(vs.french, "52W RANGE", "PLAGE 52 S."), w52_rng, clip)
+    stock_emit_stat_cell(mut vs, lx, stats_y, w_day - 10.0, vs.pack.ui(vs.french, "DAY RANGE", "PLAGE DU JOUR"), day_rng, clip)
+    stock_emit_stat_cell(mut vs, lx + w_day, stats_y, w_prev - 10.0, vs.pack.ui(vs.french, "PREV CLOSE", "CLÔTURE PRÉC."), prev_s, clip)
+    stock_emit_stat_cell(mut vs, lx + w_day + w_prev, stats_y, w_52 - 10.0, vs.pack.ui(vs.french, "52W RANGE", "PLAGE 52 S."), w52_rng, clip)
     stock_emit_stat_cell(mut vs, lx + w_day + w_prev + w_52, stats_y, w_vol, tr(vs.french, "VOLUME", "VOLUME"), vol_s, clip)
 }

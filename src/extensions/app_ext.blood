@@ -204,7 +204,7 @@ priv fn app_run_ext_cmd(
         let cmd_owned = staged.clone()
         let arg = std.text.trim(st.query)
         if arg.len() == 0 && !cmd_owned.arg_optional {
-            let ph = if cmd_owned.arg_placeholder.len() > 0 { cmd_owned.arg_placeholder.clone() } else { tr(st.french, "an argument", "un argument") }
+            let ph = if cmd_owned.arg_placeholder.len() > 0 { cmd_owned.arg_placeholder.clone() } else { st.pack.ui(st.french, "an argument", "un argument") }
             app_set_toast(mut st, tr(st.french, "Enter $ph first", "Saisissez d’abord $ph"), now_ns)
         } else {
             app_launch_ext_cmd(mut st, mut vs, host, cmd_owned, arg, now_ns)
@@ -240,9 +240,9 @@ priv fn app_open_ext_manifest_in_editor(mut st: LauncherState, host: HostHandle,
     if id.raw.to_u64() < st.catalog.exts.items.len() {
         let mpath = ext_pack_at(st.catalog.exts, ext_at(st.catalog.exts, id).pack_id).manifest_path
         if !st.is_live() {
-            app_set_toast(mut st, tr(st.french, "Editing disabled in demo", "Modification désactivée en démo"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Editing disabled in demo", "Modification désactivée en démo"), now_ns)
         } else if mpath.starts_with("bundled:") || mpath.len() == 0 {
-            app_set_toast(mut st, tr(st.french, "Bundled extension has no local manifest file", "L’extension intégrée n’a pas de manifeste local"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Bundled extension has no local manifest file", "L’extension intégrée n’a pas de manifeste local"), now_ns)
         } else {
             st.panel.reset_to_root_on_show = true
             app_hide(mut st, host)

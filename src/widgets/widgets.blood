@@ -238,10 +238,10 @@ pub fn WidgetConfig.decode_tsv(raw: str) -> WidgetConfig {
     }
 }
 
-priv fn build_weather_widget(w: WeatherState, french: bool = false) -> Option<ActiveWidget> {
+priv fn build_weather_widget(w: WeatherState, french: bool = false, pack: LanguagePack = LanguagePack {}) -> Option<ActiveWidget> {
     if !w.has_forecast { return .None }
     let fr = french || w.french
-    let (cond, sym, ink) = weather_cond_info_lang(w.code, w.is_day, fr)
+    let (cond, sym, ink) = weather_cond_info_lang(w.code, w.is_day, fr, pack)
     let city = if find_sub_from(w.location_label, ",", 0) is .Some(ci) {
         w.location_label[0..ci].clone()
     } else {
@@ -290,6 +290,7 @@ priv fn build_active_root_widgets(
     now_s: i64,
     tz_offset_s: i64,
     french: bool = false,
+    pack: LanguagePack = LanguagePack {},
 ) -> Vec<ActiveWidget> {
     let out: Vec<ActiveWidget> = []
     let fr = french || w.french
@@ -330,7 +331,7 @@ priv fn build_active_root_widgets(
                 }
             }
             WidgetKind.Weather => {
-                if build_weather_widget(w, fr) is .Some(aw) { out.push(aw) }
+                if build_weather_widget(w, fr, pack) is .Some(aw) { out.push(aw) }
             }
             WidgetKind.Clipboard => {
                 if clip.items.len() > 0 {

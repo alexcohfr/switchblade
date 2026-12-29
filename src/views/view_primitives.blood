@@ -15,6 +15,7 @@ priv const LAYER_OV_FROST: u32 = 21
 priv const RUN_OV: u8 = 128
 
 pub struct LauncherViewState {
+    pub pack: LanguagePack = LanguagePack {}
     pub french: bool = false
     pub buffers: ui.FrameBuffers
     /// Pre-reserved scratch frame buffers for declarative `ui.slab` views (`src/slab_bridge.blood`).
@@ -77,6 +78,9 @@ pub struct LauncherViewState {
     /// True while the ⌘K actions popover is open this frame (suppresses underlying control hovers).
     pub actions_open: bool = false
     pub storage: StorageMotion = StorageMotion {}
+    /// Measured controls shared by rendering, mouse hits and accessibility.
+    pub storage_root_w: f32 = STORAGE_ROOT_W
+    pub cam_snap: ui.Rect = CAM_SNAP_RECT
     pub storage_stage: Option<Box<StorageStage>> = .None
     /// Interactive control rects registered during frame encoding for hover-change detection.
     pub hover_rects: Vec<ui.Rect> = []

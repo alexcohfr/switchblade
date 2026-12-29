@@ -82,7 +82,7 @@ priv fn app_windows_pair_with_current(mut st: LauncherState, host: HostHandle, s
                     st.panel.reset_to_root_on_show = true
                     app_hide(mut st, host)
                 } else {
-                    app_notify_hud(mut st, host, tr(st.french, "Couldn't focus window", "Impossible d’activer la fenêtre"), AUDIO_TOAST_TTL_MS, now_ns)
+                    app_notify_hud(mut st, host, st.pack.ui(st.french, "Couldn't focus window", "Impossible d’activer la fenêtre"), AUDIO_TOAST_TTL_MS, now_ns)
                 }
                 return ()
             }
@@ -128,7 +128,7 @@ priv fn app_try_restore_window_group(mut st: LauncherState, host: HostHandle, ra
                 wins = win_metrics_parse_windows(scan_raw)
             }
             .None => {
-                app_notify_hud(mut st, host, tr(st.french, "Couldn’t read the window list. Try Restore again.", "Impossible de lire la liste des fenêtres. Réessayez Restaurer."), AUDIO_TOAST_TTL_MS, now_ns)
+                app_notify_hud(mut st, host, st.pack.ui(st.french, "Couldn’t read the window list. Try Restore again.", "Impossible de lire la liste des fenêtres. Réessayez Restaurer."), AUDIO_TOAST_TTL_MS, now_ns)
                 return true
             }
         }
@@ -136,7 +136,7 @@ priv fn app_try_restore_window_group(mut st: LauncherState, host: HostHandle, ra
     if incomplete {
         let trial = st.live.win_layout.clone()
         if win_group_plan_restore(mut trial, target_id, displays, wins) is WinGroupRestorePlan.None {
-            app_notify_hud(mut st, host, tr(st.french, "Couldn’t verify both windows. Try Restore again.", "Impossible de vérifier les deux fenêtres. Réessayez Restaurer."), AUDIO_TOAST_TTL_MS, now_ns)
+            app_notify_hud(mut st, host, st.pack.ui(st.french, "Couldn’t verify both windows. Try Restore again.", "Impossible de vérifier les deux fenêtres. Réessayez Restaurer."), AUDIO_TOAST_TTL_MS, now_ns)
             return true
         }
     }
@@ -175,7 +175,7 @@ priv fn app_try_restore_window_group_demo(mut st: LauncherState, now_ns: u64) ->
     match win_group_plan_restore(mut st.live.win_layout, target_id, geom.displays, wins) {
         WinGroupRestorePlan.Unwind { gen, .. } => {
             win_group_finish_restore(mut st.live.win_layout, gen, target_id, now_ns)
-            app_set_toast(mut st, tr(st.french, "Window: Restored pair", "Fenêtre : paire restaurée"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Window: Restored pair", "Fenêtre : paire restaurée"), now_ns)
             true
         }
         WinGroupRestorePlan.None => false

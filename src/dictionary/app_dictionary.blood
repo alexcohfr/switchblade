@@ -85,11 +85,11 @@ priv fn app_dict_lookup(mut st: LauncherState, host: HostHandle, raw_word: str, 
         st.dirty = true
         return ()
     }
-    st.dict.entry = DictEntry { status: DictStatus.Loading, headword: w.clone(), source: tr(st.french, "Looking up…", "Recherche…") }
+    st.dict.entry = DictEntry { status: DictStatus.Loading, headword: w.clone(), source: st.pack.ui(st.french, "Looking up…", "Recherche…") }
     if !host_dict_request(host, w) {
         // A word the host cannot sanitize (for example an over-long query) must not leave the
         // view spinning forever: show the same quiet miss as a real lookup with no entry.
-        st.dict.entry = DictEntry { status: DictStatus.Miss, headword: w.clone(), source: tr(st.french, "Dictionary", "Dictionnaire") }
+        st.dict.entry = DictEntry { status: DictStatus.Miss, headword: w.clone(), source: st.pack.ui(st.french, "Dictionary", "Dictionnaire") }
     }
     st.dirty = true
 }
@@ -122,7 +122,7 @@ priv fn app_dict_prepare_root(mut st: LauncherState, host: HostHandle) needs { L
             st.dict.root_loading = true
         } else {
             // A word the host refuses to look up must not spin forever or accept an older reply.
-            st.dict.root_entry = DictEntry { status: DictStatus.Miss, headword: trig.word.clone(), source: tr(st.french, "Dictionary", "Dictionnaire") }
+            st.dict.root_entry = DictEntry { status: DictStatus.Miss, headword: trig.word.clone(), source: st.pack.ui(st.french, "Dictionary", "Dictionnaire") }
             st.dict.root_loading = false
         }
     } else if st.dict.root_query.len() > 0 {
@@ -213,14 +213,14 @@ priv fn app_exec_dict_action(mut st: LauncherState, host: HostHandle, action: Ro
             if d.len() > 0 {
                 let txt = "${st.dict.entry.headword}: $d"
                 host_write_clipboard(host, txt)
-                app_set_toast(mut st, tr(st.french, "Copied definition", "Définition copiée"), now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Copied definition", "Définition copiée"), now_ns)
             }
         }
         RowActionKind.DictCopyEtymology => {
             if st.dict.entry.etym_text.len() > 0 {
                 let txt = "${st.dict.entry.headword} — ${st.dict.entry.etym_text}"
                 host_write_clipboard(host, txt)
-                app_set_toast(mut st, tr(st.french, "Copied etymology", "Étymologie copiée"), now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Copied etymology", "Étymologie copiée"), now_ns)
             }
         }
         RowActionKind.DictCopyWord => {

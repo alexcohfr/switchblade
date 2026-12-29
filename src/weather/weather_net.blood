@@ -48,6 +48,7 @@ pub struct WeatherNetState {
     pub phase: WxPhase = WxPhase.Idle
     pub imperial: bool = false
     pub french: bool = false
+    pub language: str = "en"
     pub save_auto: bool = false
     pub city_arg: str = ""
     pub lat: f64 = 0.0
@@ -95,9 +96,9 @@ priv fn wx_fmt_coord4(v: f64) -> str {
     out
 }
 
-priv fn wx_spec_geo_openmeteo(city: str, french: bool) -> HttpSpec {
+priv fn wx_spec_geo_openmeteo(city: str, french: bool, language: str = "en") -> HttpSpec {
     let enc = http_url_encode(city)
-    let lang = if french { "fr" } else { "en" }
+    let lang = if french { "fr" } else { language.clone() }
     wx_get_spec(
         "https://geocoding-api.open-meteo.com/v1/search?name=$enc&count=1&language=$lang&format=json",
         WX_TIMEOUT_GEO_MS,
@@ -110,10 +111,10 @@ priv fn wx_spec_geo_suggest(query: str) -> HttpSpec {
     wx_spec_geo_suggest_lang(query, false)
 }
 
-priv fn wx_spec_geo_nominatim(city: str, french: bool) -> HttpSpec {
+priv fn wx_spec_geo_nominatim(city: str, french: bool, language: str = "en") -> HttpSpec {
     let enc = http_url_encode(city)
     let url = "https://nominatim.openstreetmap.org/search?format=json&limit=1&q=$enc"
-    if french { url.push("&accept-language=fr") }
+    if french { url.push("&accept-language=fr") } else if language != "en" { url.push("&accept-language=$language") }
     wx_get_spec(url, WX_TIMEOUT_GEO_MS, WX_MAX_BYTES_STD)
 }
 
@@ -242,7 +243,7 @@ priv fn weather_net_begin(mut wx: WeatherNetState, city: str, flags: u64, now_s:
     if wx.city_arg.len() > 0 {
         let query = wx.city_arg.clone()
         wx.phase = WxPhase.GeoPrimary
-        return .Some(wx_spec_geo_openmeteo(query, wx.french))
+        return .Some(wx_spec_geo_openmeteo(query, wx.french, wx.language))
     }
     wx.phase = WxPhase.IpPrimary
     .Some(wx_spec_ip_ipwho())
@@ -286,7 +287,7 @@ priv fn weather_net_step(mut wx: WeatherNetState, seq: u64, ev: HttpEvent, now_s
                 WxGeoResult.NotFound => wx_finish_err(mut wx, wx_err_not_found(city))
                 WxGeoResult.NetError => {
                     wx.phase = WxPhase.GeoFallback
-                    WxStep.Send { spec: wx_spec_geo_nominatim(city, wx.french), on_send_fail: wx_err_lookup(city) }
+                    WxStep.Send { spec: wx_spec_geo_nominatim(city, wx.french, wx.language), on_send_fail: wx_err_lookup(city) }
                 }
             }
         }
@@ -375,6 +376,7 @@ priv fn wx_clone_state(wx: WeatherNetState) -> WeatherNetState {
         phase: wx.phase,
         imperial: wx.imperial,
         french: wx.french,
+        language: wx.language.clone(),
         save_auto: wx.save_auto,
         city_arg: wx.city_arg.clone(),
         lat: wx.lat,
@@ -478,12 +480,12 @@ priv fn weather_suggest_net_cancel(mut http: HttpRouter, host: HostHandle) needs
 }
 
 /// Start an Open-Meteo `count=6` autocomplete request, cancelling only prior suggestion requests.
-priv fn weather_suggest_net_request(mut http: HttpRouter, host: HostHandle, query: str) -> bool needs { Http } {
+priv fn weather_suggest_net_request(mut http: HttpRouter, host: HostHandle, query: str, pack: LanguagePack = LanguagePack {}) -> bool needs { Http } {
     if query.len() >= WX_MAX_CITY_LEN { return false }
     let trimmed = std.text.trim(query)
-    let city = weather_search_city(trimmed)
+    let city = language_weather_city(pack, trimmed) ?? trimmed.clone()
     if !weather_suggest_eligible(city) { return false }
-    let spec = wx_spec_geo_suggest_lang(city, http.wx.french)
+    let spec = wx_spec_geo_suggest_lang(city, http.wx.french, http.wx.language)
     let req_id = HttpRouter.alloc_id(mut http)
     let empty: Vec<u8> = []
     if !host_http_send(host, req_id, spec, empty.view_of()) { return false }
@@ -510,10 +512,10 @@ priv fn weather_suggest_net_on_event(mut http: HttpRouter, seq: u64, ev: HttpEve
 }
 
 
-/// Open-Meteo `count=6` autocomplete URL with French or English result names.
-priv fn wx_spec_geo_suggest_lang(query: str, french: bool) -> HttpSpec {
+/// Ask Open-Meteo for place names in the active UI language.
+priv fn wx_spec_geo_suggest_lang(query: str, french: bool, language: str = "en") -> HttpSpec {
     let enc = http_url_encode(query)
-    let lang = if french { "fr" } else { "en" }
+    let lang = if french { "fr" } else { language.clone() }
     wx_get_spec(
         "https://geocoding-api.open-meteo.com/v1/search?name=$enc&count=$WX_SUGGEST_COUNT&language=$lang&format=json",
         WX_TIMEOUT_GEO_MS,

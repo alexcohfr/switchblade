@@ -39,7 +39,7 @@ priv fn app_snip_editor_commit(mut st: LauncherState, host: HostHandle, now_ns: 
         let all = st.catalog.snippets
         let i = SnippetStore.index_of(all, original.id) ?? all.items.len()
         if i >= all.items.len() || all.items[i] != original {
-            st.overlay.snip_ed.note = tr(st.french, "This snippet changed. Reopen it before editing.", "Cet extrait a été modifié. Rouvrez-le avant de le modifier.")
+            st.overlay.snip_ed.note = st.pack.ui(st.french, "This snippet changed. Reopen it before editing.", "Cet extrait a été modifié. Rouvrez-le avant de le modifier.")
             st.dirty = true
             return ()
         }
@@ -63,7 +63,7 @@ priv fn app_snip_editor_commit(mut st: LauncherState, host: HostHandle, now_ns: 
                 .None => (SnippetStore.add(mut next, SnippetInput { keyword: keyword.clone(), name: name.clone(), symbol: symbol.clone(), content: content.clone() }), SnippetChange.Append, Option<(str, str)>.None)
             }
             if !app_commit_snippets(mut st, host, move next, change) {
-                st.overlay.snip_ed.note = tr(st.french, "Couldn't save. Check whether snippets.tsv changed or is read-only.", "Impossible d’enregistrer. Vérifiez si snippets.tsv a été modifié ou s’il est en lecture seule.")
+                st.overlay.snip_ed.note = st.pack.ui(st.french, "Couldn't save. Check whether snippets.tsv changed or is read-only.", "Impossible d’enregistrer. Vérifiez si snippets.tsv a été modifié ou s’il est en lecture seule.")
                 st.dirty = true
                 return ()
             }
@@ -116,7 +116,7 @@ priv fn app_snip_editor_key(mut st: LauncherState, host: HostHandle, key: u32, m
     } else if m.cmd && key == 'c' {
         let txt = SnippetEditorState.selected_text(st.overlay.snip_ed)
         if txt.len() > 0 { host_write_clipboard(host, txt) }
-        app_set_toast(mut st, tr(st.french, "Copied", "Copié"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Copied", "Copié"), now_ns)
     } else if m.cmd && key == 'v' {
         let pasted = host_read_clipboard_context(host)
         if pasted.len() > 0 { SnippetEditorState.insert_text(mut st.overlay.snip_ed, pasted) }

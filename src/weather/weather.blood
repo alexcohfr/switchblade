@@ -549,11 +549,11 @@ pub fn WeatherState.apply_tsv(mut w: WeatherState, raw: str) {
 }
 
 /// Compact live subtitle for the Weather row in Root (empty until a forecast has arrived).
-pub fn WeatherState.root_preview(w: WeatherState) -> str {
+pub fn WeatherState.root_preview(w: WeatherState, pack: LanguagePack = LanguagePack {}) -> str {
     if !w.has_forecast {
         ""
     } else {
-        let (cond, _, _) = weather_cond_info_lang(w.code, w.is_day, w.french)
+        let (cond, _, _) = weather_cond_info_lang(w.code, w.is_day, w.french, pack)
         let t = weather_fmt_temp(w.temp_x10, w.units)
         let city = if find_sub_from(w.location_label, ",", 0) is .Some(ci) {
             w.location_label[0..ci].clone()
@@ -563,8 +563,8 @@ pub fn WeatherState.root_preview(w: WeatherState) -> str {
         let hilo = if w.daily.len() > 0 {
             let hi = weather_fmt_temp(w.daily[0].hi_x10, w.units)
             let lo = weather_fmt_temp(w.daily[0].lo_x10, w.units)
-            let hi_k = tr(w.french, "H:", "Max:")
-            let lo_k = tr(w.french, "L:", "Min:")
+            let hi_k = "${pack.ui(w.french, "H", "Max")}:"
+            let lo_k = "${pack.ui(w.french, "L", "Min")}:"
             " · $hi_k$hi $lo_k$lo"
         } else {
             ""
@@ -574,18 +574,18 @@ pub fn WeatherState.root_preview(w: WeatherState) -> str {
 }
 
 /// Compact single-line summary copied by Cmd+C / Copy Summary.
-pub fn WeatherState.summary_text(w: WeatherState) -> str {
+pub fn WeatherState.summary_text(w: WeatherState, pack: LanguagePack = LanguagePack {}) -> str {
     if !(w.status is WeatherStatus.Ready) {
         ""
     } else {
-        let (desc, _, _) = weather_cond_info_lang(w.code, w.is_day, w.french)
+        let (desc, _, _) = weather_cond_info_lang(w.code, w.is_day, w.french, pack)
         let t = weather_fmt_temp(w.temp_x10, w.units)
         let fl = weather_fmt_temp(w.feels_x10, w.units)
         let wind = weather_fmt_wind_lang(w.wind_x10, w.wind_dir, w.units, w.french)
         let sep = tr(w.french, ": ", " : ")
-        let feels = tr(w.french, "Feels like", "Ressenti")
-        let hum = tr(w.french, "Humidity", "Humidité")
-        let wind_k = tr(w.french, "Wind", "Vent")
+        let feels = pack.ui(w.french, "Feels like", "Ressenti")
+        let hum = pack.ui(w.french, "Humidity", "Humidité")
+        let wind_k = pack.ui(w.french, "Wind", "Vent")
         let pct = tr(w.french, "%", " %")
         "${w.location_label}$sep$t $desc ($feels $fl, $hum ${w.humidity}$pct, $wind_k $wind)"
     }

@@ -94,8 +94,8 @@ priv fn should_show_ask_hint(query: str, row_count: u64) -> bool {
 priv const ASK_SYMBOL: str = "bubble.left.fill"
 
 /// Width of the top-right `Ask ⇥` hint for the active keycap style, from its chat bubble to the keycap's right edge.
-priv fn view_ask_hint_w_for_lang(linux_keys: bool, french: bool) -> f32 needs { TextMeasure } {
-    let word = tr(french, "Ask", "Demander")
+priv fn view_ask_hint_w_for_lang(linux_keys: bool, french: bool, pack: LanguagePack = LanguagePack {}) -> f32 needs { TextMeasure } {
+    let word = pack.ui(french, "Ask", "Demander")
     20.0 + view_text_w(word, TYPE_UI, 1) + 6.0 + footer_keycap_w(view_key_label(linux_keys, "⇥"))
 }
 
@@ -112,7 +112,7 @@ priv fn view_ask_hint_w() -> f32 needs { TextMeasure } {
 /// The `Ask ⇥` hint in the search row, ending flush at `PANEL_W - SPINE_X` and centred on the
 /// search text's line.
 priv fn view_emit_ask_hint(mut vs: LauncherViewState, full_clip: ui.Rect) needs { TextMeasure } {
-    let word = tr(vs.french, "Ask", "Demander")
+    let word = vs.pack.ui(vs.french, "Ask", "Demander")
     let aw = view_text_w(word, TYPE_UI, 1)
     let lbl = view_key_label(vs.linux_keys, "⇥")
     let cw = footer_keycap_w(lbl)
@@ -128,14 +128,18 @@ priv fn view_emit_ask_hint(mut vs: LauncherViewState, full_clip: ui.Rect) needs 
 }
 
 /// The Root footer's quiet left label: empty at rest (showing only the Switchblade mark), else what the list holds.
-priv fn root_footer_label_lang(query: str, options: FrameOptions, row_count: u64, french: bool) -> str {
+priv fn root_footer_label_lang(query: str, options: FrameOptions, row_count: u64, french: bool, pack: LanguagePack = LanguagePack {}) -> str {
     if query.len() == 0 && options.scope is SearchScope.Root && options.active_ql_name.len() == 0 { "" }
     else if options.scope is SearchScope.Files && options.active_ql_name == screenshots_pill_title(french) {
-        if row_count == 0 { tr(french, "Screenshots", "Captures d’écran") } else { tr(french, "Screenshots · $row_count", "Captures d’écran · $row_count") }
+        let name = pack.ui(french, "Screenshots", "Captures d’écran")
+        if row_count == 0 { name } else { "$name · $row_count" }
     }
-    else if options.scope is SearchScope.Files { if row_count == 0 { tr(french, "Files", "Fichiers") } else { tr(french, "Files · $row_count", "Fichiers · $row_count") } }
-    else if row_count == 1 { tr(french, "1 result", "1 résultat") }
-    else { tr(french, "$row_count results", "$row_count résultats") }
+    else if options.scope is SearchScope.Files {
+        let name = pack.ui(french, "Files", "Fichiers")
+        if row_count == 0 { name } else { "$name · $row_count" }
+    }
+    else if row_count == 1 { pack.ui(french, "1 result", "1 résultat") }
+    else { std.text.replace(pack.ui(french, "{n} results", "{n} résultats"), "{n}", "$row_count") }
 }
 
 /// English footer label, kept for callers and tests that do not know the UI language.
@@ -206,7 +210,7 @@ priv fn view_emit_root_footer(
     }
     let hints_l = view_emit_footer_hints(mut vs, hints, full_clip)
 
-    let label = if opts.knobs_open { "" } else { root_footer_label_lang(query, opts, rows.len(), vs.french) }
+    let label = if opts.knobs_open { "" } else { root_footer_label_lang(query, opts, rows.len(), vs.french, vs.pack) }
     view_emit_footer_left(
         mut vs,
         FooterLeft { symbol: "switchblade.mark", phase: feedback, label, symbol_pt: 18.0, mark_only: !opts.knobs_open, x: left_x },
@@ -271,7 +275,7 @@ priv fn view_emit_root_row(
         }
     } else {
         let show_kind = root_row_show_kind_label(row, hide_row_types)
-        let kind_label = if show_kind { row_kind_caption(row, st.french) } else { "" }
+        let kind_label = if show_kind { row_kind_caption(row, st.french, st.pack) } else { "" }
         let kind_w: f32 = if show_kind { view_text_w(kind_label, TYPE_UI, 0) } else { 0.0 }
         let pin_glyph = row.is_pinned && !grouped
         let pin_w: f32 = if pin_glyph { if show_kind { 15.0 } else { 11.0 } } else { 0.0 }
@@ -403,20 +407,20 @@ priv fn view_emit_root_body(
         let ph = if opts.active_arg_placeholder.len() > 0 { opts.active_arg_placeholder.clone() } else { tr(vs.french, "Search ${opts.active_ql_name}…", "Rechercher ${opts.active_ql_name}…") }
         view_emit_search_input(mut vs, query, query_w_pt, ph, in_x, PANEL_W - in_x - SPINE_X, sopts, full_clip)
     } else if opts.scope is SearchScope.Files {
-        let in_x = view_emit_scope_pill(mut vs, "folder.fill", tr(vs.french, "Files", "Fichiers"), full_clip)
-        view_emit_search_input(mut vs, query, query_w_pt, tr(vs.french, "Search files…", "Rechercher des fichiers…"), in_x, PANEL_W - in_x - SPINE_X, sopts, full_clip)
+        let in_x = view_emit_scope_pill(mut vs, "folder.fill", vs.pack.ui(vs.french, "Files", "Fichiers"), full_clip)
+        view_emit_search_input(mut vs, query, query_w_pt, vs.pack.ui(vs.french, "Search files…", "Rechercher des fichiers…"), in_x, PANEL_W - in_x - SPINE_X, sopts, full_clip)
     } else {
         let top_is_ans = rows.len() > 0 && row_is_answer(rows[0])
         let is_ask_tab = tab_target == RootTabTarget.AskStage || tab_target == RootTabTarget.AskSubmit
         let show_ask = is_ask_tab && !top_is_ans && !actions.open && !vs.card_open && opts.scope is SearchScope.Root && should_show_ask_hint(query, rows.len())
-        let input_w = if show_ask { PANEL_W - SPINE_X * 2.0 - view_ask_hint_w_for_lang(vs.linux_keys, vs.french) - 16.0 } else { PANEL_W - SPINE_X * 2.0 }
+        let input_w = if show_ask { PANEL_W - SPINE_X * 2.0 - view_ask_hint_w_for_lang(vs.linux_keys, vs.french, vs.pack) - 16.0 } else { PANEL_W - SPINE_X * 2.0 }
         let ghost = if opts.inline_ghost && !opts.query_sel_all && opts.cursor_at_end && query.len() > 0 && rows.len() > 0 && !top_is_ans {
             inline_ghost_suffix(query, rows[0].title)
         } else {
             ""
         }
         let root_sopts = SearchInputOptions { sel_all: sopts.sel_all, hide_caret: sopts.hide_caret, ghost }
-        view_emit_search_input(mut vs, query, query_w_pt, tr(vs.french, ROOT_SEARCH_PLACEHOLDER, "Rechercher applications, fichiers et commandes…"), SPINE_X, input_w, root_sopts, full_clip)
+        view_emit_search_input(mut vs, query, query_w_pt, vs.pack.ui(vs.french, ROOT_SEARCH_PLACEHOLDER, "Rechercher applications, fichiers et commandes…"), SPINE_X, input_w, root_sopts, full_clip)
         if show_ask { view_emit_ask_hint(mut vs, full_clip) }
     }
     if st.input.active_arg is .Some(StagedRootArg.CreateEvent { preview, .. }) {
@@ -447,18 +451,19 @@ priv fn view_emit_root_body(
                 let ret_k = if opts.platform.is_windows() { "Enter" } else { "↵" }
                 EmptyState { symbol: sym, headline: tr(vs.french, "Search ${opts.active_ql_name}", "Rechercher ${opts.active_ql_name}"), message: tr(vs.french, "Type a query above and press $ret_k to open", "Saisissez une requête ci-dessus et appuyez sur $ret_k pour ouvrir") }
             } else if parse_port_query(query) is .Some {
-                EmptyState { symbol: "network", headline: tr(vs.french, "Nothing listening on $q_trim", "Aucun service en écoute sur $q_trim"), message: tr(vs.french, "Try another port or open Processes to inspect live sockets", "Essayez un autre port ou ouvrez Processus pour inspecter les sockets actives") }
+                EmptyState { symbol: "network", headline: tr(vs.french, "Nothing listening on $q_trim", "Aucun service en écoute sur $q_trim"), message: vs.pack.ui(vs.french, "Try another port or open Processes to inspect live sockets", "Essayez un autre port ou ouvrez Processus pour inspecter les sockets actives") }
             } else if q_trim.len() > 0 {
                 let q_disp = if q_trim.len() <= 36 { q_trim } else { "${q_trim[0..utf8_floor(q_trim, 35)]}…" }
                 let msg = if tab_target == RootTabTarget.AskSubmit || tab_target == RootTabTarget.AskStage {
                     let tab_k = if opts.platform.is_windows() { "Tab" } else { "⇥" }
-                    tr(vs.french, "Check your spelling or press $tab_k to ask OpenCode", "Vérifiez l’orthographe ou appuyez sur $tab_k pour demander à OpenCode")
+                    std.text.replace(vs.pack.ui(vs.french, "Check your spelling or press {key} to ask OpenCode", "Vérifiez l’orthographe ou appuyez sur {key} pour demander à OpenCode"), "{key}", tab_k)
                 } else {
-                    tr(vs.french, "Check your spelling or try a different path", "Vérifiez l’orthographe ou essayez un autre chemin")
+                    vs.pack.ui(vs.french, "Check your spelling or try a different path", "Vérifiez l’orthographe ou essayez un autre chemin")
                 }
-                EmptyState { symbol: "magnifyingglass", headline: tr(vs.french, "No results for “$q_disp”", "Aucun résultat pour « $q_disp »"), message: msg }
+                let head = std.text.replace(vs.pack.ui(vs.french, "No results for “{q}”", "Aucun résultat pour « {q} »"), "{q}", q_disp)
+                EmptyState { symbol: "magnifyingglass", headline: head, message: msg }
             } else {
-                EmptyState { symbol: "magnifyingglass", headline: tr(vs.french, "No matching results", "Aucun résultat"), message: tr(vs.french, "Search for an app, file, or command above", "Recherchez une application, un fichier ou une commande ci-dessus") }
+                EmptyState { symbol: "magnifyingglass", headline: vs.pack.ui(vs.french, "No matching results", "Aucun résultat"), message: vs.pack.ui(vs.french, "Search for an app, file, or command above", "Recherchez une application, un fichier ou une commande ci-dessus") }
             }
             view_emit_empty_state(mut vs, es, full_clip)
         } else if !compact && root_uses_stock_card(rows, has_widgets) {

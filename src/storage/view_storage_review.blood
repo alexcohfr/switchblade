@@ -5,21 +5,21 @@ priv const STORAGE_REVIEW_W: f32 = 96.0
 priv const STORAGE_HEADER_GAP: f32 = 8.0
 
 @budget(max_heap_allocs: 0)
-priv fn storage_root_rect() -> ui.Rect { header_pill_rect(STORAGE_ROOT_W) }
+priv fn storage_root_rect(w: f32 = STORAGE_ROOT_W) -> ui.Rect { header_pill_rect(w) }
 
 @budget(max_heap_allocs: 0)
-priv fn storage_review_rect() -> ui.Rect {
-    header_pill_rect(STORAGE_REVIEW_W).offset(-(STORAGE_ROOT_W + STORAGE_HEADER_GAP), 0.0)
+priv fn storage_review_rect(w: f32 = STORAGE_ROOT_W) -> ui.Rect {
+    header_pill_rect(STORAGE_REVIEW_W).offset(-(w + STORAGE_HEADER_GAP), 0.0)
 }
 
 @budget(max_heap_allocs: 0)
-priv fn storage_header_width(c: StorageCleanup) -> f32 {
-    if c.marks.len() > 0 { STORAGE_ROOT_W + STORAGE_HEADER_GAP + STORAGE_REVIEW_W } else { STORAGE_ROOT_W }
+priv fn storage_header_width(c: StorageCleanup, w: f32) -> f32 {
+    if c.marks.len() > 0 { w + STORAGE_HEADER_GAP + STORAGE_REVIEW_W } else { w }
 }
 
 /// The Home | Disk segmented pill, matching Weather's header track and thumb.
-priv fn view_emit_storage_root_pill(mut vs: LauncherViewState, disk: bool, clip: ui.Rect) {
-    let r = storage_root_rect()
+priv fn view_emit_storage_root_pill(mut vs: LauncherViewState, disk: bool, home_label: str, disk_label: str, clip: ui.Rect) {
+    let r = storage_root_rect(vs.storage_root_w)
     let hov = view_track_hover(mut vs, r)
     let layer = LAYER_OV_ROUND
     let align: u8 = 1 | RUN_OV
@@ -29,8 +29,8 @@ priv fn view_emit_storage_root_pill(mut vs: LauncherViewState, disk: bool, clip:
     let active = if disk { thumb.offset(seg_w, 0.0) } else { thumb }
     view_layer_box(mut vs, active, clip, layer, RADIUS_HEADER - 2.0, 0.0, view_glass_themed(vs.th, GlassTone.ControlLit), ui.Color.clear())
     let ty = r.y + (r.h - 20.0) * 0.5
-    view_ink_text(mut vs, ui.Rect { x: r.x + 2.0, y: ty, w: seg_w, h: 20.0 }, clip, tr(vs.french, "Home", "Accueil"), TYPE_CHIP, 1, align, if !disk { Ink.Title } else if hov { Ink.Text } else { Ink.Faint }, if !disk { State.Selected } else { State.Rest })
-    view_ink_text(mut vs, ui.Rect { x: r.x + 2.0 + seg_w, y: ty, w: seg_w, h: 20.0 }, clip, tr(vs.french, "Disk", "Disque"), TYPE_CHIP, 1, align, if disk { Ink.Title } else if hov { Ink.Text } else { Ink.Faint }, if disk { State.Selected } else { State.Rest })
+    view_ink_text(mut vs, ui.Rect { x: r.x + 2.0, y: ty, w: seg_w, h: 20.0 }, clip, home_label, TYPE_CHIP, 1, align, if !disk { Ink.Title } else if hov { Ink.Text } else { Ink.Faint }, if !disk { State.Selected } else { State.Rest })
+    view_ink_text(mut vs, ui.Rect { x: r.x + 2.0 + seg_w, y: ty, w: seg_w, h: 20.0 }, clip, disk_label, TYPE_CHIP, 1, align, if disk { Ink.Title } else if hov { Ink.Text } else { Ink.Faint }, if disk { State.Selected } else { State.Rest })
 }
 
 priv fn storage_review_viewport(n: u64) -> ListViewport {
@@ -40,9 +40,9 @@ priv fn storage_review_viewport(n: u64) -> ListViewport {
 priv fn render_storage_review(mut vs: LauncherViewState, st: LauncherState, scroll: f32, clip: ui.Rect) needs { TextMeasure } {
     let c = st.storage.cleanup
     view_emit_back_btn(mut vs, clip)
-    let title = if c.moving { tr(vs.french, "Moving to Trash…", "Déplacement vers la corbeille…") }
-        else if c.failed { tr(vs.french, "Couldn’t move these items", "Impossible de déplacer ces éléments") }
-        else { tr(vs.french, "Review marked items", "Vérifier les éléments marqués") }
+    let title = if c.moving { vs.pack.ui(vs.french, "Moving to Trash…", "Déplacement vers la corbeille…") }
+        else if c.failed { vs.pack.ui(vs.french, "Couldn’t move these items", "Impossible de déplacer ces éléments") }
+        else { vs.pack.ui(vs.french, "Review marked items", "Vérifier les éléments marqués") }
     view_text(mut vs, ui.Rect.new(MODE_SEARCH_X, 11.0, 450.0, 34.0), clip, title, size: TYPE_SEARCH, ink: Ink.Title)
     let summary = "${c.label(vs.french)} · ${storage_size(c.total(), vs.french)}"
     view_text(mut vs, ui.Rect.new(PANEL_W - SPINE_X - 205.0, 18.0, 205.0, 20.0), clip, summary, size: TYPE_LABEL, weight: WEIGHT_TABULAR, align: 2, ink: Ink.Quiet)
@@ -70,8 +70,8 @@ priv fn render_storage_review(mut vs: LauncherViewState, st: LauncherState, scro
         hints.push(FooterHint { label: "Unmark", keys: ["⌘", "D"] })
         hints.push(FooterHint { label: "Move to Trash", keys: ["⌘", "↵"], primary: true, danger: true })
     }
-    let note = if c.failed { tr(vs.french, "Check permissions or rescan changed items", "Vérifiez les autorisations ou relancez l’analyse des éléments modifiés") }
-        else { tr(vs.french, "Space is freed when you empty Trash", "L’espace est libéré quand vous videz la corbeille") }
+    let note = if c.failed { vs.pack.ui(vs.french, "Check permissions or rescan changed items", "Vérifiez les autorisations ou relancez l’analyse des éléments modifiés") }
+        else { vs.pack.ui(vs.french, "Space is freed when you empty Trash", "L’espace est libéré quand vous videz la corbeille") }
     view_emit_footer(mut vs, FooterLeft { symbol: "trash", label: note }, st.overlay.toast, hints, clip)
 }
 

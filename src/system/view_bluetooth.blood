@@ -118,7 +118,7 @@ priv fn render_bluetooth_view(
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
     let cnt = bt.filtered.len()
-    view_emit_mode_header(mut vs, query, query_w_pt, tr(vs.french, "Search Bluetooth devices…", "Rechercher des appareils Bluetooth…"), 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
+    view_emit_mode_header(mut vs, query, query_w_pt, vs.pack.ui(vs.french, "Search Bluetooth devices…", "Rechercher des appareils Bluetooth…"), 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
 
     let needs_perm = bt.status is BluetoothStatus.NeedsPermission || bt.status is BluetoothStatus.Denied
     if needs_perm {

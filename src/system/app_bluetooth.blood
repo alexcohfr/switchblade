@@ -121,7 +121,7 @@ priv fn app_bluetooth_set_connected(mut st: LauncherState, host: HostHandle, add
         return ()
     }
     if !st.platform.supports_bluetooth_control() {
-        app_notify_hud(mut st, host, tr(st.french, "Manage Bluetooth devices in Settings", "Gérez les appareils Bluetooth dans les réglages"), AUDIO_TOAST_TTL_MS, now_ns)
+        app_notify_hud(mut st, host, st.pack.ui(st.french, "Manage Bluetooth devices in Settings", "Gérez les appareils Bluetooth dans les réglages"), AUDIO_TOAST_TTL_MS, now_ns)
         return ()
     }
     let name: str = for i in 0..st.live.bt.devices.len() {
@@ -200,7 +200,7 @@ priv fn app_bluetooth_open_settings(mut st: LauncherState, now_ns: u64) needs { 
     } else if st.is_live() {
         open_url(bluetooth_settings_url(st.platform))
     } else {
-        app_set_toast(mut st, tr(st.french, "Bluetooth Settings", "Réglages Bluetooth"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Bluetooth Settings", "Réglages Bluetooth"), now_ns)
     }
 }
 

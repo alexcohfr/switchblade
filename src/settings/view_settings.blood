@@ -80,7 +80,7 @@ priv fn view_emit_app_icon_drill(mut vs: LauncherViewState, ry: f32, summary: st
 
 /// Permission status pill on the right spine: readable, not yet asked, or blocked.
 priv fn view_emit_perm_state_pill(mut vs: LauncherViewState, cy: f32, state: PermState, denied_lbl: str, clip: ui.Rect) needs { TextMeasure } {
-    let label = if state is PermState.Denied { denied_lbl.clone() } else { settings_perm_label(state, vs.french) }
+    let label = vs.pack.label(if state is PermState.Denied { denied_lbl.clone() } else { settings_perm_label(state, vs.french) })
     let w = header_pill_lead_w(label)
     let r = ui.Rect { x: PANEL_W - SPINE_X - w, y: cy - HEADER_PILL_H * 0.5, w, h: HEADER_PILL_H }
     match state {
@@ -174,13 +174,13 @@ priv fn view_emit_settings_row(mut vs: LauncherViewState, s: SettingsSnapshot, r
     let cy = ry + ROW_H * 0.5
     let right = PANEL_W - SPINE_X
     view_emit_row_symbol_tile(mut vs, row_icon_rect(ry), RowSymbolTile { symbol: row.symbol(), selected: is_sel }, clip, LAYER_BASE)
-    view_ink_text(mut vs, ui.Rect { x: ROW_TEXT_X, y: cy - 10.5, w: 320.0, h: 21.0 }, clip, settings_row_title(row, s.platform, s.french), TYPE_ROW, 0, 0, if is_sel { Ink.Title } else { Ink.Text }, if is_sel { State.Selected } else { State.Rest })
+    view_ink_text(mut vs, ui.Rect { x: ROW_TEXT_X, y: cy - 10.5, w: 320.0, h: 21.0 }, clip, vs.pack.label(settings_row_title(row, s.platform, s.french)), TYPE_ROW, 0, 0, if is_sel { Ink.Title } else { Ink.Text }, if is_sel { State.Selected } else { State.Rest })
     match row {
-        SettingRow.Appearance => view_emit_settings_value(mut vs, cy, s.appearance, is_sel, clip)
+        SettingRow.Appearance => view_emit_settings_value(mut vs, cy, vs.pack.label(s.appearance), is_sel, clip)
         SettingRow.Accent => view_emit_accent_swatches(mut vs, ry, s.accent, clip)
         SettingRow.AppIcon => view_emit_app_icon_drill(mut vs, ry, s.app_icon_summary, s.app_icon_thumb, is_sel, clip)
         SettingRow.UiScale => view_emit_settings_value(mut vs, cy, s.ui_scale_label, is_sel, clip)
-        SettingRow.LabsFocusedSearch => view_emit_settings_value(mut vs, cy, if s.labs_focused_search { "Compact" } else { tr(s.french, "Expanded", "Étendu") }, is_sel, clip)
+        SettingRow.LabsFocusedSearch => view_emit_settings_value(mut vs, cy, if s.labs_focused_search { vs.pack.label("Compact") } else { vs.pack.ui(s.french, "Expanded", "Étendu") }, is_sel, clip)
         SettingRow.Glass => view_emit_glass_chips(mut vs, ry, s, is_sel, clip)
         SettingRow.GlassKnobs => if s.glass_backdrop.len() > 0 { view_emit_settings_value(mut vs, cy, s.glass_backdrop, is_sel, clip) } else { view_emit_widget_switch(mut vs, cy, s.knobs_open, clip) }
         SettingRow.Widgets => view_emit_settings_drill(mut vs, cy, s.widgets, is_sel, clip)
@@ -279,19 +279,20 @@ priv fn render_settings_view(
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
     let reserved = if s.filtering { SETTINGS_MATCH_W + SPINE_X - HEADER_INSET_X } else { 0.0 }
-    view_emit_mode_header(mut vs, query, query_w_pt, tr(vs.french, "Filter settings…", "Filtrer les réglages…"), reserved, SearchInputOptions { sel_all: options.query_sel_all }, full_clip)
+    view_emit_mode_header(mut vs, query, query_w_pt, vs.pack.ui(vs.french, "Filter settings…", "Filtrer les réglages…"), reserved, SearchInputOptions { sel_all: options.query_sel_all }, full_clip)
     view_emit_settings_tabs(mut vs, s)
     let fixed = s.rows.len()
     let ext_end = fixed + s.ext_rows.len()
     let cnt = ext_end + s.hotkey_rows.len()
     if s.filtering {
-        view_text(mut vs, settings_match_count_rect(), full_clip, if cnt == 1 { tr(vs.french, "1 match", "1 résultat") } else { tr(vs.french, "$cnt matches", "$cnt résultats") }, size: TYPE_MICRO, align: 2, ink: Ink.Faint)
+        let count = if cnt == 1 { vs.pack.ui(vs.french, "1 match", "1 résultat") } else { std.text.replace(vs.pack.ui(vs.french, "{n} matches", "{n} résultats"), "{n}", "$cnt") }
+        view_text(mut vs, settings_match_count_rect(), full_clip, count, size: TYPE_MICRO, align: 2, ink: Ink.Faint)
     }
     if cnt == 0 {
         if !s.filtering && s.tab == SettingsSection.Hotkeys {
-            view_emit_empty_state(mut vs, EmptyState { symbol: "keyboard", headline: tr(vs.french, "No custom hotkeys", "Aucun raccourci personnalisé"), message: tr(vs.french, "Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.", "Utilise X11 ou GlobalShortcuts ; sinon, associez switchblade --show."), hint_label: tr(vs.french, "Add from an item", "À ajouter depuis un élément"), hint_keys: "⌘K" }, full_clip)
+            view_emit_empty_state(mut vs, EmptyState { symbol: "keyboard", headline: vs.pack.ui(vs.french, "No custom hotkeys", "Aucun raccourci personnalisé"), message: vs.pack.ui(vs.french, "Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.", "Utilise X11 ou GlobalShortcuts ; sinon, associez switchblade --show."), hint_label: vs.pack.ui(vs.french, "Add from an item", "À ajouter depuis un élément"), hint_keys: "⌘K" }, full_clip)
         } else {
-            view_emit_empty_state(mut vs, EmptyState { symbol: "gearshape", headline: tr(vs.french, "No matching settings", "Aucun réglage correspondant"), message: tr(vs.french, "Try another word, like Clipboard or Accent", "Essayez un autre mot, comme Presse-papiers ou Accent") }, full_clip)
+            view_emit_empty_state(mut vs, EmptyState { symbol: "gearshape", headline: vs.pack.ui(vs.french, "No matching settings", "Aucun réglage correspondant"), message: vs.pack.ui(vs.french, "Try another word, like Clipboard or Accent", "Essayez un autre mot, comme Presse-papiers ou Accent") }, full_clip)
         }
     } else {
         let lv = settings_list_viewport(cnt)
@@ -334,5 +335,5 @@ priv fn render_settings_view(
         hints.push(FooterHint { label: "Change Hotkey", keys: ["↵"], primary: true })
         hints.push(footer_actions_hint_for(s.platform))
     }
-    view_emit_footer(mut vs, FooterLeft { symbol: "gearshape", label: tr(vs.french, "Settings", "Réglages") }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "gearshape", label: vs.pack.ui(vs.french, "Settings", "Réglages") }, toast, hints, full_clip)
 }

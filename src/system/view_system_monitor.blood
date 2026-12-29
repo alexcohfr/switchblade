@@ -205,8 +205,8 @@ priv fn sysmon_emit_charts(mut vs: LauncherViewState, m: SysMonState, clip: ui.R
     let pressure = sysmon_pressure_label(m.pressure, vs.french)
     let warning = if memory.ink is Ink.Warn | Ink.Danger { tr(vs.french, "$pressure pressure", "Pression ${sysmon_pressure_word(m.pressure, true)}") } else { "" }
     sysmon_emit_reading(mut vs, cpu, "CPU", sysmon_cpu_value(m, vs.french), "", Ink.Quiet, clip)
-    sysmon_emit_reading(mut vs, mem, memory.label, memory.value, warning, memory.ink, clip)
-    sysmon_emit_reading(mut vs, net, tr(vs.french, "Network", "Réseau"), sysmon_download_value(m, vs.french), sysmon_upload_value(m, vs.french), Ink.Quiet, clip)
+    sysmon_emit_reading(mut vs, mem, vs.pack.label(memory.label), memory.value, warning, memory.ink, clip)
+    sysmon_emit_reading(mut vs, net, vs.pack.ui(vs.french, "Network", "Réseau"), sysmon_download_value(m, vs.french), sysmon_upload_value(m, vs.french), Ink.Quiet, clip)
     let accent = vs.th.ink_color(Ink.Accent, State.Rest, 0.95)
     let scale = sysmon_cpu_scale(sysmon_hist_peak(m.cpu_hist))
     let cpu_plot = sysmon_plot(mut vs, cpu, clip)
@@ -220,7 +220,7 @@ priv fn sysmon_emit_charts(mut vs: LauncherViewState, m: SysMonState, clip: ui.R
 }
 
 priv fn sysmon_emit_stat(mut vs: LauncherViewState, r: ui.Rect, stat: SysMonStat, clip: ui.Rect) needs { TextMeasure } {
-    sysmon_emit_reading(mut vs, r, stat.label, stat.value, "", Ink.Quiet, clip)
+    sysmon_emit_reading(mut vs, r, vs.pack.label(stat.label), stat.value, "", Ink.Quiet, clip)
     if stat.level is .Some(lv) {
         sysmon_emit_level(mut vs, r.offset(0.0, r.h - 4.0).with_h(4.0), lv, stat.ink, clip)
     }
@@ -231,7 +231,7 @@ priv fn sysmon_empty(french: bool = false) -> EmptyState {
 }
 
 priv fn render_system_monitor_view(mut vs: LauncherViewState, m: SysMonState, toast: str, full_clip: ui.Rect) needs { TextMeasure } {
-    let title = tr(vs.french, "System Monitor", "Moniteur système")
+    let title = vs.pack.ui(vs.french, "System Monitor", "Moniteur système")
     view_emit_back_btn(mut vs, full_clip)
     view_text(mut vs, ui.Rect.new(MODE_SEARCH_X, 17.0, 280.0, 22.0), full_clip, title, size: TYPE_HEADLINE, weight: 1, ink: Ink.Title, state: State.Selected)
     if !m.ready {
@@ -244,7 +244,7 @@ priv fn render_system_monitor_view(mut vs: LauncherViewState, m: SysMonState, to
             let r = sysmon_stat_rect(1, true)
             sysmon_emit_stat(mut vs, r, sysmon_battery(m.bat, vs.french), full_clip)
             if m.bat.state is BatState.Charging {
-                let x = r.x + view_text_w(tr(vs.french, "Battery", "Batterie"), TYPE_ROW, 1) + 4.0
+                let x = r.x + view_text_w(vs.pack.ui(vs.french, "Battery", "Batterie"), TYPE_ROW, 1) + 4.0
                 view_emit_icon(mut vs, ui.Rect.new(x, r.y + 3.0, 14.0, 14.0), full_clip, "bolt.fill", ICON_SF_SYMBOL, 1, 12.0, IconTint.Role { ink: Ink.Ok, state: State.Rest })
             }
         }

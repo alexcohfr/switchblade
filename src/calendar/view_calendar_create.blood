@@ -70,7 +70,7 @@ priv fn view_emit_calendar_preview(mut vs: LauncherViewState, p: CalendarPreview
             hints.push(footer_actions_hint_for(st.platform))
         }
     }
-    let label = if st.live.creating_event { tr(vs.french, "Saving event", "Enregistrement…") } else if p.fields.len() > 0 { tr(vs.french, "Tab to edit details", "Tabulation pour modifier les détails") } else { tr(vs.french, "Event draft", "Brouillon d’événement") }
+    let label = if st.live.creating_event { vs.pack.ui(vs.french, "Saving event", "Enregistrement…") } else if p.fields.len() > 0 { vs.pack.ui(vs.french, "Tab to edit details", "Tabulation pour modifier les détails") } else { vs.pack.ui(vs.french, "Event draft", "Brouillon d’événement") }
     view_emit_footer(mut vs, FooterLeft { symbol: "pencil", label }, st.overlay.toast, hints, clip)
 }
 

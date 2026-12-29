@@ -356,7 +356,7 @@ priv fn weather_suggest_tick(mut st: LauncherState, host: HostHandle, now_ns: u6
     st.weather.french = st.french
     st.live.http.wx.french = st.french
     let raw_q = std.text.trim(st.query)
-    let q = weather_search_city(raw_q)
+    let q = language_weather_city(st.pack, raw_q) ?? raw_q.clone()
     if raw_q != st.suggest.query {
         let prev = std.mem.replace(mut st.suggest.items, [])
         st.suggest.selected = 0
@@ -388,7 +388,7 @@ priv fn weather_suggest_tick(mut st: LauncherState, host: HostHandle, now_ns: u6
     if st.suggest.due_ns > 0 && now_ns >= st.suggest.due_ns {
         st.suggest.due_ns = 0
         let req_q = st.suggest.query.clone()
-        let sent = weather_suggest_net_request(mut st.live.http, host, req_q)
+        let sent = weather_suggest_net_request(mut st.live.http, host, req_q, st.pack)
         if sent {
             st.suggest.status = WeatherSuggestStatus.Loading
         } else {

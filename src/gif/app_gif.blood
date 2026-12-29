@@ -267,7 +267,7 @@ priv fn app_gif_run(mut st: LauncherState, host: HostHandle, step: GifStep) need
 /// Start converting the query's request in the background.
 priv fn app_gif_convert(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Fs } {
     let req = (if st.is_live() { gif_request_for(st.query, st_user_home(st)) } else { st.live.gif.request.clone() }) ?? return ()
-    if st.live.gif.job.busy() { app_set_toast(mut st, tr(st.french, "Still converting the last one…", "Conversion de l’élément précédent en cours…"), now_ns); return () }
+    if st.live.gif.job.busy() { app_set_toast(mut st, st.pack.ui(st.french, "Still converting the last one…", "Conversion de l’élément précédent en cours…"), now_ns); return () }
     if !st.is_live() { app_set_toast(mut st, tr(st.french, "Preview: would convert ${req.source.label()} into a GIF", "Aperçu : créerait un GIF à partir de ${req.source.label(st.french)}"), now_ns); return () }
     let user_home = st_user_home(st)
     st.live.gif.user_home = user_home.clone()
@@ -286,7 +286,7 @@ priv fn app_gif_convert(mut st: LauncherState, host: HostHandle, now_ns: u64) ne
     }
     st.live.gif.gen = st.live.gif.gen + 1
     let (work, cap, font) = gif_prepare_work(st.home, st.platform, full, now_ns)
-    if work.len() == 0 { app_set_toast(mut st, tr(st.french, "Couldn’t create a scratch folder", "Impossible de créer un dossier temporaire"), now_ns); return () }
+    if work.len() == 0 { app_set_toast(mut st, st.pack.ui(st.french, "Couldn’t create a scratch folder", "Impossible de créer un dossier temporaire"), now_ns); return () }
     let step = GifJob.begin(mut st.live.gif.job, full, work, st.live.gif.config.max_bytes, cap, font) ?? return ()
     app_gif_run(mut st, host, step)
     app_clear_toast(mut st)
@@ -391,7 +391,7 @@ priv fn app_gif_action(mut st: LauncherState, host: HostHandle, kind: RowActionK
             return ()
         }
         RowActionKind.OpenInEditor => {
-            if !st.is_live() { app_set_toast(mut st, tr(st.french, "Editing disabled in demo", "Modification désactivée en démo"), now_ns); return () }
+            if !st.is_live() { app_set_toast(mut st, st.pack.ui(st.french, "Editing disabled in demo", "Modification désactivée en démo"), now_ns); return () }
             st.panel.reset_to_root_on_show = true
             app_hide(mut st, host)
             host_edit_config_file(st.home, GIF_CONFIG_FILE, GIF_CONFIG_SEED)
@@ -409,9 +409,9 @@ priv fn app_gif_action(mut st: LauncherState, host: HostHandle, kind: RowActionK
             if !host_write_clipboard_file(host, it.path) { app_set_toast(mut st, tr(st.french, "Couldn’t copy ${it.name}", "Impossible de copier ${it.name}"), now_ns) }
             else { app_set_toast(mut st, tr(st.french, "Copied ${it.name}", "Copié ${it.name}"), now_ns) }
         }
-        RowActionKind.CopyPath => app_copy_to_clipboard(mut st, host, it.path, tr(st.french, "Copied path", "Chemin copié"), now_ns)
-        RowActionKind.CopyUrl => app_copy_to_clipboard(mut st, host, it.source, tr(st.french, "Copied source link", "Lien source copié"), now_ns)
-        RowActionKind.RevealInFinder => if !open_path_ok(it.path, true) { app_set_toast(mut st, tr(st.french, "Couldn’t open the folder", "Impossible d’ouvrir le dossier"), now_ns) }
+        RowActionKind.CopyPath => app_copy_to_clipboard(mut st, host, it.path, st.pack.ui(st.french, "Copied path", "Chemin copié"), now_ns)
+        RowActionKind.CopyUrl => app_copy_to_clipboard(mut st, host, it.source, st.pack.ui(st.french, "Copied source link", "Lien source copié"), now_ns)
+        RowActionKind.RevealInFinder => if !open_path_ok(it.path, true) { app_set_toast(mut st, st.pack.ui(st.french, "Couldn’t open the folder", "Impossible d’ouvrir le dossier"), now_ns) }
         _ => ()
     }
 }

@@ -163,7 +163,7 @@ priv fn dict_emit_sense(mut vs: LauncherViewState, s: DictSense, y0: f32, clip: 
 /// (faint italic), middots between them, wrapping at the right spine. Returns the bottom of the last row.
 priv fn dict_emit_derivs(mut vs: LauncherViewState, derivs: Vec<DictDeriv>, y0: f32, clip: ui.Rect, draw: bool) -> f32 needs { TextMeasure } {
     if draw {
-        dict_text(mut vs, SPINE_X, y0 + 11.0, 200.0, clip, tr(vs.french, "DERIVATIVES", "DÉRIVÉS"), size: TYPE_MICRO, weight: 2, ink: Ink.Faint)
+        dict_text(mut vs, SPINE_X, y0 + 11.0, 200.0, clip, vs.pack.ui(vs.french, "DERIVATIVES", "DÉRIVÉS"), size: TYPE_MICRO, weight: 2, ink: Ink.Faint)
     }
     let sep_w: f32 = 22.0
     let y: f32 = y0 + 22.0
@@ -330,7 +330,7 @@ priv fn dict_emit_thesaurus_tab(mut vs: LauncherViewState, st: DictState, scroll
     let e = st.entry
     if e.thes_groups.len() == 0 {
         if draw {
-            view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: tr(vs.french, "No synonyms found", "Aucun synonyme trouvé"), message: tr(vs.french, "No thesaurus entries for '${e.headword}'", "Aucune entrée de synonymes pour « ${e.headword} »") }, clip)
+            view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: vs.pack.ui(vs.french, "No synonyms found", "Aucun synonyme trouvé"), message: tr(vs.french, "No thesaurus entries for '${e.headword}'", "Aucune entrée de synonymes pour « ${e.headword} »") }, clip)
         }
         return 0.0
     }
@@ -340,7 +340,7 @@ priv fn dict_emit_thesaurus_tab(mut vs: LauncherViewState, st: DictState, scroll
         for gi: u64 in 0..e.thes_groups.len() {
             let g = e.thes_groups[gi]
             let gl = lay.groups[gi]
-            let hdr = if g.pos.len() > 0 { g.pos.clone() } else { tr(vs.french, "synonyms", "synonymes") }
+            let hdr = if g.pos.len() > 0 { g.pos.clone() } else { vs.pack.ui(vs.french, "synonyms", "synonymes") }
             let hw = view_text_w(hdr, TYPE_LABEL, WEIGHT_ITALIC_MEDIUM.to_u64())
             dict_text(mut vs, SPINE_X, gl.head_y + 13.0, hw + 4.0, clip, hdr, size: TYPE_LABEL, weight: WEIGHT_ITALIC_MEDIUM, ink: Ink.AccentSoft)
             if numbered && g.num.len() > 0 {
@@ -350,7 +350,7 @@ priv fn dict_emit_thesaurus_tab(mut vs: LauncherViewState, st: DictState, scroll
                 dict_text(mut vs, SPINE_X, gl.example_y + 13.0, DICT_RIGHT - SPINE_X, clip, "“${g.example}”", size: TYPE_LABEL, weight: WEIGHT_SERIF_ITALIC, ink: Ink.Faint)
             }
             if g.ants.len() > 0 {
-                dict_text(mut vs, SPINE_X, gl.ant_y + 11.0, 120.0, clip, tr(vs.french, "ANTONYMS", "ANTONYMES"), size: TYPE_MICRO, weight: 2, ink: Ink.Faint)
+                dict_text(mut vs, SPINE_X, gl.ant_y + 11.0, 120.0, clip, vs.pack.ui(vs.french, "ANTONYMS", "ANTONYMES"), size: TYPE_MICRO, weight: 2, ink: Ink.Faint)
             }
         }
         for i: u64 in 0..lay.hits.len() {
@@ -402,13 +402,13 @@ priv fn dict_emit_lineage(mut vs: LauncherViewState, roots: Vec<DictRoot>, y0: f
 priv fn dict_emit_etymology_tab(mut vs: LauncherViewState, e: DictEntry, scroll_y: f32, clip: ui.Rect, draw: bool) -> f32 needs { TextMeasure } {
     if e.etym_text.len() == 0 && e.roots.len() == 0 {
         if draw {
-            view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: tr(vs.french, "No origin recorded", "Aucune origine enregistrée"), message: tr(vs.french, "No etymology recorded for '${e.headword}'", "Aucune étymologie enregistrée pour « ${e.headword} »") }, clip)
+            view_emit_empty_state(mut vs, EmptyState { symbol: "book.closed", headline: vs.pack.ui(vs.french, "No origin recorded", "Aucune origine enregistrée"), message: tr(vs.french, "No etymology recorded for '${e.headword}'", "Aucune étymologie enregistrée pour « ${e.headword} »") }, clip)
         }
         return 0.0
     }
     let y: f32 = DICT_BODY_TOP + DICT_BODY_PAD - scroll_y
     if draw {
-        let origin_lbl = tr(vs.french, "ORIGIN", "ORIGINE")
+        let origin_lbl = vs.pack.ui(vs.french, "ORIGIN", "ORIGINE")
         let ow = view_text_w(origin_lbl, TYPE_MICRO, 2)
         dict_text(mut vs, SPINE_X, y + 11.0, ow + 4.0, clip, origin_lbl, size: TYPE_MICRO, weight: 2, ink: Ink.AccentSoft)
         if e.etym_era.len() > 0 {

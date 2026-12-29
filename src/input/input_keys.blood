@@ -118,7 +118,7 @@ priv fn app_activate_root_row(mut st: LauncherState, mut vs: LauncherViewState, 
 priv fn app_refresh_processes(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
     app_ensure_processes(mut st, host, now_ns, ProcFetch.Force)
     app_refresh_results(mut st, mut vs, host)
-    app_set_toast(mut st, tr(st.french, "Refreshed processes", "Processus actualisés"), now_ns)
+    app_set_toast(mut st, st.pack.ui(st.french, "Refreshed processes", "Processus actualisés"), now_ns)
 }
 
 priv fn app_reset_adopted_chat(mut st: LauncherState) {
@@ -334,7 +334,7 @@ priv fn app_handle_escape(mut st: LauncherState, mut vs: LauncherViewState, host
         ()
     } else if st.mode is ViewMode.Chat && ChatState.is_live(st.chat) {
         app_chat_stop(mut st, host, now_ns)
-        app_set_toast(mut st, tr(st.french, "Stopped", "Arrêté"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Stopped", "Arrêté"), now_ns)
     } else if st.mode is ViewMode.Root && st.overlay.dev_inspect.open {
         DevInspectState.close(mut st.overlay.dev_inspect)
         vs.hover_row = .None
@@ -499,7 +499,7 @@ priv fn app_handle_text(mut st: LauncherState, mut vs: LauncherViewState, host: 
                     let (status, name) = host_camera_status(host)
                     CameraState.set_status(mut st.live.cam, status, name)
                     CameraState.set_devices(mut st.live.cam, host_camera_devices(host))
-                    app_set_toast(mut st, if name.len() > 0 { name } else { tr(st.french, "Switched camera", "Caméra changée") }, now_ns)
+                    app_set_toast(mut st, if name.len() > 0 { name } else { st.pack.ui(st.french, "Switched camera", "Caméra changée") }, now_ns)
                 }
             } else if ch == ' ' {
                 app_snap_camera(mut st, host, CameraSnapMode.CopyOnly, now_ns)

@@ -292,7 +292,7 @@ priv fn query_search_rect(st: LauncherState, vs: LauncherViewState) -> Option<ui
             && !top_is_ans
             && (st.scope is SearchScope.Root)
             && should_show_ask_hint(st.query, st.rows.len())
-        let w = if ask_on { PANEL_W - SPINE_X * 2.0 - view_ask_hint_w_for_lang(vs.linux_keys, vs.french) - 16.0 } else { PANEL_W - SPINE_X * 2.0 }
+        let w = if ask_on { PANEL_W - SPINE_X * 2.0 - view_ask_hint_w_for_lang(vs.linux_keys, vs.french, vs.pack) - 16.0 } else { PANEL_W - SPINE_X * 2.0 }
         return .Some(ui.Rect.new(SPINE_X, 11.0, w, 34.0))
     }
     if ql_picker_open(st) || settings_has_page(st) { return .None }
@@ -521,9 +521,9 @@ priv fn app_try_query_edit_key(
         if picked.len() > 0 { host_write_clipboard(host, picked) }
         if key == 'x' {
             app_commit_query_edit(mut st, mut vs, host, ti_replace_sel(st.query, st.input.query_cursor, st.input.query_anchor, ""))
-            app_set_toast(mut st, tr(st.french, "Cut", "Coupé"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Cut", "Coupé"), now_ns)
         } else {
-            app_set_toast(mut st, tr(st.french, "Copied", "Copié"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Copied", "Copié"), now_ns)
         }
         return true
     }

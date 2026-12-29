@@ -145,7 +145,7 @@ priv fn settings_query_is_blank(query: str) -> bool {
 /// The rows `query` keeps on `platform` across every section, in list order: all supported rows at
 /// rest, and while filtering each supported row whose title or keywords hold every term. French
 /// matches French titles and bilingual (French + English) keywords.
-priv fn settings_visible_rows_locale(query: str, platform: Platform, french: bool) -> Vec<SettingRow> {
+priv fn settings_visible_rows_locale(query: str, platform: Platform, french: bool, pack: LanguagePack = LanguagePack {}) -> Vec<SettingRow> {
     let blank = settings_query_is_blank(query)
     let terms: Vec<str> = if blank { [] } else { split_query_terms(std.text.lower(std.text.trim(query))) }
     let out: Vec<SettingRow> = []
@@ -158,11 +158,12 @@ priv fn settings_visible_rows_locale(query: str, platform: Platform, french: boo
             out.push(r)
         } else {
             let title = settings_meta_title(m, platform, french)
+            let translated = if pack.words.len() > 0 { std.text.lower(pack.label(title)) } else { "" }
             let kws = settings_meta_keywords(m, platform, french)
             let keep: bool = true
             let all_title: bool = true
             for t in terms {
-                let in_title = setting_ascii_icontains(title, t)
+                let in_title = setting_ascii_icontains(title, t) || translated.contains(t)
                 if !in_title {
                     all_title = false
                     if find_sub_from(kws, t, 0) is .None {
@@ -187,8 +188,8 @@ priv fn settings_visible_rows_for(query: str, platform: Platform) -> Vec<Setting
 
 /// The rows Settings lists: the active tab's rows at rest, and every matching row on `platform` (whatever
 /// its tab) while `query` filters.
-priv fn settings_active_rows_locale(tab: SettingsSection, query: str, platform: Platform, french: bool) -> Vec<SettingRow> {
-    let all = settings_visible_rows_locale(query, platform, french)
+priv fn settings_active_rows_locale(tab: SettingsSection, query: str, platform: Platform, french: bool, pack: LanguagePack = LanguagePack {}) -> Vec<SettingRow> {
+    let all = settings_visible_rows_locale(query, platform, french, pack)
     if !settings_query_is_blank(query) { return all }
     let at = settings_effective_tab(tab, platform)
     let out: Vec<SettingRow> = []
@@ -204,7 +205,7 @@ priv fn settings_active_rows(tab: SettingsSection, query: str, platform: Platfor
 
 /// The rows the Settings list shows for `st`'s tab, query, platform and language.
 priv fn settings_state_rows(st: LauncherState) -> Vec<SettingRow> {
-    settings_active_rows_locale(st.panel.settings.tab, st.query, st.platform, st.french)
+    settings_active_rows_locale(st.panel.settings.tab, st.query, st.platform, st.french, st.pack)
 }
 
 /// The Settings list viewport for `st` (setting rows, then any extension or custom hotkey rows);
@@ -267,15 +268,16 @@ priv fn app_sync_hotkey_cmds(mut st: LauncherState) {
     } else if st.panel.active_summon_hotkey is SummonHotkey.CmdSpace {
         ("Switch Summon Hotkey", "Currently ⌘Space · switch to ⌥Space")
     } else if st.panel.spotlight_owns_cmd_space {
-        ("Use ⌘Space (Disable Spotlight)", "Disable macOS Spotlight ⌘Space and switch from $cur")
+        ("Use ⌘Space (Disable Spotlight)", std.text.replace(st.pack.label("Disable macOS Spotlight ⌘Space and switch from {key}"), "{key}", cur))
     } else {
-        ("Switch Summon Hotkey", "Currently $cur · switch to ⌘Space")
+        ("Switch Summon Hotkey", std.text.replace(st.pack.label("Currently {key} · switch to ⌘Space"), "{key}", cur))
     }
     // English title/subtitle words stay in keywords, so English queries find the French command too.
     let kws = "summon hotkey shortcut use cmd space disable spotlight opt option toggle switch no active select retry currently changer raccourci ouverture utiliser desactiver désactiver basculer"
     for i: u64 in 0..st.catalog.cmds.len() {
         if st.catalog.cmds[i].action is SystemAction.ToggleSummonHotkey {
-            st.catalog.cmds[i] = cmd_make(SystemAction.ToggleSummonHotkey, CmdText { title: title.clone(), subtitle: sub.clone(), keywords: kws.clone(), symbol: "command.square" })
+            st.catalog.cmds[i] = cmd_make(SystemAction.ToggleSummonHotkey, CmdText { title: st.pack.label(title), subtitle: st.pack.label(sub), keywords: kws.clone(), symbol: "command.square" })
+            st.catalog.cmds[i].english_title = title.clone()
             if st.french {
                 let spotlight = st.panel.active_hotkey_registered && !(st.panel.active_summon_hotkey is SummonHotkey.CmdSpace) && st.panel.spotlight_owns_cmd_space
                 st.catalog.cmds[i].english_title = if spotlight { "Use ⌘Space (Disable Spotlight)" } else { "Switch Summon Hotkey" }
@@ -498,7 +500,7 @@ priv fn app_toggle_menu_bar_icon(mut st: LauncherState, host: HostHandle, now_ns
     host_set_menu_bar_visible(host, st.overrides.show_menu_bar_icon)
     app_sync_menu_bar_meeting(mut st, host, now_epoch_s())
     if st.overrides.show_menu_bar_icon { app_prefetch_live_widgets(mut st, host) }
-    let icon = if st.platform.is_windows() { tr(st.french, "Tray icon", "Icône de notification") } else { tr(st.french, "Menu bar icon", "Icône de la barre de menus") }
+    let icon = if st.platform.is_windows() { st.pack.ui(st.french, "Tray icon", "Icône de notification") } else { st.pack.ui(st.french, "Menu bar icon", "Icône de la barre de menus") }
     app_set_toast(mut st, if st.overrides.show_menu_bar_icon { tr(st.french, "$icon shown", "$icon affichée") } else { tr(st.french, "$icon hidden", "$icon masquée") }, now_ns)
 }
 
@@ -513,7 +515,7 @@ priv fn app_toggle_clip_history(mut st: LauncherState, host: HostHandle, now_ns:
     app_set_clip_recording(mut st, host, next)
     st.overrides.clip_enabled = next
     st.overrides.clip_enabled_set = true
-    app_commit_override_toggle(mut st, host, next, tr(st.french, "Clipboard History on", "Historique du presse-papiers activé"), tr(st.french, "Clipboard History off", "Historique du presse-papiers désactivé"), now_ns)
+    app_commit_override_toggle(mut st, host, next, st.pack.ui(st.french, "Clipboard History on", "Historique du presse-papiers activé"), st.pack.ui(st.french, "Clipboard History off", "Historique du presse-papiers désactivé"), now_ns)
 }
 
 priv fn app_toggle_clip_in_search(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices } {
@@ -522,20 +524,20 @@ priv fn app_toggle_clip_in_search(mut st: LauncherState, host: HostHandle, now_n
     st.overrides.clip_in_search_set = true
     // Settings retains the last Root rows, including their preview and paste text.
     if !next { st.rows.retain(|r: DisplayRow| -> bool { !(r.kind is DisplayRowKind.Clipboard) }) }
-    app_commit_override_toggle(mut st, host, next, tr(st.french, "Clipboard items shown in search", "Éléments du presse-papiers affichés dans la recherche"), tr(st.french, "Clipboard items hidden from search", "Éléments du presse-papiers masqués de la recherche"), now_ns)
+    app_commit_override_toggle(mut st, host, next, st.pack.ui(st.french, "Clipboard items shown in search", "Éléments du presse-papiers affichés dans la recherche"), st.pack.ui(st.french, "Clipboard items hidden from search", "Éléments du presse-papiers masqués de la recherche"), now_ns)
 }
 
 priv fn app_toggle_files_in_search(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices } {
     let next = !st.overrides.files_in_search
     st.overrides.files_in_search = next
     if !next { st.rows.retain(|r: DisplayRow| -> bool { !(r.kind is DisplayRowKind.Entry) }) }
-    app_commit_override_toggle(mut st, host, next, tr(st.french, "Files shown in search", "Fichiers affichés dans la recherche"), tr(st.french, "Files hidden from search", "Fichiers masqués de la recherche"), now_ns)
+    app_commit_override_toggle(mut st, host, next, st.pack.ui(st.french, "Files shown in search", "Fichiers affichés dans la recherche"), st.pack.ui(st.french, "Files hidden from search", "Fichiers masqués de la recherche"), now_ns)
 }
 
 priv fn app_toggle_ignore_secrets(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices } {
     let next = !st.overrides.ignore_secrets
     st.overrides.ignore_secrets = next
-    app_commit_override_toggle(mut st, host, next, tr(st.french, "Ignore API Keys & Secrets on", "Clés API et secrets ignorés : activé"), tr(st.french, "Ignore API Keys & Secrets off", "Clés API et secrets ignorés : désactivé"), now_ns)
+    app_commit_override_toggle(mut st, host, next, st.pack.ui(st.french, "Ignore API Keys & Secrets on", "Clés API et secrets ignorés : activé"), st.pack.ui(st.french, "Ignore API Keys & Secrets off", "Clés API et secrets ignorés : désactivé"), now_ns)
 }
 
 priv fn app_toggle_link_previews(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices } {
@@ -543,14 +545,14 @@ priv fn app_toggle_link_previews(mut st: LauncherState, host: HostHandle, now_ns
     st.overrides.link_previews = next
     st.overrides.link_previews_set = true
     if !next { st.live.link_in_flight_url = "" }
-    app_commit_override_toggle(mut st, host, next, tr(st.french, "Link Previews on", "Aperçus des liens activés"), tr(st.french, "Link Previews off", "Aperçus des liens désactivés"), now_ns)
+    app_commit_override_toggle(mut st, host, next, st.pack.ui(st.french, "Link Previews on", "Aperçus des liens activés"), st.pack.ui(st.french, "Link Previews off", "Aperçus des liens désactivés"), now_ns)
 }
 
 priv fn app_toggle_screen_share(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices } {
     st.overrides.screen_share_private = !st.overrides.screen_share_private
     save_override_store(st.home, st.overrides)
     host_set_screen_share_private(host, st.overrides.screen_share_private)
-    app_set_toast(mut st, if st.overrides.screen_share_private { tr(st.french, "Hidden from screen share", "Masqué pendant le partage d’écran") } else { tr(st.french, "Visible in screen share", "Visible pendant le partage d’écran") }, now_ns)
+    app_set_toast(mut st, if st.overrides.screen_share_private { st.pack.ui(st.french, "Hidden from screen share", "Masqué pendant le partage d’écran") } else { st.pack.ui(st.french, "Visible in screen share", "Visible pendant le partage d’écran") }, now_ns)
 }
 
 /// Step the Appearance row between System, Dark and Light, save it, and redraw the glass in the theme it now means.
@@ -603,7 +605,7 @@ priv fn app_toggle_labs_focused_search(mut st: LauncherState, host: HostHandle, 
     st.overrides.labs_focused_search = !st.overrides.labs_focused_search
     st.overrides.labs_focused_search_set = true
     st.panel.labs_root_expanded = false
-    app_commit_override_toggle(mut st, host, st.overrides.labs_focused_search, tr(st.french, "Panel starts compact", "Le panneau démarre compact"), tr(st.french, "Panel starts expanded", "Le panneau démarre étendu"), now_ns)
+    app_commit_override_toggle(mut st, host, st.overrides.labs_focused_search, st.pack.ui(st.french, "Panel starts compact", "Le panneau démarre compact"), st.pack.ui(st.french, "Panel starts expanded", "Le panneau démarre étendu"), now_ns)
 }
 
 priv fn app_toggle_cmd_tab_switcher(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices } {
@@ -611,13 +613,13 @@ priv fn app_toggle_cmd_tab_switcher(mut st: LauncherState, host: HostHandle, now
     st.overrides.cmd_tab_switcher_set = true
     let live = host_set_cmd_tab_switcher(host, st.overrides.cmd_tab_switcher)
     let on_msg = if st.platform.is_windows() {
-        if live { tr(st.french, "Alt+Tab window switcher on", "Sélecteur de fenêtres Alt+Tab activé") } else { tr(st.french, "Alt+Tab switcher on (shortcut hook unavailable)", "Sélecteur Alt+Tab activé (raccourci indisponible)") }
+        if live { st.pack.ui(st.french, "Alt+Tab window switcher on", "Sélecteur de fenêtres Alt+Tab activé") } else { st.pack.ui(st.french, "Alt+Tab switcher on (shortcut hook unavailable)", "Sélecteur Alt+Tab activé (raccourci indisponible)") }
     } else if live {
-        tr(st.french, "⌘Tab window switcher on", "Sélecteur de fenêtres ⌘Tab activé")
+        st.pack.ui(st.french, "⌘Tab window switcher on", "Sélecteur de fenêtres ⌘Tab activé")
     } else {
-        tr(st.french, "⌘Tab switcher on (grant Accessibility in Permissions)", "Sélecteur ⌘Tab activé (accordez l’accès Accessibilité dans Autorisations)")
+        st.pack.ui(st.french, "⌘Tab switcher on (grant Accessibility in Permissions)", "Sélecteur ⌘Tab activé (accordez l’accès Accessibilité dans Autorisations)")
     }
-    let off_msg = if st.platform.is_windows() { tr(st.french, "Alt+Tab window switcher off", "Sélecteur de fenêtres Alt+Tab désactivé") } else { tr(st.french, "⌘Tab window switcher off", "Sélecteur de fenêtres ⌘Tab désactivé") }
+    let off_msg = if st.platform.is_windows() { st.pack.ui(st.french, "Alt+Tab window switcher off", "Sélecteur de fenêtres Alt+Tab désactivé") } else { st.pack.ui(st.french, "⌘Tab window switcher off", "Sélecteur de fenêtres ⌘Tab désactivé") }
     app_commit_override_toggle(mut st, host, st.overrides.cmd_tab_switcher, on_msg, off_msg, now_ns)
 }
 
@@ -643,7 +645,7 @@ priv fn app_commit_opencode_url(mut st: LauncherState, host: HostHandle, move ne
 
 priv fn app_activate_opencode_cli_hint(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { Clipboard } {
     let url = opencode_effective_url(st.overrides.opencode_url)
-    app_copy_to_clipboard(mut st, host, "switchblade ctl opencode-url $url", tr(st.french, "Copied CLI command", "Commande CLI copiée"), now_ns)
+    app_copy_to_clipboard(mut st, host, "switchblade ctl opencode-url $url", st.pack.ui(st.french, "Copied CLI command", "Commande CLI copiée"), now_ns)
 }
 
 priv fn app_step_labs_expand_motion(mut st: LauncherState, host: HostHandle) needs { AppServices } {
@@ -658,19 +660,19 @@ priv fn app_step_labs_expand_motion(mut st: LauncherState, host: HostHandle) nee
 priv fn app_toggle_labs_hide_row_types(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices } {
     st.overrides.labs_hide_row_types = !st.overrides.labs_hide_row_types
     st.overrides.labs_hide_row_types_set = true
-    app_commit_override_toggle(mut st, host, st.overrides.labs_hide_row_types, tr(st.french, "Row types hidden", "Types de lignes masqués"), tr(st.french, "Row types shown", "Types de lignes affichés"), now_ns)
+    app_commit_override_toggle(mut st, host, st.overrides.labs_hide_row_types, st.pack.ui(st.french, "Row types hidden", "Types de lignes masqués"), st.pack.ui(st.french, "Row types shown", "Types de lignes affichés"), now_ns)
 }
 
 priv fn app_toggle_labs_inline_ghost(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices } {
     st.overrides.labs_inline_ghost = !st.overrides.labs_inline_ghost
     st.overrides.labs_inline_ghost_set = true
-    app_commit_override_toggle(mut st, host, st.overrides.labs_inline_ghost, tr(st.french, "Inline autocomplete on", "Autocomplétion intégrée activée"), tr(st.french, "Inline autocomplete off", "Autocomplétion intégrée désactivée"), now_ns)
+    app_commit_override_toggle(mut st, host, st.overrides.labs_inline_ghost, st.pack.ui(st.french, "Inline autocomplete on", "Autocomplétion intégrée activée"), st.pack.ui(st.french, "Inline autocomplete off", "Autocomplétion intégrée désactivée"), now_ns)
 }
 
 priv fn app_toggle_labs_gif_mode(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices } {
     st.overrides.labs_gif_mode = !st.overrides.labs_gif_mode
     st.overrides.labs_gif_mode_set = true
-    app_commit_override_toggle(mut st, host, st.overrides.labs_gif_mode, tr(st.french, "GIF Mode on: search GIF in Root", "Mode GIF activé : recherchez des GIF depuis l’accueil"), tr(st.french, "GIF Mode off", "Mode GIF désactivé"), now_ns)
+    app_commit_override_toggle(mut st, host, st.overrides.labs_gif_mode, st.pack.ui(st.french, "GIF Mode on: search GIF in Root", "Mode GIF activé : recherchez des GIF depuis l’accueil"), st.pack.ui(st.french, "GIF Mode off", "Mode GIF désactivé"), now_ns)
 }
 
 priv fn app_settings_request_perm(mut st: LauncherState, host: HostHandle, kind: PermissionKind, now_ns: u64) needs { AppServices } {
@@ -724,7 +726,7 @@ priv fn app_settings_activate(mut st: LauncherState, mut vs: LauncherViewState, 
         SettingRow.Applications => app_open_apps_page(mut st)
         SettingRow.Aliases => app_open_aliases_page(mut st)
         SettingRow.FallbackCommands => app_open_fallbacks_page(mut st)
-        SettingRow.ImportLauncher => if !st.is_live() { app_set_toast(mut st, tr(st.french, "Import disabled in demo", "Import désactivé en mode démo"), now_ns) } else { app_import(mut st, mut vs, host, false, now_ns) }
+        SettingRow.ImportLauncher => if !st.is_live() { app_set_toast(mut st, st.pack.ui(st.french, "Import disabled in demo", "Import désactivé en mode démo"), now_ns) } else { app_import(mut st, mut vs, host, false, now_ns) }
         SettingRow.LoginItem => app_toggle_login_item(mut st, host, now_ns)
         SettingRow.DockIcon => app_toggle_dock_icon(mut st, host, now_ns)
         SettingRow.MenuBarIcon => app_toggle_menu_bar_icon(mut st, host, now_ns)
@@ -753,13 +755,13 @@ priv fn app_settings_activate(mut st: LauncherState, mut vs: LauncherViewState, 
         SettingRow.Calendar => app_settings_request_perm(mut st, host, PermissionKind.Calendar, now_ns)
         SettingRow.Contacts => if st.platform.is_windows() {
             app_request_contacts(mut st, host, true)
-            app_set_toast(mut st, tr(st.french, "Reading Windows Contacts…", "Lecture des contacts Windows…"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Reading Windows Contacts…", "Lecture des contacts Windows…"), now_ns)
         } else {
             app_settings_request_perm(mut st, host, PermissionKind.Contacts, now_ns)
             if settings_contacts_perm(st) is PermState.Restricted {
-                app_set_toast(mut st, tr(st.french, "Check Screen Time or ask your administrator", "Consultez Temps d’écran ou demandez à votre administrateur"), now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Check Screen Time or ask your administrator", "Consultez Temps d’écran ou demandez à votre administrateur"), now_ns)
             } else if settings_contacts_perm(st) is PermState.Unavailable {
-                app_set_toast(mut st, tr(st.french, "Can’t verify access. Check Privacy & Security › Contacts.", "Impossible de vérifier l’accès. Vérifiez Confidentialité et sécurité › Contacts."), now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Can’t verify access. Check Privacy & Security › Contacts.", "Impossible de vérifier l’accès. Vérifiez Confidentialité et sécurité › Contacts."), now_ns)
             }
         }
         SettingRow.LabsHideRowTypes => app_toggle_labs_hide_row_types(mut st, host, now_ns)

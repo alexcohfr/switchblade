@@ -67,7 +67,7 @@ priv fn render_gif_view(mut vs: LauncherViewState, st: LauncherState, sy: f32, o
     let g = st.live.gif
     let cnt = g.hits.len()
     let open = st.overlay.actions.open
-    view_emit_counted_header(mut vs, st.query, st.input.query_w, tr(vs.french, "Search GIFs or paste a link…", "Rechercher des GIFs ou coller un lien…"), cnt, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: open }, clip)
+    view_emit_counted_header(mut vs, st.query, st.input.query_w, vs.pack.ui(vs.french, "Search GIFs or paste a link…", "Rechercher des GIFs ou coller un lien…"), cnt, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: open }, clip)
     if cnt == 0 {
         view_emit_empty_state(mut vs, gif_empty_state(g, vs.french), clip)
     } else {

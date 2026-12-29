@@ -208,9 +208,9 @@ priv fn chat_emit_header(
         pill_r.w
     }
     let ph: str = if adopted {
-        if chat.turns.len() == 0 { tr(vs.french, "Steer session…", "Guider la session…") } else { tr(vs.french, "Steer follow-up…", "Guider la suite…") }
+        if chat.turns.len() == 0 { vs.pack.ui(vs.french, "Steer session…", "Guider la session…") } else { vs.pack.ui(vs.french, "Steer follow-up…", "Guider la suite…") }
     } else {
-        if chat.turns.len() == 0 { tr(vs.french, "Ask anything…", "Posez une question…") } else { tr(vs.french, "Ask a follow-up…", "Question suivante…") }
+        if chat.turns.len() == 0 { vs.pack.ui(vs.french, "Ask anything…", "Posez une question…") } else { vs.pack.ui(vs.french, "Ask a follow-up…", "Question suivante…") }
     }
     view_emit_mode_header(mut vs, query, query_w_pt, ph, reserve_w, SearchInputOptions { sel_all: opts.query_sel_all, hide_caret: actions_open || chat.picker.open }, full_clip)
     if model_r.w > 0.0 {
@@ -355,7 +355,7 @@ priv fn chat_emit_fences(mut vs: LauncherViewState, chat: ChatState, vp_top: f32
             let copy_hov = view_track_hover(mut vs, cr)
             view_fill(mut vs, cr, vp_clip, 6.0, view_glass_themed(vs.th, if is_copied { GlassTone.AccentFill } else if copy_hov { GlassTone.ControlLit } else { GlassTone.ChipActive }))
             view_ink_text(
-                mut vs, cr, vp_clip, if is_copied { tr(vs.french, "Copied", "Copié") } else { tr(vs.french, "Copy", "Copier") }, 10.5, 1, 1,
+                mut vs, cr, vp_clip, if is_copied { vs.pack.ui(vs.french, "Copied", "Copié") } else { vs.pack.ui(vs.french, "Copy", "Copier") }, 10.5, 1, 1,
                 if is_copied { Ink.AccentSoft } else { Ink.Quiet }, State.Rest,
             )
         }
@@ -463,7 +463,7 @@ priv fn chat_emit_status(mut vs: LauncherViewState, chat: ChatState, vp_top: f32
         let pulse: f32 = if live && summary.len() == 0 { 0.74 + 0.26 * chat_breath(clock, 0) } else { 1.0 }
         let tail_a: f32 = if summary.len() == 0 { live_a } else { 1.0 }
         vs.fade = base_fade * pulse * (0.55 + 0.45 * bump_e) * tail_a
-        let lbl: str = if live && chat.retry_note.len() > 0 { chat_clamp_80(chat.retry_note) } else if summary.len() > 0 { summary } else { tr(vs.french, "Working…", "En cours…") }
+        let lbl: str = if live && chat.retry_note.len() > 0 { chat_clamp_80(chat.retry_note) } else if summary.len() > 0 { summary } else { vs.pack.ui(vs.french, "Working…", "En cours…") }
         let limit_x: f32 = if !chat.auto_scroll { CHAT_LATEST_X - 10.0 } else { PANEL_W - CHAT_PAD_X }
         view_ink_text(
             mut vs, ui.Rect { x: CHAT_PAD_X + 20.0, y: ty + 3.0 * (1.0 - bump_e), w: limit_x - CHAT_PAD_X - 20.0, h: 20.0 },
@@ -502,7 +502,7 @@ priv fn chat_emit_error_card(mut vs: LauncherViewState, chat: ChatState, vp_top:
     }
     view_ink_text(
         mut vs, msg_r.offset(0.0, body_h),
-        vp_clip, tr(vs.french, "Press ↵ to retry", "↵ pour réessayer"), TYPE_CHIP, 0, 0, Ink.Faint, State.Rest,
+        vp_clip, vs.pack.ui(vs.french, "Press ↵ to retry", "↵ pour réessayer"), TYPE_CHIP, 0, 0, Ink.Faint, State.Rest,
     )
 }
 
@@ -537,48 +537,48 @@ priv fn chat_setup_action_label(conn: OcConnState) -> str {
 }
 
 priv fn chat_emit_empty_state(mut vs: LauncherViewState, chat: ChatState, vp_clip: ui.Rect) needs { TextMeasure } {
-    let enter = if std.os.windows() { tr(vs.french, "Enter", "Entrée") } else { "↵" }
+    let enter = if std.os.windows() { vs.pack.ui(vs.french, "Enter", "Entrée") } else { "↵" }
     if ChatState.is_adopted(chat) {
         let msg = if chat.adopted_dir.len() > 0 {
             tr(vs.french, "${chat.adopted_dir} · Type a message and press $enter to steer", "${chat.adopted_dir} · Saisissez un message puis appuyez sur $enter pour guider")
         } else {
             tr(vs.french, "Type a message and press $enter to steer", "Saisissez un message puis appuyez sur $enter pour guider")
         }
-        view_emit_empty_state(mut vs, EmptyState { symbol: "terminal.fill", headline: chat_clamp_80(chat.adopted_title), message: msg, hint_label: tr(vs.french, "Open in OpenCode", "Ouvrir dans OpenCode"), hint_keys: "⌘J" }, vp_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "terminal.fill", headline: chat_clamp_80(chat.adopted_title), message: msg, hint_label: vs.pack.ui(vs.french, "Open in OpenCode", "Ouvrir dans OpenCode"), hint_keys: "⌘J" }, vp_clip)
         return ()
     }
     match chat.server.conn {
         OcConnState.NoModels => view_emit_empty_state(mut vs, EmptyState {
             symbol: "cpu",
-            headline: tr(vs.french, "No models available", "Aucun modèle disponible"),
-            message: tr(vs.french, "Open OpenCode to add a provider or enable a model", "Ouvrez OpenCode pour ajouter un fournisseur ou activer un modèle"),
-            hint_label: tr(vs.french, "Open OpenCode", "Ouvrir OpenCode"),
+            headline: vs.pack.ui(vs.french, "No models available", "Aucun modèle disponible"),
+            message: vs.pack.ui(vs.french, "Open OpenCode to add a provider or enable a model", "Ouvrez OpenCode pour ajouter un fournisseur ou activer un modèle"),
+            hint_label: vs.pack.ui(vs.french, "Open OpenCode", "Ouvrir OpenCode"),
             hint_keys: "↵",
         }, vp_clip)
         OcConnState.AuthRequired => view_emit_empty_state(mut vs, EmptyState {
             symbol: "key",
-            headline: tr(vs.french, "Password required", "Mot de passe requis"),
-            message: tr(vs.french, "Enter your OpenCode server password in Settings", "Saisissez le mot de passe du serveur OpenCode dans Réglages"),
-            hint_label: tr(vs.french, "Enter Password", "Saisir le mot de passe"),
+            headline: vs.pack.ui(vs.french, "Password required", "Mot de passe requis"),
+            message: vs.pack.ui(vs.french, "Enter your OpenCode server password in Settings", "Saisissez le mot de passe du serveur OpenCode dans Réglages"),
+            hint_label: vs.pack.ui(vs.french, "Enter Password", "Saisir le mot de passe"),
             hint_keys: "↵",
         }, vp_clip)
         OcConnState.OfflineInstalled => view_emit_empty_state(mut vs, EmptyState {
             symbol: "bolt.slash",
-            headline: tr(vs.french, "OpenCode isn’t running", "OpenCode n’est pas lancé"),
-            message: tr(vs.french, "Start OpenCode to chat and run AI commands", "Démarrez OpenCode pour discuter et exécuter des commandes IA"),
-            hint_label: tr(vs.french, "Start OpenCode", "Démarrer OpenCode"),
+            headline: vs.pack.ui(vs.french, "OpenCode isn’t running", "OpenCode n’est pas lancé"),
+            message: vs.pack.ui(vs.french, "Start OpenCode to chat and run AI commands", "Démarrez OpenCode pour discuter et exécuter des commandes IA"),
+            hint_label: vs.pack.ui(vs.french, "Start OpenCode", "Démarrer OpenCode"),
             hint_keys: "↵",
         }, vp_clip)
         OcConnState.OfflineMissing => view_emit_empty_state(mut vs, EmptyState {
             symbol: CHAT_SYMBOL,
-            headline: tr(vs.french, "Get OpenCode", "Installer OpenCode"),
-            message: tr(vs.french, "Free models included, no account needed · ⌘, for a remote server", "Modèles gratuits inclus, aucun compte requis · ⌘, pour un serveur distant"),
-            hint_label: tr(vs.french, "Get OpenCode", "Installer OpenCode"),
+            headline: vs.pack.ui(vs.french, "Get OpenCode", "Installer OpenCode"),
+            message: vs.pack.ui(vs.french, "Free models included, no account needed · ⌘, for a remote server", "Modèles gratuits inclus, aucun compte requis · ⌘, pour un serveur distant"),
+            hint_label: vs.pack.ui(vs.french, "Get OpenCode", "Installer OpenCode"),
             hint_keys: "↵",
         }, vp_clip)
         OcConnState.Unknown | OcConnState.Connected => view_emit_empty_state(mut vs, EmptyState {
             symbol: CHAT_SYMBOL,
-            headline: tr(vs.french, "Ask OpenCode", "Demander à OpenCode"),
+            headline: vs.pack.ui(vs.french, "Ask OpenCode", "Demander à OpenCode"),
             message: tr(vs.french, "Type a question above and press $enter", "Posez une question ci-dessus et appuyez sur $enter"),
         }, vp_clip)
     }
@@ -594,11 +594,11 @@ priv fn chat_emit_model_picker(mut vs: LauncherViewState, chat: ChatState, full_
     let show_q = p.query.len() > 0
     view_ink_text(
         mut vs, in_r.inset_xy(10.0, (in_r.h - 20.0) * 0.5),
-        full_clip, if show_q { p.query.clone() } else { tr(vs.french, "Filter models or variants…", "Filtrer les modèles ou variantes…") },
+        full_clip, if show_q { p.query.clone() } else { vs.pack.ui(vs.french, "Filter models or variants…", "Filtrer les modèles ou variantes…") },
         TYPE_LABEL, 0, RUN_OV, if show_q { Ink.Title } else { Ink.Faint }, State.Rest,
     )
     if shown == 0 {
-        let msg = if chat.server.models_loaded { tr(vs.french, "No matching models", "Aucun modèle correspondant") } else { tr(vs.french, "Loading models from OpenCode…", "Chargement des modèles depuis OpenCode…") }
+        let msg = if chat.server.models_loaded { vs.pack.ui(vs.french, "No matching models", "Aucun modèle correspondant") } else { vs.pack.ui(vs.french, "Loading models from OpenCode…", "Chargement des modèles depuis OpenCode…") }
         let empty_r = chat_picker_row_rect(0)
         view_ink_text(mut vs, empty_r.inset_xy(0.0, (empty_r.h - 20.0) * 0.5), full_clip, msg, TYPE_LABEL, 0, RUN_OV | 1, Ink.Faint, State.Rest)
         return ()
@@ -644,7 +644,7 @@ priv fn chat_emit_footer(mut vs: LauncherViewState, chat: ChatState, toast: str,
         let esc = view_key_label(vs.linux_keys, "Esc", vs.french)
         let cap_w = if vs.french { footer_keycap_w(esc) } else { 32.0 }
         view_emit_keycap(mut vs, SPINE_X, FOOTER_CAP_Y, cap_w, esc, full_clip, LAYER_OV_ROUND)
-        let stop_lbl = tr(vs.french, "Stop", "Arrêter")
+        let stop_lbl = vs.pack.ui(vs.french, "Stop", "Arrêter")
         view_ink_text(mut vs, ui.Rect { x: SPINE_X + cap_w + 6.0, y: FOOTER_CAP_Y, w: 60.0, h: 20.0 }, full_clip, stop_lbl, TYPE_UI, 1, RUN_OV, Ink.Quiet, State.Rest)
         let stop_w: f32 = cap_w + 6.0 + view_text_w(stop_lbl, TYPE_UI, 1)
         vs.footer_hits.push(FooterHit { rect: ui.Rect { x: SPINE_X - 6.0, y: FOOTER_CAP_Y - 3.0, w: stop_w + 12.0, h: 26.0 }, label: "Stop", key: "Esc" })
@@ -699,7 +699,7 @@ priv fn render_chat_view(
         view_layer_box(mut vs, latest, full_clip, 5, 11.0, RULE_W, vs.th.surface_row(Surface.Popover, State.Rest).with_alpha(0.95), view_glass_themed(vs.th, GlassTone.ChipRim))
         view_ink_text(
             mut vs, latest.offset(0.0, 1.0).with_h(20.0),
-            full_clip, tr(vs.french, "↓ Latest", "↓ Plus récent"), TYPE_CHIP, 1, 129, Ink.Title, State.Selected,
+            full_clip, vs.pack.ui(vs.french, "↓ Latest", "↓ Plus récent"), TYPE_CHIP, 1, 129, Ink.Title, State.Selected,
         )
     }
     if chat.picker.open {

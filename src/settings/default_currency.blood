@@ -115,11 +115,11 @@ priv fn view_emit_currency_row(mut vs: LauncherViewState, idx: u64, ry: f32, is_
 
 /// The picker: a search field in the header, then every match with its code, name and the saved one checked.
 priv fn render_settings_currency_page(mut vs: LauncherViewState, glass: GlassConfig, query: str, caret: u64, anchor: u64, sel: u64, scroll: f32, saved: str, toast: str, clip: ui.Rect) needs { TextMeasure } {
-    view_emit_settings_search_header(mut vs, query, caret, anchor, tr(vs.french, "Search currencies…", "Rechercher des devises…"), 0.0, clip)
+    view_emit_settings_search_header(mut vs, query, caret, anchor, vs.pack.ui(vs.french, "Search currencies…", "Rechercher des devises…"), 0.0, clip)
     let found = currency_matches(query)
     let hints: Vec<FooterHint> = [FooterHint { label: "Cancel", keys: ["⎋"] }]
     if found.len() == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: "magnifyingglass", headline: tr(vs.french, "No matching currencies", "Aucune devise correspondante"), message: tr(vs.french, "Try a code or a name, like IDR or Rupiah", "Essayez un code ou un nom, comme EUR ou Euro") }, clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "magnifyingglass", headline: vs.pack.ui(vs.french, "No matching currencies", "Aucune devise correspondante"), message: vs.pack.ui(vs.french, "Try a code or a name, like IDR or Rupiah", "Essayez un code ou un nom, comme EUR ou Euro") }, clip)
     } else {
         let lv = currency_page_viewport(found.len())
         let list_clip = lv.clip(scroll, 0.0, PANEL_W)

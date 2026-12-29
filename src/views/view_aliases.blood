@@ -97,7 +97,7 @@ priv fn alias_field(mut vs: LauncherViewState, ed: AliasEditorState, lay: PopLay
 
 priv fn view_emit_alias_editor(mut vs: LauncherViewState, ed: AliasEditorState, lay: PopLayout, clip: ui.Rect) needs { TextMeasure } {
     let editing = ed.current.len() > 0
-    let label = if editing { tr(vs.french, "Edit Alias", "Modifier l’alias") } else { tr(vs.french, "Set Alias", "Définir un alias") }
+    let label = if editing { vs.pack.ui(vs.french, "Edit Alias", "Modifier l’alias") } else { vs.pack.ui(vs.french, "Set Alias", "Définir un alias") }
     let w = view_text_w(label, TYPE_CHIP, 1) + 2.0
     let pw = lay.w
     let status = lay.place(pw - POP_SPINE_X - w, (POP_INPUT_H - 20.0) * 0.5, w, 20.0)
@@ -165,10 +165,10 @@ priv fn view_emit_alias_row(mut vs: LauncherViewState, glass: GlassConfig, it: A
 /// Remove and Done in the footer.
 priv fn render_settings_aliases_page(mut vs: LauncherViewState, glass: GlassConfig, items: Vec<AliasListItem>, sel: u64, scroll: f32, toast: str, clip: ui.Rect) needs { TextMeasure } {
     let n = items.len()
-    view_emit_settings_page_header(mut vs, tr(vs.french, "Aliases", "Alias"), if n == 0 { "" } else { aliases_count_label(n) }, clip)
+    view_emit_settings_page_header(mut vs, vs.pack.ui(vs.french, "Aliases", "Alias"), if n == 0 { "" } else { aliases_count_label(n) }, clip)
     if n == 0 {
         let k = if vs.linux_keys { "Ctrl+K" } else { "⌘K" }
-        view_emit_empty_state(mut vs, EmptyState { symbol: "character.cursor.ibeam", headline: tr(vs.french, "No aliases yet", "Aucun alias pour l’instant"), message: tr(vs.french, "Press $k on an app, command or snippet and choose Set Alias", "Appuyez sur $k sur une app, une commande ou un extrait puis choisissez Définir un alias") }, clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "character.cursor.ibeam", headline: vs.pack.ui(vs.french, "No aliases yet", "Aucun alias pour l’instant"), message: tr(vs.french, "Press $k on an app, command or snippet and choose Set Alias", "Appuyez sur $k sur une app, une commande ou un extrait puis choisissez Définir un alias") }, clip)
     } else {
         let lv = aliases_page_viewport(n)
         let list_clip = lv.clip(scroll, 0.0, PANEL_W)
@@ -184,5 +184,5 @@ priv fn render_settings_aliases_page(mut vs: LauncherViewState, glass: GlassConf
         hints.push(FooterHint { label: "Edit Alias", keys: ["↵"], primary: true })
         hints.push(footer_actions_hint())
     }
-    view_emit_footer(mut vs, FooterLeft { symbol: "character.cursor.ibeam", label: tr(vs.french, "Aliases", "Alias") }, toast, hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "character.cursor.ibeam", label: vs.pack.ui(vs.french, "Aliases", "Alias") }, toast, hints, clip)
 }

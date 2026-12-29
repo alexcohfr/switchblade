@@ -178,8 +178,8 @@ priv fn build_contacts_view_actions(cs: ContactsState, selected: u64, platform: 
 /// Execute one applicable contact action against c.
 priv fn app_exec_contact_item_action(mut st: LauncherState, host: HostHandle, c: ContactEntry, act_kind: RowActionKind, now_ns: u64) needs { AppServices, std.sys.Clock } {
     match act_kind {
-        RowActionKind.ContactCopyEmail => if c.emails.len() > 0 { app_copy_to_clipboard(mut st, host, c.emails[0].value, tr(st.french, "Copied email", "E-mail copié"), now_ns) },
-        RowActionKind.ContactCopyPhone => if c.phones.len() > 0 { app_copy_to_clipboard(mut st, host, c.phones[0].value, tr(st.french, "Copied phone number", "Numéro de téléphone copié"), now_ns) },
+        RowActionKind.ContactCopyEmail => if c.emails.len() > 0 { app_copy_to_clipboard(mut st, host, c.emails[0].value, st.pack.ui(st.french, "Copied email", "E-mail copié"), now_ns) },
+        RowActionKind.ContactCopyPhone => if c.phones.len() > 0 { app_copy_to_clipboard(mut st, host, c.phones[0].value, st.pack.ui(st.french, "Copied phone number", "Numéro de téléphone copié"), now_ns) },
         RowActionKind.ContactComposeEmail => {
             let email = if c.emails.len() > 0 { c.emails[0].value.clone() } else { "" }
             match contact_mailto_url(email) {
@@ -208,7 +208,7 @@ priv fn app_exec_contact_item_action(mut st: LauncherState, host: HostHandle, c:
                 if target.len() > 0 && open_path_ok(target, false) {
                     app_hide(mut st, host)
                 } else {
-                    app_set_toast(mut st, tr(st.french, "Couldn't open contact", "Impossible d’ouvrir le contact"), now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Couldn't open contact", "Impossible d’ouvrir le contact"), now_ns)
                 }
             } else {
                 let u = contact_addressbook_url(c.id)
@@ -240,7 +240,7 @@ priv fn app_exec_contacts_action(mut st: LauncherState, host: HostHandle, act_ki
     }
     if act_kind is RowActionKind.ContactRefresh {
         app_request_contacts(mut st, host, true)
-        app_set_toast(mut st, tr(st.french, "Refreshing contacts…", "Actualisation des contacts…"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Refreshing contacts…", "Actualisation des contacts…"), now_ns)
         return ()
     }
     if !(st.live.contacts.status is ContactsStatus.Ready) || st.selected >= st.live.contacts.filtered.len() { return () }

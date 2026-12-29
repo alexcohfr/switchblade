@@ -1,5 +1,130 @@
 namespace switchblade
 
+test "language selection keeps a supported language or falls back to English" {
+    assert language_code("fr_CA.UTF-8") == "fr"
+    assert language_code("es-419") == "es"
+    assert language_code("de-CH") == "de"
+    assert language_code("pt_BR") == "pt"
+    assert language_code("no_NO") == "nb"
+    assert language_code("zh-TW") == "zh-Hant"
+    assert language_code("zh_HK.UTF-8") == "zh-Hant"
+    assert language_code("zh-Hans-TW") == "zh-Hans"
+    assert language_code("zh-Hant-CN") == "zh-Hant"
+    assert language_code("zh") == "zh-Hans"
+    for raw in ["", "en-FR", "unknown", "C", "ar", "../fr", "de/es"] {
+        assert language_code(raw) == "en"
+    }
+}
+
+test "every published language pack has the pinned bytes, complete keys and native menu strings" {
+    provide { std.sys.Host } {
+        let reference = std.sys.Fs.read_text("assets/languages/fr.tsv")?
+        let lines = std.text.split(reference, "\n")
+        for tag in ["cs", "da", "de", "es", "fi", "fr", "id", "it", "ja", "ko", "nb", "nl", "pl", "pt", "ru", "sv", "tr", "uk", "zh-Hans", "zh-Hant"] {
+            let raw = std.sys.Fs.read_text("assets/languages/$tag.tsv")?
+            let pack = language_decode(tag, raw) ?? LanguagePack {}
+            assert pack.tag == language_code(tag) && pack.words.len() == lines.len() - 2
+            assert pack.label("not a catalog key") == "not a catalog key"
+            for i: u64 in 1..lines.len() - 1 {
+                let key = std.text.split(lines[i], "\t")[0]
+                assert pack.words.contains_str(key)
+                for field in ["{q}", "{n}", "{key}", "{name}", "{total}", "{query}", "{date}", "{time}", "{clipboard}", "⌘Space", "⌥Space", "⌘Tab", "provider/model"] {
+                    if key.contains(field) { assert pack.label(key).contains(field) }
+                }
+            }
+            for key in ["Open Switchblade", "Settings", "Hide Menu Bar Icon", "Quit Switchblade", "View", "Enter Full Screen", "Join"] {
+                assert pack.words.contains_str(key)
+            }
+            assert language_decode(tag, "$raw!") is .None
+        }
+        assert language_decode("es", reference) is .None
+        assert language_decode("en", reference) is .None
+    }
+}
+
+test "the active pack localizes commands, weather, settings and quicklinks without changing their identifiers or arguments" {
+    provide { std.sys.Host, std.os.Libc, AppTest } {
+        let st = test_launcher(ViewMode.Root, true)
+        let vs = LauncherViewState.new()
+        st.catalog.cmds = builtin_commands_localized(st.platform, false)
+        let pack = language_decode("de", std.sys.Fs.read_text("assets/languages/de.tsv")?) ?? LanguagePack {}
+        app_use_language_pack(mut st, mut vs, move pack)
+        assert vs.pack.label("Settings") == "Einstellungen"
+        assert language_search_title(st.pack, false, "Doc {q}", "{name}") == "„{name}“ auf Doc {q} suchen"
+        assert ctl_find_exact_cmd(st.catalog.cmds, "Wetter") == ctl_find_exact_cmd(st.catalog.cmds, "Weather")
+        for term in ["Weather", "Wetter"] {
+            let matches = ctl_live_root_rows(st, term, 10, false)
+            assert matches.len() > 0 && matches[0].uri_key == "cmd:weather"
+        }
+        let rows = ctl_live_root_rows(st, "Wetter in Köln", 10, false)
+        assert rows.len() > 0 && rows[0].title == "Wetter · Köln" && rows[0].command_arg == "Köln"
+        assert !st.weather.pending
+        let answers = ctl_live_root_rows(st, "1,5 Kilometer in Meter", 10, false)
+        assert answers.len() > 0 && answers[0].title == "1500 m" && answers[0].copy_text == "1500"
+        let calc = ctl_live_root_rows(st, "1,5 + 2,75", 10, false)
+        assert calc.len() > 0 && calc[0].title == "4,25"
+        let (sky, _, _) = weather_cond_info_lang(0, false, false, st.pack)
+        assert sky == "Klar" && st.pack.label("Clear") == "Löschen"
+        let forecast = WeatherState.demo_in(WeatherUnits.Metric)
+        assert forecast.summary_text(st.pack).contains(st.pack.label("Humidity"))
+        assert st.live.http.wx.language == "de"
+        assert wx_spec_geo_nominatim("Köln", false, st.live.http.wx.language).url.contains("&accept-language=de")
+        assert settings_visible_rows_locale(st.pack.label("Appearance"), st.platform, false, st.pack).len() > 0
+    }
+}
+
+test "language actions keep English filtering, stable identifiers and user-provided captions" {
+    provide { std.sys.Host } {
+        let pack = language_decode("de", std.sys.Fs.read_text("assets/languages/de.tsv")?) ?? LanguagePack {}
+        let acts = build_weather_actions(WeatherState.new())
+        acts.push(act_make(RowActionKind.PluginAction { index: 1 }, "Weather", "star", ""))
+        acts.push(act_make(RowActionKind.CameraSelectDevice, "Settings", "video", ""))
+        language_actions(mut acts, pack)
+        let filtered = filter_actions(acts, "Refresh Forecast")
+        assert filtered.len() > 0 && filtered[0].kind is RowActionKind.WeatherRefresh
+        let title = pack.label("Refresh Forecast")
+        assert title != "Refresh Forecast" && filtered[0].title == title && filtered[0].title_lower == "refresh forecast"
+        let localized = filter_actions(acts, title)
+        assert localized.len() > 0 && localized[0].kind is RowActionKind.WeatherRefresh
+        assert acts[acts.len() - 2].title == "Weather" && acts[acts.len() - 1].title == "Settings"
+        let row = DisplayRow { kind: .PluginInline, title: "Weather", subtitle: "", copy_text: "", kind_label: "Settings" }
+        assert row_kind_caption(row, false, pack) == "Settings"
+    }
+}
+
+test "localized camera controls share their measured divider with pointer hits" {
+    provide { std.sys.Host, TextMeasure.Fixed } {
+        let vs = LauncherViewState.new()
+        vs.pack = language_decode("de", std.sys.Fs.read_text("assets/languages/de.tsv")?) ?? LanguagePack {}
+        let cam = CameraState { status: CameraStatus.Live, ..CameraState.new() }
+        render_camera_view(mut vs, cam, ActionsMenuState {}, "", vt_full(), Platform.Windows)
+        let r = vs.cam_snap
+        let y = r.y + r.h * 0.5
+        assert r.w > CAM_SNAP_RECT.w && r.right() == cam_actions_rect(true, r).x
+        assert hit_test_camera_snap_btn(r.x + 1.0, y, r) && !hit_test_camera_snap_btn(r.right(), y, r)
+        assert hit_test_camera_actions_btn(r.right(), y, true, r)
+        let text = bytes_into_str(vs.text)
+        assert text.contains("Aufnahme") && text.contains("Eingabetaste") && text.contains("Aktionen")
+    }
+}
+
+test "pack queries recognize city suffixes and localized units without spaces" {
+    provide { std.sys.Host } {
+        let ja = language_decode("ja", std.sys.Fs.read_text("assets/languages/ja.tsv")?) ?? LanguagePack {}
+        let zh = language_decode("zh-Hans", std.sys.Fs.read_text("assets/languages/zh-Hans.tsv")?) ?? LanguagePack {}
+        let es = language_decode("es", std.sys.Fs.read_text("assets/languages/es.tsv")?) ?? LanguagePack {}
+        let ru = language_decode("ru", std.sys.Fs.read_text("assets/languages/ru.tsv")?) ?? LanguagePack {}
+        assert language_weather_city(ja, "東京の天気") == .Some("東京")
+        assert language_weather_city(zh, "上海天气") == .Some("上海")
+        assert language_weather_city(es, "Tiempo en San Sebastián") == .Some("San Sebastián")
+        assert language_weather_city(ru, "Погода в Москве") == .Some("Москве")
+        assert language_conversion(ja, "2キロメートルをメートルに") == "2 km to m"
+        assert language_conversion(zh, "2公里转米") == "2 km to m"
+        assert language_conversion(ru, "2 км в метров") == "2 km to m"
+        assert language_convert_answer("convertir 1500 metros a kilómetros", RateTable.offline(), DEFAULT_CURRENCY, false, es) is .Some(ConvertAnswer { title: "1,5 km", copy_text: "1,5", .. })
+    }
+}
+
 test "French follows the language subtag, not the region" {
     for tag in ["fr", "fr-FR", "fr_CA.UTF-8", "FR-ch", "fr_BE@euro", "fr.UTF-8"] {
         assert language_is_french(tag)

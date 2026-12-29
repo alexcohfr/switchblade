@@ -53,7 +53,7 @@ priv fn app_sync_meeting_notices(mut st: LauncherState, host: HostHandle, now_s:
             }
             if !host_notify_meetings_sync(host, tsv) && notices.len() > 0 {
                 host_log(mut st.logs, "switchblade: couldn't schedule meeting reminders")
-                app_set_toast(mut st, tr(st.french, "Couldn't schedule meeting reminders", "Impossible de planifier les rappels de réunion"), (now_s * 1_000_000_000).to_u64())
+                app_set_toast(mut st, st.pack.ui(st.french, "Couldn't schedule meeting reminders", "Impossible de planifier les rappels de réunion"), (now_s * 1_000_000_000).to_u64())
             }
         }
     }
@@ -80,7 +80,7 @@ priv fn app_join_next_meeting(mut st: LauncherState, mut vs: LauncherViewState, 
     if !(st.live.schedule.status is ScheduleStatus.Ready) {
         st.live.pending_join_next = true
         app_request_schedule(mut st, host, ScheduleRequestOptions { ask_perm: true, allow_launch: true })
-        app_set_toast(mut st, tr(st.french, "Checking Calendar…", "Vérification du calendrier…"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Checking Calendar…", "Vérification du calendrier…"), now_ns)
         return ()
     }
     let now_s = now_epoch_s()
@@ -100,7 +100,7 @@ priv fn app_join_next_meeting(mut st: LauncherState, mut vs: LauncherViewState, 
                         break ()
                     }
                 }
-                return app_set_toast(mut st, tr(st.french, "Meetings overlap · Choose one to join", "Réunions en double · Choisissez laquelle rejoindre"), now_ns)
+                return app_set_toast(mut st, st.pack.ui(st.french, "Meetings overlap · Choose one to join", "Réunions en double · Choisissez laquelle rejoindre"), now_ns)
             }
             if st.is_live() {
                 st.panel.reset_to_root_on_show = true
@@ -110,7 +110,7 @@ priv fn app_join_next_meeting(mut st: LauncherState, mut vs: LauncherViewState, 
                 app_set_toast(mut st, "${video_provider_join_label_lang(ev.video_provider, st.french)} · ${ev.title}", now_ns)
             }
         }
-        .None => app_set_toast(mut st, tr(st.french, "No upcoming meetings with a link", "Aucune réunion à venir avec un lien"), now_ns),
+        .None => app_set_toast(mut st, st.pack.ui(st.french, "No upcoming meetings with a link", "Aucune réunion à venir avec un lien"), now_ns),
     }
 }
 
@@ -353,7 +353,7 @@ priv fn app_submit_create_event(mut st: LauncherState, mut vs: LauncherViewState
         if !host_schedule_create(host, draft) {
             st.live.creating_event_source = ""
             st.live.creating_event = false
-            app_set_toast(mut st, tr(st.french, "Couldn't create event", "Impossible de créer l’événement"), now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Couldn't create event", "Impossible de créer l’événement"), now_ns)
         } else {
             app_set_toast(mut st, tr(st.french, "Creating “${draft.title}”…", "Création de « ${draft.title} »…"), now_ns)
         }
@@ -380,11 +380,11 @@ priv fn app_on_schedule_create_done(mut st: LauncherState, mut vs: LauncherViewS
         app_set_toast(mut st, tr(st.french, "Created “${title}”", "« ${title} » créé"), now_ns)
         host_haptic(host, HapticKind.Alignment)
     } else if code == 1 {
-        app_set_toast(mut st, tr(st.french, "Allow Calendar access in Settings to save the event", "Autorisez l’accès au calendrier dans Réglages pour enregistrer l’événement"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Allow Calendar access in Settings to save the event", "Autorisez l’accès au calendrier dans Réglages pour enregistrer l’événement"), now_ns)
     } else if code == 2 {
-        app_set_toast(mut st, tr(st.french, "No writable default calendar", "Aucun calendrier par défaut modifiable"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "No writable default calendar", "Aucun calendrier par défaut modifiable"), now_ns)
     } else if code == 3 {
-        app_set_toast(mut st, tr(st.french, "Check the event date and local time", "Vérifiez la date et l’heure locale de l’événement"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Check the event date and local time", "Vérifiez la date et l’heure locale de l’événement"), now_ns)
     } else if code == 5 {
         app_set_toast(mut st, sched_unavailable_toast_lang(st.platform, st.french), now_ns)
     } else {
@@ -402,7 +402,7 @@ priv fn app_toggle_meeting_notifications(mut st: LauncherState, host: HostHandle
         st.live.schedule.last_notices_tsv = ""
         st.live.schedule.scheduled_notice_keys = []
     }
-    app_commit_override_toggle(mut st, host, next, tr(st.french, "Meeting reminders on", "Rappels de réunion activés"), tr(st.french, "Meeting reminders off", "Rappels de réunion désactivés"), now_ns)
+    app_commit_override_toggle(mut st, host, next, st.pack.ui(st.french, "Meeting reminders on", "Rappels de réunion activés"), st.pack.ui(st.french, "Meeting reminders off", "Rappels de réunion désactivés"), now_ns)
     if next && st.is_live() && !st.live.asked_notify {
         st.live.asked_notify = true
         host_notify_ask(host)

@@ -436,7 +436,7 @@ priv fn timers_rows_build(
         v.spacer("g4", ui.slab.Len.Fixed { pt: 14.0 }, ui.slab.Len.Fixed { pt: 1.0 })
 
         if is_done {
-            v.text_box("clk", tr(vs.french, "Done", "Terminé"), ui.slab.Len.Fixed { pt: 76.0 }, ui.slab.Len.Fixed { pt: 18.0 }, ui.slab.Font.aligned(TYPE_UI, ui.FACE_MEDIUM, ui.TextAlign.Right))
+            v.text_box("clk", vs.pack.ui(vs.french, "Done", "Terminé"), ui.slab.Len.Fixed { pt: 76.0 }, ui.slab.Len.Fixed { pt: 18.0 }, ui.slab.Font.aligned(TYPE_UI, ui.FACE_MEDIUM, ui.TextAlign.Right))
             v.style(slab_text_style(th, Ink.Ok, State.Rest))
         } else {
             let clk: str = timer_format_clock(timer_item_left(it, now_s))
@@ -673,7 +673,7 @@ priv fn render_timers_view(
     let count: u64 = timers.items.len()
     let done_n: u64 = timers_done_count(timers)
     let sopts = SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }
-    view_emit_mode_header(mut vs, query, query_w_pt, tr(vs.french, "Start a timer, e.g. 12m pasta", "Lancez un minuteur, p. ex. 12m pâtes"), 0.0, sopts, full_clip)
+    view_emit_mode_header(mut vs, query, query_w_pt, vs.pack.ui(vs.french, "Start a timer, e.g. 12m pasta", "Lancez un minuteur, p. ex. 12m pâtes"), 0.0, sopts, full_clip)
 
     let preview_opt = if query.len() > 0 { timer_parse_bare_spec(query) } else { Option<TimerSpec>.None }
     let has_preview: bool = preview_opt is .Some
@@ -681,7 +681,7 @@ priv fn render_timers_view(
     let sbox = std.mem.replace(mut vs.slab_scratch, .None) ?? Box.new(SlabScratch.new(std.num.max(96, count * 18 + 4)))
     let sc = sbox.take()
     if preview_opt is .Some(spec) {
-        let title: str = if spec.label.len() > 0 { spec.label.clone() } else { tr(vs.french, "New Timer", "Nouveau minuteur") }
+        let title: str = if spec.label.len() > 0 { spec.label.clone() } else { vs.pack.ui(vs.french, "New Timer", "Nouveau minuteur") }
         let cvp = ui.Rect { x: 0.0, y: TIMERS_CREATE_RECT.y, w: PANEL_W, h: 62.0 }
         sc.begin(cvp)
         timers_create_build(mut sc.view, vs.th, glass, spec, count > 0, now_s, tz_offset_s, view_text_w(title, TYPE_ROW, 1), vs.french)
@@ -698,7 +698,7 @@ priv fn render_timers_view(
         // A fixed numeral advance keeps the colon and title still, even with a
         // proportional fallback face where "11" is narrower than "00".
         let clock = if it.run == TimerRun.Done {
-            ClockLayout { label: view_text_w(tr(vs.french, "Done", "Terminé"), TIMERS_HERO_CLOCK_PT, face) }
+            ClockLayout { label: view_text_w(vs.pack.ui(vs.french, "Done", "Terminé"), TIMERS_HERO_CLOCK_PT, face) }
         } else {
             ClockLayout {
                 digit: view_text_w("0", TIMERS_HERO_CLOCK_PT, face),
@@ -775,12 +775,12 @@ priv fn render_timers_view(
     vs.slab_scratch = .Some(move sbox)
 
     let live_n: u64 = count - done_n
-    let label_txt: str = if count == 0 { tr(vs.french, "Timers", "Minuteurs") } else if done_n > 0 {
+    let label_txt: str = if count == 0 { vs.pack.ui(vs.french, "Timers", "Minuteurs") } else if done_n > 0 {
         let done = tr(vs.french, "$done_n done", if done_n == 1 { "1 terminé" } else { "$done_n terminés" })
         if live_n == 0 { done } else {
             let active = tr(vs.french, "$live_n active", if live_n == 1 { "1 actif" } else { "$live_n actifs" })
             "$done · $active"
         }
-    } else if count == 1 { tr(vs.french, "1 timer", "1 minuteur") } else { tr(vs.french, "${count} timers", "${count} minuteurs") }
+    } else if count == 1 { vs.pack.ui(vs.french, "1 timer", "1 minuteur") } else { tr(vs.french, "${count} timers", "${count} minuteurs") }
     view_emit_footer(mut vs, FooterLeft { symbol: "timer", label: label_txt }, toast, timers_footer_hints(timers, has_preview, query.len() == 0), full_clip)
 }

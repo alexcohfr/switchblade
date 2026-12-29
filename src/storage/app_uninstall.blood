@@ -4,11 +4,11 @@ namespace switchblade
 
 priv fn app_open_uninstall(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, path: str, title: str, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !st.platform.is_macos() || app_path_is_protected_for_uninstall(path, title) {
-        app_set_toast(mut st, tr(st.french, "This app can’t be uninstalled here", "Cette app ne peut pas être désinstallée ici"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "This app can’t be uninstalled here", "Cette app ne peut pas être désinstallée ici"), now_ns)
         return ()
     }
     if st.live.uninstall.status is UninstallStatus.Working {
-        app_set_toast(mut st, tr(st.french, "An uninstall is already in progress", "Une désinstallation est déjà en cours"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "An uninstall is already in progress", "Une désinstallation est déjà en cours"), now_ns)
         return ()
     }
     app_enter_mode(mut st, mut vs, host, ViewMode.Uninstall)
@@ -27,7 +27,7 @@ priv fn app_uninstall_scan(mut st: LauncherState, mut vs: LauncherViewState, hos
         st.live.uninstall = UninstallState {
             app_name: name, app_path: path, ticket,
             status: if ticket == 0 { UninstallStatus.Failed } else { UninstallStatus.Scanning },
-            note: if ticket == 0 { tr(st.french, "Couldn’t start the scan.", "Impossible de lancer l’analyse.") } else { "" },
+            note: if ticket == 0 { st.pack.ui(st.french, "Couldn’t start the scan.", "Impossible de lancer l’analyse.") } else { "" },
         }
     }
     st.selected = 0
@@ -108,7 +108,7 @@ priv fn app_uninstall_commit(mut st: LauncherState, mut vs: LauncherViewState, h
     if payload.len() == 0 { return () }
     if !st.is_live() {
         app_enter_mode(mut st, mut vs, host, ViewMode.Root)
-        app_set_toast(mut st, tr(st.french, "Demo · No changes made", "Démo · Aucune modification"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Demo · No changes made", "Démo · Aucune modification"), now_ns)
         return ()
     }
     let ticket = host_uninstall_exec(host, payload)
@@ -116,7 +116,7 @@ priv fn app_uninstall_commit(mut st: LauncherState, mut vs: LauncherViewState, h
         st.live.uninstall.ticket = ticket
         st.live.uninstall.status = .Working
     } else {
-        app_set_toast(mut st, tr(st.french, "Couldn’t start uninstall", "Impossible de lancer la désinstallation"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Couldn’t start uninstall", "Impossible de lancer la désinstallation"), now_ns)
     }
     st.dirty = true
 }
@@ -151,7 +151,7 @@ priv fn app_uninstall_action(mut st: LauncherState, mut vs: LauncherViewState, h
         RowActionKind.UninstallScan => app_uninstall_scan(mut st, mut vs, host)
         RowActionKind.UninstallLoginSettings => if st.is_live() {
             if open_url_opened(LOGIN_ITEMS_URL) { app_hide(mut st, host) }
-            else { app_set_toast(mut st, tr(st.french, "Couldn’t open Login Items", "Impossible d’ouvrir les éléments d’ouverture"), std.sys.Clock.now()) }
+            else { app_set_toast(mut st, st.pack.ui(st.french, "Couldn’t open Login Items", "Impossible d’ouvrir les éléments d’ouverture"), std.sys.Clock.now()) }
         }
         RowActionKind.UninstallBack => app_back_to_root(mut st, mut vs, host)
         _ => ()

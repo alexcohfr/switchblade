@@ -132,7 +132,7 @@ priv fn app_sync_ai_model_page(mut st: LauncherState) {
         } else {
             let ed = editor.clone()
             ed.saved = st.overrides.ai_model.clone()
-            ed.note = tr(st.french, "Default changed via CLI. Save to replace it or press Esc to keep it.", "Valeur modifiée via la CLI. Enregistrez pour remplacer, ou Échap pour conserver.")
+            ed.note = st.pack.ui(st.french, "Default changed via CLI. Save to replace it or press Esc to keep it.", "Valeur modifiée via la CLI. Enregistrez pour remplacer, ou Échap pour conserver.")
             app_set_ai_model_editor(mut st, ed)
         }
     }
@@ -165,7 +165,7 @@ priv fn app_ai_model_save_choice(mut st: LauncherState, ref_str: str, now_ns: u6
     if note.len() == 0 {
         st.chat.configured_model = st.overrides.ai_model.clone()
         app_close_settings_page(mut st)
-        app_set_toast(mut st, if reset { tr(st.french, "AI command model reset to server default", "Modèle IA par défaut réinitialisé sur celui du serveur") } else { tr(st.french, "Default AI command model saved", "Modèle IA par défaut enregistré") }, now_ns)
+        app_set_toast(mut st, if reset { st.pack.ui(st.french, "AI command model reset to server default", "Modèle IA par défaut réinitialisé sur celui du serveur") } else { st.pack.ui(st.french, "Default AI command model saved", "Modèle IA par défaut enregistré") }, now_ns)
     }
     note
 }
@@ -202,7 +202,7 @@ priv fn app_ai_model_key(mut st: LauncherState, host: HostHandle, move ed: AiMod
             if ed.note.len() == 0 {
                 st.chat.configured_model = st.overrides.ai_model.clone()
                 app_close_settings_page(mut st)
-                app_set_toast(mut st, tr(st.french, "Default AI command model saved", "Modèle IA par défaut enregistré"), now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Default AI command model saved", "Modèle IA par défaut enregistré"), now_ns)
                 return ()
             }
         }
@@ -215,7 +215,7 @@ priv fn app_ai_model_key(mut st: LauncherState, host: HostHandle, move ed: AiMod
         ed.anchor = 0
     } else if m.cmd && key == 'c' {
         let text = ti_selected_text(ed.draft, ed.cursor, ed.anchor)
-        if text.len() > 0 { app_copy_to_clipboard(mut st, host, text, tr(st.french, "Copied model", "Modèle copié"), now_ns) }
+        if text.len() > 0 { app_copy_to_clipboard(mut st, host, text, st.pack.ui(st.french, "Copied model", "Modèle copié"), now_ns) }
         return ()
     } else if key == KEY_BACKSPACE || key == KEY_DELETE {
         if ed.cursor == ed.anchor {
@@ -318,7 +318,7 @@ priv fn app_oc_url_key(mut st: LauncherState, host: HostHandle, move ed: OcUrlEd
     }
     if reset {
         app_close_settings_page(mut st)
-        app_commit_opencode_url(mut st, host, "", tr(st.french, "OpenCode URL reset to auto-discovery", "URL OpenCode réinitialisée en découverte automatique"), now_ns)
+        app_commit_opencode_url(mut st, host, "", st.pack.ui(st.french, "OpenCode URL reset to auto-discovery", "URL OpenCode réinitialisée en découverte automatique"), now_ns)
         return ()
     }
     if key == KEY_RETURN {
@@ -326,18 +326,18 @@ priv fn app_oc_url_key(mut st: LauncherState, host: HostHandle, move ed: OcUrlEd
         if trimmed.len() == 0 {
             app_close_settings_page(mut st)
             if ed.saved.len() > 0 {
-                app_commit_opencode_url(mut st, host, "", tr(st.french, "OpenCode URL reset to auto-discovery", "URL OpenCode réinitialisée en découverte automatique"), now_ns)
+                app_commit_opencode_url(mut st, host, "", st.pack.ui(st.french, "OpenCode URL reset to auto-discovery", "URL OpenCode réinitialisée en découverte automatique"), now_ns)
             }
             return ()
         }
         if opencode_url_has_userinfo(trimmed) {
-            ed.note = tr(st.french, "Use Server Password instead of user:pass@ in URL", "Utilisez le mot de passe du serveur plutôt que user:pass@ dans l’URL")
+            ed.note = st.pack.ui(st.french, "Use Server Password instead of user:pass@ in URL", "Utilisez le mot de passe du serveur plutôt que user:pass@ dans l’URL")
         } else if normalize_opencode_url(trimmed) is .Some(norm) && (oc_validate_custom_url(norm) is .Some) {
             app_close_settings_page(mut st)
             app_commit_opencode_url(mut st, host, norm.clone(), tr(st.french, "OpenCode URL set to $norm", "URL OpenCode définie sur $norm"), now_ns)
             return ()
         } else {
-            ed.note = tr(st.french, "Enter a valid http:// or https:// URL without query or fragment", "Saisissez une URL http:// ou https:// valide, sans requête ni fragment")
+            ed.note = st.pack.ui(st.french, "Enter a valid http:// or https:// URL without query or fragment", "Saisissez une URL http:// ou https:// valide, sans requête ni fragment")
         }
     } else if m.cmd && key == 'v' {
         let pasted = std.text.trim(host_read_paste_line(host))
@@ -348,7 +348,7 @@ priv fn app_oc_url_key(mut st: LauncherState, host: HostHandle, move ed: OcUrlEd
         ed.anchor = 0
     } else if m.cmd && key == 'c' {
         let text = ti_selected_text(ed.draft, ed.cursor, ed.anchor)
-        if text.len() > 0 { app_copy_to_clipboard(mut st, host, text, tr(st.french, "Copied URL", "URL copiée"), now_ns) }
+        if text.len() > 0 { app_copy_to_clipboard(mut st, host, text, st.pack.ui(st.french, "Copied URL", "URL copiée"), now_ns) }
         return ()
     } else if key == KEY_BACKSPACE || key == KEY_DELETE {
         if ed.cursor == ed.anchor {
@@ -543,6 +543,6 @@ priv fn view_emit_model_choice_row(
         let bw: f32 = if vs.french { 46.0 } else { 36.0 }
         let badge = ui.Rect { x: r.x + r.w - (if vs.french { 54.0 } else { 44.0 }), y: r.y + (r.h - 18.0) * 0.5, w: bw, h: 18.0 }
         view_fill(mut vs, badge, clip, 5.0, view_glass_themed(vs.th, GlassTone.ChipActive))
-        view_ink_text(mut vs, badge, clip, tr(vs.french, "Free", "Gratuit"), 10.0, 1, flags | 1, Ink.Ok, State.Rest)
+        view_ink_text(mut vs, badge, clip, vs.pack.ui(vs.french, "Free", "Gratuit"), 10.0, 1, flags | 1, Ink.Ok, State.Rest)
     }
 }

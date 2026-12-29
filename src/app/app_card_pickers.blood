@@ -23,7 +23,7 @@ priv fn app_open_with_sync_card(mut st: LauncherState) {
 /// Open the `Open In…` picker for `path`, titled `title`; with no capable app it explains instead.
 priv fn app_open_with_path(mut st: LauncherState, path: str, title: str, now_ns: u64) needs { Apps } {
     if st.platform.is_linux() {
-        app_set_toast(mut st, tr(st.french, "Open In… is unavailable on Linux", "« Ouvrir dans… » indisponible sous Linux"), now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Open In… is unavailable on Linux", "« Ouvrir dans… » indisponible sous Linux"), now_ns)
         return ()
     }
     let apps = if st.is_live() { host_apps_for_file(path) } else { open_with_demo_apps() }

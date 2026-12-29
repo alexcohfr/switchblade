@@ -11,11 +11,11 @@ priv fn hotkey_row_label(st: LauncherState, key: str) -> (str, str, str) {
         }
     }
     if bluetooth_parse_cmd_slug(key) is .Some(target) {
-        let verb = if target.connect { tr(st.french, "Connect", "Connecter") } else { tr(st.french, "Disconnect", "Déconnecter") }
+        let verb = if target.connect { st.pack.ui(st.french, "Connect", "Connecter") } else { st.pack.ui(st.french, "Disconnect", "Déconnecter") }
         for d in st.live.bt.devices {
             if d.addr48 == target.addr48 { return ("$verb ${d.name}", "", "headphones") }
         }
-        return ("$verb ${tr(st.french, "Bluetooth Device", "appareil Bluetooth")}", "", "headphones")
+        return ("$verb ${st.pack.ui(st.french, "Bluetooth Device", "appareil Bluetooth")}", "", "headphones")
     }
     if audio_device_hotkey_label(st.live.audio, key, st.french) is .Some((title, symbol)) {
         return (title, "", symbol)

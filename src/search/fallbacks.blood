@@ -201,7 +201,7 @@ priv fn fallback_ask_ai_row(cmds: Vec<SystemCmd>, q: str, french: bool = false) 
 
 /// Root's fallback rows for `query` in the chosen order: a quicklink searches it (or opens, when its
 /// URL takes no query) and Ask AI asks it. A blank or multi-line query gets none.
-priv fn fallback_rows(links: Vec<Quicklink>, cmds: Vec<SystemCmd>, keys: Vec<str>, query: str, french: bool = false) -> Vec<DisplayRow> {
+priv fn fallback_rows(links: Vec<Quicklink>, cmds: Vec<SystemCmd>, keys: Vec<str>, query: str, french: bool = false, pack: LanguagePack = LanguagePack {}) -> Vec<DisplayRow> {
     let out: Vec<DisplayRow> = []
     let q = std.text.trim(query)
     if q.len() == 0 || std.text.contains(query, "\n") || std.text.contains(query, "\r") { return out }
@@ -210,7 +210,7 @@ priv fn fallback_rows(links: Vec<Quicklink>, cmds: Vec<SystemCmd>, keys: Vec<str
         if k == ask {
             if fallback_ask_ai_row(cmds, q, french) is .Some(row) { out.push(row) }
         } else if k.starts_with("ql:") {
-            if quicklink_fallback_match(links, k[3..k.len()].clone(), q) is .Some(m) { out.push(row_from_quicklink_match(m, 1, french)) }
+            if quicklink_fallback_match(links, k[3..k.len()].clone(), q) is .Some(m) { out.push(row_from_quicklink_match(m, 1, french, pack)) }
         }
     }
     out

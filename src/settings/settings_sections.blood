@@ -170,12 +170,12 @@ pub struct SettingsTab {
 
 /// Measure each label once in the face used by HeaderPill. Selection affects only the paint unless
 /// the strip overflows, in which case scroll just enough to reveal the active tab.
-priv fn layout_settings_tabs(mut out: Vec<SettingsTab>, tabs: Vec<SettingsSection>, active: SettingsSection, strip: ui.Rect, french: bool = false) needs { TextMeasure } {
+priv fn layout_settings_tabs(mut out: Vec<SettingsTab>, tabs: Vec<SettingsSection>, active: SettingsSection, strip: ui.Rect, french: bool = false, pack: LanguagePack = LanguagePack {}) needs { TextMeasure } {
     let x = strip.x
     let scroll: f32 = 0.0
-    let pad = if french { 3.0 } else { PAD_INNER }
+    let pad = if french { 3.0 } else if pack.words.len() > 0 { 2.0 } else { PAD_INNER }
     for sec in tabs {
-        let w = view_text_w(sec.title_for(french), TYPE_CHIP, 1).ceil() + pad * 2.0
+        let w = view_text_w(pack.label(sec.title_for(french)), TYPE_CHIP, 1).ceil() + pad * 2.0
         let rect = ui.Rect { x, y: strip.y, w, h: strip.h }
         out.push(SettingsTab { section: sec, rect, hit: rect })
         if sec == active { scroll = std.num.max(rect.right() - strip.right(), 0.0) }

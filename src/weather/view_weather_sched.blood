@@ -132,9 +132,9 @@ priv fn view_emit_weather_hourly(mut vs: LauncherViewState, w: WeatherState, ful
             )
         }
         let st_role = if now { State.Selected } else { State.Rest }
-        let hlbl = weather_hour_label_view(h, i, vs.french)
+        let hlbl = weather_hour_label_view(h, i, vs.french, vs.pack)
         view_ink_text(mut vs, ui.Rect.new(pill.x, WX_HOURLY_Y + 8.0, pill.w, 16.0), full_clip, hlbl, TYPE_UI, if now { 2 } else { 0 }, 1, if now { Ink.Title } else { Ink.Quiet }, st_role)
-        let (_, hsym, h_ink) = weather_cond_info_lang(h.code, h.is_day, vs.french)
+        let (_, hsym, h_ink) = weather_cond_info_lang(h.code, h.is_day, vs.french, vs.pack)
         let tint = if vs.th.mode is Theme.Dark { IconTint.Native } else { IconTint.Role { ink: h_ink, state: st_role } }
         view_emit_icon(mut vs, ui.Rect.new(pill.x + (pill.w - 18.0) * 0.5, WX_HOURLY_Y + 29.0, 18.0, 18.0), full_clip, hsym, ICON_SF_SYMBOL, 1, 14.5, tint)
         view_ink_text(mut vs, ui.Rect.new(pill.x, WX_HOURLY_Y + 51.0, pill.w, 18.0), full_clip, weather_fmt_deg(weather_round_x10(h.temp_x10)), 14.0, if now { WEIGHT_TABULAR_MEDIUM } else { WEIGHT_TABULAR }, 1, if now { Ink.Title } else { Ink.Text }, st_role)
@@ -172,10 +172,10 @@ priv fn view_emit_weather_daily(mut vs: LauncherViewState, w: WeatherState, full
         let ty = ry + (WX_DAILY_ROW_H - 18.0) * 0.5
         if ty >= full_clip.bottom() { break () }
         let st_role = if today { State.Selected } else { State.Rest }
-        let dlbl = weather_day_label_lang(d.iso_date, i, vs.french)
+        let dlbl = vs.pack.label(weather_day_label_lang(d.iso_date, i, vs.french))
         let dlbl_txt = view_fit_text(dlbl, day_w, TYPE_LABEL, if today { 2 } else { 1 })
         view_ink_text(mut vs, ui.Rect { x: SPINE_X, y: ty, w: day_w, h: 18.0 }, full_clip, dlbl_txt, TYPE_LABEL, if today { 2 } else { 1 }, 0, if today { Ink.Title } else { Ink.Text }, st_role)
-        let (ddesc, dsym, d_ink) = weather_cond_info_lang(d.code, true, vs.french)
+        let (ddesc, dsym, d_ink) = weather_cond_info_lang(d.code, true, vs.french, vs.pack)
         let tint = if vs.th.mode is Theme.Dark { IconTint.Native } else { IconTint.Role { ink: d_ink, state: State.Rest } }
         view_emit_icon(mut vs, ui.Rect { x: SPINE_X + day_w + 10.0, y: ty + 1.0, w: 16.0, h: 16.0 }, full_clip, dsym, ICON_SF_SYMBOL, 1, 13.0, tint)
         let cond_txt = view_fit_text(ddesc, 190.0, TYPE_UI, 0)
@@ -277,15 +277,15 @@ priv fn render_weather_view(
         view_landscape(mut vs, w, scene, full_clip, now, query, query_w_pt, input)
     } else {
         let unit_r = weather_unit_pill_rect()
-        let ph = tr(vs.french, "Search for a city…", "Rechercher une ville…")
+        let ph = vs.pack.ui(vs.french, "Search for a city…", "Rechercher une ville…")
         view_emit_mode_header(mut vs, query, query_w_pt, ph, unit_r.w, input, full_clip)
         view_emit_weather_unit_pill(mut vs, w.units, full_clip, false)
         if w.status is WeatherStatus.Loading {
-            let head = tr(vs.french, "Fetching forecast…", "Chargement des prévisions…")
-            let msg = tr(vs.french, "Checking current conditions and hourly outlook", "Consultation des conditions actuelles et des prévisions horaires")
+            let head = vs.pack.ui(vs.french, "Fetching forecast…", "Chargement des prévisions…")
+            let msg = vs.pack.ui(vs.french, "Checking current conditions and hourly outlook", "Consultation des conditions actuelles et des prévisions horaires")
             view_emit_empty_state(mut vs, EmptyState { symbol: "cloud.sun", headline: head, message: msg }, full_clip)
         } else {
-            let fallback = tr(vs.french, "Weather unavailable", "Météo indisponible")
+            let fallback = vs.pack.ui(vs.french, "Weather unavailable", "Météo indisponible")
             let msg = if w.error_msg.len() > 0 { weather_localize_error(vs.french, w.error_msg) } else { fallback }
             view_ink_text(mut vs, ui.Rect { x: 40.0, y: 196.0, w: PANEL_W - 80.0, h: 24.0 }, full_clip, msg, TYPE_ROW, 1, 1, Ink.Danger, State.Rest)
             let retry = tr(vs.french, "Type a city and ${if options.platform.is_windows() { "Enter" } else { "↵" }}, or ${options.platform.mod_symbol()}R to retry", "Saisissez une ville puis ${if options.platform.is_windows() { "Entrée" } else { "↵" }}, ou ${options.platform.mod_symbol()}R pour réessayer")
@@ -299,7 +299,7 @@ priv fn render_weather_view(
     } else {
         [FooterHint { label: "Search City", keys: ["↵"], primary: true }, footer_actions_hint()]
     }
-    view_emit_footer(mut vs, FooterLeft { symbol: "cloud.sun", label: tr(vs.french, "Weather", "Météo") }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "cloud.sun", label: vs.pack.ui(vs.french, "Weather", "Météo") }, toast, hints, full_clip)
     view_emit_weather_suggestions(mut vs, sg, w, query, ready, full_clip)
 }
 
@@ -416,26 +416,26 @@ priv fn render_schedule_view(
     tz_offset_s: i64,
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
-    view_emit_mode_header(mut vs, query, query_w_pt, tr(vs.french, "Filter upcoming events…", "Filtrer les événements à venir…"), 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
+    view_emit_mode_header(mut vs, query, query_w_pt, vs.pack.ui(vs.french, "Filter upcoming events…", "Filtrer les événements à venir…"), 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
 
     // Footer hint labels are action identifiers locally translated by footer_caption: keep them English.
     let prim_lbl = "Open"
     if sc.status is ScheduleStatus.Loading {
-        view_emit_empty_state(mut vs, EmptyState { symbol: "calendar", headline: tr(vs.french, "Loading Calendar events…", "Chargement des événements du calendrier…"), message: tr(vs.french, "Reading upcoming meetings from Calendar", "Lecture des réunions à venir dans Calendrier") }, full_clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "calendar", headline: vs.pack.ui(vs.french, "Loading Calendar events…", "Chargement des événements du calendrier…"), message: vs.pack.ui(vs.french, "Reading upcoming meetings from Calendar", "Lecture des réunions à venir dans Calendrier") }, full_clip)
     } else if sc.status is ScheduleStatus.Unavailable {
         let (head, sub) = sched_unavailable_copy_lang(platform, vs.french)
         view_emit_empty_state(mut vs, EmptyState { symbol: "calendar", headline: head, message: sub }, full_clip)
     } else if sc.status is ScheduleStatus.NeedsPermission || sc.status is ScheduleStatus.Denied {
         let (head, sub, btn, hint) = sched_perm_copy(sc.status is ScheduleStatus.Denied, vs.french)
         prim_lbl = hint
-        view_emit_permission_primer(mut vs, PermissionPrimer { symbol: "calendar", headline: head, detail: sub, button: btn }, full_clip)
+        view_emit_permission_primer(mut vs, PermissionPrimer { symbol: "calendar", headline: vs.pack.label(head), detail: vs.pack.label(sub), button: vs.pack.label(btn) }, full_clip)
     } else if sc.rows.len() == 0 {
         let es = if query.len() > 0 {
-            EmptyState { symbol: "calendar", headline: tr(vs.french, "No matching events", "Aucun événement correspondant"), message: tr(vs.french, "Try another title or calendar name", "Essayez un autre titre ou nom de calendrier") }
+            EmptyState { symbol: "calendar", headline: vs.pack.ui(vs.french, "No matching events", "Aucun événement correspondant"), message: vs.pack.ui(vs.french, "Try another title or calendar name", "Essayez un autre titre ou nom de calendrier") }
         } else if sc.extending {
-            EmptyState { symbol: "calendar", headline: tr(vs.french, "Looking further ahead…", "Recherche plus loin…"), message: tr(vs.french, "Scanning upcoming calendar events", "Analyse des événements à venir") }
+            EmptyState { symbol: "calendar", headline: vs.pack.ui(vs.french, "Looking further ahead…", "Recherche plus loin…"), message: vs.pack.ui(vs.french, "Scanning upcoming calendar events", "Analyse des événements à venir") }
         } else {
-            EmptyState { symbol: "calendar", headline: tr(vs.french, "Clear schedule", "Agenda vide"), message: tr(vs.french, "No upcoming events in the next ${sc.horizon_days} days", "Aucun événement à venir dans les ${sc.horizon_days} prochains jours") }
+            EmptyState { symbol: "calendar", headline: vs.pack.ui(vs.french, "Clear schedule", "Agenda vide"), message: tr(vs.french, "No upcoming events in the next ${sc.horizon_days} days", "Aucun événement à venir dans les ${sc.horizon_days} prochains jours") }
         }
         view_emit_empty_state(mut vs, es, full_clip)
     } else {
@@ -482,5 +482,5 @@ priv fn render_schedule_view(
         hints.push(FooterHint { label: "Create Event", keys: ["⌘", "N"], primary: hide_open })
     }
     hints.push(footer_actions_hint_for(platform))
-    view_emit_footer(mut vs, FooterLeft { symbol: "calendar", label: tr(vs.french, "Schedule", "Agenda") }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "calendar", label: vs.pack.ui(vs.french, "Schedule", "Agenda") }, toast, hints, full_clip)
 }

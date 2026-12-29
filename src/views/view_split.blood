@@ -72,7 +72,7 @@ priv fn view_emit_split_more_lines(mut vs: LauncherViewState, card: ui.Rect, tex
         let hidden = clip_preview_hidden_lines(text, max_lines, cols)
         if hidden > 0 {
             let more = if hidden == 1 {
-                tr(vs.french, "… +1 more line", "… +1 ligne de plus")
+                vs.pack.ui(vs.french, "… +1 more line", "… +1 ligne de plus")
             } else {
                 tr(vs.french, "… +$hidden more lines", "… +$hidden lignes de plus")
             }

@@ -41,7 +41,7 @@ priv fn ui_emit_emoji(
         els.push(UiElement {
             ref_id: "emoji:draft",
             role: UiRole.Row,
-            label: tr(st.french, "Combo draft", "Combinaison en cours"),
+            label: st.pack.ui(st.french, "Combo draft", "Combinaison en cours"),
             subtitle: "$n/${EMOJI_COMBO_MAX_GLYPHS}",
             value: EmojiDraftState.glyphs(st.overlay.combo_draft),
             rect: emoji_draft_bar_rect(),
@@ -49,7 +49,7 @@ priv fn ui_emit_emoji(
         })
         if n > 0 {
             let sr = emoji_draft_save_rect()
-            els.push(UiElement { ref_id: "emoji:draft_save", role: UiRole.Button, label: tr(st.french, "Save…", "Enregistrer…"), shortcut: "${mod_p}↵", rect: sr, hovered: view_hovered(vs, sr) })
+            els.push(UiElement { ref_id: "emoji:draft_save", role: UiRole.Button, label: st.pack.ui(st.french, "Save…", "Enregistrer…"), shortcut: "${mod_p}↵", rect: sr, hovered: view_hovered(vs, sr) })
         }
     }
     let total = st.catalog.emoji_hits.len()
@@ -73,13 +73,13 @@ priv fn ui_emit_emoji(
     if !st.overlay.actions.open {
         for h in vs.footer_hits {
             if h.label == "Make a Combo…" {
-                els.push(UiElement { ref_id: "emoji:make_combo", role: UiRole.Button, label: footer_caption(st.french, h.label), rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "emoji:make_combo", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if h.label == "Save…" {
-                els.push(UiElement { ref_id: "emoji:footer_save", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: "${mod_p}Return", rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "emoji:footer_save", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut: "${mod_p}Return", rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if h.label == "Cancel" {
-                els.push(UiElement { ref_id: "emoji:footer_cancel", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: "Escape", rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "emoji:footer_cancel", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut: "Escape", rect: h.rect, hovered: view_hovered(vs, h.rect) })
             } else if h.label == "Add" {
-                els.push(UiElement { ref_id: "emoji:footer_add", role: UiRole.Button, label: footer_caption(st.french, h.label), shortcut: "Return", rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                els.push(UiElement { ref_id: "emoji:footer_add", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut: "Return", rect: h.rect, hovered: view_hovered(vs, h.rect) })
             }
         }
     }

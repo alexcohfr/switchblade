@@ -70,7 +70,7 @@ priv fn hit_test_split_list_row(lv: ListViewport, right_x: f32, px: f32, py: f32
 
 /// A list section's quiet title (`Pinned`, `Output`, `Today`) on the left spine, its header top at `y`.
 priv fn view_emit_section_header(mut vs: LauncherViewState, y: f32, title: str, clip: ui.Rect) {
-    view_text(mut vs, ui.Rect { x: 0.0, y: y + 5.0, w: PANEL_W, h: 16.0 }.inset_xy(SPINE_X, 0.0), clip, title, size: TYPE_CHIP, weight: 1, ink: Ink.Faint)
+    view_text(mut vs, ui.Rect { x: 0.0, y: y + 5.0, w: PANEL_W, h: 16.0 }.inset_xy(SPINE_X, 0.0), clip, vs.pack.label(title), size: TYPE_CHIP, weight: 1, ink: Ink.Faint)
 }
 
 /// One list row's surface: the keyboard selection pill while `selected`, else the quiet hover wash

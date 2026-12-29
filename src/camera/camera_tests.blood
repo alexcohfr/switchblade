@@ -292,7 +292,7 @@ test "Windows live camera view advertises no unavailable QR scanner" {
     let full = ui.Rect { x: 0.0, y: 0.0, w: PANEL_W, h: PANEL_H }
     let cam = CameraState { status: CameraStatus.Live, ..CameraState.new() }
     let vs = LauncherViewState.new()
-    render_camera_view(mut vs, cam, ActionsMenuState {}, "", full, Platform.Windows)
+    provide { TextMeasure.Fixed } { render_camera_view(mut vs, cam, ActionsMenuState {}, "", full, Platform.Windows) }
     let text = bytes_into_str(vs.text)
     assert !text.contains("QR") && !text.contains("Scan") && !text.contains("scan")
     assert text.contains("Snap")
@@ -306,13 +306,13 @@ test "Windows live camera view advertises no unavailable QR scanner" {
 test "Windows camera view uses Ctrl+K and native idle copy" {
     let full = ui.Rect { x: 0.0, y: 0.0, w: PANEL_W, h: PANEL_H }
     let vs = LauncherViewState.new()
-    render_camera_view(mut vs, CameraState { status: CameraStatus.Idle, ..CameraState.new() }, ActionsMenuState {}, "", full, Platform.Windows)
+    provide { TextMeasure.Fixed } { render_camera_view(mut vs, CameraState { status: CameraStatus.Idle, ..CameraState.new() }, ActionsMenuState {}, "", full, Platform.Windows) }
     let idle_text = bytes_into_str(vs.text)
     assert idle_text.contains("Press Enter to start the camera")
     assert !idle_text.contains("Press ↩ to start the camera")
 
     let live_vs = LauncherViewState.new()
-    render_camera_view(mut live_vs, CameraState { status: CameraStatus.Live, ..CameraState.new() }, ActionsMenuState {}, "", full, Platform.Windows)
+    provide { TextMeasure.Fixed } { render_camera_view(mut live_vs, CameraState { status: CameraStatus.Live, ..CameraState.new() }, ActionsMenuState {}, "", full, Platform.Windows) }
     let live_text = bytes_into_str(live_vs.text)
     assert live_text.contains("Ctrl") && live_text.contains("K")
 }
@@ -368,7 +368,7 @@ test "live camera feed ImageInst clips to the panel corner radius (22 pt default
     let cam = CameraState { status: CameraStatus.Live, ..CameraState.new() }
 
     let vs = LauncherViewState.new()
-    render_camera_view(mut vs, cam, ActionsMenuState {}, "", full, Platform.Windows)
+    provide { TextMeasure.Fixed } { render_camera_view(mut vs, cam, ActionsMenuState {}, "", full, Platform.Windows) }
     provide { switchblade_host.DesktopHost } {
         materialize_host_media(0, mut vs.buffers, mut vs.icons, mut vs.text)
     }
@@ -381,7 +381,7 @@ test "live camera feed ImageInst clips to the panel corner radius (22 pt default
     let dwm_vs = LauncherViewState.new()
     let g = GlassConfig { preset: GlassPreset.Obsidian, backdrop: GlassBackdrop.Mica }
     view_emit_glass_card(mut dwm_vs, g, false, panel_corner_radius(Platform.Windows, g.backdrop), full)
-    render_camera_view(mut dwm_vs, cam, ActionsMenuState {}, "", full, Platform.Windows)
+    provide { TextMeasure.Fixed } { render_camera_view(mut dwm_vs, cam, ActionsMenuState {}, "", full, Platform.Windows) }
     provide { switchblade_host.DesktopHost } {
         materialize_host_media(0, mut dwm_vs.buffers, mut dwm_vs.icons, mut dwm_vs.text)
     }

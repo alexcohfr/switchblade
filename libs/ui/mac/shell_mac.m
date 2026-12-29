@@ -1822,15 +1822,14 @@ static void build_native_menus(UiAppDelegate *del, NSString *title) {
     NSMenuItem *appItem = [[NSMenuItem alloc] init];
     [menubar addItem:appItem];
     NSMenu *appMenu = [[NSMenu alloc] initWithTitle:title];
-    bool fr = sb_language_is_french();
-    NSString *quitTitle = fr ? [@"Quitter " stringByAppendingString:title] : [@"Quit " stringByAppendingString:title];
+    NSString *quitTitle = sb_menu_text([@"Quit " stringByAppendingString:title]);
     [appMenu addItemWithTitle:quitTitle action:@selector(cmdQuit:) keyEquivalent:@"q"].target = del;
     [appItem setSubmenu:appMenu];
 
     NSMenuItem *viewItem = [[NSMenuItem alloc] init];
     [menubar addItem:viewItem];
-    NSMenu *viewMenu = [[NSMenu alloc] initWithTitle:(fr ? @"Présentation" : @"View")];
-    NSMenuItem *full = [viewMenu addItemWithTitle:(fr ? @"Activer le mode plein écran" : @"Enter Full Screen") action:@selector(toggleFullScreen:) keyEquivalent:@"f"];
+    NSMenu *viewMenu = [[NSMenu alloc] initWithTitle:sb_menu_text(@"View")];
+    NSMenuItem *full = [viewMenu addItemWithTitle:sb_menu_text(@"Enter Full Screen") action:@selector(toggleFullScreen:) keyEquivalent:@"f"];
     full.keyEquivalentModifierMask = NSEventModifierFlagCommand | NSEventModifierFlagControl;
     [viewItem setSubmenu:viewMenu];
 }

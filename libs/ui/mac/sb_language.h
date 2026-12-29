@@ -1,5 +1,4 @@
-// Shared macOS UI language check for native menus, notifications, file panels and alerts.
-// SWITCHBLADE_LANGUAGE (fr, fr-FR, en, ...) wins; unset falls back to NSLocale.preferredLanguages.firstObject.
+// Resolve against the bundle's advertised languages so macOS can honor an app-specific choice.
 #pragma once
 #import <Foundation/Foundation.h>
 #include <stdbool.h>
@@ -11,8 +10,25 @@ static inline bool sb_language_tag_is_french(NSString *tag) {
            [s hasPrefix:@"fr."] || [s hasPrefix:@"fr@"];
 }
 
-static inline bool sb_language_is_french(void) {
+static inline NSString *sb_ui_language(void) {
     NSString *forced = NSProcessInfo.processInfo.environment[@"SWITCHBLADE_LANGUAGE"];
-    if (forced.length > 0) return sb_language_tag_is_french(forced);
-    return sb_language_tag_is_french(NSLocale.preferredLanguages.firstObject);
+    if (forced.length > 0) return forced;
+    NSArray *supported = [NSBundle.mainBundle objectForInfoDictionaryKey:@"CFBundleLocalizations"];
+    if (!supported.count) return NSLocale.preferredLanguages.firstObject ?: @"en";
+    return [NSBundle preferredLocalizationsFromArray:supported forPreferences:NSLocale.preferredLanguages].firstObject ?: @"en";
+}
+
+static inline bool sb_language_is_french(void) {
+    return sb_language_tag_is_french(sb_ui_language());
+}
+
+// Menu commands exist before the launcher's first frame or network request.
+static inline NSString *sb_menu_text(NSString *key) {
+    NSBundle *bundle = NSBundle.mainBundle;
+    NSArray *supported = [bundle objectForInfoDictionaryKey:@"CFBundleLocalizations"];
+    if (!supported.count) return key;
+    NSString *tag = [NSBundle preferredLocalizationsFromArray:supported forPreferences:@[sb_ui_language()]].firstObject;
+    if (!tag || [tag isEqualToString:@"en"]) return key;
+    NSString *path = [bundle pathForResource:tag ofType:@"lproj"];
+    return path ? [[NSBundle bundleWithPath:path] localizedStringForKey:key value:key table:@"Menus"] ?: key : key;
 }

@@ -133,22 +133,22 @@ priv fn setting_score_kw_str(
 /// Rank a row against the query in both languages: English and French titles, plus French keywords
 /// joined to the English ones, so either language finds the row. Highlighting follows the title the
 /// Root row displays (`french`), and never lights offsets of the other language's title.
-priv fn setting_score_row(m: SettingMeta, platform: Platform, terms: Vec<str>, info: SettingQueryInfo, french: bool) -> MatchReceipt {
-    let title = settings_row_title(m.row, platform, french)
-    let title_alt = if french { m.title_on(platform) } else { settings_row_title_fr(m.row, platform) }
+priv fn setting_score_row(m: SettingMeta, platform: Platform, terms: Vec<str>, info: SettingQueryInfo, french: bool, pack: LanguagePack = LanguagePack {}) -> MatchReceipt {
+    let title = pack.label(settings_row_title(m.row, platform, french))
+    let title_alt = if french || pack.words.len() > 0 { m.title_on(platform) } else { settings_row_title_fr(m.row, platform) }
     let kws = m.keywords_on(platform)
     let kws_fr = settings_row_keywords_fr(m.row, platform)
     let kws_all = if kws_fr.len() > 0 { "$kws_fr $kws" } else { kws.clone() }
     let sec_slug = m.section.slug()
     let spec_term = terms[info.first_spec_ix]
-    if !setting_ascii_icontains(title, spec_term)
+    let title_low = if pack.words.len() > 0 { std.text.lower(title) } else { fr_cmd_lower(title) }
+    if !title_low.contains(spec_term)
         && !setting_ascii_icontains(title_alt, spec_term)
         && !(find_sub_from(kws_all, spec_term, 0) is .Some)
         && !(find_sub_from(sec_slug, spec_term, 0) is .Some) {
         return MatchReceipt {}
     }
-    let title_low = fr_cmd_lower(title)
-    let title_ws = compute_word_starts(title)
+    let title_ws = compute_word_starts(title_low)
     let title_alt_low = fr_cmd_lower(title_alt)
     let title_alt_ws = compute_word_starts(title_alt)
     let qualified = info.qual_n > 0
@@ -185,11 +185,11 @@ priv fn setting_score_row(m: SettingMeta, platform: Platform, terms: Vec<str>, i
     MatchReceipt { class: out_cls, lexical_cb: base_lex + info.qual_lex, hl_mask64: hl }
 }
 
-priv fn row_from_setting_rc(r: SettingRow, platform: Platform, pinned: bool, rc: RankReceipt, french: bool) -> DisplayRow {
+priv fn row_from_setting_rc(r: SettingRow, platform: Platform, pinned: bool, rc: RankReceipt, french: bool, pack: LanguagePack = LanguagePack {}) -> DisplayRow {
     DisplayRow {
         kind: DisplayRowKind.Pane,
-        title: settings_row_title(r, platform, french),
-        subtitle: if french { "Réglages Switchblade › ${r.section().title_for(true)}" } else { "Switchblade Settings › ${r.section().title()}" },
+        title: pack.label(settings_row_title(r, platform, french)),
+        subtitle: if french { "Réglages Switchblade › ${r.section().title_for(true)}" } else { "${pack.label("Switchblade Settings")} › ${pack.label(r.section().title())}" },
         kind_label: if french { "Réglage d’app" } else { "App Setting" },
         copy_text: "",
         uri_key: "setting:${r.slug()}",
@@ -218,6 +218,7 @@ priv fn rank_root_settings(
     terms: Vec<str>,
     min_lex: i64,
     ctx: RootQueryContext,
+    pack: LanguagePack = LanguagePack {},
 ) -> u64 {
     if ctx.limit == 0 || q_low.len() < 4 || std.text.contains(q_low, ".") || std.text.contains(q_low, "/") {
         return 0
@@ -239,7 +240,7 @@ priv fn rank_root_settings(
         let r = SettingRow.from_ix(i)
         let m = r.meta()
         if !m.support.supports(ctx.platform) || !m.section.support().supports(ctx.platform) { continue }
-        let mr = setting_score_row(m, ctx.platform, terms, info, ctx.french)
+        let mr = setting_score_row(m, ctx.platform, terms, info, ctx.french, pack)
         if mr.lexical_cb < min_lex && !has_aliases { continue }
         let uk = "setting:${m.slug}"
         if has_hidden && OverrideStore.is_hidden(overrides, uk) { continue }
@@ -252,13 +253,13 @@ priv fn rank_root_settings(
         }
     }
     for h in best {
-        res_insert_ranked(mut ranked, row_from_setting_rc(h.row, ctx.platform, h.pinned, h.rc, ctx.french), ctx.limit)
+        res_insert_ranked(mut ranked, row_from_setting_rc(h.row, ctx.platform, h.pinned, h.rc, ctx.french, pack), ctx.limit)
     }
     best.len()
 }
 
 /// Insert pinned Switchblade Settings rows supported on `ctx.platform` into empty Root's Pinned section.
-priv fn suggest_root_settings(mut out: Vec<DisplayRow>, usage: UsageStore, overrides: OverrideStore, ctx: RootQueryContext) {
+priv fn suggest_root_settings(mut out: Vec<DisplayRow>, usage: UsageStore, overrides: OverrideStore, ctx: RootQueryContext, pack: LanguagePack = LanguagePack {}) {
     let has_setting_pin = for k in overrides.pins { if k.starts_with("setting:") { break true } } else { false }
     if !has_setting_pin { return () }
     for i: u64 in 0..SETTING_ROW_COUNT {
@@ -268,7 +269,7 @@ priv fn suggest_root_settings(mut out: Vec<DisplayRow>, usage: UsageStore, overr
         let uk = "setting:${m.slug}"
         if !OverrideStore.is_pinned(overrides, uk) { continue }
         if res_suggestion_receipt(out, usage, overrides, uk, ctx) is .Some(rc) {
-            res_insert_ranked(mut out, row_from_setting_rc(r, ctx.platform, rc.stratum == 6, rc, ctx.french), ctx.limit)
+            res_insert_ranked(mut out, row_from_setting_rc(r, ctx.platform, rc.stratum == 6, rc, ctx.french, pack), ctx.limit)
         }
     }
 }

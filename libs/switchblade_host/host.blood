@@ -35,7 +35,6 @@ pub const SYS_OP_DISMISS_NOTIFICATIONS: u64 = 7
 pub const SYS_OP_LOGIN_ITEM_STATUS: u64 = 18
 pub const SYS_OP_LOGIN_ITEM_ENABLE: u64 = 19
 pub const SYS_OP_LOGIN_ITEM_DISABLE: u64 = 20
-pub const SYS_OP_FRENCH_UI: u64 = 21
 
 /// Window switcher operations for `DesktopHost.windows_action` (mirrors `SWITCHBLADE_WIN_OP_*`).
 pub const WIN_OP_FOCUS: u64 = 1
@@ -263,6 +262,8 @@ pub extern service DesktopHost {
     fn system_command(op: u64) -> u64 = "switchblade_mac_system_command"
     fn open_url(url: [u8]) -> u64 = "switchblade_mac_open_url"
 
+    /// The preferred UI language tag. Linux reads LC_MESSAGES through the environment instead.
+    fn ui_language(mut buf: [u8]) -> u64 = "switchblade_mac_ui_language"
     /// The temperature unit and region the weather defaults to, as `F|C|-<TAB>REGION`.
     fn weather_locale(mut buf: [u8]) -> u64 = "switchblade_mac_weather_locale"
     /// Shared async HTTP transport and off-thread 0600 image-to-PNG transcoder (posts MENU_HTTP_READY).

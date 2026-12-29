@@ -58,7 +58,7 @@ priv fn view_emit_hotkey_recorder(mut vs: LauncherViewState, rec: HotkeyRecorder
         let right = ((POP_W + mini_keycaps_w_for(chord, vs.linux_keys, vs.french)) * 0.5).round()
         let _ = view_emit_mini_keycaps(mut vs, lay.ox + right, lay.oy + y, chord, clip, LAYER_OV, rec.held.len() > 0 || rec.pending is .Some)
     } else {
-        view_text(mut vs, lay.place(POP_SPINE_X, y - 1.0, POP_W - POP_SPINE_X * 2.0, 20.0), clip, tr(vs.french, "Press a shortcut", "Appuyez sur un raccourci"), size: TYPE_UI, align: 1 | RUN_OV, ink: Ink.Quiet)
+        view_text(mut vs, lay.place(POP_SPINE_X, y - 1.0, POP_W - POP_SPINE_X * 2.0, 20.0), clip, vs.pack.ui(vs.french, "Press a shortcut", "Appuyez sur un raccourci"), size: TYPE_UI, align: 1 | RUN_OV, ink: Ink.Quiet)
     }
     if rec.note.len() > 0 {
         let note = lay.place(POP_SPINE_X, y + REC_BODY_STEP - 1.0, POP_W - POP_SPINE_X * 2.0, 20.0)
