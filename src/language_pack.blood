@@ -7,11 +7,11 @@ pub struct LanguagePack {
     pub words: Map<str, str> = Map.new()
     pub units: Map<str, str> = Map.new()
     pub weather: Vec<str> = []
-    pub comma: bool = false
+    pub numbers: NumberFormat = .Default
 }
 
 priv const LANGUAGE_MAX_BYTES: u64 = 131_072
-priv const LANGUAGE_PACK_ROOT: str = "https://raw.githubusercontent.com/alexcohfr/switchblade/193c62750956a2c54c5af2d51288675e630e5ccb/assets/languages"
+priv const LANGUAGE_PACK_ROOT: str = "https://raw.githubusercontent.com/alexcohfr/switchblade/2d201e53067b07f5121168b025ecef7cd258e4f5/assets/languages"
 
 /// Pin both the immutable source revision and each pack's SHA-256, including for cached reads.
 priv fn language_digest(tag: str) -> str {
@@ -19,7 +19,7 @@ priv fn language_digest(tag: str) -> str {
         "cs" => "316496a7c0eb63636f135fce453a8f00d2936323cf06b75ad835a81b28ff2972"
         "da" => "f6765ce11a51c91df43743af4493e2a622da624351b6edbda480fb1273183b0a"
         "de" => "d6e0136eb286d4da5a8ab2ec21db8e8d550af5a55d94d03e09ca4502cb387c7f"
-        "es" => "f090987ed261fa3d5748e331ff8e4a3d9f1c651374967036dd3224d91fbe7650"
+        "es" => "e68b0044246304f0bbb61ad0926e9ac7487b06815583b397cb5a9e4c5102a425"
         "fi" => "4408882ec821b86e2f2c357da5e21c5430881404aba5801c3ac674a20e3502a7"
         "fr" => "5213dfced934fde98eee971ef8a70cd2d0789a8469f39d65c8cc6ff176abf4ca"
         "id" => "5011746c7b4dcdf33d77b78b1f54d6b184b443e3b6b796ef7429b232efe8d82d"
@@ -92,8 +92,9 @@ priv fn language_decode(tag: str, raw: str) -> Option<LanguagePack> {
     }
     let pack = LanguagePack { tag: tag.clone(), words }
     pack.weather = std.text.split(pack.label("@weather"), "|")
-    pack.comma = pack.label("@decimal") == ","
-    for symbol in ["m", "km", "mi", "ft", "in", "lb", "hr", "min", "s", "kg", "g", "l"] {
+    pack.numbers = language_numbers(tag, .Default)
+    if pack.numbers is .Default && pack.label("@decimal") == "," { pack.numbers = .Comma }
+    for symbol in ["m", "km", "cm", "mm", "mi", "ft", "in", "lb", "oz", "hr", "min", "s", "d", "kg", "g", "l", "gal"] {
         if !pack.words.contains_str("@$symbol") { continue }
         for alias in std.text.split(pack.label("@$symbol"), "|") {
             pack.units.insert(alias.clone(), symbol.clone())
@@ -149,6 +150,7 @@ priv fn language_commands(mut cmds: Vec<SystemCmd>, pack: LanguagePack) {
 }
 
 priv fn app_use_language_pack(mut st: LauncherState, mut vs: LauncherViewState, move pack: LanguagePack) {
+    if !(st.pack.numbers is .Default) { pack.numbers = st.pack.numbers }
     language_commands(mut st.catalog.cmds, pack)
     st.live.http.wx.language = if pack.tag.starts_with("zh-") { "zh" } else { pack.tag.clone() }
     vs.pack = pack.clone()

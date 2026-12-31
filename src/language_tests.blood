@@ -23,7 +23,9 @@ test "every published language pack has the pinned bytes, complete keys and nati
         for tag in ["cs", "da", "de", "es", "fi", "fr", "id", "it", "ja", "ko", "nb", "nl", "pl", "pt", "ru", "sv", "tr", "uk", "zh-Hans", "zh-Hant"] {
             let raw = std.sys.Fs.read_text("assets/languages/$tag.tsv")?
             let pack = language_decode(tag, raw) ?? LanguagePack {}
-            assert pack.tag == language_code(tag) && pack.words.len() == lines.len() - 2
+            // Spanish includes five additional unit aliases beyond the shared keys.
+            let extra: u64 = if tag == "es" { 5 } else { 0 }
+            assert pack.tag == language_code(tag) && pack.words.len() == lines.len() - 2 + extra
             assert pack.label("not a catalog key") == "not a catalog key"
             for i: u64 in 1..lines.len() - 1 {
                 let key = std.text.split(lines[i], "\t")[0]
@@ -61,6 +63,8 @@ test "the active pack localizes commands, weather, settings and quicklinks witho
         assert !st.weather.pending
         let answers = ctl_live_root_rows(st, "1,5 Kilometer in Meter", 10, false)
         assert answers.len() > 0 && answers[0].title == "1500 m" && answers[0].copy_text == "1500"
+        let grouped = ctl_live_root_rows(st, "1.000,5 Kilometer in Meter", 10, false)
+        assert grouped.len() > 0 && grouped[0].title == "1000500 m" && grouped[0].copy_text == "1000500"
         let calc = ctl_live_root_rows(st, "1,5 + 2,75", 10, false)
         assert calc.len() > 0 && calc[0].title == "4,25"
         let (sky, _, _) = weather_cond_info_lang(0, false, false, st.pack)
@@ -77,6 +81,56 @@ test "the active pack localizes commands, weather, settings and quicklinks witho
         assert st.live.http.wx.language == "de"
         assert wx_spec_geo_nominatim("Köln", false, st.live.http.wx.language).url.contains("&accept-language=de")
         assert settings_visible_rows_locale(st.pack.label("Appearance"), st.platform, false, st.pack).len() > 0
+    }
+}
+
+test "Spanish keeps the same pack while the region controls input, display and copy" {
+    provide { std.sys.Host, std.os.Libc, AppTest } {
+        let raw = std.sys.Fs.read_text("assets/languages/es.tsv")?
+        let st = test_launcher(ViewMode.Root, true)
+        let vs = LauncherViewState.new()
+        st.pack.numbers = language_numbers("es-ES", .Point)
+        let pack = language_decode("es", raw) ?? LanguagePack {}
+        app_use_language_pack(mut st, mut vs, move pack)
+        assert vs.pack.numbers is .Point && st.pack.tag == "es"
+        for locale in ["es-MX", "es_MX.UTF-8", "es-419"] {
+            assert language_code(locale) == "es" && language_numbers(locale, .Default) is .Point
+        }
+        for query in ["1,500 metros a km", "convertir 1500 metros a kilómetros", "1,500 m to km"] {
+            let rows = ctl_live_root_rows(st, query, 10, false)
+            assert rows.len() > 0 && rows[0].title == "1.5 km" && rows[0].copy_text == "1.5"
+        }
+        let mx = ctl_live_root_rows(st, "1,500 + 0.5", 10, false)
+        assert mx.len() > 0 && mx[0].title == "1500.5" && mx[0].copy_text == "1500.5"
+        st.pack.numbers = language_numbers("es-MX", .CommaDotGroups)
+        assert st.pack.numbers is .CommaDotGroups && language_numbers("es-ES", .Default) is .CommaDotGroups
+        let es = ctl_live_root_rows(st, "1.500 + 0,5", 10, false)
+        assert es.len() > 0 && es[0].title == "1500,5" && es[0].copy_text == "1500,5"
+        let rates = RateTable.offline()
+        for query in ["1.500 metros a km", "convierte 1.500,0 metros a km", "1,500.0 m to km"] {
+            assert language_convert_answer(query, rates, DEFAULT_CURRENCY, false, st.pack) is .Some(ConvertAnswer { title: "1,5 km", copy_text: "1,5", .. })
+        }
+        assert language_convert_answer("1,500 metros a km", rates, DEFAULT_CURRENCY, false, st.pack) is .Some(ConvertAnswer { copy_text: "0,0015", .. })
+        assert language_convert_answer("0.125 km to m", rates, DEFAULT_CURRENCY, false, st.pack) is .Some(ConvertAnswer { copy_text: "125", .. })
+        assert language_convert_answer("1.23,5 metros a km", rates, DEFAULT_CURRENCY, false, st.pack) is .None
+        assert language_convert_answer("1.234.500,5 metros a km", rates, DEFAULT_CURRENCY, false, st.pack) is .Some(ConvertAnswer { copy_text: "1234,5005", .. })
+        assert language_decimal_comma("1,234.50 EUR", st.pack.numbers) == "1.234,50 EUR"
+    }
+}
+
+test "Spanish weather and unit aliases accept the usual spellings with and without accents" {
+    provide { std.sys.Host } {
+        let es = language_decode("es", std.sys.Fs.read_text("assets/languages/es.tsv")?) ?? LanguagePack {}
+        for q in ["pronóstico en Mérida", "pronostico en Mérida", "El pronostico en Mérida"] {
+            assert language_weather_city(es, q) == .Some("Mérida")
+        }
+        for (q, title) in [
+            ("10 centímetros a milímetros", "100 mm"), ("10 milimetros en centimetros", "1 cm"),
+            ("16 onzas a libras", "1 lb"), ("1 galon a litros", "3,7854 L"),
+            ("2 galones a litros", "7,5708 L"), ("2 días a horas", "48 hr"), ("24 horas a dias", "1 d"),
+        ] {
+            assert language_convert_answer(q, RateTable.offline(), DEFAULT_CURRENCY, false, es) is .Some(a) && a.title == title
+        }
     }
 }
 

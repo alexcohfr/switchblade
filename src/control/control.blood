@@ -620,9 +620,12 @@ priv fn ctl_dispatch_live(
     }
 }
 
-priv fn ctl_offline_search_rows(home: str, req: std.json.Value, platform: Platform, language: str = "en") -> Vec<DisplayRow> needs { AppServices, std.sys.Fs, std.sys.Clock, std.sys.Random } {
+priv fn ctl_offline_search_rows(home: str, req: std.json.Value, platform: Platform, locale: str = "en") -> Vec<DisplayRow> needs { AppServices, std.sys.Fs, std.sys.Clock, std.sys.Random } {
+    let language = language_code(locale)
     let french = language == "fr"
     let pack = language_cached(home, language)
+    let numbers = language_numbers(locale, System.number_format())
+    if language != "en" && !(numbers is .Default) { pack.numbers = numbers }
     let cmds = builtin_commands_localized(platform, french)
     language_commands(mut cmds, pack)
     let q = json_str(req, "query")

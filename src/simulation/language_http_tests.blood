@@ -60,6 +60,7 @@ test "language pack request refuses invalid inputs and responses then applies re
 
             // Live Root state with an in-progress query and a selected command.
             let st_ok = test_launcher(ViewMode.Root, false)
+            st_ok.pack.numbers = .Point
             st_ok.home = home.clone()
             st_ok.visible = true
             st_ok.catalog.cmds = builtin_commands_localized(st_ok.platform, false)
@@ -83,6 +84,7 @@ test "language pack request refuses invalid inputs and responses then applies re
             HttpSimControl.push_event(sim_http_resp(ok_id, 200, de, 0), false)
             app_http_on_ready(mut st_ok, mut vs, host, 2_000)
             assert st_ok.pack.tag == "de" && st_ok.pack.words.len() > 0 && vs.pack.tag == "de"
+            assert st_ok.pack.numbers is .Point && vs.pack.numbers is .Point
             assert st_ok.pack.label("Settings") == "Einstellungen"
             assert st_ok.pack.label("Clipboard") == "Zwischenablage"
             assert st_ok.pack.label("not a key") == "not a key"

@@ -29,11 +29,46 @@ priv fn language_unit(pack: LanguagePack, raw: str) -> str {
     (try pack.units.get(std.text.lower(unit))).ok() ?? unit.clone()
 }
 
-/// Normalize unit names and the connector, never the source number or case-sensitive unit symbols.
+/// A valid dot group takes precedence in regions like Spain and Germany. Keep
+/// decimal dots in 0.125, 1.5 and English 1,000.125, and never strip partial groups.
+priv fn language_ungroup_dots(text: str) -> str {
+    let out = std.bytes.Bytes.with_capacity(text.len())
+    let i: u64 = 0
+    while i < text.len() {
+        if !std.text.is_ascii_digit(text.byte(i)) {
+            out.push_byte(text.byte(i))
+            i += 1
+            continue
+        }
+        let start = i
+        while i < text.len() && (std.text.is_ascii_digit(text.byte(i)) || text.byte(i) == '.') { i += 1 }
+        let token = text[start..i]
+        if token.contains(".") && text.byte(start) != '0' && (start == 0 || text.byte(start - 1) != ',')
+            && calc_groups_ok(token, '.', 0) {
+            for j: u64 in start..i {
+                if text.byte(j) != '.' { out.push_byte(text.byte(j)) }
+            }
+        } else {
+            out.push_str(token)
+        }
+    }
+    bytes_into_str(out)
+}
+
+priv fn language_calc_answer(query: str, french: bool, format: NumberFormat) -> Option<CalcAnswer> {
+    if format is .CommaDotGroups && query.contains(".") && has_calc_op(query) {
+        let answer = eval_calc(language_ungroup_dots(query), true) ?? return .None
+        answer.expr = std.text.trim(query)
+        return .Some(answer)
+    }
+    eval_calc(query, french || format.comma())
+}
+
+/// Normalize grouping before finding the unit boundary. Preserve case-sensitive symbols.
 priv fn language_conversion(pack: LanguagePack, query: str) -> str {
-    if pack.units.len() == 0 || pack.tag == "fr" { return query.clone() }
     let text = std.text.trim(query)
-    if text.len() == 0 { return text }
+    if pack.numbers is .CommaDotGroups && text.contains(".") { text = language_ungroup_dots(text) }
+    if pack.units.len() == 0 || pack.tag == "fr" || text.len() == 0 { return text }
     if !conv_number_start(text.byte(0)) && text.byte(0) != ',' {
         let pair = (try std.text.split_once(text, " ")).ok() ?? return text
         let first = std.text.lower(pair.before)
@@ -72,12 +107,12 @@ priv fn language_conversion(pack: LanguagePack, query: str) -> str {
 }
 
 priv fn language_convert_answer(query: str, rates: RateTable, default_currency: str, french: bool, pack: LanguagePack) -> Option<ConvertAnswer> {
-    if french || pack.words.len() == 0 { return eval_convert_with(query, rates, default_currency, french) }
-    let input = conv_input(language_conversion(pack, query), pack.comma) ?? return .None
+    if french || (pack.words.len() == 0 && !pack.numbers.comma()) { return eval_convert_with(query, rates, default_currency, french) }
+    let input = conv_input(language_conversion(pack, query), pack.numbers.comma()) ?? return .None
     let answer = conv_evaluate(input, rates, default_currency) ?? return .None
-    if pack.comma {
-        answer.title = std.text.replace(std.text.replace(answer.title, ",", " "), ".", ",")
-        answer.subtitle = std.text.replace(std.text.replace(answer.subtitle, ",", " "), ".", ",")
+    if pack.numbers.comma() {
+        answer.title = language_decimal_comma(answer.title, pack.numbers)
+        answer.subtitle = language_decimal_comma(answer.subtitle, pack.numbers)
         answer.copy_text = std.text.replace(answer.copy_text, ".", ",")
     }
     if answer.note.starts_with("Rate · ") {
@@ -86,6 +121,16 @@ priv fn language_convert_answer(query: str, rates: RateTable, default_currency: 
         answer.note = pack.label(answer.note)
     }
     .Some(answer)
+}
+
+priv fn language_decimal_comma(value: str, format: NumberFormat) -> str {
+    let group: u8 = if format is .CommaDotGroups { '.' } else { ' ' }
+    let out = std.bytes.Bytes.with_capacity(value.len())
+    for i: u64 in 0..value.len() {
+        let c = value.byte(i)
+        out.push_byte(if c == ',' { group } else if c == '.' { ',' } else { c })
+    }
+    bytes_into_str(out)
 }
 
 /// Substitute each field once, even if a quicklink name or query contains template syntax.

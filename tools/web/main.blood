@@ -149,6 +149,7 @@ layer PageMachine: switchblade.System needs { Browser } {
     fn is_dark() -> bool { true }
     fn weather_locale() -> str { "" }
     fn ui_language() -> str { "en" }
+    fn number_format() -> switchblade.NumberFormat { .Default }
     fn should_reduce_motion() -> bool { false }
     fn set_app_icon(_slug: str) -> bool { true }
     fn set_dock_icon_visible(_host: switchblade.HostHandle, _visible: bool) {}

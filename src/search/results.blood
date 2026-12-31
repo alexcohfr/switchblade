@@ -317,7 +317,7 @@ priv fn res_collect_inline_answers(
             pinned_inline.push(row_inline(DisplayRowKind.CalendarCreate, tr(ctx.french, "Edit Event Draft", "Modifier l’événement"), tr(ctx.french, "New Event", "Nouvel événement"), cal_strip_trigger(query), subtitle: tr(ctx.french, "Check the title, date and time", "Vérifier le titre, la date et l’heure"), uri_key: "calendar:create", sf_symbol: "calendar.badge.plus", prior_cb: 9825))
         }
     }
-    match eval_calc(query, ctx.french || pack.comma) {
+    match language_calc_answer(query, ctx.french, pack.numbers) {
         .Some(ans) => {
             let copy_fmt = ans.formatted.clone()
             pinned_inline.push(row_inline(DisplayRowKind.Calc, ans.formatted, tr(ctx.french, "Calculator", "Calculatrice"), copy_fmt, answer_from: ans.expr, sf_symbol: "equal"))
