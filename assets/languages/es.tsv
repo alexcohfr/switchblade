@@ -84,7 +84,7 @@ Paste to App	Pegar en app
 Server default	Predeterminado del servidor
 Filter settings…	Filtrar ajustes…
 No matching settings	No hay ajustes coincidentes
-Try another word, like Clipboard or Accent	Prueba otra palabra, como Portapapeles o Acento
+Try another word, like Clipboard or Accent	Prueba otra palabra, como Portapapeles o Color de acento
 No matching actions	No hay acciones coincidentes
 Filter actions…	Filtrar acciones…
 Search actions…	Buscar acciones…
@@ -117,7 +117,7 @@ Switchblade can paste and expand snippets now.	Switchblade ya puede pegar y expa
 Optional. You can grant it later in Settings.	Opcional. Puedes concederlo más tarde en Ajustes.
 Set your feel.	Define tu estilo.
 Every change applies right away.	Cada cambio se aplica al instante.
-Accent	Acento
+Accent	Color de acento
 Size	Tamaño
 Panel	Panel
 Expanded	Expandido
@@ -156,7 +156,7 @@ Clipboard History	Historial del portapapeles
 Retention	Retención
 History Size	Tamaño del historial
 Storage Limit	Límite de almacenamiento
-Return Key	Tecla Retorno
+Return Key	Tecla Intro
 Ignored Apps	Apps ignoradas
 Ignored Patterns	Patrones ignorados
 Ignore API Keys & Secrets	Ignorar claves API y secretos
@@ -191,7 +191,7 @@ Current conditions & 7-day forecast	Condiciones actuales y pronóstico de 7 día
 Schedule	Agenda
 Upcoming calendar events & meetings	Próximos eventos del calendario y reuniones
 Search Files	Buscar archivos
-Browse and fuzzy-search all indexed files	Explorar y buscar difusamente todos los archivos indexados
+Browse and fuzzy-search all indexed files	Explorar todos los archivos indexados con búsqueda aproximada
 Ask AI	Preguntar a la IA
 Quick read-only answer via OpenCode	Respuesta rápida de solo lectura mediante OpenCode
 Dictionary & Thesaurus	Diccionario y tesauro
@@ -217,7 +217,7 @@ Pick Color	Elegir color
 Sample a color from anywhere on screen	Muestrear un color de cualquier punto de la pantalla
 Glass Settings	Ajustes del cristal
 Tune glass opacity, backdrop, rim, and frost	Ajustar la opacidad, el fondo, el borde y la escarcha del cristal
-Customize Root widgets and follow a stock or crypto price	Personalizar los widgets raíz y seguir el precio de una acción o criptomoneda
+Customize Root widgets and follow a stock or crypto price	Personalizar los widgets de la vista raíz y seguir el precio de una acción o criptomoneda
 Sleep Displays	Suspender pantallas
 Turn off monitors	Apagar los monitores
 Lock Screen	Bloquear pantalla
@@ -258,7 +258,7 @@ Snippets	Fragmentos
 Search and paste reusable text templates	Buscar y pegar plantillas de texto reutilizables
 Create Snippet	Crear fragmento
 Save a reusable text template	Guardar una plantilla de texto reutilizable
-Paste Deck	Pila de pegado
+Paste Deck	Mazo de pegado
 Peel & paste queued clips in FIFO order	Pegar en orden FIFO los clips en cola
 Preview snippets and Quicklinks	Vista previa de fragmentos y enlaces rápidos
 Quicklinks	Enlaces rápidos
@@ -284,8 +284,8 @@ Copy the newest file from ~/Downloads	Copiar el archivo más reciente de ~/Downl
 Open Latest Download	Abrir descarga más reciente
 Open the newest file in ~/Downloads	Abrir el archivo más reciente en ~/Downloads
 Switchblade Settings	Ajustes de Switchblade
-Accent, glass, privacy and permissions	Acento, cristal, privacidad y permisos
-Accent, clipboard, updates and labs	Acento, portapapeles, actualizaciones y labs
+Accent, glass, privacy and permissions	Color de acento, cristal, privacidad y permisos
+Accent, clipboard, updates and labs	Color de acento, portapapeles, actualizaciones y labs
 Welcome Tour	Tour de bienvenida
 Replay the interactive first-run walkthrough	Reproducir de nuevo el recorrido interactivo de inicio
 Confetti	Confeti
@@ -499,14 +499,14 @@ Copy GIF	Copiar GIF
 Copy Origin	Copiar etimología
 Copy Phone	Copiar teléfono
 Copy URL	Copiar URL
-Deck	Pila
+Deck	Mazo
 Define	Definir
 Delete Alias	Eliminar alias
 Delete Hotkey	Eliminar atajo
 Dictionary	Diccionario
 Disconnect	Desconectar
 Dismiss	Descartar
-Drop	Soltar
+Drop	Quitar
 Edit Alias	Editar alias
 Enter Password	Introducir contraseña
 Etymology	Etimología
@@ -574,8 +574,8 @@ Tab	Pestaña
 Thesaurus	Tesauro
 Thread	Hilo
 Toggle	Alternar
-Turn Off	Apagar
-Turn On	Encender
+Turn Off	Desactivar
+Turn On	Activar
 Uninstall	Desinstalar
 Uninstall Cask	Desinstalar el cask
 Uninstall & Deep Clean	Desinstalar y limpiar a fondo
@@ -585,7 +585,7 @@ Emoji Combo	Combo de emoji
 Open With	Abrir con
 Network	Red
 Tabs	Pestañas
-Root Widgets	Widgets raíz
+Root Widgets	Widgets de la vista raíz
 Window Layout	Diseño de ventanas
 Search audio devices…	Buscar dispositivos de audio…
 Search calculator history…	Buscar en el historial de la calculadora…
@@ -639,7 +639,7 @@ Answer	Respuesta
 Answers	Respuestas
 Clear sky	Despejado
 Search {name} for "{q}"	Buscar «{q}» en {name}
-@weather	el tiempo en *|tiempo en *|clima en *|tiempo *|clima *|pronóstico en *|el clima en *
+@weather	el tiempo en *|tiempo en *|clima en *|tiempo *|clima *|pronóstico en *|pronostico en *|el pronóstico en *|el pronostico en *|el clima en *
 @to	en|a
 @convert	convertir|convierte
 @decimal	,
@@ -652,13 +652,18 @@ Search {name} for "{q}"	Buscar «{q}» en {name}
 @hr	hora|horas
 @min	minuto|minutos
 @s	segundo|segundos
+@cm	centímetro|centimetro|centímetros|centimetros
+@mm	milímetro|milimetro|milímetros|milimetros
+@oz	onza|onzas
+@gal	galón|galon|galones
+@d	día|dia|días|dias
 Couldn’t copy to clipboard	No se pudo copiar al portapapeles
 Pasted image	Imagen pegada
 Copied image	Imagen copiada
 Show in File Explorer	Mostrar en el Explorador de archivos
 Show in Folder	Mostrar en la carpeta
 Switch Output & Input	Cambiar salida y entrada
-Customize Root Widgets	Personalizar widgets raíz
+Customize Root Widgets	Personalizar widgets de la vista raíz
 Refresh Menu Items	Actualizar elementos de menú
 Downloads unavailable in preview	Descargas no disponibles en la vista previa
 Nothing playing	Nada en reproducción
@@ -1389,8 +1394,8 @@ No previous frame to restore	No hay marco anterior que restaurar
 Couldn't move window	No se pudo mover la ventana
 Use in Open Dialog	Usar en el diálogo de apertura
 Copy for Open Dialog	Copiar para el diálogo de apertura
-Reference rate	Tipo de referencia
-Rate	Tipo
+Reference rate	Tipo de cambio de referencia
+Rate	Tipo de cambio
 Review text and languages before translating	Revisa el texto y los idiomas antes de traducir
 Open Browser Tabs	Abrir pestañas del navegador
 Switch to Tab	Cambiar a la pestaña
@@ -1468,8 +1473,8 @@ Press ↵ again to empty trash	Pulsa ↵ de nuevo para vaciar la papelera
 Press ↵ again to confirm	Pulsa ↵ de nuevo para confirmar
 Allow Sleep	Permitir suspensión
 Prevent Sleep	Impedir suspensión
-Your PC stays awake when idle	Tu PC sigue activo cuando está inactivo
-Your Mac stays awake when idle	Tu Mac sigue activo cuando está inactivo
+Your PC stays awake when idle	Tu PC no se suspende aunque no lo uses
+Your Mac stays awake when idle	Tu Mac no se suspende aunque no lo uses
 Showing hidden files in Finder	Archivos ocultos visibles en Finder
 Showing hidden files in Explorer	Archivos ocultos visibles en el Explorador de archivos
 Show or hide hidden files in Explorer	Mostrar u ocultar archivos ocultos en el Explorador de archivos
@@ -1486,7 +1491,7 @@ No notifications to dismiss	No hay notificaciones que descartar
 Dismissed 1 notification	1 notificación descartada
 Toggle Selected Item	Alternar elemento seleccionado
 Toggle App and Files	Alternar app y archivos
-Review Login Items in System Settings	Revisar los elementos de inicio en Ajustes del Sistema
+Review Login Items in System Settings	Revisar los ítems de inicio en Ajustes del Sistema
 Memory	Memoria
 Disk Available	Disco disponible
 Retry Translation	Reintentar traducción
@@ -1532,11 +1537,11 @@ Live Timer	Temporizador activo
 Now Playing	En reproducción
 Price	Cotización
 Your next event in the coming 30 minutes, with Join	Únete a tu próximo evento si empieza en menos de 30 minutos
-Open Weather to set a location · Updates every 15 minutes on Root	Elige un lugar en Tiempo · Se actualiza cada 15 minutos en Inicio
+Open Weather to set a location · Updates every 15 minutes on Root	Elige un lugar en Tiempo · Se actualiza cada 15 minutos en la vista raíz
 The last thing you copied	Lo último que copiaste
 Your latest OpenCode chat	Tu último chat en OpenCode
 Active countdown with one-click Pause	Pausa la cuenta atrás con un clic
 Current track with Play / Pause	Pista actual con controles de reproducción y pausa
 Type a stock or crypto symbol above to change it	Escribe arriba otro símbolo bursátil o de criptomoneda
-Live card from an installed plugin	Tarjeta en vivo de un complemento instalado
+Live card from an installed plugin	Tarjeta en vivo de un plugin instalado
 Data volume	Volumen de datos
