@@ -18,6 +18,7 @@ pub service System {
     fn tz_offset_s() -> i64
     fn weather_locale() -> str
     fn ui_language() -> str
+    fn number_format() -> NumberFormat
     fn should_reduce_motion() -> bool
     fn set_app_icon(slug: str) -> bool
     fn set_dock_icon_visible(host: HostHandle, visible: bool)
@@ -109,6 +110,15 @@ pub layer System.Live: System needs { ui.WindowHost, switchblade_host.DesktopHos
 
     fn ui_language() -> str { HostReadOp.UiLanguage.read(0) }
 
+    fn number_format() -> NumberFormat {
+        match switchblade_host.DesktopHost.number_format() {
+            1 => .Point
+            2 => .Comma
+            3 => .CommaDotGroups
+            _ => .Default
+        }
+    }
+
     fn should_reduce_motion() -> bool {
         switchblade_host.DesktopHost.should_reduce_motion() != 0
     }
@@ -189,6 +199,7 @@ pub layer System.Demo: System {
     fn tz_offset_s() -> i64 { 0 }
     fn weather_locale() -> str { "" }
     fn ui_language() -> str { "en" }
+    fn number_format() -> NumberFormat { .Default }
     fn should_reduce_motion() -> bool { false }
     fn set_app_icon(slug: str) -> bool { let _ = slug; true }
     fn set_dock_icon_visible(host: HostHandle, visible: bool) { let _ = host; let _ = visible }

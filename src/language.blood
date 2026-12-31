@@ -73,17 +73,37 @@ priv fn language_is_french(tag: str) -> bool {
     s == "fr" || s.starts_with("fr-") || s.starts_with("fr_") || s.starts_with("fr.") || s.starts_with("fr@")
 }
 
-priv fn launcher_language(platform: Platform, offscreen: bool) -> str needs { System, std.sys.Env } {
+priv fn launcher_locale(platform: Platform, offscreen: bool) -> str needs { System, std.sys.Env } {
     let forced = std.os.env("SWITCHBLADE_LANGUAGE") ?? ""
-    if forced.len() > 0 { return language_code(forced) }
+    if forced.len() > 0 { return forced }
     // Screenshots and simulations are reproducible regardless of the developer's desktop.
     if offscreen { return "en" }
-    if !platform.is_linux() { return language_code(System.ui_language()) }
+    if !platform.is_linux() { return System.ui_language() }
     for key in ["LC_ALL", "LC_MESSAGES", "LANG"] {
         let value = std.os.env(key) ?? ""
-        if value.len() > 0 { return language_code(value) }
+        if value.len() > 0 { return value }
     }
     "en"
+}
+
+@derive(Copy)
+pub enum NumberFormat { Default, Point, Comma, CommaDotGroups }
+
+pub fn NumberFormat.comma(format: NumberFormat) -> bool {
+    format is .Comma || format is .CommaDotGroups
+}
+
+/// The desktop's number preferences are independent of its UI language. Keep region
+/// hints for deterministic demos and machines without a usable numeric locale.
+priv fn language_numbers(locale: str, system: NumberFormat) -> NumberFormat {
+    if !(system is .Default) { return system }
+    let tag = std.text.replace(std.text.lower(std.text.trim(locale)), "_", "-")
+    let base = std.text.split(std.text.split(tag, ".")[0], "@")[0]
+    match base {
+        "es-mx" | "es-419" | "es-us" | "de-ch" => .Point
+        "es" | "es-es" | "de" | "de-de" => .CommaDotGroups
+        _ => .Default
+    }
 }
 
 /// FooterHint.label doubles as the action identifier. Translate the caption only.

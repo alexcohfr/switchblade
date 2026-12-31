@@ -52,7 +52,8 @@ priv fn register_preferred_hotkey(host: HostHandle, platform: Platform, opts: Cl
 pub fn app_boot(host: HostHandle, args: Vec<str>, options: CliOptions, reuse_host: bool) -> (LauncherState, LauncherViewState) needs { AppServices, std.os.Libc, std.sys.Fs, std.sys.Process, std.sys.Clock, std.sys.Random, std.sys.Env } {
     let platform = Platform.detect()
     let offscreen = options.demo || options.headless
-    let language = launcher_language(platform, offscreen)
+    let locale = launcher_locale(platform, offscreen)
+    let language = language_code(locale)
     let french = language_is_french(language)
     let user_home = get_home_dir()
     let home = get_store_home_dir()
@@ -296,6 +297,7 @@ pub fn app_boot(host: HostHandle, args: Vec<str>, options: CliOptions, reuse_hos
     let vs = LauncherViewState.new()
     vs.french = french
     if language != "en" && !early_quit {
+        st.pack.numbers = language_numbers(locale, if offscreen { NumberFormat.Default } else { System.number_format() })
         let pack = language_cached(home, language)
         if pack.words.len() > 0 {
             app_use_language_pack(mut st, mut vs, move pack)

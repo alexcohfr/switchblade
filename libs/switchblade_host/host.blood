@@ -263,6 +263,7 @@ pub extern service DesktopHost {
 
     /// The preferred UI language tag. Linux reads LC_MESSAGES through the environment instead.
     fn ui_language(mut buf: [u8]) -> u64 = "switchblade_mac_ui_language"
+    fn number_format() -> u64 = "switchblade_mac_number_format"
     /// The temperature unit and region the weather defaults to, as `F|C|-<TAB>REGION`.
     fn weather_locale(mut buf: [u8]) -> u64 = "switchblade_mac_weather_locale"
     /// Shared async HTTP transport and off-thread 0600 image-to-PNG transcoder (posts MENU_HTTP_READY).

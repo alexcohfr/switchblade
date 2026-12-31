@@ -80,6 +80,13 @@ uint64_t switchblade_mac_ui_language(uint8_t *buf, uint64_t cap) {
     return n > 0 ? (uint64_t)(n - 1) : 0;
 }
 
+uint64_t switchblade_mac_number_format(void) {
+    wchar_t decimal[4], group[4];
+    if (GetLocaleInfoEx(LOCALE_NAME_USER_DEFAULT, LOCALE_SDECIMAL, decimal, ARRAYSIZE(decimal)) != 2) return 0;
+    int n = GetLocaleInfoEx(LOCALE_NAME_USER_DEFAULT, LOCALE_STHOUSAND, group, ARRAYSIZE(group));
+    return switchblade_number_format(decimal[0], n == 2 ? group[0] : 0);
+}
+
 uint64_t switchblade_mac_weather_locale(uint8_t *buf, uint64_t cap) {
     if (!buf || cap == 0u) return 0u;
     char pref = '-';

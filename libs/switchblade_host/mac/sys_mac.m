@@ -758,6 +758,15 @@ uint64_t switchblade_mac_ui_language(uint8_t *buf, uint64_t cap) {
     }
 }
 
+uint64_t switchblade_mac_number_format(void) {
+    @autoreleasepool {
+        NSLocale *locale = NSLocale.currentLocale;
+        NSString *decimal = locale.decimalSeparator, *group = locale.groupingSeparator;
+        if (decimal.length != 1) return 0;
+        return switchblade_number_format([decimal characterAtIndex:0], group.length == 1 ? [group characterAtIndex:0] : 0);
+    }
+}
+
 // Language & Region: the Temperature setting ("Fahrenheit"/"Celsius") when set, and the region.
 uint64_t switchblade_mac_weather_locale(uint8_t *buf, uint64_t cap) {
     if (!buf || cap == 0) return 0;

@@ -3,6 +3,8 @@
 #include "os_linux_internal.h"
 #include "os_linux_motion.h"
 #include "os_linux_theme.h"
+#include <langinfo.h>
+#include <locale.h>
 
 bool gui2_linux_has_cmd(const char *cmd) {
     if (!cmd || !cmd[0]) return false;
@@ -676,22 +678,24 @@ uint64_t switchblade_mac_stdin_readline(uint8_t *b, uint64_t c) {
 }
 
 // The launcher reads LC_ALL / LC_MESSAGES / LANG through its environment service.
-uint64_t switchblade_mac_ui_language(uint8_t *b, uint64_t c) {
-    (void)b;
-    (void)c;
-    return 0;
+uint64_t switchblade_mac_ui_language(uint8_t *b, uint64_t c) { (void)b; (void)c; return 0; }
+
+// Honor LC_ALL / LC_NUMERIC / LANG without changing the process-wide locale.
+uint64_t switchblade_mac_number_format(void) {
+    locale_t loc = newlocale(LC_NUMERIC_MASK, "", (locale_t)0);
+    if (!loc) return 0;
+    uint64_t format = switchblade_number_format(*nl_langinfo_l(RADIXCHAR, loc), *nl_langinfo_l(THOUSEP, loc));
+    freelocale(loc);
+    return format;
 }
 
 // The locale the weather defaults to: LC_ALL, then LC_MEASUREMENT, then LANG (no temperature setting).
 uint64_t switchblade_mac_weather_locale(uint8_t *b, uint64_t c) {
     if (!b || c == 0) return 0;
-    const char *names[3] = { "LC_ALL", "LC_MEASUREMENT", "LANG" };
-    const char *loc = "";
-    for (int i = 0; i < 3; i++) {
-        const char *v = getenv(names[i]);
-        if (v && v[0] != 0) { loc = v; break; }
-    }
-    int n = snprintf((char *)b, (size_t)c, "-\t%s", loc);
+    const char *loc = getenv("LC_ALL");
+    if (!loc || !*loc) loc = getenv("LC_MEASUREMENT");
+    if (!loc || !*loc) loc = getenv("LANG");
+    int n = snprintf((char *)b, (size_t)c, "-\t%s", loc ? loc : "");
     if (n <= 0) return 0;
     return (uint64_t)n < c ? (uint64_t)n : c - 1u;
 }
