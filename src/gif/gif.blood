@@ -218,9 +218,9 @@ pub fn GifRequest.duration_ms(r: GifRequest) -> u64 {
 }
 
 /// A short label for the footer and toasts: `@user's post`, the link's host, or the file name.
-pub fn GifSource.label(s: GifSource) -> str {
+pub fn GifSource.label(s: GifSource, french: bool = false) -> str {
     match s {
-        GifSource.XPost { user, media, .. } => if media > 1 { "@$user · video $media" } else { "@$user" }
+        GifSource.XPost { user, media, .. } => if media > 1 { tr(french, "@$user · video $media", "@$user · vidéo $media") } else { "@$user" }
         GifSource.Direct { url } | GifSource.Site { url } => match gif_url_parts(url) {
             .Some((host, _)) => host
             .None => "link"
@@ -318,12 +318,12 @@ pub fn GifTool.name(t: GifTool) -> str {
     }
 }
 
-priv fn gif_install_hint(tool: GifTool, platform: Platform) -> str {
+priv fn gif_install_hint(tool: GifTool, platform: Platform, french: bool = false) -> str {
     let name = tool.name()
-    if platform.is_macos() { "Install it with: brew install $name" }
-    else if platform.is_windows() { "Install it with: winget install $name" }
-    else if tool is GifTool.YtDlp { "Install it with your package manager or: pipx install yt-dlp" }
-    else { "Install it with your package manager, e.g. sudo apt install $name" }
+    if platform.is_macos() { tr(french, "Install it with: brew install $name", "Installez-le avec : brew install $name") }
+    else if platform.is_windows() { tr(french, "Install it with: winget install $name", "Installez-le avec : winget install $name") }
+    else if tool is GifTool.YtDlp { tr(french, "Install it with your package manager or: pipx install yt-dlp", "Installez-le avec votre gestionnaire de paquets ou : pipx install yt-dlp") }
+    else { tr(french, "Install it with your package manager, e.g. sudo apt install $name", "Installez-le avec votre gestionnaire de paquets, p. ex. sudo apt install $name") }
 }
 
 /// True when a run never started because its program is missing.
@@ -332,31 +332,34 @@ priv fn gif_tool_missing(exit_code: u32, output: str) -> bool {
 }
 
 /// What to tell the user when `tool` exited with `exit_code` and printed `output`.
-priv fn gif_tool_error(tool: GifTool, exit_code: u32, output: str, platform: Platform) -> str {
+priv fn gif_tool_error(tool: GifTool, exit_code: u32, output: str, platform: Platform, french: bool = false) -> str {
     let name = tool.name()
-    if gif_tool_missing(exit_code, output) { return "$name isn’t installed. ${gif_install_hint(tool, platform)}" }
-    if exit_code == EXT_EXIT_TIMED_OUT { return "$name took too long. Try a shorter range." }
+    if gif_tool_missing(exit_code, output) {
+        let hint = gif_install_hint(tool, platform, french)
+        return tr(french, "$name isn’t installed. $hint", "$name n’est pas installé. $hint")
+    }
+    if exit_code == EXT_EXIT_TIMED_OUT { return tr(french, "$name took too long. Try a shorter range.", "$name a pris trop de temps. Essayez une plage plus courte.") }
     let first = script_first_line(output)
     match tool {
         GifTool.Curl => match exit_code {
-            6 | 7 => "Couldn’t reach the server. Check your connection."
-            22 => "The link answered with an error. Is the post public?"
-            28 => "The download timed out."
-            63 => "The video is larger than 200 MB."
-            _ => if first.len() > 0 { "Download failed: $first" } else { "Download failed (curl exit $exit_code)." }
+            6 | 7 => tr(french, "Couldn’t reach the server. Check your connection.", "Impossible de joindre le serveur. Vérifiez votre connexion.")
+            22 => tr(french, "The link answered with an error. Is the post public?", "Le lien a renvoyé une erreur. Le post est-il public ?")
+            28 => tr(french, "The download timed out.", "Le téléchargement a expiré.")
+            63 => tr(french, "The video is larger than 200 MB.", "La vidéo dépasse 200 Mo.")
+            _ => if first.len() > 0 { tr(french, "Download failed: $first", "Échec du téléchargement : $first") } else { tr(french, "Download failed (curl exit $exit_code).", "Échec du téléchargement (curl code $exit_code).") }
         }
         GifTool.YtDlp => {
             let err = gif_last_error_line(output)
-            if output.contains("Unsupported URL") { "yt-dlp doesn’t support this site." }
+            if output.contains("Unsupported URL") { tr(french, "yt-dlp doesn’t support this site.", "yt-dlp ne prend pas en charge ce site.") }
             else if err.len() > 0 { "yt-dlp: $err" }
             else if first.len() > 0 { "yt-dlp: $first" }
-            else { "yt-dlp failed (exit $exit_code)." }
+            else { tr(french, "yt-dlp failed (exit $exit_code).", "yt-dlp a échoué (code $exit_code).") }
         }
-        GifTool.Ffmpeg => if output.contains("No such filter: 'drawtext'") { "This ffmpeg can’t draw captions (no drawtext). Remove the caption or install an ffmpeg built with freetype." }
-            else if output.contains("Invalid data found") || output.contains("does not contain any stream") { "That file isn’t a video ffmpeg can read." }
-            else if output.contains("No such file or directory") { "The video file is missing." }
+        GifTool.Ffmpeg => if output.contains("No such filter: 'drawtext'") { tr(french, "This ffmpeg can’t draw captions (no drawtext). Remove the caption or install an ffmpeg built with freetype.", "Ce ffmpeg ne peut pas incruster de légendes (pas de drawtext). Retirez la légende ou installez un ffmpeg compilé avec freetype.") }
+            else if output.contains("Invalid data found") || output.contains("does not contain any stream") { tr(french, "That file isn’t a video ffmpeg can read.", "Ce fichier n’est pas une vidéo lisible par ffmpeg.") }
+            else if output.contains("No such file or directory") { tr(french, "The video file is missing.", "Le fichier vidéo est introuvable.") }
             else if first.len() > 0 { "ffmpeg: $first" }
-            else { "ffmpeg failed (exit $exit_code)." }
+            else { tr(french, "ffmpeg failed (exit $exit_code).", "ffmpeg a échoué (code $exit_code).") }
     }
 }
 
@@ -384,14 +387,14 @@ priv fn gif_fxtwitter_url(user: str, id: str) -> str {
 
 /// Pick the video (or X "GIF", which is an MP4) at 1-based `media` (0: the first) from an
 /// api.fxtwitter.com answer: `tweet.media.all[]` entries whose `type` is `video` or `gif`.
-priv fn gif_parse_fxtwitter(raw: str, media: u64) -> FxPick {
-    let root = json_parse(raw) ?? return .Failed { reason: "fxtwitter couldn’t read that post. It may be deleted or private." }
+priv fn gif_parse_fxtwitter(raw: str, media: u64, french: bool = false) -> FxPick {
+    let root = json_parse(raw) ?? return .Failed { reason: tr(french, "fxtwitter couldn’t read that post. It may be deleted or private.", "fxtwitter n’a pas pu lire ce post. Il est peut-être supprimé ou privé.") }
     let code = json_u64(root, "code", 200)
     if code != 200 {
         let msg = json_trimmed(root, "message")
-        return .Failed { reason: if code == 404 { "That post doesn’t exist or is private." } else if msg.len() > 0 { "fxtwitter: $msg" } else { "fxtwitter answered $code." } }
+        return .Failed { reason: if code == 404 { tr(french, "That post doesn’t exist or is private.", "Ce post n’existe pas ou est privé.") } else if msg.len() > 0 { "fxtwitter: $msg" } else { tr(french, "fxtwitter answered $code.", "fxtwitter a répondu $code.") } }
     }
-    let tweet = json_get(root, "tweet") ?? return .Failed { reason: "fxtwitter’s answer has no post." }
+    let tweet = json_get(root, "tweet") ?? return .Failed { reason: tr(french, "fxtwitter’s answer has no post.", "La réponse de fxtwitter ne contient pas de post.") }
     let all = match json_get(tweet, "media") {
         .Some(m) => json_get(m, "all") ?? json_get(m, "videos") ?? std.json.Value.Null
         .None => std.json.Value.Null
@@ -406,8 +409,8 @@ priv fn gif_parse_fxtwitter(raw: str, media: u64) -> FxPick {
         }
     }
     let count = urls.len()
-    if count == 0 { return .Failed { reason: "This post has no video or GIF." } }
+    if count == 0 { return .Failed { reason: tr(french, "This post has no video or GIF.", "Ce post ne contient ni vidéo ni GIF.") } }
     let index = if media == 0 { 1 } else { media }
-    if index > count { return .Failed { reason: if count == 1 { "This post has only one video." } else { "This post has only $count videos." } } }
+    if index > count { return .Failed { reason: if count == 1 { tr(french, "This post has only one video.", "Ce post ne contient qu’une seule vidéo.") } else { tr(french, "This post has only $count videos.", "Ce post ne contient que $count vidéos.") } } }
     .Video { url: urls[index - 1].clone(), index, count }
 }

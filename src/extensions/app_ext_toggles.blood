@@ -7,12 +7,12 @@ namespace switchblade
 priv fn settings_ext_rows(st: LauncherState) -> Vec<ExtToggleRow> {
     if settings_query_is_blank(st.query) {
         if settings_effective_tab(st.panel.settings.tab, st.platform) != SettingsSection.Extensions { return [] }
-        return ext_toggle_rows(st.catalog.exts, st.overrides)
+        return ext_toggle_rows(st.catalog.exts, st.overrides, st.french)
     }
     let terms = split_query_terms(std.text.lower(std.text.trim(st.query)))
     let out: Vec<ExtToggleRow> = []
-    for row in ext_toggle_rows(st.catalog.exts, st.overrides) {
-        let group = if row.ai_group { AI_COMMANDS_TITLE } else { "" }
+    for row in ext_toggle_rows(st.catalog.exts, st.overrides, st.french) {
+        let group = if row.ai_group { if st.french { "Commandes IA" } else { AI_COMMANDS_TITLE } } else { "" }
         let hay = "${row.title} ${row.owner} $group ${OverrideStore.get_alias(st.overrides, row.key)}"
         if row.pack && !row.on {
             for cmd in st.catalog.exts.items {
@@ -55,7 +55,7 @@ priv fn app_toggle_ext_row(mut st: LauncherState, host: HostHandle, i: u64, now_
     st.selected = if lv.count == 0 { 0 } else { std.num.min(st.selected, lv.count - 1) }
     st.scroll_y = lv.clamp(st.scroll_y)
     let target = if row.pack { row.owner.clone() } else { row.title.clone() }
-    app_set_toast(mut st, if on { "$target on" } else { "$target off" }, now_ns)
+    app_set_toast(mut st, if on { tr(st.french, "$target on", "$target activé") } else { tr(st.french, "$target off", "$target désactivé") }, now_ns)
     st.dirty = true
 }
 
@@ -70,7 +70,7 @@ priv fn app_settings_ext_activate(mut st: LauncherState, host: HostHandle, now_n
 /// Open the user extensions folder (creating it first), where a user pack's `switchblade.toml` goes.
 priv fn app_open_extensions_folder(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Fs, std.sys.Clock } {
     if !st.is_live() || st.home.len() == 0 {
-        app_set_toast(mut st, "Extensions folder disabled in demo", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Extensions folder disabled in demo", "Dossier des extensions indisponible en démo"), now_ns)
         return ()
     }
     let dir = host_extensions_dir(st.home)
@@ -85,6 +85,6 @@ priv fn app_open_extensions_folder(mut st: LauncherState, host: HostHandle, now_
         app_hide(mut st, host)
     } else {
         host_log(mut st.logs, "switchblade: failed to open extensions folder ($dir)")
-        app_set_toast(mut st, "Couldn't open extensions folder", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Couldn't open extensions folder", "Impossible d'ouvrir le dossier des extensions"), now_ns)
     }
 }

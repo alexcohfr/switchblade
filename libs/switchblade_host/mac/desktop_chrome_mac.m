@@ -192,22 +192,22 @@ static NSImage *switchblade_status_bar_image(void) {
         [menu addItem:[NSMenuItem separatorItem]];
     }
 
-    NSMenuItem *openItem = [[NSMenuItem alloc] initWithTitle:@"Open Switchblade" action:@selector(onOpenSwitchblade:) keyEquivalent:@""];
+    NSMenuItem *openItem = [[NSMenuItem alloc] initWithTitle:sb_menu_text(@"Open Switchblade") action:@selector(onOpenSwitchblade:) keyEquivalent:@""];
     openItem.target = self;
     [menu addItem:openItem];
 
-    NSMenuItem *settingsItem = [[NSMenuItem alloc] initWithTitle:@"Settings" action:@selector(onOpenSettings:) keyEquivalent:@","];
+    NSMenuItem *settingsItem = [[NSMenuItem alloc] initWithTitle:sb_menu_text(@"Settings") action:@selector(onOpenSettings:) keyEquivalent:@","];
     settingsItem.keyEquivalentModifierMask = NSEventModifierFlagCommand;
     settingsItem.target = self;
     [menu addItem:settingsItem];
 
-    NSMenuItem *hideItem = [[NSMenuItem alloc] initWithTitle:@"Hide Menu Bar Icon" action:@selector(onHideMenuBarIcon:) keyEquivalent:@""];
+    NSMenuItem *hideItem = [[NSMenuItem alloc] initWithTitle:sb_menu_text(@"Hide Menu Bar Icon") action:@selector(onHideMenuBarIcon:) keyEquivalent:@""];
     hideItem.target = self;
     [menu addItem:hideItem];
 
     [menu addItem:[NSMenuItem separatorItem]];
 
-    NSMenuItem *quitItem = [[NSMenuItem alloc] initWithTitle:@"Quit Switchblade" action:@selector(onQuitSwitchblade:) keyEquivalent:@"q"];
+    NSMenuItem *quitItem = [[NSMenuItem alloc] initWithTitle:sb_menu_text(@"Quit Switchblade") action:@selector(onQuitSwitchblade:) keyEquivalent:@"q"];
     quitItem.keyEquivalentModifierMask = NSEventModifierFlagCommand;
     quitItem.target = self;
     [menu addItem:quitItem];

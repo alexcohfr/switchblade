@@ -136,6 +136,8 @@ pub struct SystemCmd {
     pub support: PlatformSupport = PlatformSupport.All
     pub slug: str
     pub title: str
+    /// Canonical English title, preserved when `title` is localized for display.
+    pub english_title: str = ""
     pub title_lower: str
     /// The next action for a stateful command; the searchable title stays stable.
     pub run_label: str = ""
@@ -275,6 +277,7 @@ priv fn cmd_make_with_support(action: SystemAction, support: PlatformSupport, te
         support,
         slug: cmd_slug(action),
         title: text.title.clone(),
+        english_title: text.title.clone(),
         title_lower: std.text.lower(text.title),
         run_label: if action is SystemAction.KeepAwake { keep_awake_action(false) } else { "" },
         ws_mask: compute_word_starts(text.title),

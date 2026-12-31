@@ -39,7 +39,7 @@ priv fn csv_pick_delimiter(body: str, path_hint: str) -> u8 {
 /// Parse RFC 4180 records separated by `delim`. Normalizes `\r\n` to `\n` inside quoted fields,
 /// drops completely blank unquoted lines, and caps total rows at `max_rows` (returning `.Err` on
 /// malformed quoting or overflow).
-priv fn csv_parse_rows(body: str, delim: u8, max_rows: u64) -> Result<Vec<Vec<str>>, str> {
+priv fn csv_parse_rows(body: str, delim: u8, max_rows: u64, french: bool = false) -> Result<Vec<Vec<str>>, str> {
     let rows: Vec<Vec<str>> = []
     let i: u64 = 0
     let n = body.len()
@@ -85,7 +85,7 @@ priv fn csv_parse_rows(body: str, delim: u8, max_rows: u64) -> Result<Vec<Vec<st
                         i += 1
                     }
                 }
-                if !closed { return .Err("Malformed CSV: unclosed quoted field") }
+                if !closed { return .Err(tr(french, "Malformed CSV: unclosed quoted field", "CSV mal formé : guillemet non fermé")) }
                 row.push(bytes_into_str(buf))
                 if i >= n {
                     row_done = true
@@ -98,14 +98,14 @@ priv fn csv_parse_rows(body: str, delim: u8, max_rows: u64) -> Result<Vec<Vec<st
                     i += 1
                     row_done = true
                 } else {
-                    return .Err("Malformed CSV: unexpected character after closing quote")
+                    return .Err(tr(french, "Malformed CSV: unexpected character after closing quote", "CSV mal formé : caractère inattendu après le guillemet fermant"))
                 }
             } else {
                 let start = i
                 while i < n {
                     let b = body.byte(i)
                     if b == delim || b == '\n' || b == '\r' { break () }
-                    if b == '"' { return .Err("Malformed CSV: quote inside unquoted field") }
+                    if b == '"' { return .Err(tr(french, "Malformed CSV: quote inside unquoted field", "CSV mal formé : guillemet dans un champ non délimité")) }
                     i += 1
                 }
                 row.push(body[start..i].clone())
@@ -174,7 +174,7 @@ priv fn import_looks_like_csv_header(raw: str) -> bool {
     }
 }
 
-priv fn csv_push_row(row: Vec<str>, row_num: u64, cols: CsvColumns, mut batch: MigrationBatch) {
+priv fn csv_push_row(row: Vec<str>, row_num: u64, cols: CsvColumns, mut batch: MigrationBatch, french: bool = false) {
     let raw_name = csv_cell(row, cols.name)
     let raw_kw = csv_cell(row, cols.keyword)
     let raw_text = csv_cell(row, cols.text)
@@ -187,16 +187,17 @@ priv fn csv_push_row(row: Vec<str>, row_num: u64, cols: CsvColumns, mut batch: M
     } else if std.text.trim(raw_kw).len() > 0 {
         import_line(raw_kw)
     } else {
-        "Row $row_num"
+        tr(french, "Row $row_num", "Ligne $row_num")
     }
+    let skip_lead = tr(french, "Skip", "Ignorer")
     if has_text && has_url {
         batch.rejected += 1
-        batch.skips.push("Skip   $label   ·   Row has both text and URL")
+        batch.skips.push("$skip_lead   $label   ·   ${tr(french, "Row has both text and URL", "La ligne contient à la fois du texte et une URL")}")
         return ()
     }
     if !has_text && !has_url {
         batch.rejected += 1
-        batch.skips.push("Skip   $label   ·   Missing text or URL")
+        batch.skips.push("$skip_lead   $label   ·   ${tr(french, "Missing text or URL", "Texte ou URL manquant")}")
         return ()
     }
     let kw_opt = if raw_kw.len() == 0 { MigOptStr.Missing } else { MigOptStr.Present { value: raw_kw.clone() } }
@@ -204,7 +205,7 @@ priv fn csv_push_row(row: Vec<str>, row_num: u64, cols: CsvColumns, mut batch: M
         .Some(k) => k
         .None => {
             batch.rejected += 1
-            batch.skips.push("Skip   $label   ·   Invalid keyword")
+            batch.skips.push("$skip_lead   $label   ·   ${tr(french, "Invalid keyword", "Mot-clé invalide")}")
             return ()
         }
     }
@@ -218,7 +219,7 @@ priv fn csv_push_row(row: Vec<str>, row_num: u64, cols: CsvColumns, mut batch: M
         .Some(n) => n
         .None => {
             batch.rejected += 1
-            batch.skips.push("Skip   $label   ·   Missing or invalid name")
+            batch.skips.push("$skip_lead   $label   ·   ${tr(french, "Missing or invalid name", "Nom manquant ou invalide")}")
             return ()
         }
     }
@@ -228,42 +229,42 @@ priv fn csv_push_row(row: Vec<str>, row_num: u64, cols: CsvColumns, mut batch: M
         } else {
             MigOptStr.Present { value: raw_app }
         }
-        match mig_build_quicklink(name, std.text.trim(kw), raw_url, app_opt) {
+        match mig_build_quicklink(name, std.text.trim(kw), raw_url, app_opt, french) {
             .Some(item) => batch.items.push(item)
             .None => {
                 let low = std.text.lower(std.text.trim(raw_url))
                 let reason = if low.starts_with("http://") || low.starts_with("https://") {
-                    "Invalid web address or link fields"
+                    tr(french, "Invalid web address or link fields", "Adresse web ou champs de lien invalides")
                 } else {
-                    "Only HTTP and HTTPS links are supported"
+                    tr(french, "Only HTTP and HTTPS links are supported", "Seuls les liens HTTP et HTTPS sont pris en charge")
                 }
                 batch.rejected += 1
-                batch.skips.push("Skip   $label   ·   $reason")
+                batch.skips.push("$skip_lead   $label   ·   $reason")
             }
         }
     } else {
-        match mig_build_snippet(name, kw, raw_text) {
+        match mig_build_snippet(name, kw, raw_text, french) {
             .Some(item) => batch.items.push(item)
             .None => {
                 batch.rejected += 1
-                batch.skips.push("Skip   $label   ·   Missing or invalid snippet fields")
+                batch.skips.push("$skip_lead   $label   ·   ${tr(french, "Missing or invalid snippet fields", "Champs d’extrait manquants ou invalides")}")
             }
         }
     }
 }
 
 /// Decode a CSV or TSV export into a `MigrationBatch`.
-priv fn import_csv_decode(raw: str, path_hint: str) -> MigrationBatch {
+priv fn import_csv_decode(raw: str, path_hint: str, french: bool = false) -> MigrationBatch {
     if raw.len() > MIGRATION_MAX_RAW_BYTES {
-        return MigrationBatch { issue: "Choose an export file up to 1 MiB" }
+        return MigrationBatch { issue: tr(french, "Choose an export file up to 1 MiB", "Choisissez un fichier d’export jusqu’à 1 MiB") }
     }
     if std.text.find_byte_in(raw, 0, raw.len(), 0) < raw.len() {
-        return MigrationBatch { issue: "Invalid CSV: contains NUL byte" }
+        return MigrationBatch { issue: tr(french, "Invalid CSV: contains NUL byte", "CSV invalide : contient un octet NUL") }
     }
     let body = mig_strip_bom(raw)
     let delim = csv_pick_delimiter(body, path_hint)
     // Allow 1 header row + MIGRATION_MAX_ITEMS data rows.
-    let rows = match csv_parse_rows(body, delim, MIGRATION_MAX_ITEMS + 1) {
+    let rows = match csv_parse_rows(body, delim, MIGRATION_MAX_ITEMS + 1, french) {
         .Ok(r) => r
         .Err(msg) => return MigrationBatch { issue: msg }
     }
@@ -272,26 +273,26 @@ priv fn import_csv_decode(raw: str, path_hint: str) -> MigrationBatch {
     match csv_detect_header(rows[0]) {
         .Some(cols) => {
             if rows.len() - 1 > MIGRATION_MAX_ITEMS {
-                return MigrationBatch { issue: "Choose at most 2,000 entries" }
+                return MigrationBatch { issue: tr(french, "Choose at most 2,000 entries", "Choisissez au maximum 2 000 entrées") }
             }
             for i: u64 in 1..rows.len() {
-                csv_push_row(rows[i], i + 1, cols, mut batch)
+                csv_push_row(rows[i], i + 1, cols, mut batch, french)
             }
         }
         .None => {
             if rows[0].len() != 2 {
-                return MigrationBatch { issue: "CSV needs a recognized header row or 2 columns (keyword,text)" }
+                return MigrationBatch { issue: tr(french, "CSV needs a recognized header row or 2 columns (keyword,text)", "Le CSV doit avoir une ligne d’en-tête reconnue ou 2 colonnes (keyword,text)") }
             }
             if rows.len() > MIGRATION_MAX_ITEMS {
-                return MigrationBatch { issue: "Choose at most 2,000 entries" }
+                return MigrationBatch { issue: tr(french, "Choose at most 2,000 entries", "Choisissez au maximum 2 000 entrées") }
             }
             let cols = CsvColumns { keyword: .Some(0), text: .Some(1) }
             for i: u64 in 0..rows.len() {
                 if rows[i].len() != 2 {
                     batch.rejected += 1
-                    batch.skips.push("Skip   Row ${i + 1}   ·   Expected 2 columns (keyword,text)")
+                    batch.skips.push("${tr(french, "Skip", "Ignorer")}   ${tr(french, "Row", "Ligne")} ${i + 1}   ·   ${tr(french, "Expected 2 columns (keyword,text)", "2 colonnes attendues (keyword,text)")}")
                 } else {
-                    csv_push_row(rows[i], i + 1, cols, mut batch)
+                    csv_push_row(rows[i], i + 1, cols, mut batch, french)
                 }
             }
         }

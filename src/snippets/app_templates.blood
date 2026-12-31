@@ -35,7 +35,7 @@ priv fn app_template_still_current(st: LauncherState) -> bool {
 priv fn app_refresh_catalog_targets(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !app_template_still_current(st) {
         app_template_form_close(mut st)
-        app_set_toast(mut st, "Template changed. Open it again.", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Template changed. Open it again.", "Le modèle a changé. Rouvrez-le."), now_ns)
     }
     if st.input.active_arg is .Some(StagedRootArg.Quicklink { ql }) {
         let i = ql.id.raw.to_u64()
@@ -77,7 +77,7 @@ priv fn app_open_quicklink_template(mut st: LauncherState, ql: Quicklink, query:
     let spec = tpl_collect_fields(ql.url)
     if spec.fields.len() == 0 && !quicklink_takes_query(ql) { return () }
     ActionsMenuState.close(mut st.overlay.actions)
-    TemplateFormState.open_quicklink(mut st.overlay.tpl_form, ql, query, copy_only, move spec)
+    tpl_open_quicklink(mut st.overlay.tpl_form, ql, query, copy_only, move spec, st.french)
     st.dirty = true
 }
 
@@ -100,7 +100,7 @@ priv fn app_try_open_root_quicklink_template(mut st: LauncherState, row_idx: u64
     if !quicklink_has_args(ql) && !(copy_only && st.rows[row_idx].quicklink_takes_arg) { return false }
     if root_has_staged_ql(st) {
         if std.text.trim(st.query).len() == 0 {
-            app_set_toast(mut st, "Type a search query first", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Type a search query first", "Saisissez d’abord une requête de recherche"), now_ns)
             return true
         }
         app_open_quicklink_template(mut st, ql, st.query.clone(), copy_only)
@@ -121,12 +121,12 @@ priv fn app_try_open_root_quicklink_template(mut st: LauncherState, row_idx: u64
 priv fn app_template_form_submit(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !app_template_still_current(st) {
         app_template_form_close(mut st)
-        return app_set_toast(mut st, "Template changed. Open it again.", now_ns)
+        return app_set_toast(mut st, st.pack.ui(st.french, "Template changed. Open it again.", "Le modèle a changé. Rouvrez-le."), now_ns)
     }
     if TemplateFormState.first_missing(st.overlay.tpl_form) is .Some(idx) {
         let label = st.overlay.tpl_form.fields[idx].name.clone()
         st.overlay.tpl_form.active = idx
-        st.overlay.tpl_form.note = "Enter $label"
+        st.overlay.tpl_form.note = tr(st.french, "Enter $label", "Saisissez $label")
         st.dirty = true
         return ()
     }
@@ -142,9 +142,9 @@ priv fn app_template_form_submit(mut st: LauncherState, mut vs: LauncherViewStat
             let clip_truncated = snippet_uses_clipboard(content) && st.catalog.snippet_clip_truncated
             let exp = snippet_expand_with_args(content, ctx, fields, values)
             if exp.text.len() == 0 {
-                app_set_toast(mut st, "$name is empty", now_ns)
+                app_set_toast(mut st, tr(st.french, "$name is empty", "« $name » est vide"), now_ns)
             } else if copy_only {
-                app_copy_to_clipboard(mut st, host, exp.text, snippet_clip_toast("Copied $name", clip_truncated), now_ns)
+                app_copy_to_clipboard(mut st, host, exp.text, snippet_clip_toast(tr(st.french, "Copied $name", "Copié : $name"), clip_truncated, st.french), now_ns)
             } else {
                 app_paste_back_snippet(mut st, host, exp, name, clip_truncated, now_ns)
             }
@@ -152,11 +152,11 @@ priv fn app_template_form_submit(mut st: LauncherState, mut vs: LauncherViewStat
         TemplateTarget.Quicklink { ql, query, copy_only } => {
             let url = quicklink_url_with_args(ql, tpl_quicklink_query(ql, query, values), fields, values)
             if !quicklink_url_allowed(url) {
-                app_set_toast(mut st, "URL must start with https:// or http://", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "URL must start with https:// or http://", "L’URL doit commencer par https:// ou http://"), now_ns)
                 return ()
             }
             if copy_only {
-                app_copy_to_clipboard(mut st, host, url, "Copied URL", now_ns)
+                app_copy_to_clipboard(mut st, host, url, st.pack.ui(st.french, "Copied URL", "URL copiée"), now_ns)
                 host_haptic(host, HapticKind.Alignment)
             } else {
                 let was_staged = root_has_staged_ql(st)
@@ -171,7 +171,7 @@ priv fn app_template_form_submit(mut st: LauncherState, mut vs: LauncherViewStat
                         app_set_query_plain(mut st, "")
                         app_refresh_results(mut st, mut vs, host)
                     }
-                    app_set_toast(mut st, quicklink_opened_toast(ql), now_ns)
+                    app_set_toast(mut st, quicklink_opened_toast(ql, st.french), now_ns)
                 }
             }
         }
@@ -200,7 +200,7 @@ priv fn app_template_form_key(mut st: LauncherState, mut vs: LauncherViewState, 
         st.dirty = true
     } else if m.cmd && key == 'c' {
         let txt = TemplateFormState.selected_text(st.overlay.tpl_form)
-        if txt.len() > 0 { app_copy_to_clipboard(mut st, host, txt, "Copied", now_ns) }
+        if txt.len() > 0 { app_copy_to_clipboard(mut st, host, txt, st.pack.ui(st.french, "Copied", "Copié"), now_ns) }
     } else if m.cmd && key == 'v' {
         let pasted = host_read_paste_line(host)
         if pasted.len() > 0 {

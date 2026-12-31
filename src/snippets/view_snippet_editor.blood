@@ -187,15 +187,15 @@ priv fn view_emit_snip_ed_text(mut vs: LauncherViewState, f: SnippetField, fld: 
 
 /// Render in place of the originating list.
 priv fn render_snippet_editor_view(mut vs: LauncherViewState, ed: SnippetEditorState, toast: str, clip: ui.Rect) needs { TextMeasure } {
-    let title = if ed.editing is Option.Some { "Edit Snippet" } else if ed.from_clip { "Save as Snippet" } else { "Create Snippet" }
+    let title = if ed.editing is Option.Some { vs.pack.ui(vs.french, "Edit Snippet", "Modifier l’extrait") } else if ed.from_clip { vs.pack.ui(vs.french, "Save as Snippet", "Enregistrer comme extrait") } else { vs.pack.ui(vs.french, "Create Snippet", "Créer un extrait") }
     view_emit_back_btn(mut vs, clip)
     view_text(mut vs, ui.Rect { x: MODE_SEARCH_X, y: 17.0, w: 300.0, h: 22.0 }, clip, title, size: TYPE_HEADLINE, weight: 1, ink: Ink.Title, state: State.Selected)
     for f in SNIP_ED_FIELDS {
         let (label, placeholder) = match f {
-            SnippetField.Name => ("Name", "Standup update"),
-            SnippetField.Keyword => ("Keyword", "Optional, e.g. ;standup"),
-            SnippetField.Content => ("Text", "Type your snippet or insert a placeholder below"),
-            SnippetField.Symbol => ("Symbol", "Optional, e.g. text.quote"),
+            SnippetField.Name => (vs.pack.ui(vs.french, "Name", "Nom"), vs.pack.ui(vs.french, "Standup update", "Mise à jour standup")),
+            SnippetField.Keyword => (vs.pack.ui(vs.french, "Keyword", "Mot-clé"), vs.pack.ui(vs.french, "Optional, e.g. ;standup", "Facultatif, p. ex. ;standup")),
+            SnippetField.Content => (vs.pack.ui(vs.french, "Text", "Texte"), vs.pack.ui(vs.french, "Type your snippet or insert a placeholder below", "Saisissez votre extrait ou insérez une variable ci-dessous")),
+            SnippetField.Symbol => (vs.pack.ui(vs.french, "Symbol", "Symbole"), vs.pack.ui(vs.french, "Optional, e.g. text.quote", "Facultatif, p. ex. text.quote")),
         }
         let focused = ed.field == f
         view_emit_snip_ed_well(mut vs, f, label, focused, clip)
@@ -218,12 +218,14 @@ priv fn render_snippet_editor_view(mut vs: LauncherViewState, ed: SnippetEditorS
     if ed.note.len() > 0 {
         view_text(mut vs, note_r, clip, view_fit_text(ed.note, note_r.w, TYPE_UI, 1), size: TYPE_UI, weight: 1, ink: Ink.Warn)
     } else if ed.preview_valid {
-        view_emit_snip_ed_status(mut vs, note_r, clip, ed.preview_issue, ed.preview_line, hovered_token)
+        let pv_issue = if vs.french { snippet_editor_placeholder_issue(ed.content.text, true) } else { ed.preview_issue.clone() }
+        let pv_line = if vs.french { snippet_editor_compute_preview(ed.content.text, pv_issue, true) } else { ed.preview_line.clone() }
+        view_emit_snip_ed_status(mut vs, note_r, clip, pv_issue, pv_line, hovered_token)
     } else if ed.content.text.len() == 0 {
         view_emit_snip_ed_status(mut vs, note_r, clip, "", "", hovered_token)
     } else {
-        let issue = snippet_editor_placeholder_issue(ed.content.text)
-        let preview = snippet_editor_compute_preview(ed.content.text, issue)
+        let issue = snippet_editor_placeholder_issue(ed.content.text, vs.french)
+        let preview = snippet_editor_compute_preview(ed.content.text, issue, vs.french)
         view_emit_snip_ed_status(mut vs, note_r, clip, issue, preview, hovered_token)
     }
     let hints: Vec<FooterHint> = [
@@ -231,30 +233,30 @@ priv fn render_snippet_editor_view(mut vs: LauncherViewState, ed: SnippetEditorS
         FooterHint { label: "Cancel", keys: ["⎋"] },
         FooterHint { label: "Save", keys: ["↵"], primary: true },
     ]
-    view_emit_footer(mut vs, FooterLeft { symbol: "text.quote", label: "Snippets" }, toast, hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "text.quote", label: vs.pack.ui(vs.french, "Snippets", "Extraits") }, toast, hints, clip)
 }
 
 priv fn view_emit_snip_ed_status(mut vs: LauncherViewState, note_r: ui.Rect, clip: ui.Rect, issue: str, preview: str, hovered_token: Option<u64>) needs { TextMeasure } {
     if issue.len() > 0 {
         view_text(mut vs, note_r, clip, view_fit_text(issue, note_r.w, TYPE_CHIP, 1), size: TYPE_CHIP, weight: 1, ink: Ink.Warn)
     } else if hovered_token is .Some(token) {
-        view_text(mut vs, note_r, clip, view_fit_text(snippet_editor_token_help(token), note_r.w, TYPE_CHIP, 0), size: TYPE_CHIP, ink: Ink.Text)
+        view_text(mut vs, note_r, clip, view_fit_text(snippet_editor_token_help(token, vs.french), note_r.w, TYPE_CHIP, 0), size: TYPE_CHIP, ink: Ink.Text)
     } else if preview.len() > 0 {
         view_text(mut vs, note_r, clip, view_fit_text(preview, note_r.w, TYPE_CHIP, 0), size: TYPE_CHIP, ink: Ink.Quiet)
     } else {
         let nl = if vs.linux_keys { "Shift+Enter" } else { "⇧↵" }
-        let tip = "$nl adds a line. Fields: {argument name=\"Name\" default=\"…\"}"
+        let tip = if vs.french { "$nl ajoute une ligne. Champs : {argument name=\"Nom\" default=\"…\"}" } else { "$nl adds a line. Fields: {argument name=\"Name\" default=\"…\"}" }
         view_text(mut vs, note_r, clip, view_fit_text(tip, note_r.w, TYPE_CHIP, 0), size: TYPE_CHIP, ink: Ink.Quiet)
     }
 }
 
-priv fn snip_ed_note(ed: SnippetEditorState, field: SnippetField, redact: bool) -> str {
+priv fn snip_ed_note(ed: SnippetEditorState, field: SnippetField, redact: bool, french: bool) -> str {
     if redact { return "" }
     if field == SnippetField.Name { return ed.note.clone() }
     if field is SnippetField.Content {
-        if ed.preview_valid { return ed.preview_issue.clone() }
+        if ed.preview_valid { return if french { snippet_editor_placeholder_issue(ed.content.text, true) } else { ed.preview_issue.clone() } }
         if ed.content.text.len() == 0 { return "" }
-        return snippet_editor_placeholder_issue(ed.content.text)
+        return snippet_editor_placeholder_issue(ed.content.text, french)
     }
     ""
 }
@@ -262,11 +264,17 @@ priv fn snip_ed_note(ed: SnippetEditorState, field: SnippetField, redact: bool) 
 /// Mirror the visible controls only. Redact clip-derived values in live inspection.
 priv fn ui_emit_snip_editor(ed: SnippetEditorState, redact: bool, vs: LauncherViewState, mut els: Vec<UiElement>) {
     for f in SNIP_ED_FIELDS {
-        let label = match f {
+        let label_en = match f {
             SnippetField.Name => "Name"
             SnippetField.Keyword => "Keyword"
             SnippetField.Content => "Text"
             SnippetField.Symbol => "Symbol"
+        }
+        let label = match f {
+            SnippetField.Name => vs.pack.ui(vs.french, "Name", "Nom")
+            SnippetField.Keyword => vs.pack.ui(vs.french, "Keyword", "Mot-clé")
+            SnippetField.Content => vs.pack.ui(vs.french, "Text", "Texte")
+            SnippetField.Symbol => vs.pack.ui(vs.french, "Symbol", "Symbole")
         }
         let r = snip_ed_field_rect(f)
         let value = if redact {
@@ -279,13 +287,13 @@ priv fn ui_emit_snip_editor(ed: SnippetEditorState, redact: bool, vs: LauncherVi
                 SnippetField.Symbol => ed.symbol.text.clone()
             }
         }
-        els.push(UiElement { ref_id: "snip_ed:${std.text.lower(label)}", role: UiRole.SearchBox, label, value,
-            subtitle: snip_ed_note(ed, f, redact),
+        els.push(UiElement { ref_id: "snip_ed:${std.text.lower(label_en)}", role: UiRole.SearchBox, label, value,
+            subtitle: snip_ed_note(ed, f, redact, vs.french),
             rect: r, selected: ed.field == f, hovered: view_hovered(vs, r) })
     }
     for i in 0..SNIP_ED_TOKENS.len() {
         let r = snip_ed_token_rect(i)
-        els.push(UiElement { ref_id: "snip_ed:token:$i", role: UiRole.Button, label: "Insert ${SNIP_ED_TOKENS[i]}", rect: r, hovered: view_hovered(vs, r) })
+        els.push(UiElement { ref_id: "snip_ed:token:$i", role: UiRole.Button, label: tr(vs.french, "Insert ${SNIP_ED_TOKENS[i]}", "Insérer ${SNIP_ED_TOKENS[i]}"), rect: r, hovered: view_hovered(vs, r) })
     }
     for h in vs.footer_hits {
         let slug = std.text.replace(std.text.lower(h.label), " ", "_")

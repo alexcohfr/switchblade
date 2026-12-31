@@ -23,13 +23,13 @@ priv const SETTINGS_PW_CLEAR_W: f32 = 72.0
 /// light under the pointer. While a filter is active the rows come from every section, so no tab is lit.
 priv fn view_emit_settings_tabs(mut vs: LauncherViewState, s: SettingsSnapshot) needs { TextMeasure } {
     let strip = settings_tab_strip_rect()
-    layout_settings_tabs(mut vs.settings_tabs, s.tabs, s.tab, strip)
+    layout_settings_tabs(mut vs.settings_tabs, s.tabs, s.tab, strip, vs.french, vs.pack)
     for i: u64 in 0..vs.settings_tabs.len() {
         let tab = vs.settings_tabs[i]
         if tab.hit.w == 0.0 { continue }
         let selected = !s.filtering && tab.section == s.tab
         view_emit_header_pill(mut vs, tab.rect, HeaderPill {
-            label: tab.section.title(), quiet: !selected,
+            label: vs.pack.label(tab.section.title_for(vs.french)), quiet: !selected,
             fill: if selected { GlassTone.ControlLit } else { GlassTone.Control },
             ink: if selected { Ink.Title } else { Ink.Quiet },
             hit: Option<ui.Rect>.Some(tab.hit),
@@ -170,6 +170,8 @@ priv fn render_settings_ignored_page(mut vs: LauncherViewState, draft: str, note
         c.empty_status
     } else if total == 1 {
         c.one_status
+    } else if vs.french {
+        "$total ${c.many_noun} pendant l’enregistrement"
     } else {
         "$total ${c.many_noun} skipped while recording"
     }
@@ -199,44 +201,45 @@ priv fn render_settings_ignored_page(mut vs: LauncherViewState, draft: str, note
 /// The OpenCode server URL editor: edits a local draft without ever reading the clipboard on open or Return.
 priv fn render_settings_oc_url_page(mut vs: LauncherViewState, ed: OcUrlEditor, toast: str, clip: ui.Rect) needs { TextMeasure } {
     let configured = ed.saved.len() > 0
-    let status = if ed.status_label.len() > 0 { ed.status_label.clone() } else if configured { "Custom URL" } else { "Auto-discovery" }
-    view_emit_settings_page_header(mut vs, "Server URL", status, clip)
-    view_emit_settings_edit(mut vs, settings_page_input_rect(), ed.draft, "http://127.0.0.1:49374 (leave empty for auto)", ed.cursor, ed.anchor, clip)
+    let status = if ed.status_label.len() > 0 { ed.status_label.clone() } else if configured { vs.pack.ui(vs.french, "Custom URL", "URL personnalisée") } else { vs.pack.ui(vs.french, "Auto-discovery", "Détection automatique") }
+    let title = vs.pack.ui(vs.french, "Server URL", "URL du serveur")
+    view_emit_settings_page_header(mut vs, title, status, clip)
+    view_emit_settings_edit(mut vs, settings_page_input_rect(), ed.draft, vs.pack.ui(vs.french, "http://127.0.0.1:49374 (leave empty for auto)", "http://127.0.0.1:49374 (vide = auto)"), ed.cursor, ed.anchor, clip)
     let tip = if ed.discovered.len() > 0 {
-        "Active endpoint: ${ed.discovered}. Leave empty to auto-discover."
+        tr(vs.french, "Active endpoint: ${ed.discovered}. Leave empty to auto-discover.", "Point de terminaison actif : ${ed.discovered}. Laissez vide pour la détection automatique.")
     } else {
-        "Leave empty to auto-discover via service.json (49374, fallback 4096)."
+        vs.pack.ui(vs.french, "Leave empty to auto-discover via service.json (49374, fallback 4096).", "Laissez vide pour détecter via service.json (49374, repli 4096).")
     }
     view_emit_settings_note(mut vs, ed.note, tip, clip)
     let line = ui.Rect { x: SETTINGS_PAGE_X, y: 164.0, w: SETTINGS_PAGE_W, h: 20.0 }
-    view_text(mut vs, line, clip, "Remote servers", size: TYPE_LABEL, weight: 1, ink: Ink.Title)
-    view_text(mut vs, line.offset(0.0, 26.0), clip, "Enter an http:// or https:// base URL. Put credentials in Server Password.", size: TYPE_LABEL)
+    view_text(mut vs, line, clip, vs.pack.ui(vs.french, "Remote servers", "Serveurs distants"), size: TYPE_LABEL, weight: 1, ink: Ink.Title)
+    view_text(mut vs, line.offset(0.0, 26.0), clip, vs.pack.ui(vs.french, "Enter an http:// or https:// base URL. Put credentials in Server Password.", "Entrez une URL de base http:// ou https://. Indiquez les identifiants dans Mot de passe du serveur."), size: TYPE_LABEL)
     view_text(mut vs, line.offset(0.0, 64.0), clip, "CLI: switchblade ctl opencode-url <url>", size: TYPE_UI, ink: Ink.Faint)
     let hints: Vec<FooterHint> = []
     if configured { hints.push(FooterHint { label: "Reset", keys: ["⌘", "R"] }) }
     hints.push(FooterHint { label: "Cancel", keys: ["⎋"] })
     hints.push(FooterHint { label: "Save", keys: ["↵"], primary: true })
-    view_emit_footer(mut vs, FooterLeft { symbol: "server.rack", label: "Server URL" }, toast, hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "server.rack", label: title }, toast, hints, clip)
 }
 
 /// Searchable live model/variant picker when connected, or manual `provider/model#variant` editor offline.
 priv fn render_settings_ai_model_page(mut vs: LauncherViewState, ed: AiModelEditor, toast: str, clip: ui.Rect) needs { TextMeasure } {
-    let title = SettingRow.AiCommandsModel.title()
+    let title = vs.pack.ui(vs.french, "Default AI Command Model", "Modèle IA par défaut")
     let configured = ed.saved.len() > 0
-    let hdr_status = if configured { "Custom default" }
-        else if ed.default_label.len() > 0 { "Server default · ${ed.default_label}" }
-        else { "Server default" }
+    let hdr_status = if configured { vs.pack.ui(vs.french, "Custom default", "Défaut personnalisé") }
+        else if ed.default_label.len() > 0 { tr(vs.french, "Server default · ${ed.default_label}", "Défaut du serveur · ${ed.default_label}") }
+        else { vs.pack.ui(vs.french, "Server default", "Défaut du serveur") }
     view_emit_settings_page_header(mut vs, title, hdr_status, clip)
-    let ph = if ed.has_catalog { "Filter models or type provider/model#variant" } else { "provider/model#variant" }
+    let ph = if ed.has_catalog { vs.pack.ui(vs.french, "Filter models or type provider/model#variant", "Filtrer les modèles ou saisir provider/model#variant") } else { "provider/model#variant" }
     view_emit_settings_edit(mut vs, settings_page_input_rect(), ed.draft, ph, ed.cursor, ed.anchor, clip)
-    let tip = if ed.has_catalog { "Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save." } else { "The variant is optional. For example: provider/model#variant" }
+    let tip = if ed.has_catalog { vs.pack.ui(vs.french, "Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.", "Utilisé pour Ask AI et les commandes IA. ↑↓ pour choisir, ↵ pour enregistrer.") } else { vs.pack.ui(vs.french, "The variant is optional. For example: provider/model#variant", "La variante est facultative. Par exemple : provider/model#variant") }
     view_emit_settings_note(mut vs, ed.note, tip, clip)
     if ed.has_catalog {
         let lv = settings_model_viewport(ed.items.len())
         let (start, shown) = slot_list_window(lv, ed.scroll)
         if shown == 0 {
             let line = ui.Rect { x: SETTINGS_PAGE_X, y: SETTINGS_MODEL_ROW_TOP + 12.0, w: SETTINGS_PAGE_W, h: 20.0 }
-            view_text(mut vs, line, clip, "No matching models. Press ↵ to save a custom provider/model.", size: TYPE_LABEL, ink: Ink.Faint)
+            view_text(mut vs, line, clip, vs.pack.ui(vs.french, "No matching models. Press ↵ to save a custom provider/model.", "Aucun modèle correspondant. Appuyez sur ↵ pour enregistrer un provider/model personnalisé."), size: TYPE_LABEL, ink: Ink.Faint)
         } else {
             for vi in 0..shown {
                 let idx = start + vi
@@ -247,10 +250,10 @@ priv fn render_settings_ai_model_page(mut vs: LauncherViewState, ed: AiModelEdit
         }
     } else {
         let line = ui.Rect { x: SETTINGS_PAGE_X, y: 164.0, w: SETTINGS_PAGE_W, h: 20.0 }
-        view_text(mut vs, line, clip, "How Switchblade chooses a model", size: TYPE_LABEL, weight: 1, ink: Ink.Title)
-        view_text(mut vs, line.offset(0.0, 26.0), clip, "A command’s own model takes priority. Otherwise it uses this default.", size: TYPE_LABEL)
-        view_text(mut vs, line.offset(0.0, 58.0), clip, "Without a default", size: TYPE_UI, weight: 1, ink: Ink.Quiet)
-        view_text(mut vs, line.offset(0.0, 82.0), clip, "Ask AI and AI commands use the OpenCode server’s default model.", size: TYPE_LABEL)
+        view_text(mut vs, line, clip, vs.pack.ui(vs.french, "How Switchblade chooses a model", "Comment Switchblade choisit un modèle"), size: TYPE_LABEL, weight: 1, ink: Ink.Title)
+        view_text(mut vs, line.offset(0.0, 26.0), clip, vs.pack.ui(vs.french, "A command’s own model takes priority. Otherwise it uses this default.", "Le modèle propre à une commande est prioritaire. Sinon, ce défaut s’applique."), size: TYPE_LABEL)
+        view_text(mut vs, line.offset(0.0, 58.0), clip, vs.pack.ui(vs.french, "Without a default", "Sans défaut"), size: TYPE_UI, weight: 1, ink: Ink.Quiet)
+        view_text(mut vs, line.offset(0.0, 82.0), clip, vs.pack.ui(vs.french, "Ask AI and AI commands use the OpenCode server’s default model.", "Ask AI et les commandes IA utilisent le modèle par défaut du serveur OpenCode."), size: TYPE_LABEL)
         view_text(mut vs, line.offset(0.0, 148.0), clip, "CLI: switchblade ai-model --help", size: TYPE_UI, ink: Ink.Faint)
     }
     let hints: Vec<FooterHint> = []
@@ -263,22 +266,23 @@ priv fn render_settings_ai_model_page(mut vs: LauncherViewState, ed: AiModelEdit
 /// The OpenCode server password editor: a masked well (bullets only, never the secret), a quiet
 /// `Clear` while a password is stored, and the calm storage note.
 priv fn render_settings_password_page(mut vs: LauncherViewState, draft: str, has_existing: bool, note: str, toast: str, clip: ui.Rect) needs { TextMeasure } {
-    view_emit_settings_page_header(mut vs, "Server Password", if has_existing { "A password is stored for OpenCode" } else { "No password is stored" }, clip)
-    view_emit_settings_field(mut vs, settings_pw_input_rect(has_existing), oc_password_mask(draft.len()), "Server password", clip)
+    let title = vs.pack.ui(vs.french, "Server Password", "Mot de passe du serveur")
+    view_emit_settings_page_header(mut vs, title, if has_existing { vs.pack.ui(vs.french, "A password is stored for OpenCode", "Un mot de passe est enregistré pour OpenCode") } else { vs.pack.ui(vs.french, "No password is stored", "Aucun mot de passe enregistré") }, clip)
+    view_emit_settings_field(mut vs, settings_pw_input_rect(has_existing), oc_password_mask(draft.len()), vs.pack.ui(vs.french, "Server password", "Mot de passe du serveur"), clip)
     if has_existing {
-        view_emit_header_pill(mut vs, settings_pw_clear_rect(), HeaderPill { label: "Clear", shortcut: "⌘⌫" }, clip)
+        view_emit_header_pill(mut vs, settings_pw_clear_rect(), HeaderPill { label: vs.pack.ui(vs.french, "Clear", "Effacer"), shortcut: "⌘⌫" }, clip)
     }
     let storage_note = if std.os.windows() {
-        "Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account."
+        vs.pack.ui(vs.french, "Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.", "Envoyé en authentification HTTP Basic (utilisateur : opencode). Stocké localement, lisible uniquement par votre compte.")
     } else {
-        "Sent as HTTP Basic auth (user: opencode). Stored locally (0600)."
+        vs.pack.ui(vs.french, "Sent as HTTP Basic auth (user: opencode). Stored locally (0600).", "Envoyé en authentification HTTP Basic (utilisateur : opencode). Stocké localement (0600).")
     }
     view_emit_settings_note(mut vs, note, storage_note, clip)
     let hints: Vec<FooterHint> = []
     if has_existing { hints.push(FooterHint { label: "Clear", keys: ["⌘", "⌫"] }) }
     hints.push(FooterHint { label: "Cancel", keys: ["⎋"] })
     hints.push(FooterHint { label: "Save", keys: ["↵"], primary: true })
-    view_emit_footer(mut vs, FooterLeft { symbol: "key", label: "Server Password" }, toast, hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "key", label: title }, toast, hints, clip)
 }
 
 /// Draw the open Settings sub-view `page` over the whole panel; `glass` is what list rows select on.
@@ -288,30 +292,30 @@ priv fn render_settings_page_view(mut vs: LauncherViewState, page: SettingsPage,
         SettingsPage.IgnoredApps { draft, note, items, scroll } => render_settings_ignored_page(
             mut vs, draft, note, items, scroll,
             IgnoredPageCopy {
-                title: "Ignored Apps",
+                title: vs.pack.ui(vs.french, "Ignored Apps", "Applications ignorées"),
                 symbol: "hand.raised.slash",
-                empty_status: "Nothing is ignored yet",
-                empty_headline: "No ignored apps",
-                one_status: "1 app skipped while recording",
-                many_noun: "apps",
-                empty_hint: "Clips copied from the apps you add here are never recorded",
-                placeholder: if vs.linux_keys && std.os.windows() { "App name or .exe" } else if std.os.linux() { "App ID or window class" } else { "Bundle ID or app name" },
-                tip: if std.os.linux() { "Matches active app on X11, Hyprland, and Sway" } else { "Ignore clips copied from an app" },
+                empty_status: vs.pack.ui(vs.french, "Nothing is ignored yet", "Rien n’est encore ignoré"),
+                empty_headline: vs.pack.ui(vs.french, "No ignored apps", "Aucune application ignorée"),
+                one_status: vs.pack.ui(vs.french, "1 app skipped while recording", "1 application ignorée pendant l’enregistrement"),
+                many_noun: vs.pack.ui(vs.french, "apps", "applications ignorées"),
+                empty_hint: vs.pack.ui(vs.french, "Clips copied from the apps you add here are never recorded", "Les éléments copiés depuis les applications ajoutées ici ne sont jamais enregistrés"),
+                placeholder: if vs.linux_keys && std.os.windows() { vs.pack.ui(vs.french, "App name or .exe", "Nom de l’app ou .exe") } else if std.os.linux() { vs.pack.ui(vs.french, "App ID or window class", "ID de l’app ou classe de fenêtre") } else { vs.pack.ui(vs.french, "Bundle ID or app name", "ID de bundle ou nom de l’app") },
+                tip: if std.os.linux() { vs.pack.ui(vs.french, "Matches active app on X11, Hyprland, and Sway", "Correspond à l’app active sous X11, Hyprland et Sway") } else { vs.pack.ui(vs.french, "Ignore clips copied from an app", "Ignorer les éléments copiés depuis une application") },
             },
             toast, full_clip,
         )
         SettingsPage.IgnoredPatterns { draft, note, items, scroll } => render_settings_ignored_page(
             mut vs, draft, note, items, scroll,
             IgnoredPageCopy {
-                title: "Ignored Patterns",
+                title: vs.pack.ui(vs.french, "Ignored Patterns", "Motifs ignorés"),
                 symbol: "text.badge.xmark",
-                empty_status: "No patterns are ignored yet",
-                empty_headline: "No ignored patterns",
-                one_status: "1 pattern skipped while recording",
-                many_noun: "patterns",
-                empty_hint: "Clips matching the patterns you add here are never recorded",
+                empty_status: vs.pack.ui(vs.french, "No patterns are ignored yet", "Aucun motif n’est encore ignoré"),
+                empty_headline: vs.pack.ui(vs.french, "No ignored patterns", "Aucun motif ignoré"),
+                one_status: vs.pack.ui(vs.french, "1 pattern skipped while recording", "1 motif ignoré pendant l’enregistrement"),
+                many_noun: vs.pack.ui(vs.french, "patterns", "motifs ignorés"),
+                empty_hint: vs.pack.ui(vs.french, "Clips matching the patterns you add here are never recorded", "Les éléments correspondant aux motifs ajoutés ici ne sont jamais enregistrés"),
                 placeholder: "sk-*, ghp_*, Bearer *, ^secret",
-                tip: "Use * wildcards, e.g. sk-*, ghp_*, Bearer *",
+                tip: vs.pack.ui(vs.french, "Use * wildcards, e.g. sk-*, ghp_*, Bearer *", "Utilisez des jokers *, par ex. sk-*, ghp_*, Bearer *"),
             },
             toast, full_clip,
         )

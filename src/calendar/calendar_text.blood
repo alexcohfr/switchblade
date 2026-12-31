@@ -1,0 +1,168 @@
+/// Localized calendar and schedule copy: day headers, clocks, durations, relative badges, toasts.
+/// Every `_lang` twin keeps English when `french` is false and translates when it is true.
+namespace switchblade
+
+priv const CAL_FR_WEEKDAY_SHORT: [str; 7] = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."]
+priv const CAL_FR_WEEKDAY_LONG: [str; 7] = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
+priv const CAL_FR_MONTH_SHORT: [str; 12] = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+priv const CAL_FR_MONTH_LONG: [str; 12] = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+
+@budget(max_heap_allocs: 0)
+priv fn cal_fr_weekday_short(z: i64) -> str { CAL_FR_WEEKDAY_SHORT[weekday_index(z)] }
+
+@budget(max_heap_allocs: 0)
+priv fn cal_fr_weekday_long(z: i64) -> str { CAL_FR_WEEKDAY_LONG[weekday_index(z)] }
+
+@budget(max_heap_allocs: 0)
+priv fn cal_fr_month_short(m: u64) -> str { CAL_FR_MONTH_SHORT[if m >= 1 && m <= 12 { m - 1 } else { 11 }] }
+
+@budget(max_heap_allocs: 0)
+priv fn cal_fr_month_long(m: u64) -> str { CAL_FR_MONTH_LONG[if m >= 1 && m <= 12 { m - 1 } else { 11 }] }
+
+/// "Today", "Tomorrow", "Fri, Jan 1" or French "Aujourd’hui", "Demain", "ven. 1 janv.".
+priv fn sched_day_header_lang(day_z: i64, today_z: i64, french: bool) -> str {
+    if day_z == today_z {
+        tr(french, "Today", "Aujourd’hui")
+    } else if day_z == today_z + 1 {
+        tr(french, "Tomorrow", "Demain")
+    } else if french {
+        let (y, m, d) = civil_from_days(day_z)
+        let (ty, _, _) = civil_from_days(today_z)
+        let wd = cal_fr_weekday_short(day_z)
+        let mn = cal_fr_month_short(m)
+        if y != ty { "$wd $d $mn $y" } else { "$wd $d $mn" }
+    } else {
+        let (y, m, d) = civil_from_days(day_z)
+        let (ty, _, _) = civil_from_days(today_z)
+        let wd = weekday_name(day_z)
+        let mn = month_name(m)
+        if y != ty { "$wd, $mn $d, $y" } else { "$wd, $mn $d" }
+    }
+}
+
+/// Local wall clock: English "4:43 PM", French 24-hour "16:43".
+priv fn sched_format_clock_lang(epoch_s: i64, tz_offset_s: i64, french: bool) -> str {
+    if french {
+        dt_hm24(dt_floor_mod(epoch_s + tz_offset_s, DT_DAY_S))
+    } else {
+        dt_clock12(dt_floor_div(epoch_s + tz_offset_s, 60))
+    }
+}
+
+priv fn sched_time_range_lang(ev: ScheduleEvent, tz_offset_s: i64, french: bool) -> str {
+    if ev.all_day {
+        tr(french, "All Day", "Toute la journée")
+    } else {
+        let s_tz = ev.start_tz(tz_offset_s)
+        let e_tz = ev.end_tz(tz_offset_s)
+        "${sched_format_clock_lang(ev.start_s, s_tz, french)} – ${sched_format_clock_lang(ev.end_s, e_tz, french)}"
+    }
+}
+
+/// "45m", "2h 51m" in English; "45 min", "2 h 51 min" in French.
+priv fn sched_duration_m_lang(mins: i64, french: bool) -> str {
+    if !french {
+        if mins < 60 { return "${mins}m" }
+        return dt_duration_hm(mins * 60)
+    }
+    if mins < 60 { return "${mins} min" }
+    let h = mins / 60
+    let m = mins % 60
+    if m == 0 { "${h} h" } else { "${h} h ${m} min" }
+}
+
+priv fn sched_relative_badge_lang(ev: ScheduleEvent, now_s: i64, french: bool) -> str {
+    if ev.all_day {
+        ""
+    } else if now_s >= ev.start_s && now_s < ev.end_s {
+        let rem_m = (ev.end_s - now_s + 59) / 60
+        tr(french, "Now · ${sched_duration_m_lang(rem_m, false)} left", "En cours · reste ${sched_duration_m_lang(rem_m, true)}")
+    } else if ev.start_s > now_s && ev.start_s - now_s <= 14400 {
+        let mins = (ev.start_s - now_s + 59) / 60
+        tr(french, "In ${sched_duration_m_lang(mins, false)}", "Dans ${sched_duration_m_lang(mins, true)}")
+    } else {
+        ""
+    }
+}
+
+priv fn schedule_late_message_lang(ev: ScheduleEvent, tz_offset_s: i64, french: bool) -> str {
+    if french {
+        let at = sched_format_clock_lang(ev.start_s, ev.start_tz(tz_offset_s), true)
+        "Je suis un peu en retard pour notre réunion de $at. Commencez sans moi, je vous rejoins dès que possible."
+    } else {
+        let at = sched_format_clock_lang(ev.start_s, ev.start_tz(tz_offset_s), false)
+        "I’m running a few minutes late for our $at meeting. Please go ahead without me."
+    }
+}
+
+priv fn sched_unavailable_copy_lang(p: Platform, french: bool) -> (str, str) {
+    if p is Platform.Windows {
+        (tr(french, "Calendar unavailable", "Calendrier indisponible"), tr(french, "Schedule reads classic Outlook on Windows. Open Outlook or install it to view events.", "L’agenda lit Outlook classique sous Windows. Ouvrez Outlook ou installez-le pour voir vos événements."))
+    } else {
+        (tr(french, "Calendar unavailable", "Calendrier indisponible"), tr(french, "No local calendar provider is available on this PC.", "Aucun fournisseur de calendrier local n’est disponible sur ce PC."))
+    }
+}
+
+priv fn sched_unavailable_toast_lang(p: Platform, french: bool) -> str {
+    if p is Platform.Windows { tr(french, "Calendar unavailable · classic Outlook required", "Calendrier indisponible · Outlook classique requis") } else { tr(french, "Calendar unavailable", "Calendrier indisponible") }
+}
+
+priv fn video_provider_join_label_lang(p: VideoProvider, french: bool) -> str {
+    match p {
+        VideoProvider.GoogleMeet => tr(french, "Join Meet", "Rejoindre Meet"),
+        VideoProvider.Zoom => tr(french, "Join Zoom", "Rejoindre Zoom"),
+        VideoProvider.Teams => tr(french, "Join Teams", "Rejoindre Teams"),
+        VideoProvider.FaceTime => tr(french, "Join FaceTime", "Rejoindre FaceTime"),
+        VideoProvider.None => tr(french, "Open", "Ouvrir"),
+    }
+}
+
+/// "45m", "1h 30m" in English; "45 min", "1 h 30 min" in French.
+priv fn cal_fmt_dur_lang(mins: u64, french: bool) -> str {
+    if !french { return cal_fmt_dur(mins) }
+    let h = mins / 60
+    let m = mins % 60
+    if h == 0 { "${m} min" } else if m == 0 { "${h} h" } else { "${h} h ${m} min" }
+}
+
+/// "Every weekday", "Every Mon, Wed, Fri" or French "En semaine", "Tous les lun., mer., ven.".
+priv fn cal_weekly_label_lang(mask: u8, french: bool) -> str {
+    if mask == 0x3e { return tr(french, "Every weekday", "En semaine") }
+    if mask == 0x41 { return tr(french, "Every weekend", "Le week-end") }
+    let names: Vec<str> = []
+    // Day 3 of the civil epoch (1970-01-04) was a Sunday, so 3 + bit names that weekday.
+    for w: i64 in 0..7 {
+        if (mask & cal_weekday_bit(w)) != 0 {
+            if french { names.push(cal_fr_weekday_short(3 + w)) } else { names.push(weekday_name(3 + w)) }
+        }
+    }
+    if names.len() == 0 { return tr(french, "Weekly", "Chaque semaine") }
+    if french { "Tous les ${std.text.join(names, ", ")}" } else { "Every ${std.text.join(names, ", ")}" }
+}
+
+pub fn CalendarDraft.repeat_label_lang(d: CalendarDraft, french: bool) -> str {
+    match d.recurrence {
+        CalendarRecurrence.None => tr(french, "Never", "Jamais"),
+        CalendarRecurrence.Daily => tr(french, "Every day", "Tous les jours"),
+        CalendarRecurrence.Weekly => cal_weekly_label_lang(d.weekday_mask, french),
+        CalendarRecurrence.Monthly => tr(french, "Every month", "Tous les mois"),
+        CalendarRecurrence.Yearly => tr(french, "Every year", "Tous les ans"),
+    }
+}
+
+/// Compact human summary for a draft row ("Tomorrow · 1:00 PM – 2:00 PM (1h)" / French 24-hour).
+pub fn CalendarDraft.summary(d: CalendarDraft, today_z: i64, french: bool = false) -> str {
+    let day_z = days_from_civil(d.year, d.month, d.day)
+    let head = if d.recurrence is CalendarRecurrence.None { sched_day_header_lang(day_z, today_z, french) } else { CalendarDraft.repeat_label_lang(d, french) }
+    if d.all_day {
+        "${head} · ${tr(french, "All Day", "Toute la journée")}"
+    } else {
+        let start_min = d.hour.to_i64() * 60 + d.minute.to_i64()
+        let end_min = start_min + d.duration_min.to_i64()
+        if french {
+            "${head} · ${dt_hm24(start_min * 60)} – ${dt_hm24((end_min % 1440) * 60)} (${cal_fmt_dur_lang(d.duration_min, true)})"
+        } else {
+            "${head} · ${dt_clock12(start_min)} – ${dt_clock12(end_min)} (${cal_fmt_dur(d.duration_min)})"
+        }
+    }
+}

@@ -202,14 +202,16 @@ pub fn SysMonState.apply(mut s: SysMonState, move cur: SysMonSample) {
 }
 
 /// `"24.6%"` from tenths of a percent.
-priv fn sysmon_fmt_pct(x10: u32) -> str {
-    "${x10 / 10}.${x10 % 10}%"
+priv fn sysmon_fmt_pct(x10: u32, french: bool = false) -> str {
+    if french { "${x10 / 10},${x10 % 10} %" } else { "${x10 / 10}.${x10 % 10}%" }
 }
 
 /// A byte count in `base` steps (1024 for memory, 1000 for disks and links): one decimal under 100.
-priv fn sysmon_fmt_scaled(v: u64, base: u64, unit_suffix: str) -> str {
-    if v < base { return "$v B$unit_suffix" }
-    let units = ["KB", "MB", "GB", "TB", "PB"]
+priv fn sysmon_fmt_scaled(v: u64, base: u64, unit_suffix: str, french: bool) -> str {
+    if v < base { return "$v ${tr(french, "B", "o")}$unit_suffix" }
+    let units = if !french { ["KB", "MB", "GB", "TB", "PB"] }
+        else if base == 1024 { ["Kio", "Mio", "Gio", "Tio", "Pio"] }
+        else { ["Ko", "Mo", "Go", "To", "Po"] }
     let div: u64 = base
     let i: u64 = 0
     while i + 1 < units.len() && v / div >= base {
@@ -217,57 +219,76 @@ priv fn sysmon_fmt_scaled(v: u64, base: u64, unit_suffix: str) -> str {
         i = i + 1
     }
     let x10 = (v / div) * 10 + ((v % div) * 10 + div / 2) / div
-    if x10 >= 1000 { "${x10 / 10} ${units[i]}$unit_suffix" } else { "${x10 / 10}.${x10 % 10} ${units[i]}$unit_suffix" }
+    if x10 >= 1000 { "${x10 / 10} ${units[i]}$unit_suffix" } else { "${x10 / 10}${tr(french, ".", ",")}${x10 % 10} ${units[i]}$unit_suffix" }
 }
 
 /// Memory size in binary steps (`"19.8 GB"`).
-priv fn sysmon_fmt_mem(b: u64) -> str {
-    sysmon_fmt_scaled(b, 1024, "")
+priv fn sysmon_fmt_mem(b: u64, french: bool = false) -> str {
+    sysmon_fmt_scaled(b, 1024, "", french)
 }
 
 /// Disk size in decimal steps, as Finder counts (`"412 GB"`).
-priv fn sysmon_fmt_disk(b: u64) -> str {
-    sysmon_fmt_scaled(b, 1000, "")
+priv fn sysmon_fmt_disk(b: u64, french: bool = false) -> str {
+    sysmon_fmt_scaled(b, 1000, "", french)
 }
 
 /// Link rate in decimal steps (`"1.2 MB/s"`).
-priv fn sysmon_fmt_rate(bps: u64) -> str {
-    sysmon_fmt_scaled(bps, 1000, "/s")
+priv fn sysmon_fmt_rate(bps: u64, french: bool = false) -> str {
+    sysmon_fmt_scaled(bps, 1000, "/s", french)
 }
 
 /// `"2h 12m"`, `"45m"`, or `"—"` when unknown.
-priv fn sysmon_fmt_minutes(mins: i32) -> str {
+priv fn sysmon_fmt_minutes(mins: i32, french: bool = false) -> str {
     if mins < 0 { return "—" }
     let m = mins.to_u64()
-    if m >= 60 { "${m / 60}h ${m % 60}m" } else { "${m}m" }
-}
-
-priv fn sysmon_pressure_label(p: MemPressure) -> str {
-    match p {
-        MemPressure.Normal => "Normal"
-        MemPressure.Warn => "Elevated"
-        MemPressure.Critical => "Critical"
+    if m >= 60 {
+        let h = m / 60
+        let r = m % 60
+        if french { if r == 0 { "$h h" } else { "$h h $r min" } } else { "${h}h ${r}m" }
+    } else if french {
+        "${m} min"
+    } else {
+        "${m}m"
     }
 }
 
-priv fn sysmon_battery_label(b: BatteryInfo) -> str {
+priv fn sysmon_pressure_label(p: MemPressure, french: bool = false) -> str {
+    match p {
+        MemPressure.Normal => tr(french, "Normal", "Normale"),
+        MemPressure.Warn => tr(french, "Elevated", "Élevée"),
+        MemPressure.Critical => tr(french, "Critical", "Critique"),
+    }
+}
+
+/// Lowercase pressure adjective for running text (e.g. "pression élevée").
+priv fn sysmon_pressure_word(p: MemPressure, french: bool = false) -> str {
+    match p {
+        MemPressure.Normal => tr(french, "normal", "normale"),
+        MemPressure.Warn => tr(french, "elevated", "élevée"),
+        MemPressure.Critical => tr(french, "critical", "critique"),
+    }
+}
+
+priv fn sysmon_battery_label(b: BatteryInfo, french: bool = false) -> str {
     match b.state {
-        BatState.Absent => "No battery"
-        BatState.Discharging => "On battery"
-        BatState.Charging => "Charging"
-        BatState.Charged => "Charged"
-        BatState.OnAc => "Not charging"
+        BatState.Absent => tr(french, "No battery", "Aucune batterie"),
+        BatState.Discharging => tr(french, "On battery", "Sur batterie"),
+        BatState.Charging => tr(french, "Charging", "En charge"),
+        BatState.Charged => tr(french, "Charged", "Chargée"),
+        BatState.OnAc => tr(french, "Not charging", "Ne charge pas"),
     }
 }
 
 /// A plain-text summary of the latest figures for Copy Summary.
-priv fn sysmon_summary(s: SysMonState) -> str {
-    let cpu = if s.cpu_hist.len() > 0 { sysmon_fmt_pct(s.cpu_x10) } else { "—" }
-    let mem = if s.mem_total == 0 { "—" } else { "${sysmon_fmt_mem(s.mem_used)} of ${sysmon_fmt_mem(s.mem_total)} (${sysmon_pressure_label(s.pressure)})" }
-    let disk = if s.disk_total == 0 { "—" } else { "${sysmon_fmt_disk(s.disk_free)} free of ${sysmon_fmt_disk(s.disk_total)}" }
-    let bat = if s.bat.state is BatState.Absent { "No battery" } else { "${s.bat.pct}% ${sysmon_battery_label(s.bat)}" }
-    let net = if s.rx_hist.len() > 0 { "↓ ${sysmon_fmt_rate(s.rx_bps)} ↑ ${sysmon_fmt_rate(s.tx_bps)}" } else { "—" }
-    "CPU: $cpu\nMemory: $mem\nDisk: $disk\nBattery: $bat\nNetwork: $net"
+priv fn sysmon_summary(s: SysMonState, french: bool = false) -> str {
+    let cpu = sysmon_cpu_value(s, french)
+    let mem = if s.mem_total == 0 { "—" } else if french { "${sysmon_fmt_mem(s.mem_used, true)} sur ${sysmon_fmt_mem(s.mem_total, true)} (pression ${sysmon_pressure_word(s.pressure, true)})" }
+        else { "${sysmon_fmt_mem(s.mem_used)} of ${sysmon_fmt_mem(s.mem_total)} (${sysmon_pressure_label(s.pressure)})" }
+    let disk = if s.disk_total == 0 { "—" } else if french { "${sysmon_fmt_disk(s.disk_free, true)} libres sur ${sysmon_fmt_disk(s.disk_total, true)}" }
+        else { "${sysmon_fmt_disk(s.disk_free)} free of ${sysmon_fmt_disk(s.disk_total)}" }
+    let bat = if s.bat.state is BatState.Absent { tr(french, "No battery", "Aucune batterie") } else { tr(french, "${s.bat.pct}% ${sysmon_battery_label(s.bat)}", "${s.bat.pct} % ${std.text.lower(sysmon_battery_label(s.bat, true))}") }
+    let net = if s.rx_hist.len() > 0 { "↓ ${sysmon_fmt_rate(s.rx_bps, french)} ↑ ${sysmon_fmt_rate(s.tx_bps, french)}" } else { "—" }
+    tr(french, "CPU: $cpu\nMemory: $mem\nDisk: $disk\nBattery: $bat\nNetwork: $net", "CPU : $cpu\nMémoire : $mem\nDisque : $disk\nBatterie : $bat\nRéseau : $net")
 }
 
 /// A smooth deterministic curve of `n` samples around `mid` swinging by `amp`, for demo histories.

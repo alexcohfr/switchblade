@@ -128,15 +128,16 @@ priv fn ai_command_model(_reg: ExtRegistry, cmd: ExtCmd, setting: str) -> str {
 }
 
 /// Settings shows the saved override, or the resolved OpenCode server default.
-priv fn ai_model_display_label_for(model: str, status: OcServerStatus) -> str {
+priv fn ai_model_display_label_for(model: str, status: OcServerStatus, french: bool = false) -> str {
+    let def = tr(french, "Server default", "Défaut du serveur")
     if ai_model_valid(model) {
         std.text.trim(model)
     } else if status.default_model_name.len() > 0 {
-        "Server default · ${status.default_model_name}"
+        "$def · ${status.default_model_name}"
     } else if status.default_model.len() > 0 {
-        "Server default · ${status.default_model}"
+        "$def · ${status.default_model}"
     } else {
-        "Server default"
+        def
     }
 }
 
@@ -202,10 +203,10 @@ priv fn ai_expand_prompt(template: str, ctx: AiPromptContext, input: ScriptInput
 }
 
 /// "" when a run may start; otherwise the error toast. Nothing selected (or an empty clipboard) never sends.
-priv fn ai_input_error(input: ScriptInput, selection: str, clipboard: str) -> str {
+priv fn ai_input_error(input: ScriptInput, selection: str, clipboard: str, french: bool = false) -> str {
     match input {
-        ScriptInput.Selection => if std.text.trim(selection).len() == 0 { "Select some text first" } else { "" }
-        ScriptInput.Clipboard => if std.text.trim(clipboard).len() == 0 { "Clipboard is empty" } else { "" }
+        ScriptInput.Selection => if std.text.trim(selection).len() == 0 { tr(french, "Select some text first", "Sélectionnez d’abord du texte") } else { "" }
+        ScriptInput.Clipboard => if std.text.trim(clipboard).len() == 0 { tr(french, "Clipboard is empty", "Le presse-papiers est vide") } else { "" }
         ScriptInput.None => ""
     }
 }
@@ -275,8 +276,9 @@ priv fn ai_cmd_wants_selection(cmd: ExtCmd) -> bool {
 
 /// The toast when a finished paste run could not paste (focus moved, the panel is showing, no
 /// Accessibility grant): the answer went to the clipboard instead.
-priv fn ai_paste_fallback_toast(ax_trusted: bool, mod_symbol: str) -> str {
-    if ax_trusted { "Copied the answer — paste with ${mod_symbol}V" } else { "Copied the answer — allow Accessibility to paste" }
+priv fn ai_paste_fallback_toast(ax_trusted: bool, mod_symbol: str, french: bool = false) -> str {
+    if ax_trusted { tr(french, "Copied the answer — paste with ${mod_symbol}V", "Réponse copiée — collez avec ${mod_symbol}V") }
+    else { tr(french, "Copied the answer — allow Accessibility to paste", "Réponse copiée — autorisez l’accès Accessibilité pour coller") }
 }
 
 /// With text selected and an empty query, list the AI commands that read the selection beneath the

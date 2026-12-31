@@ -368,7 +368,7 @@ priv fn esp_read_block_list(lines: Vec<str>, start: u64, parent_indent: u64) -> 
 
 /// Map Espanso placeholders (`{{clipboard}}`, `{{date}}`, `{{time}}`, `$|$`) to Switchblade syntax.
 /// Returns `.Err(reason)` when an unmapped `{{...}}` variable remains so nothing imports broken.
-priv fn esp_rewrite_replace(raw: str) -> Result<str, str> {
+priv fn esp_rewrite_replace(raw: str, french: bool = false) -> Result<str, str> {
     let norm = if raw.contains("\r\n") { std.text.replace(raw, "\r\n", "\n") } else { raw.clone() }
     let buf = std.bytes.Bytes.with_capacity(norm.len())
     let i: u64 = 0
@@ -380,7 +380,7 @@ priv fn esp_rewrite_replace(raw: str) -> Result<str, str> {
         }
         if std.text.matches_at(norm, i, "{{") {
             let close = std.text.find_sub_in(norm, i + 2, norm.len(), "}}") ?? {
-                return .Err("unclosed Espanso variable")
+                return .Err(tr(french, "unclosed Espanso variable", "variable Espanso non fermée"))
             }
             let inner = std.text.trim(norm[i + 2..close])
             if inner == "clipboard" {
@@ -391,7 +391,7 @@ priv fn esp_rewrite_replace(raw: str) -> Result<str, str> {
                 buf.push_str("{time}")
             } else {
                 let preview = mig_token_preview("{{$inner}}")
-                return .Err("unsupported Espanso variable $preview")
+                return .Err(tr(french, "unsupported Espanso variable $preview", "variable Espanso non prise en charge : $preview"))
             }
             i = close + 2
             continue
@@ -402,11 +402,11 @@ priv fn esp_rewrite_replace(raw: str) -> Result<str, str> {
     .Ok(bytes_into_str(buf))
 }
 
-priv fn esp_apply_field(mut m: EspansoMatch, key: str, val: str, key_indent: u64, lines: Vec<str>, next_i: u64, trailing_nl: bool) -> u64 {
+priv fn esp_apply_field(mut m: EspansoMatch, key: str, val: str, key_indent: u64, lines: Vec<str>, next_i: u64, trailing_nl: bool, french: bool = false) -> u64 {
     if key == "trigger" {
         match esp_parse_scalar(val) {
             .Some(v) => m.triggers.push(v)
-            .None => if m.invalid_reason.len() == 0 { m.invalid_reason = "Invalid trigger value" }
+            .None => if m.invalid_reason.len() == 0 { m.invalid_reason = tr(french, "Invalid trigger value", "Valeur de déclencheur invalide") }
         }
         return next_i
     }
@@ -416,20 +416,20 @@ priv fn esp_apply_field(mut m: EspansoMatch, key: str, val: str, key_indent: u64
             let (parsed, after) = esp_read_block_list(lines, next_i, key_indent)
             match parsed {
                 .Some(list) => for t in list { m.triggers.push(t.clone()) }
-                .None => if m.invalid_reason.len() == 0 { m.invalid_reason = "Invalid triggers list" }
+                .None => if m.invalid_reason.len() == 0 { m.invalid_reason = tr(french, "Invalid triggers list", "Liste de déclencheurs invalide") }
             }
             return after
         }
         match esp_parse_flow_list(val) {
             .Some(list) => for t in list { m.triggers.push(t.clone()) }
-            .None => if m.invalid_reason.len() == 0 { m.invalid_reason = "Invalid triggers list" }
+            .None => if m.invalid_reason.len() == 0 { m.invalid_reason = tr(french, "Invalid triggers list", "Liste de déclencheurs invalide") }
         }
         return next_i
     }
     if key == "label" {
         match esp_parse_scalar(val) {
             .Some(v) => m.label = v
-            .None => if m.invalid_reason.len() == 0 { m.invalid_reason = "Invalid label value" }
+            .None => if m.invalid_reason.len() == 0 { m.invalid_reason = tr(french, "Invalid label value", "Valeur de libellé invalide") }
         }
         return next_i
     }
@@ -442,7 +442,7 @@ priv fn esp_apply_field(mut m: EspansoMatch, key: str, val: str, key_indent: u64
         }
         match esp_parse_scalar(val) {
             .Some(v) => { m.replace = v; m.has_replace = true }
-            .None => if m.invalid_reason.len() == 0 { m.invalid_reason = "Invalid replace value" }
+            .None => if m.invalid_reason.len() == 0 { m.invalid_reason = tr(french, "Invalid replace value", "Valeur de remplacement invalide") }
         }
         return next_i
     }
@@ -451,24 +451,24 @@ priv fn esp_apply_field(mut m: EspansoMatch, key: str, val: str, key_indent: u64
         if stripped == "[]" { return next_i }
         let after = if stripped.len() == 0 { esp_skip_children(lines, next_i, key_indent) } else { next_i }
         if stripped.len() > 0 || after > next_i {
-            if m.unsafe_reason.len() == 0 { m.unsafe_reason = "uses vars (dynamic/shell/script)" }
+            if m.unsafe_reason.len() == 0 { m.unsafe_reason = tr(french, "uses vars (dynamic/shell/script)", "utilise vars (dynamique/shell/script)") }
         }
         return after
     }
     if key == "shell" || key == "script" || key == "cmd" {
-        if m.unsafe_reason.len() == 0 { m.unsafe_reason = "uses shell or script" }
+        if m.unsafe_reason.len() == 0 { m.unsafe_reason = tr(french, "uses shell or script", "utilise shell ou script") }
         return esp_skip_children(lines, next_i, key_indent)
     }
     if key == "regex" {
-        if m.unsafe_reason.len() == 0 { m.unsafe_reason = "uses regex trigger" }
+        if m.unsafe_reason.len() == 0 { m.unsafe_reason = tr(french, "uses regex trigger", "utilise un déclencheur regex") }
         return next_i
     }
     if key == "form" || key == "form_fields" {
-        if m.unsafe_reason.len() == 0 { m.unsafe_reason = "uses interactive form" }
+        if m.unsafe_reason.len() == 0 { m.unsafe_reason = tr(french, "uses interactive form", "utilise un formulaire interactif") }
         return esp_skip_children(lines, next_i, key_indent)
     }
     if key == "image_path" {
-        if m.unsafe_reason.len() == 0 { m.unsafe_reason = "uses image_path" }
+        if m.unsafe_reason.len() == 0 { m.unsafe_reason = tr(french, "uses image_path", "utilise image_path") }
         return next_i
     }
     if key == "html" || key == "markdown" {
@@ -487,32 +487,33 @@ priv fn esp_match_label(m: EspansoMatch) -> str {
     "Espanso match"
 }
 
-priv fn esp_emit_match(m: EspansoMatch, mut batch: MigrationBatch, mut unsafe_count: u64) -> bool {
+priv fn esp_emit_match(m: EspansoMatch, mut batch: MigrationBatch, mut unsafe_count: u64, french: bool = false) -> bool {
     let display = import_line(esp_match_label(m))
+    let skip_lead = tr(french, "Skip", "Ignorer")
     if m.unsafe_reason.len() > 0 {
         unsafe_count += 1
         batch.rejected += 1
-        batch.skips.push("Skip   $display   ·   ${m.unsafe_reason}")
+        batch.skips.push("$skip_lead   $display   ·   ${m.unsafe_reason}")
         return true
     }
     if !m.has_replace && m.has_rich {
         unsafe_count += 1
         batch.rejected += 1
-        batch.skips.push("Skip   $display   ·   uses html or markdown replacement")
+        batch.skips.push("$skip_lead   $display   ·   ${tr(french, "uses html or markdown replacement", "utilise un remplacement html ou markdown")}")
         return true
     }
     if m.invalid_reason.len() > 0 || !m.has_replace || m.triggers.len() == 0 {
-        let reason = if m.invalid_reason.len() > 0 { m.invalid_reason.clone() } else { "Missing trigger or replace" }
+        let reason = if m.invalid_reason.len() > 0 { m.invalid_reason.clone() } else { tr(french, "Missing trigger or replace", "Déclencheur ou remplacement manquant") }
         batch.rejected += 1
-        batch.skips.push("Skip   $display   ·   $reason")
+        batch.skips.push("$skip_lead   $display   ·   $reason")
         return true
     }
-    let rewritten = match esp_rewrite_replace(m.replace) {
+    let rewritten = match esp_rewrite_replace(m.replace, french) {
         .Ok(text) => text
         .Err(reason) => {
             unsafe_count += 1
             batch.rejected += 1
-            batch.skips.push("Skip   $display   ·   $reason")
+            batch.skips.push("$skip_lead   $display   ·   $reason")
             return true
         }
     }
@@ -523,7 +524,7 @@ priv fn esp_emit_match(m: EspansoMatch, mut batch: MigrationBatch, mut unsafe_co
             .Some(k) => k
             .None => {
                 batch.rejected += 1
-                batch.skips.push("Skip   $display   ·   Invalid snippet keyword")
+                batch.skips.push("$skip_lead   $display   ·   ${tr(french, "Invalid snippet keyword", "Mot-clé d’extrait invalide")}")
                 continue
             }
         }
@@ -537,15 +538,15 @@ priv fn esp_emit_match(m: EspansoMatch, mut batch: MigrationBatch, mut unsafe_co
             .Some(n) => n
             .None => {
                 batch.rejected += 1
-                batch.skips.push("Skip   $display   ·   Missing or invalid snippet name")
+                batch.skips.push("$skip_lead   $display   ·   ${tr(french, "Missing or invalid snippet name", "Nom d’extrait manquant ou invalide")}")
                 continue
             }
         }
-        match mig_build_snippet(name, kw, rewritten) {
+        match mig_build_snippet(name, kw, rewritten, french) {
             .Some(item) => batch.items.push(item)
             .None => {
                 batch.rejected += 1
-                batch.skips.push("Skip   $display   ·   Missing or invalid snippet fields")
+                batch.skips.push("$skip_lead   $display   ·   ${tr(french, "Missing or invalid snippet fields", "Champs d’extrait manquants ou invalides")}")
             }
         }
     }
@@ -571,12 +572,12 @@ priv fn import_looks_like_espanso(raw: str) -> bool {
 }
 
 /// Decode an Espanso YAML match file into a `MigrationBatch`.
-priv fn import_espanso_decode(raw: str) -> MigrationBatch {
+priv fn import_espanso_decode(raw: str, french: bool = false) -> MigrationBatch {
     if raw.len() > MIGRATION_MAX_RAW_BYTES {
-        return MigrationBatch { issue: "Choose an export file up to 1 MiB" }
+        return MigrationBatch { issue: tr(french, "Choose an export file up to 1 MiB", "Choisissez un fichier d’export jusqu’à 1 MiB") }
     }
     if std.text.find_byte_in(raw, 0, raw.len(), 0) < raw.len() {
-        return MigrationBatch { issue: "Invalid Espanso YAML: contains NUL byte" }
+        return MigrationBatch { issue: tr(french, "Invalid Espanso YAML: contains NUL byte", "YAML Espanso invalide : contient un octet NUL") }
     }
     let body = mig_strip_bom(raw)
     let trailing_nl = body.ends_with("\n")
@@ -598,7 +599,7 @@ priv fn import_espanso_decode(raw: str) -> MigrationBatch {
             continue
         }
         if line.byte(0) == '\t' {
-            return MigrationBatch { issue: "Invalid Espanso YAML: tab indentation is not supported" }
+            return MigrationBatch { issue: tr(french, "Invalid Espanso YAML: tab indentation is not supported", "YAML Espanso invalide : l’indentation par tabulation n’est pas prise en charge") }
         }
         if esp_count_spaces(line) == 0 {
             if esp_split_key_val(line) is .Some((key, val)) && key == "matches" {
@@ -607,7 +608,7 @@ priv fn import_espanso_decode(raw: str) -> MigrationBatch {
                 i += 1
                 if rest == "[]" { continue }
                 if rest.len() > 0 {
-                    return MigrationBatch { issue: "Invalid Espanso YAML: expected a list under matches:" }
+                    return MigrationBatch { issue: tr(french, "Invalid Espanso YAML: expected a list under matches:", "YAML Espanso invalide : liste attendue sous matches:") }
                 }
                 let seq_indent: Option<u64> = .None
                 while i < lines.len() {
@@ -616,7 +617,7 @@ priv fn import_espanso_decode(raw: str) -> MigrationBatch {
                     if ml == "---" || ml == "..." { break () }
                     let sp = esp_count_spaces(ml)
                     if sp < ml.len() && ml.byte(sp) == '\t' {
-                        return MigrationBatch { issue: "Invalid Espanso YAML: tab indentation is not supported" }
+                        return MigrationBatch { issue: tr(french, "Invalid Espanso YAML: tab indentation is not supported", "YAML Espanso invalide : l’indentation par tabulation n’est pas prise en charge") }
                     }
                     let rest_ml = ml[sp..ml.len()]
                     let is_dash = rest_ml == "-" || rest_ml.starts_with("- ")
@@ -631,7 +632,7 @@ priv fn import_espanso_decode(raw: str) -> MigrationBatch {
                         continue
                     }
                     if batch.items.len() + batch.rejected >= MIGRATION_MAX_ITEMS {
-                        return MigrationBatch { issue: "Choose at most 2,000 entries" }
+                        return MigrationBatch { issue: tr(french, "Choose at most 2,000 entries", "Choisissez au maximum 2 000 entrées") }
                     }
                     let m = EspansoMatch {}
                     let after_dash = if rest_ml.len() > 2 { rest_ml[2..rest_ml.len()].clone() } else { "" }
@@ -639,8 +640,8 @@ priv fn import_espanso_decode(raw: str) -> MigrationBatch {
                     i += 1
                     if !esp_is_blank_or_comment(after_dash) {
                         match esp_split_key_val(after_dash) {
-                            .Some((fk, fv)) => i = esp_apply_field(mut m, fk, fv, entry_indent, lines, i, trailing_nl)
-                            .None => m.invalid_reason = "Malformed match entry"
+                            .Some((fk, fv)) => i = esp_apply_field(mut m, fk, fv, entry_indent, lines, i, trailing_nl, french)
+                            .None => m.invalid_reason = tr(french, "Malformed match entry", "Entrée de correspondance mal formée")
                         }
                     }
                     while i < lines.len() {
@@ -651,15 +652,15 @@ priv fn import_espanso_decode(raw: str) -> MigrationBatch {
                         if fsp <= si { break () }
                         let ftext = fl[fsp..fl.len()]
                         match esp_split_key_val(ftext) {
-                            .Some((fk, fv)) => i = esp_apply_field(mut m, fk, fv, fsp, lines, i + 1, trailing_nl)
+                            .Some((fk, fv)) => i = esp_apply_field(mut m, fk, fv, fsp, lines, i + 1, trailing_nl, french)
                             .None => {
-                                if m.invalid_reason.len() == 0 { m.invalid_reason = "Malformed match field" }
+                                if m.invalid_reason.len() == 0 { m.invalid_reason = tr(french, "Malformed match field", "Champ de correspondance mal formé") }
                                 i += 1
                             }
                         }
                     }
-                    if !esp_emit_match(m, mut batch, mut unsafe_count) {
-                        return MigrationBatch { issue: "Choose at most 2,000 entries" }
+                    if !esp_emit_match(m, mut batch, mut unsafe_count, french) {
+                        return MigrationBatch { issue: tr(french, "Choose at most 2,000 entries", "Choisissez au maximum 2 000 entrées") }
                     }
                 }
                 continue
@@ -668,11 +669,10 @@ priv fn import_espanso_decode(raw: str) -> MigrationBatch {
         i += 1
     }
     if !found_matches {
-        return MigrationBatch { issue: "No top-level matches: list found in Espanso YAML" }
+        return MigrationBatch { issue: tr(french, "No top-level matches: list found in Espanso YAML", "Aucune liste matches: au niveau racine dans le YAML Espanso") }
     }
     if unsafe_count > 0 {
-        let noun = if unsafe_count == 1 { "match" } else { "matches" }
-        batch.warnings.push("Skipped $unsafe_count Espanso $noun using vars, scripts, or unsupported features")
+        batch.warnings.push(tr(french, "Skipped $unsafe_count Espanso matches using vars, scripts, or unsupported features", "$unsafe_count correspondances Espanso ignorées (vars, scripts ou fonctions non prises en charge)"))
     }
     batch
 }

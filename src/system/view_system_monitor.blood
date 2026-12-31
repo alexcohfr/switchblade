@@ -125,16 +125,16 @@ priv fn sysmon_pressure_ink(p: MemPressure) -> Ink {
 }
 
 /// The first sample establishes the baseline; leave rates blank until the next sample.
-priv fn sysmon_cpu_value(m: SysMonState) -> str {
-    if m.cpu_hist.len() > 0 { sysmon_fmt_pct(m.cpu_x10) } else { "—" }
+priv fn sysmon_cpu_value(m: SysMonState, french: bool = false) -> str {
+    if m.cpu_hist.len() > 0 { sysmon_fmt_pct(m.cpu_x10, french) } else { "—" }
 }
 
-priv fn sysmon_download_value(m: SysMonState) -> str {
-    if m.rx_hist.len() > 0 { "↓ ${sysmon_fmt_rate(m.rx_bps)}" } else { "—" }
+priv fn sysmon_download_value(m: SysMonState, french: bool = false) -> str {
+    if m.rx_hist.len() > 0 { "↓ ${sysmon_fmt_rate(m.rx_bps, french)}" } else { "—" }
 }
 
-priv fn sysmon_upload_value(m: SysMonState) -> str {
-    if m.tx_hist.len() > 0 { "↑ ${sysmon_fmt_rate(m.tx_bps)}" } else { "" }
+priv fn sysmon_upload_value(m: SysMonState, french: bool = false) -> str {
+    if m.tx_hist.len() > 0 { "↑ ${sysmon_fmt_rate(m.tx_bps, french)}" } else { "" }
 }
 
 /// Readings are shared with inspection. Keep totals and battery estimates in the
@@ -147,30 +147,34 @@ pub struct SysMonStat {
     pub level: Option<u32> = .None
 }
 
-priv fn sysmon_memory(m: SysMonState) -> SysMonStat {
-    if m.mem_total == 0 { return SysMonStat { label: "Memory", value: "—" } }
+priv fn sysmon_memory(m: SysMonState, french: bool = false) -> SysMonStat {
+    let label = tr(french, "Memory", "Mémoire")
+    if m.mem_total == 0 { return SysMonStat { label, value: "—" } }
+    let total = sysmon_fmt_mem(m.mem_total, french)
     SysMonStat {
-        label: "Memory", value: sysmon_fmt_mem(m.mem_used),
-        note: "of ${sysmon_fmt_mem(m.mem_total)} · ${sysmon_pressure_label(m.pressure)} pressure",
+        label, value: sysmon_fmt_mem(m.mem_used, french),
+        note: tr(french, "of $total · ${sysmon_pressure_label(m.pressure)} pressure", "sur $total · pression ${sysmon_pressure_word(m.pressure, true)}"),
         ink: sysmon_pressure_ink(m.pressure),
     }
 }
 
-priv fn sysmon_disk(m: SysMonState) -> SysMonStat {
-    if m.disk_total == 0 { return SysMonStat { label: "Disk Available", value: "—" } }
+priv fn sysmon_disk(m: SysMonState, french: bool = false) -> SysMonStat {
+    let label = tr(french, "Disk Available", "Disponible")
+    if m.disk_total == 0 { return SysMonStat { label, value: "—" } }
+    let total = sysmon_fmt_disk(m.disk_total, french)
     SysMonStat {
-        label: "Disk Available", value: sysmon_fmt_disk(m.disk_free),
-        note: "${sysmon_fmt_disk(m.disk_total)} total",
+        label, value: sysmon_fmt_disk(m.disk_free, french),
+        note: tr(french, "$total total", "$total au total"),
         level: .Some(sysmon_pct_x10(m.disk_free, m.disk_total)),
     }
 }
 
-priv fn sysmon_battery(b: BatteryInfo) -> SysMonStat {
-    let note = if b.time_min >= 0 && b.state is BatState.Charging { "Charging · ${sysmon_fmt_minutes(b.time_min)} to full" }
-        else if b.time_min >= 0 && b.state is BatState.Discharging { "${sysmon_fmt_minutes(b.time_min)} left" }
-        else { sysmon_battery_label(b) }
+priv fn sysmon_battery(b: BatteryInfo, french: bool = false) -> SysMonStat {
+    let note = if b.time_min >= 0 && b.state is BatState.Charging { tr(french, "Charging · ${sysmon_fmt_minutes(b.time_min)} to full", "En charge · ${sysmon_fmt_minutes(b.time_min, true)} avant la charge complète") }
+        else if b.time_min >= 0 && b.state is BatState.Discharging { tr(french, "${sysmon_fmt_minutes(b.time_min)} left", "${sysmon_fmt_minutes(b.time_min, true)} restantes") }
+        else { sysmon_battery_label(b, french) }
     SysMonStat {
-        label: "Battery", value: "${b.pct}%", note,
+        label: tr(french, "Battery", "Batterie"), value: tr(french, "${b.pct}%", "${b.pct} %"), note,
         ink: if b.state is BatState.Discharging && b.pct < 20 { Ink.Danger } else { Ink.Ok },
         level: .Some(b.pct * 10),
     }
@@ -197,11 +201,12 @@ priv fn sysmon_emit_charts(mut vs: LauncherViewState, m: SysMonState, clip: ui.R
     let cpu = sysmon_chart_rect(0)
     let mem = sysmon_chart_rect(1)
     let net = sysmon_chart_rect(2)
-    let memory = sysmon_memory(m)
-    let warning = if memory.ink is Ink.Warn | Ink.Danger { "${sysmon_pressure_label(m.pressure)} pressure" } else { "" }
-    sysmon_emit_reading(mut vs, cpu, "CPU", sysmon_cpu_value(m), "", Ink.Quiet, clip)
-    sysmon_emit_reading(mut vs, mem, memory.label, memory.value, warning, memory.ink, clip)
-    sysmon_emit_reading(mut vs, net, "Network", sysmon_download_value(m), sysmon_upload_value(m), Ink.Quiet, clip)
+    let memory = sysmon_memory(m, vs.french)
+    let pressure = sysmon_pressure_label(m.pressure, vs.french)
+    let warning = if memory.ink is Ink.Warn | Ink.Danger { tr(vs.french, "$pressure pressure", "Pression ${sysmon_pressure_word(m.pressure, true)}") } else { "" }
+    sysmon_emit_reading(mut vs, cpu, "CPU", sysmon_cpu_value(m, vs.french), "", Ink.Quiet, clip)
+    sysmon_emit_reading(mut vs, mem, vs.pack.label(memory.label), memory.value, warning, memory.ink, clip)
+    sysmon_emit_reading(mut vs, net, vs.pack.ui(vs.french, "Network", "Réseau"), sysmon_download_value(m, vs.french), sysmon_upload_value(m, vs.french), Ink.Quiet, clip)
     let accent = vs.th.ink_color(Ink.Accent, State.Rest, 0.95)
     let scale = sysmon_cpu_scale(sysmon_hist_peak(m.cpu_hist))
     let cpu_plot = sysmon_plot(mut vs, cpu, clip)
@@ -215,34 +220,35 @@ priv fn sysmon_emit_charts(mut vs: LauncherViewState, m: SysMonState, clip: ui.R
 }
 
 priv fn sysmon_emit_stat(mut vs: LauncherViewState, r: ui.Rect, stat: SysMonStat, clip: ui.Rect) needs { TextMeasure } {
-    sysmon_emit_reading(mut vs, r, stat.label, stat.value, "", Ink.Quiet, clip)
+    sysmon_emit_reading(mut vs, r, vs.pack.label(stat.label), stat.value, "", Ink.Quiet, clip)
     if stat.level is .Some(lv) {
         sysmon_emit_level(mut vs, r.offset(0.0, r.h - 4.0).with_h(4.0), lv, stat.ink, clip)
     }
 }
 
-priv fn sysmon_empty() -> EmptyState {
-    EmptyState { symbol: "cpu", headline: "Reading system activity…", message: "CPU, memory, disk, battery and network" }
+priv fn sysmon_empty(french: bool = false) -> EmptyState {
+    EmptyState { symbol: "cpu", headline: tr(french, "Reading system activity…", "Lecture de l’activité système…"), message: tr(french, "CPU, memory, disk, battery and network", "CPU, mémoire, disque, batterie et réseau") }
 }
 
 priv fn render_system_monitor_view(mut vs: LauncherViewState, m: SysMonState, toast: str, full_clip: ui.Rect) needs { TextMeasure } {
+    let title = vs.pack.ui(vs.french, "System Monitor", "Moniteur système")
     view_emit_back_btn(mut vs, full_clip)
-    view_text(mut vs, ui.Rect.new(MODE_SEARCH_X, 17.0, 280.0, 22.0), full_clip, "System Monitor", size: TYPE_HEADLINE, weight: 1, ink: Ink.Title, state: State.Selected)
+    view_text(mut vs, ui.Rect.new(MODE_SEARCH_X, 17.0, 280.0, 22.0), full_clip, title, size: TYPE_HEADLINE, weight: 1, ink: Ink.Title, state: State.Selected)
     if !m.ready {
-        view_emit_empty_state(mut vs, sysmon_empty(), full_clip)
+        view_emit_empty_state(mut vs, sysmon_empty(vs.french), full_clip)
     } else {
         sysmon_emit_charts(mut vs, m, full_clip)
         let battery = !(m.bat.state is BatState.Absent)
-        sysmon_emit_stat(mut vs, sysmon_stat_rect(0, battery), sysmon_disk(m), full_clip)
+        sysmon_emit_stat(mut vs, sysmon_stat_rect(0, battery), sysmon_disk(m, vs.french), full_clip)
         if battery {
             let r = sysmon_stat_rect(1, true)
-            sysmon_emit_stat(mut vs, r, sysmon_battery(m.bat), full_clip)
+            sysmon_emit_stat(mut vs, r, sysmon_battery(m.bat, vs.french), full_clip)
             if m.bat.state is BatState.Charging {
-                let x = r.x + view_text_w("Battery", TYPE_ROW, 1) + 4.0
+                let x = r.x + view_text_w(vs.pack.ui(vs.french, "Battery", "Batterie"), TYPE_ROW, 1) + 4.0
                 view_emit_icon(mut vs, ui.Rect.new(x, r.y + 3.0, 14.0, 14.0), full_clip, "bolt.fill", ICON_SF_SYMBOL, 1, 12.0, IconTint.Role { ink: Ink.Ok, state: State.Rest })
             }
         }
     }
     let hints: Vec<FooterHint> = [FooterHint { label: "Processes", keys: ["⌘", "O"], primary: true }, footer_actions_hint()]
-    view_emit_footer(mut vs, FooterLeft { symbol: "cpu", label: "System Monitor" }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "cpu", label: title }, toast, hints, full_clip)
 }

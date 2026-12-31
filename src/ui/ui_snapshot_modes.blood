@@ -8,7 +8,7 @@ priv fn ui_setting_row_state(snap: SettingsSnapshot, row: SettingRow) -> (UiRole
         SettingRow.Accent => (UiRole.Row, accent_slug(snap.accent), Option<bool>.None),
         SettingRow.AppIcon => (UiRole.Row, snap.app_icon_summary.clone(), Option<bool>.None),
         SettingRow.UiScale => (UiRole.Row, snap.ui_scale_label.clone(), Option<bool>.None),
-        SettingRow.LabsFocusedSearch => (UiRole.Row, if snap.labs_focused_search { "Compact" } else { "Expanded" }, Option<bool>.None),
+        SettingRow.LabsFocusedSearch => (UiRole.Row, if snap.labs_focused_search { "Compact" } else { tr(snap.french, "Expanded", "Étendu") }, Option<bool>.None),
         SettingRow.Glass => (UiRole.Row, snap.glass.clone(), Option<bool>.None),
         SettingRow.GlassKnobs => if snap.glass_backdrop.len() > 0 {
             (UiRole.Row, snap.glass_backdrop.clone(), Option<bool>.None)
@@ -20,8 +20,8 @@ priv fn ui_setting_row_state(snap: SettingsSnapshot, row: SettingRow) -> (UiRole
         SettingRow.CmdTabSwitcher => (UiRole.Switch, "", Option<bool>.Some(snap.cmd_tab_switcher)),
         SettingRow.Hyperkey => (UiRole.Row, snap.hyperkey.clone(), Option<bool>.None),
         SettingRow.WindowGaps => (UiRole.Row, snap.window_gaps.clone(), Option<bool>.None),
-        SettingRow.Applications => (UiRole.Row, apps_hidden_label(snap.hidden_apps_n), Option<bool>.None),
-        SettingRow.Aliases => (UiRole.Row, aliases_count_label(snap.aliases_n), Option<bool>.None),
+        SettingRow.Applications => (UiRole.Row, settings_apps_hidden_label(snap.hidden_apps_n, snap.french), Option<bool>.None),
+        SettingRow.Aliases => (UiRole.Row, settings_aliases_count_label(snap.aliases_n, snap.french), Option<bool>.None),
         SettingRow.FallbackCommands => (UiRole.Row, snap.fallbacks_label.clone(), Option<bool>.None),
         SettingRow.ImportLauncher => (UiRole.Row, "", Option<bool>.None),
         SettingRow.LoginItem => (UiRole.Switch, "", Option<bool>.Some(snap.login_item)),
@@ -34,8 +34,8 @@ priv fn ui_setting_row_state(snap: SettingsSnapshot, row: SettingRow) -> (UiRole
         SettingRow.ClipMaxItems => (UiRole.Row, snap.clip_max_items.clone(), Option<bool>.None),
         SettingRow.ClipMaxBytes => (UiRole.Row, snap.clip_max_bytes.clone(), Option<bool>.None),
         SettingRow.ClipEnterAction => (UiRole.Row, snap.clip_enter_action.clone(), Option<bool>.None),
-        SettingRow.ClipIgnoredApps => (UiRole.Row, settings_ignored_label(snap.clip_ignored_n), Option<bool>.None),
-        SettingRow.ClipIgnoredPatterns => (UiRole.Row, settings_ignored_patterns_label(snap.clip_ignored_patterns_n), Option<bool>.None),
+        SettingRow.ClipIgnoredApps => (UiRole.Row, settings_ignored_apps_text(snap.clip_ignored_n, snap.french), Option<bool>.None),
+        SettingRow.ClipIgnoredPatterns => (UiRole.Row, settings_ignored_patterns_text(snap.clip_ignored_patterns_n, snap.french), Option<bool>.None),
         SettingRow.ClipIgnoreSecrets => (UiRole.Switch, "", Option<bool>.Some(snap.ignore_secrets)),
         SettingRow.LinkPreviews => (UiRole.Switch, "", Option<bool>.Some(snap.link_previews)),
         SettingRow.ClipInSearch => (UiRole.Switch, "", Option<bool>.Some(snap.clip_in_search)),
@@ -43,18 +43,18 @@ priv fn ui_setting_row_state(snap: SettingsSnapshot, row: SettingRow) -> (UiRole
         SettingRow.DefaultCurrency => (UiRole.Row, snap.default_currency.clone(), Option<bool>.None),
         SettingRow.ExtensionsFolder => (UiRole.Row, EXTENSIONS_FOLDER_LABEL, Option<bool>.None),
         SettingRow.OpenCodeUrl => (UiRole.Row, snap.opencode_url_label.clone(), Option<bool>.None),
-        SettingRow.OpenCodePassword => (UiRole.Row, oc_password_state_label(snap.opencode_password_set), Option<bool>.None),
+        SettingRow.OpenCodePassword => (UiRole.Row, settings_oc_password_state_label(snap.opencode_password_set, snap.french), Option<bool>.None),
         SettingRow.OpenCodeCliHint => (UiRole.Row, "switchblade ctl opencode-url <url>", Option<bool>.None),
         SettingRow.AiCommandsModel => (UiRole.Row, snap.ai_model_label.clone(), Option<bool>.None),
         SettingRow.ScreenShare => (UiRole.Switch, "", Option<bool>.Some(snap.screen_share_private)),
         SettingRow.AutoUpdates => (UiRole.Switch, "", Option<bool>.Some(snap.auto_updates)),
         SettingRow.CheckUpdates => (UiRole.Row, snap.update_pill.clone(), Option<bool>.None),
         SettingRow.SendFeedback => (UiRole.Row, "GitHub", Option<bool>.None),
-        SettingRow.Accessibility => (UiRole.Row, if snap.ax_trusted { "Granted" } else { "Required" }, Option<bool>.Some(snap.ax_trusted)),
-        SettingRow.Camera => (UiRole.Row, snap.cam_perm.label(), Option<bool>.None),
-        SettingRow.Calendar => (UiRole.Row, snap.cal_perm.label(), Option<bool>.None),
-        SettingRow.Contacts => (UiRole.Row, contacts_perm_label(snap.contacts_perm, snap.platform), Option<bool>.None),
-        SettingRow.LabsExpandMotion => (UiRole.Row, if snap.labs_expand_spring { "Spring" } else { "Instant" }, Option<bool>.None),
+        SettingRow.Accessibility => (UiRole.Row, if snap.ax_trusted { tr(snap.french, "Granted", "Autorisé") } else { tr(snap.french, "Required", "Requis") }, Option<bool>.Some(snap.ax_trusted)),
+        SettingRow.Camera => (UiRole.Row, settings_perm_label(snap.cam_perm, snap.french), Option<bool>.None),
+        SettingRow.Calendar => (UiRole.Row, settings_perm_label(snap.cal_perm, snap.french), Option<bool>.None),
+        SettingRow.Contacts => (UiRole.Row, settings_contacts_perm_label(snap.contacts_perm, snap.platform, snap.french), Option<bool>.None),
+        SettingRow.LabsExpandMotion => (UiRole.Row, if snap.labs_expand_spring { tr(snap.french, "Spring", "Ressort") } else { tr(snap.french, "Instant", "Instantané") }, Option<bool>.None),
         SettingRow.LabsHideRowTypes => (UiRole.Switch, "", Option<bool>.Some(snap.labs_hide_row_types)),
         SettingRow.LabsInlineGhost => (UiRole.Switch, "", Option<bool>.Some(snap.labs_inline_ghost)),
         SettingRow.LabsGifMode => (UiRole.Switch, "", Option<bool>.Some(snap.labs_gif_mode)),
@@ -63,26 +63,27 @@ priv fn ui_setting_row_state(snap: SettingsSnapshot, row: SettingRow) -> (UiRole
 
 /// The open Settings sub-view's controls: its text well, then each remove mark, `Clear`, or the
 /// recorder's listening pill. A password draft is reported only as bullets.
-priv fn ui_emit_settings_page(page: SettingsPage, mod_p: str, redact_clip: bool, hover: Option<u64>, mut els: Vec<UiElement>) {
+priv fn ui_emit_settings_page(st: LauncherState, mod_p: str, redact_clip: bool, hover: Option<u64>, mut els: Vec<UiElement>) {
+    let page = st.panel.settings.page
     match page {
         SettingsPage.None => ()
         SettingsPage.IgnoredApps { draft, note, items, scroll } | SettingsPage.IgnoredPatterns { draft, note, items, scroll } => {
             let (start, shown) = slot_list_window(ignored_list_viewport(items.len()), scroll)
-            els.push(UiElement { ref_id: "settings:ignored:input", role: UiRole.SearchBox, label: if page is SettingsPage.IgnoredApps { .. } { "Bundle ID" } else { "Pattern" }, subtitle: note.clone(), value: draft.clone(), rect: settings_page_input_rect() })
+            els.push(UiElement { ref_id: "settings:ignored:input", role: UiRole.SearchBox, label: if page is SettingsPage.IgnoredApps { .. } { st.pack.ui(st.french, "Bundle ID", "Identifiant de l’application") } else { st.pack.ui(st.french, "Pattern", "Motif") }, subtitle: note.clone(), value: draft.clone(), rect: settings_page_input_rect() })
             for ii: u64 in 0..shown {
                 els.push(UiElement { ref_id: "settings:ignored:remove:$ii", role: UiRole.Button, label: items[start + ii].clone(), rect: settings_ignored_remove_rect(ii) })
             }
         }
         SettingsPage.OpenCodeUrl { editor } => {
-            els.push(UiElement { ref_id: "settings:opencode-url:input", role: UiRole.SearchBox, label: "Server URL", subtitle: editor.note.clone(), value: editor.draft.clone(), rect: settings_page_input_rect() })
+            els.push(UiElement { ref_id: "settings:opencode-url:input", role: UiRole.SearchBox, label: st.pack.ui(st.french, "Server URL", "URL du serveur"), subtitle: editor.note.clone(), value: editor.draft.clone(), rect: settings_page_input_rect() })
         }
         SettingsPage.AiModel { editor } => {
-            els.push(UiElement { ref_id: "settings:ai-model:input", role: UiRole.SearchBox, label: SettingRow.AiCommandsModel.title(), subtitle: editor.note.clone(), value: editor.draft.clone(), rect: settings_page_input_rect() })
+            els.push(UiElement { ref_id: "settings:ai-model:input", role: UiRole.SearchBox, label: st.pack.label(settings_row_title(SettingRow.AiCommandsModel, st.platform, st.french)), subtitle: editor.note.clone(), value: editor.draft.clone(), rect: settings_page_input_rect() })
         }
         SettingsPage.OpenCodePassword { draft, has_existing, note } => {
-            els.push(UiElement { ref_id: "settings:password:input", role: UiRole.SearchBox, label: "Password", subtitle: note.clone(), value: oc_password_mask(draft.len()), rect: settings_pw_input_rect(has_existing) })
+            els.push(UiElement { ref_id: "settings:password:input", role: UiRole.SearchBox, label: st.pack.ui(st.french, "Password", "Mot de passe"), subtitle: note.clone(), value: oc_password_mask(draft.len()), rect: settings_pw_input_rect(has_existing) })
             if has_existing {
-                els.push(UiElement { ref_id: "settings:password:clear", role: UiRole.Button, label: "Clear", shortcut: "${mod_p}⌫", rect: settings_pw_clear_rect() })
+                els.push(UiElement { ref_id: "settings:password:clear", role: UiRole.Button, label: st.pack.ui(st.french, "Clear", "Effacer"), shortcut: "${mod_p}⌫", rect: settings_pw_clear_rect() })
             }
         }
         SettingsPage.Aliases { items, sel, scroll } => {
@@ -92,7 +93,7 @@ priv fn ui_emit_settings_page(page: SettingsPage, mod_p: str, redact_clip: bool,
                 let row_ref = "settings:alias:${items[i].alias}"
                 let redact_a = redact_clip && items[i].key.starts_with("snip:")
                 els.push(UiElement { ref_id: row_ref.clone(), uri_key: if redact_a { "" } else { items[i].key.clone() }, role: UiRole.Row, label: if redact_a { REDACTED_CLIP } else { items[i].title.clone() }, value: items[i].alias.clone(), rect: ui.Rect { x: ROW_PILL_X, y: ry, w: ROW_PILL_W, h: lv.row_h }, selected: i == sel, hovered: hover == Option<u64>.Some(i) })
-                els.push(UiElement { ref_id: "settings:alias:remove:$i", parent_ref: row_ref, role: UiRole.Button, label: "Remove ${items[i].alias}", rect: alias_row_remove_rect(ry) })
+                els.push(UiElement { ref_id: "settings:alias:remove:$i", parent_ref: row_ref, role: UiRole.Button, label: tr(st.french, "Remove ${items[i].alias}", "Retirer ${items[i].alias}"), rect: alias_row_remove_rect(ry) })
             }
         }
         SettingsPage.Fallbacks { items, sel, scroll } => {
@@ -103,25 +104,25 @@ priv fn ui_emit_settings_page(page: SettingsPage, mod_p: str, redact_clip: bool,
                 let it = items[i].clone()
                 let row_ref = "settings:fallback:${it.key}"
                 els.push(UiElement { ref_id: row_ref.clone(), uri_key: it.key.clone(), role: UiRole.Switch, label: it.title.clone(), value: fallback_row_detail(it, i), checked: Option<bool>.Some(it.on), rect: ui.Rect { x: ROW_PILL_X, y: ry, w: ROW_PILL_W, h: lv.row_h }, selected: i == sel })
-                if it.on && i > 0 { els.push(UiElement { ref_id: "settings:fallback:up:$i", parent_ref: row_ref.clone(), role: UiRole.Button, label: "Move ${it.title} Up", rect: fallback_move_rect(ry, true) }) }
-                if it.on && i + 1 < on_n { els.push(UiElement { ref_id: "settings:fallback:down:$i", parent_ref: row_ref, role: UiRole.Button, label: "Move ${it.title} Down", rect: fallback_move_rect(ry, false) }) }
+                if it.on && i > 0 { els.push(UiElement { ref_id: "settings:fallback:up:$i", parent_ref: row_ref.clone(), role: UiRole.Button, label: tr(st.french, "Move ${it.title} Up", "Monter ${it.title}"), rect: fallback_move_rect(ry, true) }) }
+                if it.on && i + 1 < on_n { els.push(UiElement { ref_id: "settings:fallback:down:$i", parent_ref: row_ref, role: UiRole.Button, label: tr(st.french, "Move ${it.title} Down", "Descendre ${it.title}"), rect: fallback_move_rect(ry, false) }) }
             }
         }
-        SettingsPage.Applications { items, sel, scroll, .. } => ui_emit_apps_page(items, sel, scroll, hover, mut els)
-        SettingsPage.Currency { query, sel, scroll, saved } => ui_emit_currency_page(query, sel, scroll, saved, hover, mut els)
+        SettingsPage.Applications { items, sel, scroll, .. } => ui_emit_apps_page(items, sel, scroll, hover, st.french, mut els)
+        SettingsPage.Currency { query, sel, scroll, saved } => ui_emit_currency_page(query, sel, scroll, saved, hover, st.french, mut els)
         SettingsPage.Hyperkey { config: cfg, sel, note, platform, status } => {
             for i: u64 in 0..HYPERKEY_ROW_COUNT {
                 let row = HyperkeyRow.from_ix(i)
                 let cancel = row == HyperkeyRow.Enabled && cfg.enabled && status != HyperkeyStatus.Active
                 let switch = !row.cycles() && !cancel
-                let value = hyperkey_display_value(row, cfg, platform, status)
+                let value = hyperkey_display_value(row, cfg, platform, status, st.french)
                 els.push(UiElement {
-                    ref_id: "settings:hyperkey:${row.slug()}", role: if switch { UiRole.Switch } else if cancel { UiRole.Button } else { UiRole.Row }, label: if cancel { "Use Hyperkey" } else { row.title_for(platform) },
+                    ref_id: "settings:hyperkey:${row.slug()}", role: if switch { UiRole.Switch } else if cancel { UiRole.Button } else { UiRole.Row }, label: if cancel { st.pack.ui(st.french, "Use Hyperkey", "Utiliser Hyperkey") } else { row.title_for(platform, st.french) },
                     value: value.clone(), rect: hyperkey_row_rect(i), selected: i == sel,
-                    checked: if switch { Option<bool>.Some(value == "On") } else { Option<bool>.None },
+                    checked: if switch { Option<bool>.Some(if row == HyperkeyRow.Enabled { cfg.enabled } else { cfg.shift }) } else { Option<bool>.None },
                 })
             }
-            els.push(UiElement { ref_id: "settings:hyperkey:note", role: UiRole.Widget, label: if note.len() > 0 { note.clone() } else { hyperkey_tip_for(cfg, platform) }, rect: hyperkey_note_rect(), interactive_override: Option<bool>.Some(false) })
+            els.push(UiElement { ref_id: "settings:hyperkey:note", role: UiRole.Widget, label: if note.len() > 0 { note.clone() } else { hyperkey_tip_for(cfg, platform, st.french) }, rect: hyperkey_note_rect(), interactive_override: Option<bool>.Some(false) })
         }
     }
 }
@@ -207,7 +208,7 @@ priv fn ui_emit_mode_elements(
 ) needs { TextMeasure } {
     let mod_p = if !st.platform.is_macos() { st.platform.mod_symbol() } else { "Cmd+" }
     if emoji_combo_editor_open(st) {
-        ui_emit_emoji_combo_editor(st.overlay.combo_ed, mod_p, mut els)
+        ui_emit_emoji_combo_editor(st.overlay.combo_ed, mod_p, st.french, mut els)
         return ()
     }
     if snip_editor_open(st) {
@@ -275,7 +276,7 @@ priv fn ui_emit_mode_elements(
                 }
             }
             let lv = root_viewport(st)
-            ui_emit_sections(lv, st.scroll_y, mut els)
+            ui_emit_sections(lv, st.scroll_y, mut els, st.pack)
             let row_n = std.num.min(lv.count, st.rows.len())
             for i: u64 in 0..row_n {
                 let r = st.rows[i]
@@ -289,7 +290,8 @@ priv fn ui_emit_mode_elements(
                     // The app icon conveys the provider visually; keep it in the semantic row too.
                     if r.subtitle.len() > 0 { "${r.kind_label} · ${r.subtitle}" } else { r.kind_label.clone() }
                 } else if r.is_running_app() && r.app_lifecycle is .None {
-                    "Running · ${r.subtitle}"
+                    if r.subtitle.len() == 0 { st.pack.ui(st.french, "Running", "En cours") }
+                    else { tr(st.french, "Running · ${r.subtitle}", "En cours · ${r.subtitle}") }
                 } else { r.subtitle.clone() }
                 let value = if rect.h > lv.row_h {
                     r.answer_from.clone()
@@ -303,22 +305,22 @@ priv fn ui_emit_mode_elements(
             let count = st.live.timers.items.len()
             let preview_opt = timer_parse_bare_spec(st.query)
             if preview_opt is .Some(spec) {
-                let plbl = if spec.label.len() > 0 { spec.label.clone() } else { "New Timer" }
+                let plbl = if spec.label.len() > 0 { spec.label.clone() } else { st.pack.ui(st.french, "New Timer", "Nouveau minuteur") }
                 els.push(UiElement { ref_id: "timer:create_preview", role: UiRole.Row, label: plbl, value: timer_format_duration(spec.secs), rect: TIMERS_CREATE_RECT, selected: true })
             } else {
-                let hero_pills = timer_hero_pills(st.live.timers, st.query)
+                let hero_pills = timer_hero_pills_lang(st.live.timers, st.query, st.french)
                 for hi: u64 in 0..hero_pills.len() {
                     let hp = hero_pills[hi]
                     let hlbl = if hp.label.len() > 0 { hp.label.clone() } else { hp.symbol.clone() }
                     els.push(UiElement { ref_id: "timer:hero:$hi", role: UiRole.Button, label: hlbl, rect: hp.rect })
                 }
                 if count == 0 {
-                    els.push(UiElement { ref_id: "empty:timers", role: UiRole.EmptyState, label: "No active timers", subtitle: "Type a duration above, or start a quick preset", rect: ui.Rect.new(40.0, 148.0, PANEL_W - 80.0, 84.0) })
+                    els.push(UiElement { ref_id: "empty:timers", role: UiRole.EmptyState, label: st.pack.ui(st.french, "No active timers", "Aucun minuteur actif"), subtitle: st.pack.ui(st.french, "Type a duration above, or start a quick preset", "Saisissez une durée ou choisissez un préréglage"), rect: ui.Rect.new(40.0, 148.0, PANEL_W - 80.0, 84.0) })
                 }
             }
             for i: u64 in 0..count {
                 let it = st.live.timers.items[i]
-                let lbl = if it.label.len() > 0 { it.label.clone() } else { "Timer" }
+                let lbl = timer_display_label(it.label, st.french)
                 let sel = !(preview_opt is .Some) && st.live.timers.selected == i
                 els.push(UiElement.list_row(i, lbl, timer_row_rect(i, st.scroll_y), crisp_vp, sel, vs.hover_row, ref_id: "timer:$i", value: timer_format_duration(it.total_s)))
             }
@@ -330,7 +332,7 @@ priv fn ui_emit_mode_elements(
                 els.push(UiElement {
                     ref_id: "preset:$dur",
                     role: UiRole.Button,
-                    label: spec.label.clone(),
+                    label: timer_preset_label_lang(spec.label, st.french),
                     value: dur,
                     rect,
                     selected: !(preview_opt is .Some) && st.live.timers.selected == count + pi,
@@ -346,7 +348,7 @@ priv fn ui_emit_mode_elements(
                 return ()
             }
             if stack_n > 0 {
-                els.push(UiElement { ref_id: "clip:stack_pill", role: UiRole.Pill, label: "Paste Deck", shortcut: "${mod_p}D", value: "$stack_n", rect: clip_stack_pill_rect() })
+                els.push(UiElement { ref_id: "clip:stack_pill", role: UiRole.Pill, label: st.pack.ui(st.french, "Paste Deck", "Pile de collage"), shortcut: "${mod_p}D", value: "$stack_n", rect: clip_stack_pill_rect() })
             }
             for fi: u64 in 0..5 {
                 let cf = clip_filter_from_idx(fi)
@@ -354,7 +356,7 @@ priv fn ui_emit_mode_elements(
                 els.push(UiElement {
                     ref_id: "clip:filter:$fslug",
                     role: UiRole.Tab,
-                    label: fslug,
+                    label: if st.french { clip_filter_label(cf, true) } else { fslug },
                     rect: clip_chip_rect(fi),
                     selected: st.input.clip_filter == cf,
                 })
@@ -384,17 +386,17 @@ priv fn ui_emit_mode_elements(
                 if st.panel.settings.page is SettingsPage.AiModel { .. } && !st.overlay.actions.open {
                     for h in vs.footer_hits {
                         let shortcut = if h.label == "Reset" { "${mod_p}R" } else { h.key.clone() }
-                        els.push(UiElement { ref_id: "settings:ai-model:${std.text.lower(h.label)}", role: UiRole.Button, label: h.label.clone(), shortcut, rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                        els.push(UiElement { ref_id: "settings:ai-model:${std.text.lower(h.label)}", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut, rect: h.rect, hovered: view_hovered(vs, h.rect) })
                     }
                 }
                 if st.panel.settings.page is SettingsPage.Hyperkey { .. } && !st.overlay.actions.open {
                     for h in vs.footer_hits {
                         if h.label == "Retry" {
-                            els.push(UiElement { ref_id: "settings:hyperkey:retry", role: UiRole.Button, label: h.label.clone(), shortcut: "${mod_p}R", rect: h.rect, hovered: view_hovered(vs, h.rect) })
+                            els.push(UiElement { ref_id: "settings:hyperkey:retry", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut: "${mod_p}R", rect: h.rect, hovered: view_hovered(vs, h.rect) })
                         }
                     }
                 }
-                ui_emit_settings_page(st.panel.settings.page, mod_p, redact_clip, if st.overlay.actions.open { Option<u64>.None } else { vs.hover_row }, mut els)
+                ui_emit_settings_page(st, mod_p, redact_clip, if st.overlay.actions.open { Option<u64>.None } else { vs.hover_row }, mut els)
                 return ()
             }
             let snap = settings_snapshot(st)
@@ -402,7 +404,7 @@ priv fn ui_emit_mode_elements(
                 if tab.hit.w == 0.0 { continue }
                 let sec = tab.section
                 els.push(UiElement {
-                    ref_id: "tab:${sec.slug()}", role: UiRole.Tab, label: sec.title(), rect: tab.hit,
+                    ref_id: "tab:${sec.slug()}", role: UiRole.Tab, label: st.pack.label(sec.title_for(st.french)), rect: tab.hit,
                     selected: !snap.filtering && sec == snap.tab, hovered: view_hovered(vs, tab.hit),
                 })
             }
@@ -413,7 +415,7 @@ priv fn ui_emit_mode_elements(
                 let rect = ui_lv_row_rect(lv, st.scroll_y, i, ROW_PILL_W)
                 let sref = "setting:${row.slug()}"
                 let (role, val, chk) = ui_setting_row_state(snap, row)
-                els.push(UiElement.list_row(i, row.title_for(st.platform), rect, crisp_vp, i == st.selected, vs.hover_row, ref_id: sref.clone(), role: role, value: val, checked: chk))
+                els.push(UiElement.list_row(i, st.pack.label(settings_row_title(row, st.platform, st.french)), rect, crisp_vp, i == st.selected, vs.hover_row, ref_id: sref.clone(), role: role, value: val, checked: chk))
                 if row is SettingRow.Accent {
                     for ai: u64 in 0..ACCENT_PRESET_COUNT {
                         let acc = AccentPreset.from_ix(ai)
@@ -422,7 +424,7 @@ priv fn ui_emit_mode_elements(
                             ref_id: "swatch:$aslug",
                             parent_ref: sref.clone(),
                             role: UiRole.Swatch,
-                            label: aslug,
+                            label: if st.french { settings_accent_name(acc, true) } else { aslug },
                             rect: accent_swatch_rect(rect.y, ai),
                             selected: snap.accent == acc,
                         })
@@ -444,7 +446,7 @@ priv fn ui_emit_mode_elements(
                 let htitle = if redact_h { REDACTED_CLIP } else { hr.title.clone() }
                 let sub = if hr.conflict.len() == 0 { hr.detail() } else if hr.off { "${hr.detail()} · ${hotkey_conflict_note(hr.conflict)}" } else { hotkey_conflict_note(hr.conflict) }
                 els.push(UiElement.list_row(i, htitle, rect, crisp_vp, i == st.selected, vs.hover_row, ref_id: href.clone(), uri_key: if redact_h { "" } else { hr.key.clone() }, subtitle: sub, value: hr.label.clone()))
-                els.push(UiElement { ref_id: "hotkey:remove:$j", parent_ref: href, role: UiRole.Button, label: if redact_h { "Remove" } else { "Remove ${hr.title}" }, shortcut: "⌘⌫", rect: hotkey_row_remove_rect(lv.row_y(st.scroll_y, i)) })
+                els.push(UiElement { ref_id: "hotkey:remove:$j", parent_ref: href, role: UiRole.Button, label: if redact_h { st.pack.ui(st.french, "Remove", "Retirer") } else { tr(st.french, "Remove ${hr.title}", "Retirer ${hr.title}") }, shortcut: "⌘⌫", rect: hotkey_row_remove_rect(lv.row_y(st.scroll_y, i)) })
             }
         }
         ViewMode.Emoji => ui_emit_emoji(st, vs, mod_p, crisp_vp, mut els)
@@ -460,13 +462,13 @@ priv fn ui_emit_mode_elements(
                         ref_id: "ql:app:$i", subtitle: ql_picker_location(p, idx), value: a.app_path.clone(), checked: .Some(a.app_path == p.current)))
                 }
                 if p.filtered.len() == 0 {
-                    els.push(UiElement { ref_id: "ql:apps:empty", role: UiRole.EmptyState, label: "No matching applications", rect: crisp_vp })
+                    els.push(UiElement { ref_id: "ql:apps:empty", role: UiRole.EmptyState, label: st.pack.ui(st.french, "No matching applications", "Aucune application correspondante"), rect: crisp_vp })
                 }
             } else if st.overlay.ql_editor.editing {
-                els.push(UiElement { ref_id: "ql:field:keyword", role: UiRole.SearchBox, label: "Keyword", value: st.overlay.ql_editor.keyword.clone(), rect: ql_editor_field_rect(QuicklinkField.Keyword), selected: !st.overlay.actions.open && st.overlay.ql_editor.active_field == QuicklinkField.Keyword })
-                els.push(UiElement { ref_id: "ql:field:name", role: UiRole.SearchBox, label: "Name", value: st.overlay.ql_editor.name.clone(), rect: ql_editor_field_rect(QuicklinkField.Name), selected: !st.overlay.actions.open && st.overlay.ql_editor.active_field == QuicklinkField.Name })
-                els.push(UiElement { ref_id: "ql:field:url", role: UiRole.SearchBox, label: "Link", value: st.overlay.ql_editor.url.clone(), rect: ql_editor_field_rect(QuicklinkField.Url), selected: !st.overlay.actions.open && st.overlay.ql_editor.active_field == QuicklinkField.Url })
-                els.push(UiElement { ref_id: "ql:field:app", role: UiRole.Button, label: "Open With", value: ql_saved_app(st, st.overlay.ql_editor.app).name, shortcut: "Return", hovered: view_hovered(vs, ql_editor_field_rect(QuicklinkField.App)), rect: ql_editor_field_rect(QuicklinkField.App), selected: !st.overlay.actions.open && st.overlay.ql_editor.active_field == QuicklinkField.App })
+                els.push(UiElement { ref_id: "ql:field:keyword", role: UiRole.SearchBox, label: st.pack.ui(st.french, "Keyword", "Mot-clé"), value: st.overlay.ql_editor.keyword.clone(), rect: ql_editor_field_rect(QuicklinkField.Keyword), selected: !st.overlay.actions.open && st.overlay.ql_editor.active_field == QuicklinkField.Keyword })
+                els.push(UiElement { ref_id: "ql:field:name", role: UiRole.SearchBox, label: st.pack.ui(st.french, "Name", "Nom"), value: st.overlay.ql_editor.name.clone(), rect: ql_editor_field_rect(QuicklinkField.Name), selected: !st.overlay.actions.open && st.overlay.ql_editor.active_field == QuicklinkField.Name })
+                els.push(UiElement { ref_id: "ql:field:url", role: UiRole.SearchBox, label: st.pack.ui(st.french, "Link", "Lien"), value: st.overlay.ql_editor.url.clone(), rect: ql_editor_field_rect(QuicklinkField.Url), selected: !st.overlay.actions.open && st.overlay.ql_editor.active_field == QuicklinkField.Url })
+                els.push(UiElement { ref_id: "ql:field:app", role: UiRole.Button, label: st.pack.ui(st.french, "Open With", "Ouvrir avec"), value: ql_saved_app(st, st.overlay.ql_editor.app).name, shortcut: "Return", hovered: view_hovered(vs, ql_editor_field_rect(QuicklinkField.App)), rect: ql_editor_field_rect(QuicklinkField.App), selected: !st.overlay.actions.open && st.overlay.ql_editor.active_field == QuicklinkField.App })
             } else {
                 let cnt = st.catalog.quicklink_indices.len()
                 let lv = ql_list_viewport(cnt)
@@ -476,7 +478,7 @@ priv fn ui_emit_mode_elements(
                     els.push(UiElement.list_row(i, ql.name.clone(), rect, crisp_vp, i == st.selected, vs.hover_row, uri_key: "ql:${ql.keyword_lower}", subtitle: ql.url.clone(), value: ql.keyword.clone()))
                 }
                 if st.selected < cnt {
-                    els.push(UiElement { ref_id: "ql:detail_card", role: UiRole.Widget, label: "Detail", rect: ql_detail_card_rect(), interactive_override: Option<bool>.Some(false) })
+                    els.push(UiElement { ref_id: "ql:detail_card", role: UiRole.Widget, label: st.pack.ui(st.french, "Detail", "Détails"), rect: ql_detail_card_rect(), interactive_override: Option<bool>.Some(false) })
                 }
             }
         }
@@ -484,12 +486,12 @@ priv fn ui_emit_mode_elements(
             for h in vs.footer_hits {
                 if h.label == "Actions" { continue }
                 let shortcut = if h.label == "Edit" { "${mod_p}E" } else if h.label == "Copy" { "${mod_p}C" } else { "Return" }
-                els.push(UiElement { ref_id: "snip:${std.text.lower(h.label)}", role: UiRole.Button, label: h.label.clone(), shortcut, rect: h.rect })
+                els.push(UiElement { ref_id: "snip:${std.text.lower(h.label)}", role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut, rect: h.rect })
             }
             let cnt = st.catalog.snippet_indices.len()
             if cnt == 0 && st.query.len() == 0 {
                 let r = snip_empty_create_rect()
-                els.push(UiElement { ref_id: "snip:empty_create", role: UiRole.Button, label: "Create Snippet", shortcut: "${mod_p}N", rect: r, hovered: view_hovered(vs, r) })
+                els.push(UiElement { ref_id: "snip:empty_create", role: UiRole.Button, label: st.pack.ui(st.french, "Create Snippet", "Créer un extrait"), shortcut: "${mod_p}N", rect: r, hovered: view_hovered(vs, r) })
             }
             let lv = snip_list_viewport(cnt)
             for i: u64 in 0..cnt {
@@ -500,7 +502,7 @@ priv fn ui_emit_mode_elements(
                 els.push(UiElement.list_row(i, lbl, rect, crisp_vp, i == st.selected, vs.hover_row, value: kw))
             }
             if st.selected < cnt {
-                els.push(UiElement { ref_id: "snip:preview_card", role: UiRole.Widget, label: "Preview", rect: snip_preview_card_rect(), interactive_override: Option<bool>.Some(false) })
+                els.push(UiElement { ref_id: "snip:preview_card", role: UiRole.Widget, label: st.pack.ui(st.french, "Preview", "Aperçu"), rect: snip_preview_card_rect(), interactive_override: Option<bool>.Some(false) })
             }
         }
         ViewMode.Audio => {
@@ -508,13 +510,13 @@ priv fn ui_emit_mode_elements(
             let hit = audio_volume_hit_rect()
             els.push(UiElement {
                 ref_id: "audio:volume_track", role: UiRole.Slider, label: "Volume",
-                value: if a.has_volume { "${a.volume_pct}%" } else { "Fixed" },
-                subtitle: if a.muted { "Muted" } else { "" },
+                value: if a.has_volume { "${a.volume_pct}%" } else { st.pack.ui(st.french, "Fixed", "Fixe") },
+                subtitle: if a.muted { st.pack.ui(st.french, "Muted", "Son coupé") } else { "" },
                 rect: hit, hovered: a.has_volume && view_hovered(vs, hit),
                 disabled: !a.has_volume, interactive_override: .Some(a.has_volume),
             })
-            let lv = audio_viewport(st.live.audio, st.query)
-            ui_emit_sections(lv, st.scroll_y, mut els)
+            let lv = audio_viewport(st.live.audio, st.query, st.french)
+            ui_emit_sections(lv, st.scroll_y, mut els, st.pack)
             for i: u64 in 0..st.live.audio.filtered.len() {
                 let dev = st.live.audio.devices[st.live.audio.filtered[i]]
                 let rect = ui_lv_row_rect(lv, st.scroll_y, i, ROW_PILL_W)
@@ -526,7 +528,7 @@ priv fn ui_emit_mode_elements(
             for i: u64 in 0..st.live.proc_indices.len() {
                 let p = st.live.procs[st.live.proc_indices[i]]
                 let rect = ui_lv_row_rect(lv, st.scroll_y, i, ROW_PILL_W)
-                els.push(UiElement.list_row(i, proc_title(p), rect, crisp_vp, i == st.selected, vs.hover_row, subtitle: process_view_meta(p), value: "${p.pid}"))
+                els.push(UiElement.list_row(i, proc_title(p), rect, crisp_vp, i == st.selected, vs.hover_row, subtitle: process_view_meta(p, st.french), value: "${p.pid}"))
             }
         }
         ViewMode.Gif => ui_emit_gif_tiles(st, crisp_vp, vs.hover_row, mut els)
@@ -539,36 +541,36 @@ priv fn ui_emit_mode_elements(
             }
         }
         ViewMode.Storage => ui_emit_storage(st, vs, crisp_vp, mut els)
-        ViewMode.Windows => if win_layout_editor_open(st) { ui_emit_win_layout_editor(st.live.windows.layout_ed, mut els) } else {
+        ViewMode.Windows => if win_layout_editor_open(st) { ui_emit_win_layout_editor(st.live.windows.layout_ed, mut els, st.french) } else {
             let lv = windows_list_viewport(st.live.windows.filtered.len())
             for i: u64 in 0..st.live.windows.filtered.len() {
                 let w = st.live.windows.items[st.live.windows.filtered[i]]
                 let rect = ui_lv_row_rect(lv, st.scroll_y, i, ROW_PILL_W)
                 let lbl = if w.title.len() > 0 { w.title.clone() } else { w.app.clone() }
-                els.push(UiElement.list_row(i, lbl, rect, crisp_vp, i == st.selected, vs.hover_row, subtitle: w.app.clone(), value: if w.minimized { "Minimized" } else { "" }, checked: .Some(w.mru_rank == 0 && w.on_screen)))
+                els.push(UiElement.list_row(i, lbl, rect, crisp_vp, i == st.selected, vs.hover_row, subtitle: w.app.clone(), value: if w.minimized { st.pack.ui(st.french, "Minimized", "Réduite") } else { "" }, checked: .Some(w.mru_rank == 0 && w.on_screen)))
             }
         }
         ViewMode.Bluetooth => {
             if st.live.bt.status is BluetoothStatus.NeedsPermission || st.live.bt.status is BluetoothStatus.Denied {
                 let perm_label = if st.live.bt.status is BluetoothStatus.Denied {
-                    if st.platform.is_windows() { "Open Bluetooth Settings" } else { "Open Privacy Settings" }
+                    if st.platform.is_windows() { st.pack.ui(st.french, "Open Bluetooth Settings", "Ouvrir les paramètres Bluetooth") } else { st.pack.ui(st.french, "Open Privacy Settings", "Ouvrir les réglages de confidentialité") }
                 } else {
-                    "Allow Bluetooth"
+                    st.pack.ui(st.french, "Allow Bluetooth", "Autoriser le Bluetooth")
                 }
                 els.push(UiElement { ref_id: "perm:allow_btn", role: UiRole.Button, label: perm_label, rect: perm_primer_btn_rect() })
             } else {
-                let lv = bluetooth_viewport(st.live.bt, st.query)
-                ui_emit_sections(lv, st.scroll_y, mut els)
+                let lv = bluetooth_viewport(st.live.bt, st.query, st.french)
+                ui_emit_sections(lv, st.scroll_y, mut els, st.pack)
                 for i: u64 in 0..st.live.bt.filtered.len() {
                     let dev = st.live.bt.devices[st.live.bt.filtered[i]]
                     let rect = ui_lv_row_rect(lv, st.scroll_y, i, ROW_PILL_W)
-                    els.push(UiElement.list_row(i, dev.name.clone(), rect, crisp_vp, i == st.selected, vs.hover_row, checked: .Some(dev.connected), value: BluetoothDevice.row_detail(dev)))
+                    els.push(UiElement.list_row(i, dev.name.clone(), rect, crisp_vp, i == st.selected, vs.hover_row, checked: .Some(dev.connected), value: BluetoothDevice.row_detail(dev, st.french)))
                 }
             }
         }
         ViewMode.MenuItems => {
             if st.platform.is_macos() && st.live.menu_items.status is MenuItemsStatus.NeedsPermission {
-                els.push(UiElement { ref_id: "perm:allow_btn", role: UiRole.Button, label: "Open Accessibility Settings", rect: perm_primer_btn_rect() })
+                els.push(UiElement { ref_id: "perm:allow_btn", role: UiRole.Button, label: st.pack.ui(st.french, "Open Accessibility Settings", "Ouvrir les réglages d’accessibilité"), rect: perm_primer_btn_rect() })
             } else {
                 let lv = menu_items_list_viewport(st.live.menu_items.filtered.len())
                 for i: u64 in 0..st.live.menu_items.filtered.len() {
@@ -583,25 +585,25 @@ priv fn ui_emit_mode_elements(
             for i: u64 in 0..st.calc_history.filtered.len() {
                 let it = st.calc_history.items[st.calc_history.filtered[i]]
                 let rect = ui_lv_row_rect(lv, st.scroll_y, i, ROW_PILL_W)
-                els.push(UiElement.list_row(i, it.title.clone(), rect, crisp_vp, i == st.selected, vs.hover_row, subtitle: it.expr.clone(), value: it.category.clone()))
+                els.push(UiElement.list_row(i, it.title.clone(), rect, crisp_vp, i == st.selected, vs.hover_row, subtitle: it.expr.clone(), value: calc_history_category_label(it.category, st.french)))
             }
         }
         ViewMode.Weather => {
             if weather_scene_enabled(st) && !st.scenery.search(st.query) {
                 let sel = st.scenery.selected(st.weather)
                 let r = weather_reading(st.weather, sel)
-                let (desc, _, _) = weather_cond_info(r.code, r.day)
+                let (desc, _, _) = weather_cond_info_lang(r.code, r.day, st.french, st.pack)
                 let scene = ui.Rect.new(0.0, HEADER_H, PANEL_W, WX_RULE_1_Y - HEADER_H)
-                els.push(UiElement { ref_id: "weather:scene", role: UiRole.Widget, label: "Weather hero", value: desc.clone(), rect: scene, interactive_override: Option<bool>.Some(false) })
+                els.push(UiElement { ref_id: "weather:scene", role: UiRole.Widget, label: st.pack.ui(st.french, "Weather hero", "Conditions météo"), value: desc.clone(), rect: scene, interactive_override: Option<bool>.Some(false) })
                 for i in 0..std.num.min(WX_HOURS, st.weather.hourly.len()) {
                     let h = st.weather.hourly[i]
-                    els.push(UiElement { ref_id: "weather:hour:$i", role: UiRole.Button, label: h.label.clone(), value: weather_fmt_temp(h.temp_x10, st.weather.units), selected: i == sel, rect: weather_hour_rect(i) })
+                    els.push(UiElement { ref_id: "weather:hour:$i", role: UiRole.Button, label: weather_hour_label_view(h, i, st.french, st.pack), value: weather_fmt_temp(h.temp_x10, st.weather.units), selected: i == sel, rect: weather_hour_rect(i) })
                 }
             }
-            els.push(UiElement { ref_id: "weather:unit_pill", role: UiRole.Pill, label: "Units", value: if st.weather.units is WeatherUnits.Metric { "C" } else { "F" }, rect: weather_unit_pill_rect() })
+            els.push(UiElement { ref_id: "weather:unit_pill", role: UiRole.Pill, label: st.pack.ui(st.french, "Units", "Unités"), value: if st.weather.units is WeatherUnits.Metric { "C" } else { "F" }, rect: weather_unit_pill_rect() })
             if !st.overlay.actions.open && st.overlay.card is PanelCard.None && weather_suggest_open(st.suggest, st.query) {
                 let box = weather_suggest_box(st.weather, weather_scene_enabled(st), st.suggest.items.len())
-                els.push(UiElement { ref_id: "popover:weather_suggest", role: UiRole.Popover, label: "City suggestions", rect: box, layer: 1 })
+                els.push(UiElement { ref_id: "popover:weather_suggest", role: UiRole.Popover, label: st.pack.ui(st.french, "City suggestions", "Suggestions de villes"), rect: box, layer: 1 })
                 for i in 0..st.suggest.items.len() {
                     let p = st.suggest.items[i]
                     let rr = weather_suggest_row_rect(box, i)
@@ -609,8 +611,8 @@ priv fn ui_emit_mode_elements(
                         ref_id: "weather:suggest:$i",
                         parent_ref: "popover:weather_suggest",
                         role: UiRole.Row,
-                        label: p.name.clone(),
-                        subtitle: p.detail(),
+                        label: p.name_lang(st.french),
+                        subtitle: p.detail_lang(st.french),
                         rect: rr,
                         layer: 1,
                         selected: i == st.suggest.selected,
@@ -621,10 +623,10 @@ priv fn ui_emit_mode_elements(
         }
         ViewMode.Schedule => {
             if st.live.schedule.status is ScheduleStatus.NeedsPermission || st.live.schedule.status is ScheduleStatus.Denied {
-                els.push(UiElement { ref_id: "perm:allow_btn", role: UiRole.Button, label: "Allow Calendar", rect: perm_primer_btn_rect() })
+                els.push(UiElement { ref_id: "perm:allow_btn", role: UiRole.Button, label: st.pack.ui(st.french, "Allow Calendar", "Autoriser l’accès au calendrier"), rect: perm_primer_btn_rect() })
             } else {
                 let lv = sched_viewport(st.live.schedule)
-                ui_emit_sections(lv, st.scroll_y, mut els)
+                ui_emit_sections(lv, st.scroll_y, mut els, st.pack)
                 for i: u64 in 0..st.live.schedule.rows.len() {
                     let ev = st.live.schedule.events[st.live.schedule.rows[i].event_idx]
                     let rect = ui_lv_row_rect(lv, st.scroll_y, i, ROW_PILL_W)
@@ -635,7 +637,7 @@ priv fn ui_emit_mode_elements(
             }
         }
         ViewMode.Contacts => {
-            let button = contacts_access_label(st.live.contacts.status, st.platform)
+            let button = contacts_access_label(st.live.contacts.status, st.platform, st.french)
             if button.len() > 0 {
                 els.push(UiElement { ref_id: "perm:allow_btn", role: UiRole.Button, label: button, shortcut: "↵", rect: perm_primer_btn_rect(), hovered: view_hovered(vs, perm_primer_btn_rect()) })
             } else if st.live.contacts.status is ContactsStatus.Ready {
@@ -643,12 +645,12 @@ priv fn ui_emit_mode_elements(
                 for i: u64 in 0..st.live.contacts.filtered.len() {
                     let c = st.live.contacts.items[st.live.contacts.filtered[i]]
                     let rect = ui_lv_row_rect(lv, st.scroll_y, i, SPLIT_ROW_W)
-                    let lbl = if redact_clip { REDACTED_CONTACT } else { contact_display_name(c) }
+                    let lbl = if redact_clip { REDACTED_CONTACT } else { contact_display_name(c, st.french) }
                     let sub = if redact_clip { REDACTED_CONTACT } else { contact_row_subtitle(c) }
                     els.push(UiElement.list_row(i, lbl, rect, crisp_vp, i == st.selected, vs.hover_row, subtitle: sub))
                 }
                 if st.selected < st.live.contacts.filtered.len() {
-                    els.push(UiElement { ref_id: "contacts:detail_card", role: UiRole.Widget, label: "Detail", rect: contact_detail_card_rect(), interactive_override: Option<bool>.Some(false) })
+                    els.push(UiElement { ref_id: "contacts:detail_card", role: UiRole.Widget, label: st.pack.ui(st.french, "Detail", "Détails"), rect: contact_detail_card_rect(), interactive_override: Option<bool>.Some(false) })
                 }
             }
         }
@@ -656,27 +658,27 @@ priv fn ui_emit_mode_elements(
         ViewMode.Plugin => ui_emit_plugin(st, vs, crisp_vp, redact_clip, mut els)
         ViewMode.Speedtest => ui_emit_speedtest(st.live.speed, vs, st.overlay.actions.open, mut els)
         ViewMode.SystemMonitor => if !st.live.sysmon.ready {
-            let es = sysmon_empty()
+            let es = sysmon_empty(st.french)
             els.push(UiElement { ref_id: "empty:sysmon", role: UiRole.EmptyState, label: es.headline, subtitle: es.message, rect: crisp_vp })
         } else {
             let no_hit: Option<bool> = .Some(false)
             let m = st.live.sysmon
-            els.push(UiElement { ref_id: "sysmon:cpu", role: UiRole.Widget, label: "CPU", value: sysmon_cpu_value(m), rect: sysmon_chart_rect(0), interactive_override: no_hit })
-            let memory = sysmon_memory(m)
-            els.push(UiElement { ref_id: "sysmon:memory", role: UiRole.Widget, label: memory.label, value: memory.value, subtitle: memory.note, rect: sysmon_chart_rect(1), interactive_override: no_hit })
-            els.push(UiElement { ref_id: "sysmon:network", role: UiRole.Widget, label: "Network", value: sysmon_download_value(m), subtitle: sysmon_upload_value(m), rect: sysmon_chart_rect(2), interactive_override: no_hit })
+            els.push(UiElement { ref_id: "sysmon:cpu", role: UiRole.Widget, label: "CPU", value: sysmon_cpu_value(m, st.french), rect: sysmon_chart_rect(0), interactive_override: no_hit })
+            let memory = sysmon_memory(m, st.french)
+            els.push(UiElement { ref_id: "sysmon:memory", role: UiRole.Widget, label: st.pack.label(memory.label), value: memory.value, subtitle: memory.note, rect: sysmon_chart_rect(1), interactive_override: no_hit })
+            els.push(UiElement { ref_id: "sysmon:network", role: UiRole.Widget, label: st.pack.ui(st.french, "Network", "Réseau"), value: sysmon_download_value(m, st.french), subtitle: sysmon_upload_value(m, st.french), rect: sysmon_chart_rect(2), interactive_override: no_hit })
             let battery = !(m.bat.state is BatState.Absent)
-            let disk = sysmon_disk(m)
-            els.push(UiElement { ref_id: "sysmon:disk", role: UiRole.Widget, label: disk.label, value: disk.value, subtitle: disk.note, rect: sysmon_stat_rect(0, battery), interactive_override: no_hit })
+            let disk = sysmon_disk(m, st.french)
+            els.push(UiElement { ref_id: "sysmon:disk", role: UiRole.Widget, label: st.pack.label(disk.label), value: disk.value, subtitle: disk.note, rect: sysmon_stat_rect(0, battery), interactive_override: no_hit })
             if battery {
-                let bat = sysmon_battery(m.bat)
+                let bat = sysmon_battery(m.bat, st.french)
                 els.push(UiElement { ref_id: "sysmon:battery", role: UiRole.Widget, label: bat.label, value: bat.value, subtitle: bat.note, rect: sysmon_stat_rect(1, true), interactive_override: no_hit })
             }
         }
-        ViewMode.Translate => ui_emit_translator(st.live.translator, st.query, redact_clip, mut els)
+        ViewMode.Translate => ui_emit_translator(st.live.translator, st.query, redact_clip, mut els, st.french)
         ViewMode.Dictionary => {
             if st.dict.history.len() > 0 {
-                els.push(UiElement { ref_id: "dict:back_pill", role: UiRole.Pill, label: "Back", shortcut: "${mod_p}[", rect: dict_back_pill_rect(), hovered: view_hovered(vs, dict_back_pill_rect()) })
+                els.push(UiElement { ref_id: "dict:back_pill", role: UiRole.Pill, label: st.pack.ui(st.french, "Back", "Retour"), shortcut: "${mod_p}[", rect: dict_back_pill_rect(), hovered: view_hovered(vs, dict_back_pill_rect()) })
             }
             let syn_n = dict_syn_total(st.dict.entry)
             for ti: u64 in 0..3 {
@@ -685,39 +687,39 @@ priv fn ui_emit_mode_elements(
                 els.push(UiElement {
                     ref_id: "tab:$tslug",
                     role: UiRole.Tab,
-                    label: dict_tab_label(tab),
-                    rect: dict_tab_rect(ti, syn_n),
+                    label: dict_tab_label(tab, st.french),
+                    rect: dict_tab_rect(ti, syn_n, st.french),
                     selected: st.dict.tab == tab,
                 })
             }
         }
         ViewMode.Camera => {
             if camera_shows_primer(st.live.cam.status) {
-                els.push(UiElement { ref_id: "perm:allow_btn", role: UiRole.Button, label: "Allow Camera", rect: perm_primer_btn_rect() })
+                els.push(UiElement { ref_id: "perm:allow_btn", role: UiRole.Button, label: st.pack.ui(st.french, "Allow Camera", "Autoriser l’accès à la caméra"), rect: perm_primer_btn_rect() })
             } else if st.live.cam.status is CameraStatus.Live && !st.overlay.actions.open {
                 if CameraState.has_scan(st.live.cam) {
                     els.push(UiElement { ref_id: "camera:scan_pill", role: UiRole.Pill, label: "${st.live.cam.scan_kind}: ${camera_scan_preview(st.live.cam.scan_payload, 48)}", rect: cam_scan_pill_rect() })
                 }
-                els.push(UiElement { ref_id: "camera:snap_btn", role: UiRole.Button, label: "Snap", rect: cam_snap_rect() })
+                els.push(UiElement { ref_id: "camera:snap_btn", role: UiRole.Button, label: st.pack.ui(st.french, "Snap", "Photo"), rect: vs.cam_snap })
             }
-            let dev_lbl = cam_device_label(st.live.cam, st.overlay.toast)
+            let dev_lbl = cam_device_label_lang(st.live.cam, st.overlay.toast, st.french)
             let dev_r = cam_device_pill_rect(dev_lbl.len())
             els.push(UiElement { ref_id: "camera:device_pill", role: UiRole.Pill, label: dev_lbl, rect: dev_r })
         }
         ViewMode.Chat => {
             let dr = chat_chip_dismiss_rect(st.chat)
             if dr.w > 0.0 {
-                els.push(UiElement { ref_id: "chat:chip_dismiss", role: UiRole.Button, label: "Dismiss Context", rect: dr })
+                els.push(UiElement { ref_id: "chat:chip_dismiss", role: UiRole.Button, label: st.pack.ui(st.french, "Dismiss Context", "Retirer le contexte"), rect: dr })
             }
             let max_s = ChatState.max_scroll(st.chat, chat_viewport_h(st.chat))
             if !st.chat.auto_scroll && max_s > 0.0 {
-                els.push(UiElement { ref_id: "chat:jump_latest", role: UiRole.Pill, label: "Latest", rect: ui.Rect.new(CHAT_LATEST_X, CHAT_LATEST_Y, CHAT_LATEST_W, CHAT_LATEST_H) })
+                els.push(UiElement { ref_id: "chat:jump_latest", role: UiRole.Pill, label: st.pack.ui(st.french, "Latest", "Dernier message"), rect: ui.Rect.new(CHAT_LATEST_X, CHAT_LATEST_Y, CHAT_LATEST_W, CHAT_LATEST_H) })
             }
             let vp_top = chat_viewport_top(st.chat)
             for fence in st.chat.fences {
                 let fr = chat_fence_copy_rect(fence, vp_top, st.chat.scroll_y)
                 if fr.bottom() >= vp_top && fr.y <= CHAT_VP_BOTTOM {
-                    els.push(UiElement { ref_id: "chat:fence_copy:${fence.idx}", role: UiRole.Button, label: "Copy Code", rect: fr })
+                    els.push(UiElement { ref_id: "chat:fence_copy:${fence.idx}", role: UiRole.Button, label: st.pack.ui(st.french, "Copy Code", "Copier le code"), rect: fr })
                 }
             }
         }
@@ -746,7 +748,7 @@ priv fn ui_emit_mode_elements(
         }
         ViewMode.Onboarding => ui_onboarding_elements(st, mut els)
         ViewMode.AppIcon => {
-            els.push(UiElement { ref_id: "studio3d:stage", role: UiRole.Widget, label: "App Icon", value: normalize_app_icon(st.overrides.app_icon), rect: studio3d_stage_rect() })
+            els.push(UiElement { ref_id: "studio3d:stage", role: UiRole.Widget, label: st.pack.ui(st.french, "App Icon", "Icône de l’application"), value: normalize_app_icon(st.overrides.app_icon), rect: studio3d_stage_rect() })
             let active_ix = app_icon_ix(normalize_app_icon(st.overrides.app_icon)) ?? 0
             for i: u64 in 0..APP_ICON_COUNT {
                 let slug = app_icon_slug(i)

@@ -492,3 +492,14 @@ test "paste_deck_close and reset_gesture clear transient drag and fly-off fields
     assert h.items.len() == 1 && h.items[0].id == c
     assert h.paste_stack.len() == 1 && h.paste_stack[0] == c
 }
+
+test "clipboard policy labels have French variants while English defaults stay stable" {
+    assert ClipRetention.Week.label_lang(true) == "7 jours" && ClipRetention.Forever.label_lang(true) == "Toujours"
+    assert ClipRetention.Week.label_lang(false) == "7 Days"
+    assert ClipMaxItems.TwoThousand.label_lang(true) == "2 000" && ClipMaxItems.Unlimited.label_lang(true) == "Illimité"
+    assert ClipMaxItems.TwoThousand.label_lang(false) == "2,000"
+    assert ClipMaxBytes.Mb512.label_lang(true) == "512 Mo" && ClipMaxBytes.Unlimited.label_lang(true) == "Illimité"
+    assert ClipMaxBytes.Mb512.label_lang(false) == "512 MB"
+    assert ClipEnterAction.Paste.label_lang(true) == "Coller dans l’app" && ClipEnterAction.Copy.label_lang(true) == "Copier"
+    assert ClipEnterAction.Paste.label_lang(false) == "Paste to App"
+}

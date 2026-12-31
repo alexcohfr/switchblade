@@ -1,0 +1,75 @@
+/// Localization checks for unified search rows, fallbacks and widget chrome.
+namespace switchblade
+
+test "localized_display_row translates chrome while preserving titles, identifiers and copied values" {
+    let conv = DisplayRow {
+        kind: DisplayRowKind.Convert,
+        title: "22.2222 °C",
+        subtitle: "Reference rate",
+        kind_label: "Currency",
+        copy_text: "22.2222",
+        answer_from: "72 °F",
+    }
+    localize_display_row(mut conv)
+    assert row_kind_caption(conv, true) == "Devise" && row_is_calc_history_candidate(conv)
+    assert conv.subtitle == "Taux de référence"
+    assert conv.title == "22.2222 °C" && conv.copy_text == "22.2222" && conv.answer_from == "72 °F"
+
+    let stock = DisplayRow { kind: DisplayRowKind.Stock, title: "—", subtitle: "Ticker not found", kind_label: "XYZ", copy_text: "XYZ" }
+    localize_display_row(mut stock)
+    assert stock.subtitle == "Symbole introuvable" && stock.copy_text == "XYZ"
+
+    let file = DisplayRow {
+        kind: DisplayRowKind.Entry,
+        title: "Search Google for \"notes\"",
+        subtitle: "~/Docs",
+        kind_label: "Folder",
+        copy_text: "/Users/demo/Docs",
+    }
+    localize_display_row(mut file)
+    assert file.title == "Search Google for \"notes\""
+    assert row_kind_caption(file, true) == "Dossier"
+    assert file.copy_text == "/Users/demo/Docs"
+
+    let link = DisplayRow {
+        kind: DisplayRowKind.Quicklink,
+        title: "Search Google for \"notes\"",
+        subtitle: "Google",
+        kind_label: "Quicklink",
+        copy_text: "https://example.test/",
+        uri_key: "ql:g",
+    }
+    localize_display_row(mut link)
+    assert link.title == "Search Google for \"notes\"" && row_kind_caption(link, true) == "Lien rapide"
+}
+
+test "French Root rows and fallbacks localize inline answers without changing copied text" {
+    let cat = CatalogIndex.demo()
+    let rows = build_root_rows(
+        cat, SearchIndex.from_entries([]), builtin_commands(), builtin_emojis(), builtin_quicklinks(),
+        [], [], [], UsageStore.new(), OverrideStore.new(), "2 + 2", SearchScope.Root,
+        RootQueryContext { french: true, now_s: 1000, tz_offset_s: 0, limit: 12 },
+    )
+    assert rows.len() >= 1 && rows[0].kind is DisplayRowKind.Calc
+    assert rows[0].kind_label == "Calculatrice" && rows[0].title == "4" && rows[0].copy_text == "4"
+
+    let links = builtin_quicklinks()
+    let cmds = builtin_commands()
+    let fb = fallback_rows(links, cmds, ["ql:g", "cmd:chat"], "cats", true)
+    assert fb.len() == 2
+    assert fb[0].title == "Rechercher « cats » sur Google" && row_kind_caption(fb[0], true) == "Recherche web"
+    assert fb[0].kind_label == "Search Web"
+    assert fb[0].copy_text.starts_with("https://")
+    assert fb[1].title == "Demander à l’IA « cats »" && fb[1].kind_label == "Demander à l’IA"
+    assert fb[1].ask_prompt == "cats" && fb[1].copy_text == "cats"
+}
+
+test "widget and stock chrome translate on request while English defaults stay unchanged" {
+    assert widget_kind_title(WidgetKind.Timer, true) == "Minuteur en direct"
+    assert widget_kind_title(WidgetKind.Timer) == "Live Timer"
+    assert stock_range_caption_lang(StockRange.M1, true) == "Mois écoulé"
+    let loading = stock_build_root_row(StockQuote { status: StockStatus.Loading }, "AAPL", true)
+    assert loading.subtitle == "Chargement du cours en direct…"
+    let err = stock_build_root_row(StockQuote { status: StockStatus.Error, error_msg: "Quote unavailable" }, "AAPL", true)
+    assert err.subtitle == "Cours indisponible" && err.copy_text == "AAPL"
+}

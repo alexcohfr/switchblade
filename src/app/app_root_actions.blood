@@ -14,9 +14,9 @@ priv fn root_copy_haptic(mut st: LauncherState, host: HostHandle, text: str, msg
 
 priv fn app_secret_copy_failed_toast(mut st: LauncherState, now_ns: u64) {
     if std.os.linux() {
-        app_set_toast(mut st, "Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)", "Impossible de copier le mot de passe en sécurité (nécessite wl-clipboard 2.3+ sous Wayland)"), now_ns)
     } else {
-        app_set_toast(mut st, "Couldn't copy password safely", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Couldn't copy password safely", "Impossible de copier le mot de passe en sécurité"), now_ns)
     }
 }
 
@@ -45,7 +45,7 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
         let key = if row.quicklink_key.len() > 0 { row.quicklink_key.clone() } else { row.uri_key.clone() }
         if i >= st.catalog.quicklinks.len() || (key.len() > 0 && key != quicklink_key(st.catalog.quicklinks[i])) {
             app_refresh_results(mut st, mut vs, host)
-            return app_set_toast(mut st, "Quicklinks changed. Choose a link again.", now_ns)
+            return app_set_toast(mut st, st.pack.ui(st.french, "Quicklinks changed. Choose a link again.", "Liens rapides modifiés. Choisissez à nouveau un lien."), now_ns)
         }
     }
     if rkind is DisplayRowKind.Contact && !contact_row_matches(st.rows[row_idx], st.live.contacts) { return () }
@@ -58,7 +58,7 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
                 let rtitle = st.rows[row_idx].title.clone()
                 if live_io && !host_open_app_url_ok(rcopy) {
                     host_log(mut st.logs, "switchblade: failed to launch app $rtitle ($rcopy)")
-                    app_set_toast(mut st, "Couldn't launch $rtitle", now_ns)
+                    app_set_toast(mut st, tr(st.french, "Couldn't launch $rtitle", "Impossible de lancer $rtitle"), now_ns)
                 } else {
                     app_record_and_hide(mut st, host, ruri, true)
                 }
@@ -93,7 +93,7 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
                 let path = root_entry_path(st.idx, st.rows[row_idx])
                 if !open_path_ok(path, false) {
                     host_log(mut st.logs, "switchblade: failed to open file $rtitle ($path)")
-                    app_set_toast(mut st, "Couldn't open $rtitle", now_ns)
+                    app_set_toast(mut st, tr(st.french, "Couldn't open $rtitle", "Impossible d’ouvrir $rtitle"), now_ns)
                 } else if ruri.len() > 0 {
                     app_record_and_hide(mut st, host, ruri, true)
                 } else {
@@ -129,10 +129,10 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
             let rcopy = st.rows[row_idx].copy_text.clone()
             let rtitle = st.rows[row_idx].title.clone()
             if !live_io {
-                app_set_toast(mut st, "Run as Administrator (demo)", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Run as Administrator (demo)", "Exécuter en tant qu’administrateur (démo)"), now_ns)
             } else if !host_open_app_runas_ok(rcopy) {
                 host_log(mut st.logs, "switchblade: failed to run app as administrator $rtitle ($rcopy)")
-                app_set_toast(mut st, "Couldn't run $rtitle as administrator", now_ns)
+                app_set_toast(mut st, tr(st.french, "Couldn't run $rtitle as administrator", "Impossible d’exécuter $rtitle en tant qu’administrateur"), now_ns)
             } else {
                 app_record_and_hide(mut st, host, ruri, true)
             }
@@ -159,12 +159,12 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
         RowActionKind.QuickLook => if rkind is DisplayRowKind.App || rkind is DisplayRowKind.Entry {
             let path = st.rows[row_idx].copy_text.clone()
             if !live_io {
-                app_set_toast(mut st, "Quick Look disabled in demo", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Quick Look disabled in demo", "Aperçu désactivé en mode démo"), now_ns)
             } else if !app_quicklook_toggle(mut st, host, path) {
                 if st.platform.is_windows() {
-                    app_set_toast(mut st, "Can't preview this ${file_preview_noun(path)}", now_ns)
+                    app_set_toast(mut st, tr(st.french, "Can't preview this ${file_preview_noun(path)}", "Impossible de prévisualiser cet élément"), now_ns)
                 } else {
-                    app_set_toast(mut st, "Quick Look unavailable", now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Quick Look unavailable", "Aperçu indisponible"), now_ns)
                 }
             }
         }
@@ -176,10 +176,10 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
             let path = st.rows[row_idx].copy_text.clone()
             let rtitle = st.rows[row_idx].title.clone()
             if st.platform.is_windows() && is_win_apps_folder_path(path) {
-                app_set_toast(mut st, "Packaged apps can't be shown in File Explorer", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Packaged apps can't be shown in File Explorer", "Les applications empaquetées ne peuvent pas s’afficher dans l’Explorateur de fichiers"), now_ns)
             } else if !open_path_ok(path, true) {
                 host_log(mut st.logs, "switchblade: failed to reveal $rtitle ($path)")
-                app_set_toast(mut st, "Couldn't open $rtitle", now_ns)
+                app_set_toast(mut st, tr(st.french, "Couldn't open $rtitle", "Impossible d’ouvrir $rtitle"), now_ns)
             } else {
                 app_hide(mut st, host)
             }
@@ -190,7 +190,7 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
                 app_hide(mut st, host)
             } else {
                 host_log(mut st.logs, "switchblade: failed to open terminal in $path")
-                app_set_toast(mut st, "Couldn't open terminal", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Couldn't open terminal", "Impossible d’ouvrir le terminal"), now_ns)
             }
         }
         RowActionKind.OpenUrl => {
@@ -213,7 +213,7 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
                 let ql = quicklink_at(st.catalog.quicklinks, qid)
                 app_stage_root_arg(mut st, mut vs, host, StagedRootArg.Quicklink { ql })
             } else if root_has_staged_ql(st) && std.text.trim(st.query).len() == 0 {
-                app_set_toast(mut st, "Type a search query first", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Type a search query first", "Saisissez d’abord une recherche"), now_ns)
             } else if rkind is DisplayRowKind.Quicklink && app_try_open_root_quicklink_template(mut st, row_idx, false, now_ns) {
                 ()
             } else if rurl.len() > 0 {
@@ -226,7 +226,7 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
             ()
         } else if st.rows[row_idx].url.len() > 0 {
             let rurl = st.rows[row_idx].url.clone()
-            root_copy_haptic(mut st, host, rurl, "Copied URL", now_ns)
+            root_copy_haptic(mut st, host, rurl, st.pack.ui(st.french, "Copied URL", "URL copiée"), now_ns)
         }
         RowActionKind.EditQuicklink => if rkind is DisplayRowKind.Quicklink {
             let qid = st.rows[row_idx].quicklink_id
@@ -241,36 +241,36 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
             let path = root_entry_path(st.idx, st.rows[row_idx])
             if !host_write_clipboard_file(host, path) {
                 host_log(mut st.logs, "switchblade: failed to copy file $rtitle ($path)")
-                app_set_toast(mut st, "Couldn't copy $rtitle", now_ns)
+                app_set_toast(mut st, tr(st.french, "Couldn't copy $rtitle", "Impossible de copier $rtitle"), now_ns)
             } else {
                 host_haptic(host, HapticKind.Alignment)
-                app_set_toast(mut st, "Copied $rtitle", now_ns)
+                app_set_toast(mut st, tr(st.french, "Copied $rtitle", "Copié : $rtitle"), now_ns)
             }
         }
         RowActionKind.CopyPath => {
             let raw = st.rows[row_idx].copy_text.clone()
             let v = if st.platform.is_windows() { win_normalize_copy_path(raw) } else { raw }
-            root_copy_haptic(mut st, host, v, "Copied path", now_ns)
+            root_copy_haptic(mut st, host, v, st.pack.ui(st.french, "Copied path", "Chemin copié"), now_ns)
         }
         RowActionKind.CopyName => {
             let v = st.rows[row_idx].title.clone()
             if st.rows[row_idx].sensitive {
-                root_copy_secret_haptic(mut st, host, v, "Copied password", now_ns)
+                root_copy_secret_haptic(mut st, host, v, st.pack.ui(st.french, "Copied password", "Mot de passe copié"), now_ns)
             } else {
-                root_copy_haptic(mut st, host, v, "Copied $v", now_ns)
+                root_copy_haptic(mut st, host, v, tr(st.french, "Copied $v", "Copié : $v"), now_ns)
             }
         }
-        RowActionKind.CopyRgb => { let v = st.rows[row_idx].color_rgb.clone(); root_copy_haptic(mut st, host, v, "Copied $v", now_ns) }
-        RowActionKind.CopyHsl => { let v = st.rows[row_idx].color_hsl.clone(); root_copy_haptic(mut st, host, v, "Copied $v", now_ns) }
-        RowActionKind.CopyOklch => { let v = st.rows[row_idx].color_oklch.clone(); root_copy_haptic(mut st, host, v, "Copied $v", now_ns) }
+        RowActionKind.CopyRgb => { let v = st.rows[row_idx].color_rgb.clone(); root_copy_haptic(mut st, host, v, tr(st.french, "Copied $v", "Copié : $v"), now_ns) }
+        RowActionKind.CopyHsl => { let v = st.rows[row_idx].color_hsl.clone(); root_copy_haptic(mut st, host, v, tr(st.french, "Copied $v", "Copié : $v"), now_ns) }
+        RowActionKind.CopyOklch => { let v = st.rows[row_idx].color_oklch.clone(); root_copy_haptic(mut st, host, v, tr(st.french, "Copied $v", "Copié : $v"), now_ns) }
         RowActionKind.RefreshQuote => if st.rows[row_idx].is_crypto_quote() {
             if !live_io {
-                app_set_toast(mut st, "Demo prices are fixed", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Demo prices are fixed", "Les cours de démo sont figés"), now_ns)
             } else if !st.live.rates.crypto_in_flight {
                 if app_rates_request_crypto(mut st.live.http, mut st.live.rates, host, now_epoch_s()) {
                     app_rebuild_rows(mut st, host)
                 } else {
-                    app_set_toast(mut st, "Price refresh unavailable", now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Price refresh unavailable", "Actualisation des cours indisponible"), now_ns)
                 }
             }
         }
@@ -289,11 +289,11 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
                 st.panel.reset_to_root_on_show = true
                 app_hide(mut st, host)
             } else if rkind is DisplayRowKind.Transform {
-                root_copy_haptic(mut st, host, rcopy, "Copied ${sel_preview_single_line(rcopy, 36)}", now_ns)
+                root_copy_haptic(mut st, host, rcopy, tr(st.french, "Copied ${sel_preview_single_line(rcopy, 36)}", "Copié : ${sel_preview_single_line(rcopy, 36)}"), now_ns)
             } else if st.rows[row_idx].sensitive {
-                root_copy_secret_haptic(mut st, host, rcopy, "Copied password", now_ns)
+                root_copy_secret_haptic(mut st, host, rcopy, st.pack.ui(st.french, "Copied password", "Mot de passe copié"), now_ns)
             } else {
-                root_copy_haptic(mut st, host, rcopy, "Copied $rcopy", now_ns)
+                root_copy_haptic(mut st, host, rcopy, tr(st.french, "Copied $rcopy", "Copié : $rcopy"), now_ns)
             }
         }
         RowActionKind.KillTerm | RowActionKind.KillForce | RowActionKind.CopyPid | RowActionKind.OpenPortUrl | RowActionKind.CopyCurl => {
@@ -305,9 +305,9 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
             app_record_calc_history_row(mut st, st.rows[row_idx].clone(), now_epoch_s())
             let rcopy = st.rows[row_idx].copy_text.clone()
             if st.rows[row_idx].sensitive {
-                app_paste_back_secret(mut st, host, rcopy, "password", now_ns)
+                app_paste_back_secret(mut st, host, rcopy, st.pack.ui(st.french, "password", "mot de passe"), now_ns)
             } else {
-                let lbl = if rkind is DisplayRowKind.Transform { st.rows[row_idx].title.clone() } else if rkind is DisplayRowKind.Calc || rkind is DisplayRowKind.Convert { "answer" } else { "clip" }
+                let lbl = if rkind is DisplayRowKind.Transform { st.rows[row_idx].title.clone() } else if rkind is DisplayRowKind.Calc || rkind is DisplayRowKind.Convert { st.pack.ui(st.french, "answer", "réponse") } else { st.pack.ui(st.french, "clip", "extrait") }
                 host_haptic(host, HapticKind.Alignment)
                 app_paste_back_text(mut st, host, rcopy, lbl, false, now_ns)
             }
@@ -320,20 +320,28 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
             let path = st.rows[row_idx].copy_text.clone()
             if !open_path_ok(path, false) {
                 host_log(mut st.logs, "switchblade: failed to open path $path")
-                app_set_toast(mut st, "Couldn't open $path", now_ns)
+                app_set_toast(mut st, tr(st.french, "Couldn't open $path", "Impossible d’ouvrir $path"), now_ns)
             } else {
                 st.panel.reset_to_root_on_show = true
                 app_hide(mut st, host)
             }
         } else if rkind is DisplayRowKind.Command {
             let cmd = cmd_at(st.catalog.cmds, st.rows[row_idx].cmd_id)
+            // Translation drafts may be private. Don't record their text for ranking.
+            if cmd.action is SystemAction.OpenTranslator && st.rows[row_idx].command_arg.len() > 0 {
+                let draft = st.rows[row_idx].command_arg.clone()
+                return app_enter_mode_with_arg(mut st, mut vs, host, ViewMode.Translate, draft)
+            }
             // A destructive command only counts as launched once its second press confirms it.
             let records = if cmd.confirm { app_is_confirm_armed(st, cmd.action, now_ns) } else { !(cmd.action is SystemAction.ResetAllRanking) || (cmd.quit_scope is .Some) }
             if records {
                 UsageStore.record_launch(mut st.catalog.usage, cmd.slug, st.query, now_epoch_s())
                 save_usage_store(st.home, st.catalog.usage)
             }
-            if cmd.quit_scope is .Some(scope) {
+            if cmd.action is SystemAction.OpenWeather && st.rows[row_idx].command_arg.len() > 0 {
+                let city = st.rows[row_idx].command_arg.clone()
+                app_enter_mode_with_arg(mut st, mut vs, host, ViewMode.Weather, city)
+            } else if cmd.quit_scope is .Some(scope) {
                 app_run_quit_all_apps(mut st, host, scope, now_ns)
             } else if cmd.bt_target is .Some(bt) {
                 app_run_bluetooth_cmd_target(mut st, host, bt, now_ns)
@@ -351,18 +359,18 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
                 RowActionKind.ResetItemRanking => if ruri.len() > 0 && UsageStore.reset_item(mut st.catalog.usage, ruri) {
                     save_usage_store(st.home, st.catalog.usage)
                     app_refresh_results(mut st, mut vs, host)
-                    app_set_toast(mut st, "Reset ranking for $rtitle", now_ns)
+                    app_set_toast(mut st, tr(st.french, "Reset ranking for $rtitle", "Classement réinitialisé pour $rtitle"), now_ns)
                 } else {
-                    app_set_toast(mut st, "No learned ranking for $rtitle", now_ns)
+                    app_set_toast(mut st, tr(st.french, "No learned ranking for $rtitle", "Aucun classement appris pour $rtitle"), now_ns)
                 }
                 RowActionKind.ResetQueryRanking => {
                     let q_low = std.text.lower(std.text.trim(st.query))
                     if ruri.len() > 0 && UsageStore.reset_query(mut st.catalog.usage, ruri, q_low) {
                         save_usage_store(st.home, st.catalog.usage)
                         app_refresh_results(mut st, mut vs, host)
-                        app_set_toast(mut st, "Reset \"$q_low\" for $rtitle", now_ns)
+                        app_set_toast(mut st, tr(st.french, "Reset \"$q_low\" for $rtitle", "Classement de « $q_low » réinitialisé pour $rtitle"), now_ns)
                     } else {
-                        app_set_toast(mut st, "No query affinity for \"$q_low\"", now_ns)
+                        app_set_toast(mut st, tr(st.french, "No query affinity for \"$q_low\"", "Aucune affinité de requête pour « $q_low »"), now_ns)
                     }
                 }
                 RowActionKind.ToggleFavorite => if ruri.len() > 0 {
@@ -372,12 +380,12 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
                     host_haptic(host, HapticKind.Alignment)
                     app_rebuild_rows(mut st, host)
                     root_pin_reflow(mut st, mut vs, ruri, snap, now_ns)
-                    app_set_toast(mut st, if now_pin { "Pinned $rtitle" } else { "Unpinned $rtitle" }, now_ns)
+                    app_set_toast(mut st, if now_pin { tr(st.french, "Pinned $rtitle", "Épinglé : $rtitle") } else { tr(st.french, "Unpinned $rtitle", "Désépinglé : $rtitle") }, now_ns)
                 }
                 RowActionKind.HideItem => if ruri.len() > 0 && OverrideStore.hide(mut st.overrides, ruri) {
                     save_override_store(st.home, st.overrides)
                     app_refresh_results(mut st, mut vs, host)
-                    app_set_toast(mut st, "Hidden $rtitle", now_ns)
+                    app_set_toast(mut st, tr(st.french, "Hidden $rtitle", "Masqué : $rtitle"), now_ns)
                 }
                 _ => ()
             }
@@ -389,7 +397,7 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
         }
         RowActionKind.CopyEmoji => if rkind is DisplayRowKind.Emoji {
             let remoji = st.rows[row_idx].emoji_glyph.clone()
-            root_copy_haptic(mut st, host, remoji, "Copied $remoji", now_ns)
+            root_copy_haptic(mut st, host, remoji, tr(st.french, "Copied $remoji", "Copié : $remoji"), now_ns)
         }
         RowActionKind.ConfigureHotkey | RowActionKind.ClearHotkey | RowActionKind.ClearAlias => {
             let row = st.rows[row_idx]
@@ -419,7 +427,7 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
                     app_adopt_oc_session(mut st, mut vs, host, sid, rtitle, roc_dir, roc_status, now_ns)
                 } else if sid.len() > 0 {
                     if action is RowActionKind.OcCopySessionId {
-                        root_copy_haptic(mut st, host, sid, "Copied $sid", now_ns)
+                        root_copy_haptic(mut st, host, sid, tr(st.french, "Copied $sid", "Copié : $sid"), now_ns)
                     } else {
                         let rtitle = st.rows[row_idx].title.clone()
                         if action is RowActionKind.OcOpenInOpenCode {
@@ -433,7 +441,7 @@ priv fn app_exec_root_action(mut st: LauncherState, mut vs: LauncherViewState, h
                             if live_io { app_oc_interrupt(mut st, host, sid) }
                             let _ = oc_sessions_set_status(mut st.live.oc_sessions, sid, OC_STATUS_IDLE)
                             app_rebuild_rows(mut st, host)
-                            app_set_toast(mut st, "Interrupted $rtitle", now_ns)
+                            app_set_toast(mut st, tr(st.french, "Interrupted $rtitle", "Interrompu : $rtitle"), now_ns)
                         } else {
                             app_reply_oc_permission(mut st, host, sid, rtitle, action is RowActionKind.OcApprovePermission, now_ns)
                             app_rebuild_rows(mut st, host)
@@ -454,7 +462,7 @@ priv fn app_run_quit_all_apps(
     now_ns: u64,
 ) needs { AppServices, std.sys.Clock } {
     if st.platform.is_linux() {
-        app_set_toast(mut st, "Unavailable on Linux", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Unavailable on Linux", "Indisponible sous Linux"), now_ns)
         return ()
     }
     let live_io = st.is_live()
@@ -540,18 +548,18 @@ priv fn app_build_root_query_ctx(
     let tz_offset_s = st.rt.tz_offset_s
     let platform = st.platform
     if scope is SearchScope.Files {
-        return RootQueryContext { now_s, tz_offset_s, platform, limit }
+        return RootQueryContext { french: st.french, now_s, tz_offset_s, platform, limit }
     }
     let q_trim = std.text.trim(query)
     if q_trim.len() == 0 {
         let selection = app_script_selection(st)
-        return RootQueryContext { now_s, tz_offset_s, platform, limit, context_sel: selection }
+        return RootQueryContext { french: st.french, now_s, tz_offset_s, platform, limit, context_sel: selection }
     }
     let port_only = parse_port_query(query) is .Some
     let colon_port = port_only || (parse_any_colon_port(query) is .Some)
     let emoji_sc = !port_only && is_emoji_shortcode_query(query)
     if colon_port || emoji_sc {
-        return RootQueryContext { now_s, tz_offset_s, platform, limit }
+        return RootQueryContext { french: st.french, now_s, tz_offset_s, platform, limit }
     }
     let (dict_entry, dict_loading) = match dict_parse_root_trigger(query) {
         .None => (DictEntry {}, false)
@@ -560,7 +568,7 @@ priv fn app_build_root_query_ctx(
             if st.dict.root_query == wl && (st.dict.root_entry.status is DictStatus.Ready || st.dict.root_entry.status is DictStatus.Miss || st.dict.root_loading) {
                 (st.dict.root_entry.clone(), st.dict.root_loading)
             } else if !st.is_live() {
-                (dict_demo_lookup(trig.word), false)
+                (dict_demo_lookup(trig.word, st.french), false)
             } else {
                 let tsv = host_dict_lookup(trig.word)
                 if tsv.len() > 0 {
@@ -592,6 +600,7 @@ priv fn app_build_root_query_ctx(
     }
     let memo = if dt_random_kind(q_trim) is .Some { dt_memo.clone() } else { DevToolMemo {} }
     RootQueryContext {
+        french: st.french,
         now_s,
         tz_offset_s,
         dt_target_tz_offset_s: dt_query_target_offset_s(query, now_s, tz_offset_s),

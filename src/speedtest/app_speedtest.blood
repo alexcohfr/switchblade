@@ -9,8 +9,9 @@ priv fn speedtest_is_bundled(reg: ExtRegistry, cmd: ExtCmd) -> bool {
 
 priv fn app_run_speedtest(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !(st.live.speed.phase is SpeedPhase.Running) {
+        st.live.speed.french = st.french
         if !OverrideStore.ext_allows(st.overrides, SPEEDTEST_URI) {
-            SpeedTest.fail_run(mut st.live.speed, "Speedtest is off. Turn it on in Settings › Extensions.")
+            SpeedTest.fail_run(mut st.live.speed, st.pack.ui(st.french, "Speedtest is off. Turn it on in Settings › Extensions.", "Test de débit désactivé. Activez-le dans Réglages › Extensions."))
         } else if ExtRegistry.find_uri(st.catalog.exts, SPEEDTEST_URI) is .Some(cmd) &&
             speedtest_is_bundled(st.catalog.exts, cmd) && cmd.exec is ExtExec.Argv { argv } && argv.len() > 0 {
             let _ = SpeedTest.begin(mut st.live.speed, now_ns, argv[0] == "speedtest")
@@ -19,7 +20,7 @@ priv fn app_run_speedtest(mut st: LauncherState, mut vs: LauncherViewState, host
                 save_usage_store(st.home, st.catalog.usage)
                 if !host_ext_run_argv(host, st.live.speed.tag(), argv, script_mode_code(cmd.mode), ExtRunContext { stdin_text: "", cwd: "", selection: "", app_path: "" }) {
                     let tool = st.live.speed.tool_name()
-                    SpeedTest.fail_run(mut st.live.speed, "Couldn’t start $tool. Reopen Switchblade.")
+                    SpeedTest.fail_run(mut st.live.speed, tr(st.french, "Couldn’t start $tool. Reopen Switchblade.", "Impossible de lancer $tool. Rouvrez Switchblade."))
                 }
             }
         } else if st.platform.is_windows() {
@@ -29,24 +30,24 @@ priv fn app_run_speedtest(mut st: LauncherState, mut vs: LauncherViewState, host
             if st.is_live() {
                 save_usage_store(st.home, st.catalog.usage)
                 if !host_ext_run_argv(host, st.live.speed.tag(), ["speedtest"], script_mode_code(ScriptMode.Silent), ExtRunContext { stdin_text: "", cwd: "", selection: "", app_path: "" }) {
-                    SpeedTest.fail_run(mut st.live.speed, speedtest_missing_advice(st.platform))
+                    SpeedTest.fail_run(mut st.live.speed, speedtest_missing_advice(st.platform, st.french))
                 }
             }
         } else {
-            SpeedTest.fail_run(mut st.live.speed, speedtest_missing_advice(st.platform))
+            SpeedTest.fail_run(mut st.live.speed, speedtest_missing_advice(st.platform, st.french))
         }
     }
     if !st.visible { app_summon(mut st, mut vs, host, now_ns) }
     app_enter_mode(mut st, mut vs, host, ViewMode.Speedtest)
 }
 
-priv fn build_speedtest_actions(s: SpeedTest) -> Vec<RowAction> {
+priv fn build_speedtest_actions(s: SpeedTest, french: bool = false) -> Vec<RowAction> {
     let acts: Vec<RowAction> = []
     if !(s.phase is SpeedPhase.Running) {
-        acts.push(act_make(RowActionKind.RunExtension, speedtest_run_label(s), "arrow.clockwise", "⌘R"))
+        acts.push(act_make(RowActionKind.RunExtension, footer_caption(french, speedtest_run_label(s)), "arrow.clockwise", "⌘R"))
     }
-    if s.has_results() { acts.push(act_make(RowActionKind.CopyResult, "Copy Results", "doc.on.doc", "⌘C")) }
-    acts.push(act_make(RowActionKind.SpeedtestBack, "Back to Search", "chevron.left", "Esc"))
+    if s.has_results() { acts.push(act_bi(french, RowActionKind.CopyResult, ("Copy Results", "Copier les résultats"), "doc.on.doc", "⌘C")) }
+    acts.push(act_bi(french, RowActionKind.SpeedtestBack, ("Back to Search", "Retour à la recherche"), "chevron.left", "Esc"))
     acts
 }
 
@@ -55,7 +56,7 @@ priv fn app_speedtest_action(mut st: LauncherState, mut vs: LauncherViewState, h
         app_run_speedtest(mut st, mut vs, host, now_ns)
     } else if kind is RowActionKind.CopyResult && st.live.speed.has_results() {
         let summary = st.live.speed.summary()
-        app_copy_to_clipboard(mut st, host, summary, "Results copied", now_ns)
+        app_copy_to_clipboard(mut st, host, summary, st.pack.ui(st.french, "Results copied", "Résultats copiés"), now_ns)
     } else if kind is RowActionKind.SpeedtestBack {
         app_back_to_root(mut st, mut vs, host)
     }
@@ -97,7 +98,7 @@ priv fn app_speedtest_tick(mut st: LauncherState, now_ns: u64) {
     st.live.speed.elapsed_s = seconds
     if seconds >= SPEEDTEST_DELIVERY_S {
         let tool = st.live.speed.tool_name()
-        SpeedTest.fail_run(mut st.live.speed, "No response from $tool. Check your internet connection.")
+        SpeedTest.fail_run(mut st.live.speed, tr(st.french, "No response from $tool. Check your internet connection.", "$tool ne répond pas. Vérifiez votre connexion internet."))
         app_speedtest_changed(mut st)
     } else if !st.is_live() && seconds >= 3 {
         let res = ScriptRunResult { exit_code: 0, mode: ScriptMode.Silent, path: st.live.speed.tag(), output: SPEEDTEST_SAMPLE }

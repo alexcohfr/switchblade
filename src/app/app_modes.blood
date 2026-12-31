@@ -44,7 +44,7 @@ priv fn app_exec_clip_action(mut st: LauncherState, host: HostHandle, action: Ro
             app_refresh_clip_keep(mut st, .None)
             st.selected = 0
             st.scroll_y = 0.0
-            app_set_toast(mut st, "Cleared unpinned", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Cleared unpinned", "Éléments non épinglés effacés"), now_ns)
             return ()
         }
         RowActionKind.StackPasteNext | RowActionKind.StackClear | RowActionKind.DeckOpen
@@ -65,11 +65,11 @@ priv fn app_exec_clip_action(mut st: LauncherState, host: HostHandle, action: Ro
             let plain = action is RowActionKind.PastePlainClip
             if plain && (ckind is ClipKind.Image) { return () }
             let style = if plain { ClipPasteStyle.Plain } else { ClipPasteStyle.Rich }
-            if app_paste_clip(mut st, host, ci, style, if plain { "plain text" } else { "clip" }, now_ns) {
+            if app_paste_clip(mut st, host, ci, style, if plain { st.pack.ui(st.french, "plain text", "texte brut") } else { st.pack.ui(st.french, "clip", "extrait") }, now_ns) {
                 host_haptic(host, HapticKind.Alignment)
                 app_after_clip_used(mut st, cid, "", now_ns)
             } else {
-                app_set_toast(mut st, "Image file missing", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Image file missing", "Fichier image introuvable"), now_ns)
             }
         }
         RowActionKind.CopyResult => {
@@ -83,23 +83,23 @@ priv fn app_exec_clip_action(mut st: LauncherState, host: HostHandle, action: Ro
             }
             if ok {
                 host_haptic(host, HapticKind.Alignment)
-                app_after_clip_used(mut st, cid, if is_img { "Copied image" } else { "Copied clip" }, now_ns)
+                app_after_clip_used(mut st, cid, if is_img { st.pack.ui(st.french, "Copied image", "Image copiée") } else { st.pack.ui(st.french, "Copied clip", "Extrait copié") }, now_ns)
             } else {
-                app_set_toast(mut st, "Image file missing", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Image file missing", "Fichier image introuvable"), now_ns)
             }
         }
         RowActionKind.QuickLook => {
             if live_io && (ckind is ClipKind.Image) {
-                if !app_quicklook_toggle(mut st, host, st.clipboard.items[ci].image_path) { app_set_toast(mut st, "Image file missing", now_ns) }
+                if !app_quicklook_toggle(mut st, host, st.clipboard.items[ci].image_path) { app_set_toast(mut st, st.pack.ui(st.french, "Image file missing", "Fichier image introuvable"), now_ns) }
             }
         }
         RowActionKind.CopyOcrText => if ckind is ClipKind.Image {
             let otxt = st.clipboard.items[ci].ocr_text.clone()
             if otxt.len() > 0 {
-                app_copy_to_clipboard(mut st, host, otxt, "Copied image text", now_ns)
+                app_copy_to_clipboard(mut st, host, otxt, st.pack.ui(st.french, "Copied image text", "Texte de l’image copié"), now_ns)
                 host_haptic(host, HapticKind.Alignment)
             } else {
-                app_set_toast(mut st, "No text found in image", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "No text found in image", "Aucun texte trouvé dans l’image"), now_ns)
             }
         }
         RowActionKind.OpenUrl => if ckind is ClipKind.Link {
@@ -111,14 +111,14 @@ priv fn app_exec_clip_action(mut st: LauncherState, host: HostHandle, action: Ro
             let clip = st.clipboard.items[ci]
             let clean_u = clip_strip_tracking_url(clip.text) ?? std.text.trim(clip.text)
             let md = link_format_markdown(clean_u, clip.link_meta)
-            app_copy_to_clipboard(mut st, host, md, "Copied Markdown link", now_ns)
+            app_copy_to_clipboard(mut st, host, md, st.pack.ui(st.french, "Copied Markdown link", "Lien Markdown copié"), now_ns)
             host_haptic(host, HapticKind.Alignment)
         }
         RowActionKind.CopyLinkBody => if ckind is ClipKind.Link {
             let meta = st.clipboard.items[ci].link_meta
             let txt = if meta.body.len() > 0 { meta.body.clone() } else { meta.title.clone() }
             if txt.len() > 0 {
-                app_copy_to_clipboard(mut st, host, txt, "Copied preview text", now_ns)
+                app_copy_to_clipboard(mut st, host, txt, st.pack.ui(st.french, "Copied preview text", "Texte de l’aperçu copié"), now_ns)
                 host_haptic(host, HapticKind.Alignment)
             }
         }
@@ -128,7 +128,7 @@ priv fn app_exec_clip_action(mut st: LauncherState, host: HostHandle, action: Ro
             app_save_clipboard(st)
             host_haptic(host, HapticKind.Alignment)
             app_refresh_clip_keep(mut st, .Some(cid))
-            app_set_toast(mut st, if now_pin { "Pinned" } else { "Unpinned" }, now_ns)
+            app_set_toast(mut st, if now_pin { st.pack.ui(st.french, "Pinned", "Épinglé") } else { st.pack.ui(st.french, "Unpinned", "Désépinglé") }, now_ns)
         }
         RowActionKind.DeleteClip => {
             let _ = ClipboardHistory.delete(mut st.clipboard, cid)
@@ -143,13 +143,13 @@ priv fn app_exec_clip_action(mut st: LauncherState, host: HostHandle, action: Ro
                 if st.selected >= n { st.selected = n - 1 }
                 app_reveal_clip_selection(mut st)
             }
-            app_set_toast(mut st, "Deleted", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Deleted", "Supprimé"), now_ns)
         }
         RowActionKind.SaveClipSnippet => app_clip_save_snippet(mut st, ci, now_ns)
         RowActionKind.StackEnqueue => {
             let depth = clip_stack_push(mut st.clipboard, cid)
             host_haptic(host, HapticKind.Alignment)
-            app_set_toast(mut st, "Paste Stack: #$depth (⇧↵ to paste next)", now_ns)
+            app_set_toast(mut st, tr(st.french, "Paste Stack: #$depth (⇧↵ to paste next)", "File de collage : n°$depth (⇧↵ pour coller le suivant)"), now_ns)
         }
         RowActionKind.ClipStripUrl | RowActionKind.ClipPrettyJson | RowActionKind.ClipSingleLine | RowActionKind.ClipTrim | RowActionKind.ClipTitleCase | RowActionKind.ClipUpper | RowActionKind.ClipLower => {
             let raw = st.clipboard.items[ci].text.clone()
@@ -164,9 +164,9 @@ priv fn app_exec_clip_action(mut st: LauncherState, host: HostHandle, action: Ro
                 _ => .None
             }
             if out is .Some(transformed) {
-                if transformed.len() > 0 { app_paste_back_text(mut st, host, transformed, "transform", false, now_ns) }
+                if transformed.len() > 0 { app_paste_back_text(mut st, host, transformed, st.pack.ui(st.french, "transform", "transformation"), false, now_ns) }
             } else {
-                app_set_toast(mut st, "Nothing to transform", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Nothing to transform", "Rien à transformer"), now_ns)
             }
         }
         _ => ()
@@ -176,12 +176,12 @@ priv fn app_exec_clip_action(mut st: LauncherState, host: HostHandle, action: Ro
 priv fn app_kill_pid(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, pid: u32, force: bool, now_ns: u64) needs { AppServices, std.sys.Clock } {
     for p in st.live.procs {
         if p.pid == pid && proc_is_protected(p) {
-            app_set_toast(mut st, proc_protected_toast(p), now_ns)
+            app_set_toast(mut st, proc_protected_toast(p, st.french), now_ns)
             return ()
         }
     }
     if pid <= 1 {
-        app_set_toast(mut st, "Protected system process", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Protected system process", "Processus système protégé"), now_ns)
         return ()
     }
     let ok = if st.demo { true } else { host_kill_process(host, pid, force) }
@@ -198,9 +198,9 @@ priv fn app_kill_pid(mut st: LauncherState, mut vs: LauncherViewState, host: Hos
         }
     }
     let msg = if ok {
-        if force { "Force killed PID $pid" } else { "Sent SIGTERM to PID $pid" }
+        if force { tr(st.french, "Force killed PID $pid", "PID $pid tué de force") } else { tr(st.french, "Sent SIGTERM to PID $pid", "SIGTERM envoyé au PID $pid") }
     } else {
-        "Could not signal PID $pid"
+        tr(st.french, "Could not signal PID $pid", "Impossible d’envoyer un signal au PID $pid")
     }
     app_set_toast(mut st, msg, now_ns)
 }
@@ -213,11 +213,11 @@ priv fn app_exec_pid_port_action(mut st: LauncherState, mut vs: LauncherViewStat
         }
         RowActionKind.CopyCurl => if port > 0 {
             let c = "curl -s http://localhost:$port"
-            app_copy_to_clipboard(mut st, host, c, "Copied $c", now_ns)
+            app_copy_to_clipboard(mut st, host, c, tr(st.french, "Copied $c", "Copié : $c"), now_ns)
         }
         RowActionKind.KillTerm => app_kill_pid(mut st, mut vs, host, pid, false, now_ns)
         RowActionKind.KillForce => app_kill_pid(mut st, mut vs, host, pid, true, now_ns)
-        RowActionKind.CopyPid => app_copy_to_clipboard(mut st, host, "$pid", "Copied PID $pid", now_ns)
+        RowActionKind.CopyPid => app_copy_to_clipboard(mut st, host, "$pid", tr(st.french, "Copied PID $pid", "PID $pid copié"), now_ns)
         _ => ()
     }
 }
@@ -226,9 +226,9 @@ priv fn build_process_view_actions(st: LauncherState) -> Vec<RowAction> {
     let out: Vec<RowAction> = if st.selected < st.live.proc_indices.len() {
         build_process_port_actions(st.live.procs[st.live.proc_indices[st.selected]].port)
     } else { [] }
-    act_push_refresh(mut out, RowActionKind.ProcessRefresh, "Refresh Processes")
+    act_push_refresh(mut out, RowActionKind.ProcessRefresh, tr(st.french, "Refresh Processes", "Actualiser les processus"))
     if st.query.len() == 0 && st.live.proc_indices.len() > 1 {
-        out.push(act_make(RowActionKind.ProcessToggleSort, process_sort_label(st.live.proc_by_memory), "arrow.up.arrow.down", "⇥"))
+        out.push(act_make(RowActionKind.ProcessToggleSort, process_sort_label(st.live.proc_by_memory, st.french), "arrow.up.arrow.down", "⇥"))
     }
     out
 }
@@ -304,12 +304,12 @@ priv fn app_exec_emoji_action(mut st: LauncherState, host: HostHandle, action: R
             }
             RowActionKind.CopyName => {
                 let name = st.catalog.emojis[idx].name.clone()
-                app_copy_to_clipboard(mut st, host, name, "Copied $name", now_ns)
+                app_copy_to_clipboard(mut st, host, name, tr(st.french, "Copied $name", "Copié : $name"), now_ns)
                 host_haptic(host, HapticKind.Alignment)
             }
             RowActionKind.CopyEmoji => {
                 let glyph = st.catalog.emojis[idx].glyph.clone()
-                app_copy_to_clipboard(mut st, host, glyph, "Copied $glyph", now_ns)
+                app_copy_to_clipboard(mut st, host, glyph, tr(st.french, "Copied $glyph", "Copié : $glyph"), now_ns)
                 host_haptic(host, HapticKind.Alignment)
             }
             RowActionKind.CopyResult => {
@@ -328,15 +328,15 @@ priv fn app_exec_emoji_action(mut st: LauncherState, host: HostHandle, action: R
 
 priv fn app_snap_camera(mut st: LauncherState, host: HostHandle, snap_mode: CameraSnapMode, now_ns: u64) needs { Devices } {
     if st.demo {
-        app_set_toast(mut st, "Camera disabled in demo", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Camera disabled in demo", "Caméra désactivée en mode démo"), now_ns)
     } else if st.live.cam.status is CameraStatus.Live {
         let save_to_disk = snap_mode is CameraSnapMode.SaveAndCopy
         let dir = if save_to_disk { camera_save_dir(st.home, st.platform) } else { "" }
         if host_camera_snap(host, dir) is .Some(saved) {
             CameraState.trigger_shutter(mut st.live.cam, saved, now_ns)
-            app_set_toast(mut st, if save_to_disk { "Photo saved & copied" } else { "Photo copied" }, now_ns)
+            app_set_toast(mut st, if save_to_disk { st.pack.ui(st.french, "Photo saved & copied", "Photo enregistrée et copiée") } else { st.pack.ui(st.french, "Photo copied", "Photo copiée") }, now_ns)
         } else {
-            app_set_toast(mut st, "Waiting for frame…", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Waiting for frame…", "En attente d’une image…"), now_ns)
         }
     } else {
         let _ = host_camera_start(host)
@@ -373,7 +373,7 @@ priv fn app_camera_copy_scan(mut st: LauncherState, host: HostHandle, now_ns: u6
     st.live.cam.scan_last_copied = payload.clone()
     host_write_clipboard(host, payload)
     host_haptic(host, HapticKind.Generic)
-    app_set_toast(mut st, "Copied $kind", now_ns)
+    app_set_toast(mut st, tr(st.french, "Copied $kind", "Copié : $kind"), now_ns)
     st.dirty = true
 }
 
@@ -384,7 +384,7 @@ priv fn app_camera_activate_scan(mut st: LauncherState, host: HostHandle, now_ns
         let url = std.text.trim(st.live.cam.scan_payload)
         open_url(url)
         host_haptic(host, HapticKind.Generic)
-        app_set_toast(mut st, "Opened scanned URL", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Opened scanned URL", "URL scannée ouverte"), now_ns)
         st.dirty = true
     } else {
         app_camera_copy_scan(mut st, host, now_ns)
@@ -399,8 +399,8 @@ priv fn app_exec_camera_action(mut st: LauncherState, host: HostHandle, act_kind
         RowActionKind.CameraSnapSave => app_snap_camera(mut st, host, CameraSnapMode.SaveAndCopy, now_ns)
         RowActionKind.CameraToggleMirror => {
             CameraState.toggle_mirror(mut st.live.cam)
-            let mlbl = camera_mirror_label(st.live.cam.mirrored)
-            app_set_toast(mut st, "$mlbl preview", now_ns)
+            let mlbl = camera_mirror_label(st.live.cam.mirrored, st.french)
+            app_set_toast(mut st, tr(st.french, "$mlbl preview", "Aperçu : $mlbl"), now_ns)
         }
         RowActionKind.CameraSelectDevice => {
             if st.uses_camera_host() {
@@ -409,14 +409,17 @@ priv fn app_exec_camera_action(mut st: LauncherState, host: HostHandle, act_kind
                 CameraState.set_status(mut st.live.cam, status, name)
                 CameraState.set_devices(mut st.live.cam, host_camera_devices(host))
                 CameraState.clear_scan(mut st.live.cam)
-                app_set_toast(mut st, if name.len() > 0 { name } else { "Switched camera" }, now_ns)
+                app_set_toast(mut st, if name.len() > 0 { name } else { st.pack.ui(st.french, "Switched camera", "Caméra changée") }, now_ns)
             }
         }
         _ => ()
     }
 }
 
-priv fn app_weather_select_city(mut st: LauncherState, host: HostHandle, city: str) needs { AppServices, std.sys.Clock } {
+priv fn app_weather_select_city(mut st: LauncherState, host: HostHandle, query: str) needs { AppServices, std.sys.Clock } {
+    let city = language_weather_city(st.pack, query) ?? std.text.trim(query)
+    if city.len() == 0 && std.text.trim(query).len() > 0 { return () }
+    st.previous_weather = .None
     if st.is_live() && std.text.trim(city).len() > 0 {
         if weather_exact_known_place(st.suggest, city) is .Some(place) {
             app_weather_select_place(mut st, host, place)
@@ -439,22 +442,29 @@ priv fn app_exec_weather_action(mut st: LauncherState, host: HostHandle, act_kin
         RowActionKind.WeatherToggleUnits => {
             WeatherState.convert_units(mut st.weather)
             st.weather.units_picked = true
-            save_weather_prefs(st.home, st.weather)
+            if std.mem.replace(mut st.previous_weather, .None) is .Some(saved) {
+                WeatherState.set_units(mut saved, st.weather.units)
+                saved.units_picked = true
+                save_weather_prefs(st.home, saved)
+                st.previous_weather = .Some(saved)
+            } else {
+                save_weather_prefs(st.home, st.weather)
+            }
             st.dirty = true
-            app_set_toast(mut st, if st.weather.units is WeatherUnits.Imperial { "Switched to °F" } else { "Switched to °C" }, now_ns)
+            app_set_toast(mut st, if st.weather.units is WeatherUnits.Imperial { st.pack.ui(st.french, "Switched to °F", "Passage en °F") } else { st.pack.ui(st.french, "Switched to °C", "Passage en °C") }, now_ns)
         }
         RowActionKind.WeatherUseCurrentLocation => {
             app_weather_select_city(mut st, host, "")
-            app_set_toast(mut st, "Using current location…", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Using current location…", "Utilisation de la position actuelle…"), now_ns)
         }
         RowActionKind.WeatherRefresh => {
             let city = st.weather.query_city.clone()
             app_request_weather(mut st, host, city)
-            app_set_toast(mut st, "Refreshing forecast…", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Refreshing forecast…", "Actualisation des prévisions…"), now_ns)
         }
         RowActionKind.WeatherCopySummary => {
-            let s = WeatherState.summary_text(st.weather)
-            if s.len() > 0 { app_copy_to_clipboard(mut st, host, s, "Copied weather summary", now_ns) }
+            let s = WeatherState.summary_text(st.weather, st.pack)
+            if s.len() > 0 { app_copy_to_clipboard(mut st, host, s, st.pack.ui(st.french, "Copied weather summary", "Résumé météo copié"), now_ns) }
         }
         _ => ()
     }
@@ -473,35 +483,35 @@ priv fn app_exec_schedule_action(mut st: LauncherState, mut vs: LauncherViewStat
                 } else if host_open_calendar_app() {
                     app_hide(mut st, host)
                 } else {
-                    app_set_toast(mut st, "Couldn't open calendar", now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Couldn't open calendar", "Impossible d’ouvrir le calendrier"), now_ns)
                 }
             }
         }
         RowActionKind.ScheduleCopyLink => if has_sel {
             let vurl = st.live.schedule.events[st.live.schedule.rows[st.selected].event_idx].video_url.clone()
-            if vurl.len() > 0 { app_copy_to_clipboard(mut st, host, vurl, "Copied meeting link", now_ns) }
+            if vurl.len() > 0 { app_copy_to_clipboard(mut st, host, vurl, st.pack.ui(st.french, "Copied meeting link", "Lien de réunion copié"), now_ns) }
         }
         RowActionKind.ScheduleCopyLate => if has_sel {
             let ev = st.live.schedule.events[st.live.schedule.rows[st.selected].event_idx]
-            if !ev.all_day { app_copy_to_clipboard(mut st, host, schedule_late_message(ev, st.rt.tz_offset_s), "Copied message", now_ns) }
+            if !ev.all_day { app_copy_to_clipboard(mut st, host, schedule_late_message_lang(ev, st.rt.tz_offset_s, st.french), st.pack.ui(st.french, "Copied message", "Message copié"), now_ns) }
         }
         RowActionKind.ScheduleCopyDetails => if has_sel {
             let ev = st.live.schedule.events[st.live.schedule.rows[st.selected].event_idx]
-            let det = "${ev.title} (${schedule_time_range(ev, st.rt.tz_offset_s)})"
-            app_copy_to_clipboard(mut st, host, det, "Copied event details", now_ns)
+            let det = "${ev.title} (${sched_time_range_lang(ev, st.rt.tz_offset_s, st.french)})"
+            app_copy_to_clipboard(mut st, host, det, st.pack.ui(st.french, "Copied event details", "Détails de l’événement copiés"), now_ns)
         }
         RowActionKind.ScheduleCreateEvent => if st.live.schedule.can_create_event(st.platform) {
             app_stage_create_event(mut st, mut vs, host, now_ns)
         }
         RowActionKind.ScheduleRefresh => {
             app_request_schedule(mut st, host, ScheduleRequestOptions { ask_perm: true, allow_launch: true })
-            app_set_toast(mut st, "Refreshing schedule…", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Refreshing schedule…", "Actualisation du calendrier…"), now_ns)
         }
         RowActionKind.ScheduleOpenCalendar => if live_io {
             if host_open_calendar_app() {
                 app_hide(mut st, host)
             } else {
-                app_set_toast(mut st, "Couldn't open calendar", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Couldn't open calendar", "Impossible d’ouvrir le calendrier"), now_ns)
             }
         }
         _ => ()
@@ -522,8 +532,12 @@ priv fn app_toggle_widget(mut st: LauncherState, idx: u64, now_ns: u64) needs { 
             }
         }
         app_sync_live_widgets(mut st, now_epoch_s())
-        let name = widget_kind_title(st.live.widgets_cfg.slots[idx].kind)
-        app_set_toast(mut st, if now_on { "Enabled $name widget" } else { "Hidden $name widget" }, now_ns)
+        let name = st.pack.label(widget_kind_title(st.live.widgets_cfg.slots[idx].kind, st.french))
+        let msg = if !st.french && st.pack.words.len() > 0 {
+            let status = st.pack.label(if now_on { "Enabled" } else { "Hidden" })
+            "$name · $status"
+        } else if now_on { tr(st.french, "Enabled $name widget", "Widget « $name » activé") } else { tr(st.french, "Hidden $name widget", "Widget « $name » masqué") }
+        app_set_toast(mut st, msg, now_ns)
     }
 }
 
@@ -533,8 +547,9 @@ priv fn app_move_widget(mut st: LauncherState, idx: u64, up: bool, now_ns: u64) 
         st.selected = next
         save_widget_config(st.home, st.live.widgets_cfg)
         app_sync_live_widgets(mut st, now_epoch_s())
-        let name = widget_kind_title(st.live.widgets_cfg.slots[next].kind)
-        app_set_toast(mut st, "Moved $name", now_ns)
+        let name = st.pack.label(widget_kind_title(st.live.widgets_cfg.slots[next].kind, st.french))
+        let msg = if !st.french && st.pack.words.len() > 0 { "$name · ${next + 1}/${st.live.widgets_cfg.slots.len()}" } else { tr(st.french, "Moved $name", "Widget « $name » déplacé") }
+        app_set_toast(mut st, msg, now_ns)
     }
 }
 
@@ -571,7 +586,7 @@ priv fn app_sync_live_widgets(mut st: LauncherState, now_s: i64) {
         if !st.is_live() && st.live.widgets_cfg.is_enabled(WidgetKind.Price) {
             price_demo(mut st.live, now_s)
         }
-        let active = build_active_root_widgets(st.live, st.weather, st.clipboard, st.chat, st.catalog.cat, now_s, st.rt.tz_offset_s)
+        let active = build_active_root_widgets(st.live, st.weather, st.clipboard, st.chat, st.catalog.cat, now_s, st.rt.tz_offset_s, st.french, st.pack)
         plugin_append_active_widgets(mut active, st.live.plugin_root.plugin_widgets, st.overrides)
         active
     } else {
@@ -594,8 +609,8 @@ priv fn app_sync_live_widgets(mut st: LauncherState, now_s: i64) {
         }
         if !root_widgets_shows(st.live.root_widgets, WidgetKind.Weather) {
             if find_command_row_ix(st.rows, "cmd:weather") is .Some(i) {
-                let w_sub = WeatherState.root_preview(st.weather)
-                if w_sub.len() > 0 { st.rows[i].subtitle = w_sub }
+                let w_sub = WeatherState.root_preview(st.weather, st.pack)
+                if w_sub.len() > 0 && st.rows[i].command_arg.len() == 0 { st.rows[i].subtitle = w_sub }
             }
         }
         if !root_widgets_shows(st.live.root_widgets, WidgetKind.Schedule) {
@@ -607,15 +622,15 @@ priv fn app_sync_live_widgets(mut st: LauncherState, now_s: i64) {
         if find_command_row_ix(st.rows, "cmd:join_next_meeting") is .Some(i) {
             if ScheduleState.next_meeting(st.live.schedule, now_s) is .Some(ev) {
                 let ev_tz = if ev.has_tz_offset { ev.tz_offset_s } else { st.rt.tz_offset_s }
-                st.rows[i].subtitle = "${video_provider_join_label(ev.video_provider)} · ${ev.title} (${sched_fmt_clock(ev.start_s, ev_tz)})"
+                st.rows[i].subtitle = "${video_provider_join_label_lang(ev.video_provider, st.french)} · ${ev.title} (${sched_format_clock_lang(ev.start_s, ev_tz, st.french)})"
             }
         }
         if find_command_row_ix(st.rows, "cmd:audio") is .Some(i) {
-            let a_sub = AudioState.root_preview(st.live.audio)
+            let a_sub = AudioState.root_preview(st.live.audio, st.french)
             if a_sub.len() > 0 { st.rows[i].subtitle = a_sub }
         }
         if find_command_row_ix(st.rows, "cmd:bluetooth") is .Some(i) {
-            let b_sub = BluetoothState.root_preview(st.live.bt)
+            let b_sub = BluetoothState.root_preview(st.live.bt, st.french)
             if b_sub.len() > 0 { st.rows[i].subtitle = b_sub }
         }
     }

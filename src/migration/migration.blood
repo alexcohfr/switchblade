@@ -51,8 +51,8 @@ pub struct MigrationBatch {
     pub issue: str = ""
 }
 
-priv fn migration_decode(raw: str) -> MigrationBatch {
-    if raw.len() > MIGRATION_MAX_RAW_BYTES { return MigrationBatch { issue: "Choose a JSON file up to 1 MiB" } }
+priv fn migration_decode(raw: str, french: bool = false) -> MigrationBatch {
+    if raw.len() > MIGRATION_MAX_RAW_BYTES { return MigrationBatch { issue: tr(french, "Choose a JSON file up to 1 MiB", "Choisissez un fichier JSON jusqu’à 1 MiB") } }
     let trimmed: str = std.text.trim(mig_strip_bom(raw))
     if !mig_raw_container_ok(trimmed) { return MigrationBatch {} }
     let root = json_parse(trimmed) ?? return MigrationBatch {}
@@ -67,10 +67,10 @@ priv fn migration_decode(raw: str) -> MigrationBatch {
         _ => 0
     }
     if count > MIGRATION_MAX_ITEMS {
-        return MigrationBatch { issue: "Choose at most 2,000 entries" }
+        return MigrationBatch { issue: tr(french, "Choose at most 2,000 entries", "Choisissez au maximum 2 000 entrées") }
     }
     let skips: Vec<str> = []
-    let items = mig_parse_root(root, mut skips)
+    let items = mig_parse_root(root, mut skips, french)
     let rejected = if count > items.len() { count - items.len() } else { skips.len() }
     MigrationBatch { items, rejected, skips }
 }
@@ -213,19 +213,19 @@ priv fn mig_trim_ws(s: str) -> str {
     s[start..end].clone()
 }
 
-priv fn mig_build_snippet(name: str, keyword: str, raw_text: str) -> Option<MigrationItem> {
+priv fn mig_build_snippet(name: str, keyword: str, raw_text: str, french: bool = false) -> Option<MigrationItem> {
     if raw_text.len() > MIGRATION_MAX_SNIPPET_BYTES || mig_has_snippet_ctrl(raw_text) {
         return Option<MigrationItem>.None
     }
     if std.text.trim(raw_text).len() == 0 { return Option<MigrationItem>.None }
     let warnings: Vec<str> = []
-    let value: str = mig_rewrite_snippet(raw_text, mut warnings)
+    let value: str = mig_rewrite_snippet(raw_text, mut warnings, french)
     if value.len() > MIGRATION_MAX_SNIPPET_BYTES { return Option<MigrationItem>.None }
     let trimmed_kw = mig_trim_ws(keyword)
     if keyword != trimmed_kw {
-        mig_push_warning(mut warnings, "Keyword begins or ends with whitespace")
+        mig_push_warning(mut warnings, tr(french, "Keyword begins or ends with whitespace", "Le mot-clé commence ou se termine par un espace"), french)
     } else {
-        mig_warn_keyword(mut warnings, keyword, false)
+        mig_warn_keyword(mut warnings, keyword, false, french)
     }
     Option<MigrationItem>.Some(MigrationItem {
             kind: MigrationKind.Snippet,
@@ -236,7 +236,7 @@ priv fn mig_build_snippet(name: str, keyword: str, raw_text: str) -> Option<Migr
         })
 }
 
-priv fn mig_parse_alfred(sub: std.json.Value) -> Option<MigrationItem> {
+priv fn mig_parse_alfred(sub: std.json.Value, french: bool = false) -> Option<MigrationItem> {
     if !mig_obj_within_key_limit(sub) { return Option<MigrationItem>.None }
     if !mig_opt_bool_ok(sub, "dontautoexpand") { return Option<MigrationItem>.None }
     match mig_opt_str(sub, "uid") {
@@ -250,15 +250,15 @@ priv fn mig_parse_alfred(sub: std.json.Value) -> Option<MigrationItem> {
     let keyword: str = mig_clean_keyword(mig_opt_str(sub, "keyword")) ?? return Option<MigrationItem>.None
     if json_bool(sub, "dontautoexpand", false) { keyword = "" }
     match mig_opt_str(sub, "snippet") {
-        MigOptStr.Present { value: text } => mig_build_snippet(name, keyword, text)
+        MigOptStr.Present { value: text } => mig_build_snippet(name, keyword, text, french)
         _ => Option<MigrationItem>.None
     }
 }
 
-priv fn mig_parse_raycast_snippet(obj: std.json.Value, raw_text: str) -> Option<MigrationItem> {
+priv fn mig_parse_raycast_snippet(obj: std.json.Value, raw_text: str, french: bool = false) -> Option<MigrationItem> {
     let name: str = mig_clean_name(mig_pick_str(obj, "name", "title")) ?? return Option<MigrationItem>.None
     let keyword: str = mig_clean_keyword(mig_opt_str(obj, "keyword")) ?? return Option<MigrationItem>.None
-    mig_build_snippet(name, keyword, raw_text)
+    mig_build_snippet(name, keyword, raw_text, french)
 }
 
 priv fn mig_parse_quicklink_keyword(obj: std.json.Value) -> Option<str> {
@@ -288,24 +288,24 @@ priv fn mig_derive_name(keyword: str, raw_text: str) -> Option<str> {
     .None
 }
 
-priv fn mig_build_quicklink(name: str, keyword: str, raw_link: str, raw_app: MigOptStr) -> Option<MigrationItem> {
+priv fn mig_build_quicklink(name: str, keyword: str, raw_link: str, raw_app: MigOptStr, french: bool = false) -> Option<MigrationItem> {
     if raw_link.len() > MIGRATION_MAX_URL_BYTES || mig_has_ctrl(raw_link) {
         return Option<MigrationItem>.None
     }
     let warnings: Vec<str> = []
-    let rewritten: str = mig_rewrite_quicklink(std.text.trim(raw_link), mut warnings)
+    let rewritten: str = mig_rewrite_quicklink(std.text.trim(raw_link), mut warnings, french)
     let safe_url: str = mig_url_safe(rewritten) ?? return Option<MigrationItem>.None
-    mig_warn_keyword(mut warnings, keyword, true)
+    mig_warn_keyword(mut warnings, keyword, true, french)
     let app = match raw_app {
         MigOptStr.Missing => ""
         MigOptStr.Present { value: s } => {
             if s.len() > MIGRATION_MAX_NAME_BYTES || mig_has_ctrl(s) || s.contains("/") || s.contains("\\") || !quicklink_app_allowed(std.text.trim(s)) {
-                mig_push_warning(mut warnings, "Unsupported Open With app")
+                mig_push_warning(mut warnings, tr(french, "Unsupported Open With app", "Application « Ouvrir avec » non prise en charge"), french)
                 ""
             } else { std.text.trim(s) }
         }
         MigOptStr.Invalid => {
-            mig_push_warning(mut warnings, "Unsupported Open With app")
+            mig_push_warning(mut warnings, tr(french, "Unsupported Open With app", "Application « Ouvrir avec » non prise en charge"), french)
             ""
         }
     }
@@ -319,44 +319,44 @@ priv fn mig_build_quicklink(name: str, keyword: str, raw_link: str, raw_app: Mig
         })
 }
 
-priv fn mig_parse_raycast_quicklink(obj: std.json.Value, raw_link: str) -> Option<MigrationItem> {
+priv fn mig_parse_raycast_quicklink(obj: std.json.Value, raw_link: str, french: bool = false) -> Option<MigrationItem> {
     let name: str = mig_clean_name(mig_pick_str(obj, "name", "title")) ?? return Option<MigrationItem>.None
     let keyword: str = mig_parse_quicklink_keyword(obj) ?? return Option<MigrationItem>.None
-    mig_build_quicklink(name, keyword, raw_link, mig_opt_str(obj, "openWith"))
+    mig_build_quicklink(name, keyword, raw_link, mig_opt_str(obj, "openWith"), french)
 }
 
-priv fn mig_checked_snippet(obj: std.json.Value, move item: Option<MigrationItem>, mut skips: Vec<str>) -> Option<MigrationItem> {
+priv fn mig_checked_snippet(obj: std.json.Value, move item: Option<MigrationItem>, mut skips: Vec<str>, french: bool = false) -> Option<MigrationItem> {
     if item is .None {
-        let name = mig_clean_name(mig_pick_str(obj, "name", "title")) ?? "Snippet"
+        let name = mig_clean_name(mig_pick_str(obj, "name", "title")) ?? tr(french, "Snippet", "Extrait")
         let reason = if mig_clean_keyword(mig_opt_str(obj, "keyword")) is .None {
-            "Invalid snippet keyword"
-        } else { "Missing or invalid snippet fields" }
-        skips.push("Skip   ${import_line(name)}   ·   $reason")
+            tr(french, "Invalid snippet keyword", "Mot-clé d’extrait invalide")
+        } else { tr(french, "Missing or invalid snippet fields", "Champs d’extrait manquants ou invalides") }
+        skips.push("${tr(french, "Skip", "Ignorer")}   ${import_line(name)}   ·   $reason")
     }
     item
 }
 
-priv fn mig_parse_entry(obj: std.json.Value, mode: MigEntryMode, mut skips: Vec<str>) -> Option<MigrationItem> {
+priv fn mig_parse_entry(obj: std.json.Value, mode: MigEntryMode, mut skips: Vec<str>, french: bool = false) -> Option<MigrationItem> {
     if !mig_obj_within_key_limit(obj) { return Option<MigrationItem>.None }
     if json_get(obj, "alfredsnippet") is .Some(sub) {
         if mode is MigEntryMode.QuicklinkOnly { return Option<MigrationItem>.None }
-        return mig_checked_snippet(sub, mig_parse_alfred(sub), mut skips)
+        return mig_checked_snippet(sub, mig_parse_alfred(sub, french), mut skips, french)
     }
     match (mig_pick_str(obj, "text", "content"), mig_pick_str(obj, "link", "url")) {
         (MigOptStr.Present { .. }, MigOptStr.Present { .. }) => Option<MigrationItem>.None
         (MigOptStr.Present { value: text }, MigOptStr.Missing) => {
-            if mode is MigEntryMode.QuicklinkOnly { Option<MigrationItem>.None } else { mig_checked_snippet(obj, mig_parse_raycast_snippet(obj, text), mut skips) }
+            if mode is MigEntryMode.QuicklinkOnly { Option<MigrationItem>.None } else { mig_checked_snippet(obj, mig_parse_raycast_snippet(obj, text, french), mut skips, french) }
         }
         (MigOptStr.Missing, MigOptStr.Present { value: link }) => {
             if mode is MigEntryMode.SnippetOnly { return .None }
-            let item = mig_parse_raycast_quicklink(obj, link)
+            let item = mig_parse_raycast_quicklink(obj, link, french)
             if item is .None {
-                let name = mig_clean_name(mig_pick_str(obj, "name", "title")) ?? "Quicklink"
+                let name = mig_clean_name(mig_pick_str(obj, "name", "title")) ?? tr(french, "Quicklink", "Lien rapide")
                 let url = std.text.lower(std.text.trim(link))
                 let reason = if url.starts_with("http://") || url.starts_with("https://") {
-                    "Invalid web address or link fields"
-                } else { "Only HTTP and HTTPS links are supported" }
-                skips.push("Skip   ${import_line(name)}   ·   $reason")
+                    tr(french, "Invalid web address or link fields", "Adresse web ou champs de lien invalides")
+                } else { tr(french, "Only HTTP and HTTPS links are supported", "Seuls les liens HTTP et HTTPS sont pris en charge") }
+                skips.push("${tr(french, "Skip", "Ignorer")}   ${import_line(name)}   ·   $reason")
             }
             item
         }
@@ -374,28 +374,28 @@ priv fn mig_list_len_checked(obj: std.json.Value, key: str) -> Option<u64> {
     }
 }
 
-priv fn mig_append_list(mut out: Vec<MigrationItem>, v: std.json.Value, mode: MigEntryMode, mut skips: Vec<str>) {
+priv fn mig_append_list(mut out: Vec<MigrationItem>, v: std.json.Value, mode: MigEntryMode, mut skips: Vec<str>, french: bool = false) {
     if v is std.json.Value.List { items } {
         for i: u64 in 0..items.len() {
-            if mig_parse_entry(items[i], mode, mut skips) is .Some(item) {
+            if mig_parse_entry(items[i], mode, mut skips, french) is .Some(item) {
                 out.push(item)
             }
         }
     }
 }
 
-priv fn mig_parse_root(root: std.json.Value, mut skips: Vec<str>) -> Vec<MigrationItem> {
+priv fn mig_parse_root(root: std.json.Value, mut skips: Vec<str>, french: bool = false) -> Vec<MigrationItem> {
     let out: Vec<MigrationItem> = []
     if root is std.json.Value.List { .. } {
-        mig_append_list(mut out, root, MigEntryMode.Any, mut skips)
+        mig_append_list(mut out, root, MigEntryMode.Any, mut skips, french)
     } else if json_has(root, "snippets") || json_has(root, "quicklinks") {
         if json_get(root, "snippets") is .Some(v) {
-            mig_append_list(mut out, v, MigEntryMode.SnippetOnly, mut skips)
+            mig_append_list(mut out, v, MigEntryMode.SnippetOnly, mut skips, french)
         }
         if json_get(root, "quicklinks") is .Some(v) {
-            mig_append_list(mut out, v, MigEntryMode.QuicklinkOnly, mut skips)
+            mig_append_list(mut out, v, MigEntryMode.QuicklinkOnly, mut skips, french)
         }
-    } else if mig_parse_entry(root, MigEntryMode.Any, mut skips) is .Some(item) {
+    } else if mig_parse_entry(root, MigEntryMode.Any, mut skips, french) is .Some(item) {
         out.push(item)
     }
     out

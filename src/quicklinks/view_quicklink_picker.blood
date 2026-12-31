@@ -19,11 +19,13 @@ priv fn view_ql_app_button(mut vs: LauncherViewState, app: OpenWithApp, clip: ui
     let missing = !app.is_default && app.app_path.len() == 0
     let label_x = icon.right() + PAD_INNER
     let end_x = arrow.x - PAD_INNER
-    let note_w = if missing { view_text_w("Not installed", TYPE_CHIP, 0) + PAD_INNER } else { 0.0 }
+    let missing_lbl = vs.pack.ui(vs.french, "Not installed", "Non installé")
+    let shown_name = if app.is_default { vs.pack.ui(vs.french, "System Default", "Par défaut du système") } else { app.name.clone() }
+    let note_w = if missing { view_text_w(missing_lbl, TYPE_CHIP, 0) + PAD_INNER } else { 0.0 }
     let label = ui.Rect.new(label_x, icon.y, end_x - label_x - note_w, icon.h)
-    view_text(mut vs, label, clip, view_fit_text(app.name, label.w, TYPE_LABEL, 0), size: TYPE_LABEL, ink: Ink.Title)
+    view_text(mut vs, label, clip, view_fit_text(shown_name, label.w, TYPE_LABEL, 0), size: TYPE_LABEL, ink: Ink.Title)
     if missing {
-        view_text(mut vs, ui.Rect.new(end_x - note_w, icon.y, note_w, icon.h), clip, "Not installed", size: TYPE_CHIP, align: 2, ink: Ink.Warn)
+        view_text(mut vs, ui.Rect.new(end_x - note_w, icon.y, note_w, icon.h), clip, missing_lbl, size: TYPE_CHIP, align: 2, ink: Ink.Warn)
     }
 }
 
@@ -36,8 +38,9 @@ priv fn view_ql_app_row(mut vs: LauncherViewState, p: QuicklinkAppPicker, idx: u
     }
     let detail = ql_picker_location(p, idx)
     let label = ui.Rect.new(ROW_TEXT_X, ry + 8.0, check.x - ROW_TEXT_X - PAD_INNER, 20.0)
-    let name_w = if detail.len() > 0 { std.num.min(label.w * 0.5, view_text_w(app.name, TYPE_ROW, 0) + PAD_INNER) } else { label.w }
-    view_text(mut vs, label.with_w(name_w), clip, view_fit_text(app.name, name_w, TYPE_ROW, 0), size: TYPE_ROW, ink: if selected { Ink.Title } else { Ink.Text })
+    let row_name = if app.is_default { vs.pack.ui(vs.french, "System Default", "Par défaut du système") } else { app.name.clone() }
+    let name_w = if detail.len() > 0 { std.num.min(label.w * 0.5, view_text_w(row_name, TYPE_ROW, 0) + PAD_INNER) } else { label.w }
+    view_text(mut vs, label.with_w(name_w), clip, view_fit_text(row_name, name_w, TYPE_ROW, 0), size: TYPE_ROW, ink: if selected { Ink.Title } else { Ink.Text })
     if detail.len() > 0 {
         let (_, location) = label.split_left(name_w, PAD_INNER)
         view_text(mut vs, location, clip, view_fit_text(detail, location.w, TYPE_UI, 0), size: TYPE_UI, align: 2, ink: Ink.Quiet)
@@ -50,11 +53,11 @@ priv fn render_ql_picker(mut vs: LauncherViewState, st: LauncherState, scroll_y:
     vs.query_caret_x = view_text_w(p.query[0..p.cursor], TYPE_SEARCH, 0)
     vs.query_sel_x0 = view_text_w(p.query[0..lo], TYPE_SEARCH, 0)
     vs.query_sel_x1 = view_text_w(p.query[0..hi], TYPE_SEARCH, 0)
-    view_emit_mode_header(mut vs, p.query, view_text_w(p.query, TYPE_SEARCH, 0), "Search applications…", 0.0, SearchInputOptions {}, clip)
+    view_emit_mode_header(mut vs, p.query, view_text_w(p.query, TYPE_SEARCH, 0), vs.pack.ui(vs.french, "Search applications…", "Rechercher des applications…"), 0.0, SearchInputOptions {}, clip)
     let lv = ql_picker_viewport(p)
     let hints: Vec<FooterHint> = [FooterHint { label: "Cancel", keys: ["⎋"] }]
     if lv.count == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: "magnifyingglass", headline: "No matching applications", message: "Try another name or clear the search" }, clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: "magnifyingglass", headline: vs.pack.ui(vs.french, "No matching applications", "Aucune application correspondante"), message: vs.pack.ui(vs.french, "Try another name or clear the search", "Essayez un autre nom ou effacez la recherche") }, clip)
     } else {
         let list_clip = lv.clip(scroll_y, 0.0, PANEL_W)
         for i in lv.first_row(scroll_y)..lv.end_row(scroll_y) {
@@ -66,5 +69,5 @@ priv fn render_ql_picker(mut vs: LauncherViewState, st: LauncherState, scroll_y:
         view_emit_list_scrollbar(mut vs, lv, app_scrollbar_x(st), scroll_y, vs.sb_alpha, clip)
         hints.push(FooterHint { label: "Choose", keys: ["↵"], primary: true })
     }
-    view_emit_footer(mut vs, FooterLeft { symbol: "square.grid.2x2", label: "Open With" }, "", hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "square.grid.2x2", label: vs.pack.ui(vs.french, "Open With", "Ouvrir avec") }, "", hints, clip)
 }

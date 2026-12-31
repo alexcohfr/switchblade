@@ -1,0 +1,493 @@
+/// French natural dates: date vocabulary, shifts, differences, counts and calendar info queries.
+namespace switchblade
+
+priv fn dt_fr_trim_article(s: str) -> str {
+    let pfxs: [str; 8] = ["le ", "la ", "l ", "du ", "de la ", "de l ", "au ", "a le "]
+    for pfx in pfxs {
+        if dt_fr_after(s, pfx) is .Some(r) {
+            if r.len() > 0 { return r }
+        }
+    }
+    s.clone()
+}
+
+priv fn dt_fr_holiday_day(name: str, explicit_y: Option<i64>, today: i64, bias: DtYearBias) -> Option<i64> {
+    let (m, d): (u64, u64) = match name {
+        "noel" | "jour de noel" => (12, 25),
+        "reveillon de noel" | "veille de noel" => (12, 24),
+        "nouvel an" | "jour de l an" | "nouvelle annee" => (1, 1),
+        "reveillon" | "reveillon du nouvel an" | "saint sylvestre" => (12, 31),
+        "halloween" => (10, 31),
+        "saint valentin" | "saint-valentin" => (2, 14),
+        "toussaint" => (11, 1),
+        _ => return .None,
+    }
+    if explicit_y is .Some(y) {
+        if dt_valid_date(y, m, d) { return .Some(days_from_civil(y, m, d)) }
+        return .None
+    }
+    dt_resolve_md(m, d, today, bias)
+}
+
+/// Weekday modifier: 1 next, -1 last, 0 this week, 99 unrecognized.
+priv fn dt_fr_weekday_mod(w: str) -> i64 {
+    match w {
+        "prochain" | "prochaine" | "suivant" | "suivante" => 1,
+        "dernier" | "derniere" | "passe" | "precedent" | "precedente" => -1,
+        "ce" | "cette" => 0,
+        _ => 99,
+    }
+}
+
+priv fn dt_fr_weekday_apply(today: i64, tw: i64, mod: i64) -> i64 {
+    let cur_w = weekday_index(today).to_i64()
+    if mod == 1 {
+        let d = dt_floor_mod(tw - cur_w, 7)
+        return today + (if d == 0 { 7 } else { d })
+    }
+    if mod == -1 {
+        let d = dt_floor_mod(cur_w - tw, 7)
+        return today - (if d == 0 { 7 } else { d })
+    }
+    if mod == 0 {
+        let iso_tw = dt_floor_mod(tw + 6, 7)
+        return dt_week_start(today) + iso_tw
+    }
+    let d = dt_floor_mod(tw - cur_w, 7)
+    today + d
+}
+
+/// Parse a folded French date expression into `(day_z, allow_standalone)`.
+priv fn dt_fr_parse_date_expr(raw: str, today: i64, bias: DtYearBias) -> Option<(i64, bool)> {
+    let s0 = dt_fr_squash(raw)
+    if s0.len() == 0 { return .None }
+    if dt_parse_iso_date(s0) is .Some(d) {
+        return .Some((days_from_civil(d.year, d.month, d.day), true))
+    }
+    if dt_parse_iso_ym(s0) is .Some(z) { return .Some((z, true)) }
+    let s = dt_fr_trim_article(s0)
+    if s.len() == 0 { return .None }
+    if s == "aujourd hui" || s == "aujourdhui" { return .Some((today, true)) }
+    if s == "demain" { return .Some((today + 1, true)) }
+    if s == "apres demain" || s == "apres-demain" { return .Some((today + 2, true)) }
+    if s == "hier" { return .Some((today - 1, true)) }
+    if s == "avant hier" || s == "avant-hier" { return .Some((today - 2, true)) }
+
+    let (cy, cm, _) = civil_from_days(today)
+    match s {
+        "debut de mois" | "debut du mois" | "debut de ce mois" | "premier jour du mois" =>
+            return .Some((days_from_civil(cy, cm, 1), true)),
+        "fin de mois" | "fin du mois" | "fin de ce mois" | "dernier jour du mois" =>
+            return .Some((days_from_civil(cy, cm, days_in_month(cy, cm)), true)),
+        "debut d annee" | "debut de l annee" | "debut de cette annee" | "debut de l annee en cours" |
+        "premier jour de l annee" =>
+            return .Some((days_from_civil(cy, 1, 1), true)),
+        "fin d annee" | "fin de l annee" | "fin de cette annee" | "dernier jour de l annee" =>
+            return .Some((days_from_civil(cy, 12, 31), true)),
+        "debut de semaine" | "debut de la semaine" | "debut de cette semaine" =>
+            return .Some((dt_week_start(today), true)),
+        "fin de semaine" | "fin de la semaine" | "fin de cette semaine" =>
+            return .Some((dt_week_start(today) + 6, true)),
+        _ => (),
+    }
+
+    if dt_fr_holiday_day(s, .None, today, bias) is .Some(hz) { return .Some((hz, true)) }
+
+    let words = dt_fr_words(s)
+    let nw = words.len()
+    if nw == 0 { return .None }
+    if nw == 1 {
+        if dt_fr_weekday_of(words[0]) is .Some(tw) {
+            return .Some((dt_fr_weekday_apply(today, tw, 99), true))
+        }
+        return .None
+    }
+    if dt_parse_year4(words[nw - 1]) is .Some(hy) {
+        let cut = s.len() - words[nw - 1].len()
+        let h_prefix = std.text.trim(s[0..cut])
+        if dt_fr_holiday_day(h_prefix, .Some(hy), today, bias) is .Some(hz) { return .Some((hz, true)) }
+    }
+
+    if nw == 2 {
+        if dt_fr_weekday_of(words[1]) is .Some(tw) {
+            let mod = dt_fr_weekday_mod(words[0])
+            if mod != 99 { return .Some((dt_fr_weekday_apply(today, tw, mod), true)) }
+        }
+        if dt_fr_weekday_of(words[0]) is .Some(tw) {
+            let mod = dt_fr_weekday_mod(words[1])
+            if mod != 99 { return .Some((dt_fr_weekday_apply(today, tw, mod), true)) }
+        }
+        if dt_fr_month_of(words[0]) is .Some(m) {
+            if dt_parse_year4(words[1]) is .Some(y) {
+                return .Some((days_from_civil(y, m, 1), true))
+            }
+            if dt_fr_ordinal_day(words[1]) is .Some(d) {
+                let z = dt_resolve_md(m, d, today, bias) ?? return .None
+                return .Some((z, true))
+            }
+        }
+        if dt_fr_ordinal_day(words[0]) is .Some(d) {
+            if dt_fr_month_of(words[1]) is .Some(m) {
+                let z = dt_resolve_md(m, d, today, bias) ?? return .None
+                return .Some((z, true))
+            }
+        }
+    }
+
+    if nw == 3 {
+        if dt_fr_ordinal_day(words[0]) is .Some(d) {
+            if dt_fr_month_of(words[1]) is .Some(m) {
+                if dt_parse_year4(words[2]) is .Some(y) && dt_valid_date(y, m, d) {
+                    return .Some((days_from_civil(y, m, d), true))
+                }
+            }
+        }
+        if dt_fr_month_of(words[0]) is .Some(m) {
+            if dt_fr_ordinal_day(words[1]) is .Some(d) {
+                if dt_parse_year4(words[2]) is .Some(y) && dt_valid_date(y, m, d) {
+                    return .Some((days_from_civil(y, m, d), true))
+                }
+            }
+        }
+    }
+    .None
+}
+
+priv fn dt_fr_format_unit_mag(u: DtDiffUnit, lo: i64, hi: i64) -> str {
+    let mag = hi - lo
+    match u {
+        DtDiffUnit.Calendar => dt_fr_calendar_span_text(lo, hi),
+        DtDiffUnit.Days => dt_fr_days_word(mag),
+        DtDiffUnit.Hours => dt_fr_plural(mag * 24, "heure", "heures"),
+        DtDiffUnit.BusinessDays => dt_fr_plural(dt_business_days_between(lo, hi), "jour ouvré", "jours ouvrés"),
+        DtDiffUnit.Weeks => {
+            if mag == 0 { "0 semaine" }
+            else if mag < 7 { "0 semaine, ${dt_fr_days_word(mag)}" }
+            else { dt_fr_weeks_days_text(mag) }
+        },
+        DtDiffUnit.Months => {
+            let (yrs, mos, dys) = dt_calendar_parts(lo, hi)
+            let tm = yrs * 12 + mos
+            if tm == 0 && dys == 0 { "0 mois" }
+            else if tm == 0 { "0 mois, ${dt_fr_days_word(dys)}" }
+            else if dys == 0 { dt_fr_plural(tm, "mois", "mois") }
+            else { "${dt_fr_plural(tm, "mois", "mois")}, ${dt_fr_days_word(dys)}" }
+        },
+        DtDiffUnit.Years => {
+            let (yrs, _, _) = dt_calendar_parts(lo, hi)
+            if lo == hi { "0 an" }
+            else if yrs == 0 { "0 an, ${dt_fr_calendar_span_text(lo, hi)}" }
+            else { dt_fr_calendar_span_text(lo, hi) }
+        },
+    }
+}
+
+priv fn dt_fr_format_date_diff(d1: i64, d2: i64) -> Option<DateTimeAnswer> {
+    if d1 == d2 {
+        return .Some(DateTimeAnswer { title: "0 jour", subtitle: "Même jour  ·  ${dt_ymd(d1)}", copy_text: "0 jour", category: "Date" })
+    }
+    let neg = d1 < d2
+    let lo = if neg { d1 } else { d2 }
+    let hi = if neg { d2 } else { d1 }
+    let mag = hi - lo
+    let sign = if neg { "-" } else { "" }
+    let title = "$sign${dt_fr_calendar_span_text(lo, hi)}"
+    let days_lbl = "$sign${dt_fr_days_word(mag)}"
+    let sub = if mag >= 7 {
+        "$days_lbl  ·  ${dt_fr_weeks_days_text(mag)}  ·  ${dt_ymd(d2)} → ${dt_ymd(d1)}"
+    } else {
+        "$days_lbl  ·  ${dt_ymd(d2)} → ${dt_ymd(d1)}"
+    }
+    .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: title.clone(), category: "Date" })
+}
+
+/// Relative shift in minutes/hours or days/weeks/months/years.
+priv fn dt_fr_make_relative(n: i64, u: DtUnit, positive: bool, word: str, today: i64, now_s: i64, local_offset_s: i64) -> Option<DateTimeAnswer> {
+    if n < 0 { return .None }
+    let signed: i64 = if positive { n } else { 0 - n }
+    let phrase = "$word ${dt_fr_shift_unit_phrase(n, u)}"
+    if u is DtUnit.Minute || u is DtUnit.Hour {
+        let step: i64 = if u is DtUnit.Minute { 60 } else { 3600 }
+        return dt_fr_shift_time_answer(signed * step, phrase, now_s, local_offset_s)
+    }
+    let cu = dt_fr_day_unit_from(u) ?? return .None
+    let z = dt_apply_calc_shift(today, signed, cu) ?? return .None
+    let ymd = dt_ymd(z)
+    let sub = "$phrase  ·  $ymd"
+    let title = dt_fr_long_date(z)
+    .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: ymd.clone(), category: "Date" })
+}
+
+/// "dans 2 jours", "il y a 3 semaines", "d'ici 2 jours", "14 jours à partir de maintenant".
+priv fn dt_fr_eval_relative(q: str, today: i64, now_s: i64, local_offset_s: i64) -> Option<DateTimeAnswer> {
+    let from_now: [str; 4] = [
+        " a partir de maintenant", " a partir d aujourd hui", " a partir d aujourdhui", " a partir de aujourd hui",
+    ]
+    for sfx in from_now {
+        if q.len() > sfx.len() && std.text.ends_with(q, sfx) {
+            let rest = q[0..(q.len() - sfx.len())]
+            if dt_fr_count_unit(rest) is .Some((n, u)) {
+                return dt_fr_make_relative(n, u, true, "dans", today, now_s, local_offset_s)
+            }
+        }
+    }
+    let prefix: (str, bool) = if dt_fr_after(q, "dans ") is .Some(_) { ("dans ", true) }
+        else if dt_fr_after(q, "d ici ") is .Some(_) { ("d ici ", true) }
+        else if dt_fr_after(q, "il y a ") is .Some(_) { ("il y a ", false) }
+        else { return .None }
+    let rest = dt_fr_after(q, prefix.0) ?? return .None
+    let word = std.text.trim(prefix.0)
+    let shown: str = if word == "d ici" { "dans" } else { word }
+    if dt_fr_count_unit(rest) is .Some((n, u)) {
+        return dt_fr_make_relative(n, u, prefix.1, shown, today, now_s, local_offset_s)
+    }
+    if dt_fr_parse_duration_minutes(rest) is .Some((mins, label)) {
+        let signed: i64 = if prefix.1 { mins } else { 0 - mins }
+        return dt_fr_shift_time_answer(signed * 60, "$shown $label", now_s, local_offset_s)
+    }
+    .None
+}
+
+/// "2 jours avant noel", "3 jours après demain".
+priv fn dt_fr_eval_before_after(q: str, today: i64) -> Option<DateTimeAnswer> {
+    let seps: [(str, bool, str); 2] = [(" avant ", false, "avant"), (" apres ", true, "après")]
+    for item in seps {
+        if std.text.find_sub_in(q, 0, q.len(), item.0) is .Some(pos) {
+            let lhs = std.text.trim(q[0..pos])
+            let rhs = std.text.trim(q[(pos + item.0.len())..q.len()])
+            if dt_fr_count_unit(lhs) is .Some((n, u)) {
+                let cu = dt_fr_day_unit_from(u) ?? return .None
+                let (base, _) = dt_fr_parse_date_expr(rhs, today, DtYearBias.Current) ?? return .None
+                let z = dt_apply_calc_shift(base, if item.1 { n } else { 0 - n }, cu) ?? return .None
+                let ymd = dt_ymd(z)
+                let sub = "${dt_fr_shift_unit_phrase(n, u)} ${item.2} $rhs  ·  $ymd"
+                let title = dt_fr_long_date(z)
+                return .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: ymd.clone(), category: "Date" })
+            }
+        }
+    }
+    .None
+}
+
+priv fn dt_fr_plus_minus_at(q: str, p: u64, is_plus: bool, today: i64) -> Option<DateTimeAnswer> {
+    let lhs = std.text.trim(q[0..p])
+    let rhs = std.text.trim(q[(p + 1)..q.len()])
+    if lhs.len() == 0 || rhs.len() == 0 { return .None }
+    let (base, _) = dt_fr_parse_date_expr(lhs, today, DtYearBias.Current) ?? return .None
+    if dt_fr_count_unit(rhs) is .Some((n, u)) {
+        let cu = dt_fr_day_unit_from(u) ?? return .None
+        let signed = if is_plus { n } else { 0 - n }
+        let z = dt_apply_calc_shift(base, signed, cu) ?? return .None
+        let ymd = dt_ymd(z)
+        let op = if is_plus { "+" } else { "-" }
+        let lhs_disp = dt_fr_display_phrase(lhs)
+        let sub = "$lhs_disp $op ${dt_fr_shift_unit_phrase(n, u)}  ·  $ymd"
+        let title = dt_fr_long_date(z)
+        return .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: ymd.clone(), category: "Date" })
+    }
+    if !is_plus {
+        if dt_fr_parse_date_expr(rhs, today, DtYearBias.Current) is .Some((d2, _)) {
+            return dt_fr_format_date_diff(base, d2)
+        }
+    }
+    .None
+}
+
+priv fn dt_fr_display_phrase(s: str) -> str {
+    if std.text.starts_with(s, "aujourd hui") {
+        return "aujourd'hui${s[11..s.len()]}"
+    }
+    s.clone()
+}
+
+priv fn dt_fr_eval_operators(q: str, today: i64) -> Option<DateTimeAnswer> {
+    if q.len() < 3 { return .None }
+    for p: u64 in 1..(q.len() - 1) {
+        if q.byte(p) == '+' {
+            if dt_fr_plus_minus_at(q, p, true, today) is .Some(ans) { return .Some(ans) }
+        }
+    }
+    for p: u64 in 1..(q.len() - 1) {
+        if q.byte(p) == '-' && q.byte(p - 1) == ' ' && q.byte(p + 1) == ' ' {
+            if dt_fr_plus_minus_at(q, p, false, today) is .Some(ans) { return .Some(ans) }
+        }
+    }
+    for p: u64 in 1..(q.len() - 1) {
+        if q.byte(p) == '-' && !(q.byte(p - 1) == ' ' && q.byte(p + 1) == ' ') {
+            if dt_fr_plus_minus_at(q, p, false, today) is .Some(ans) { return .Some(ans) }
+        }
+    }
+    .None
+}
+
+priv fn dt_fr_eval_between(q: str, today: i64) -> Option<DateTimeAnswer> {
+    let body: str = if dt_fr_after(q, "combien de ") is .Some(r) { r }
+        else if dt_fr_after(q, "combien d ") is .Some(r) { r }
+        else { q.clone() }
+    if std.text.find_sub_in(body, 0, body.len(), " entre ") is .Some(pos) {
+        let lhs = std.text.trim(body[0..pos])
+        let rest = body[(pos + 7)..body.len()]
+        if std.text.find_sub_in(rest, 0, rest.len(), " et ") is .Some(apos) {
+            let u = dt_fr_diff_unit_of(lhs) ?? return .None
+            let (d1, _) = dt_fr_parse_date_expr(rest[0..apos], today, DtYearBias.Current) ?? return .None
+            let (d2, _) = dt_fr_parse_date_expr(rest[(apos + 4)..rest.len()], today, DtYearBias.Current) ?? return .None
+            let lo = std.num.min(d1, d2)
+            let hi = std.num.max(d1, d2)
+            let title = dt_fr_format_unit_mag(u, lo, hi)
+            let mag = hi - lo
+            let sub = if u is DtDiffUnit.Days {
+                "${dt_ymd(d1)} → ${dt_ymd(d2)}"
+            } else {
+                "${dt_fr_days_word(mag)}  ·  ${dt_ymd(d1)} → ${dt_ymd(d2)}"
+            }
+            return .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: title.clone(), category: "Date" })
+        }
+    }
+    let dirs: [(str, bool, str); 6] = [
+        (" jusqu a ", true, "jusqu'au"), (" jusqu au ", true, "jusqu'au"), (" avant ", true, "jusqu'au"),
+        (" depuis ", false, "depuis"), (" d ici ", true, "jusqu'au"), (" jusqu en ", true, "jusqu'au"),
+    ]
+    for item in dirs {
+        let sep = item.0
+        let forward = item.1
+        if std.text.find_sub_in(body, 0, body.len(), sep) is .Some(pos) {
+            let u = dt_fr_diff_unit_of(std.text.trim(body[0..pos])) ?? return .None
+            let bias = if forward { DtYearBias.Forward } else { DtYearBias.Backward }
+            let (z, _) = dt_fr_parse_date_expr(body[(pos + sep.len())..body.len()], today, bias) ?? return .None
+            let n: i64 = if forward { z - today } else { today - z }
+            let word = if (n >= 0) == forward { item.2 } else { if forward { "depuis" } else { "jusqu'au" } }
+            if u is DtDiffUnit.Days {
+                let title = if n == 0 { "aujourd'hui" }
+                    else if n > 0 { dt_fr_days_word(n) }
+                    else if forward { "il y a ${dt_fr_days_word(0 - n)}" }
+                    else { "dans ${dt_fr_days_word(0 - n)}" }
+                let sub = "$word ${dt_fr_long_date(z)}  ·  ${dt_ymd(z)}"
+                return .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: "$n", category: "Date" })
+            }
+            let lo = std.num.min(today, z)
+            let hi = std.num.max(today, z)
+            let span = dt_fr_format_unit_mag(u, lo, hi)
+            let title = if n >= 0 { span.clone() } else if forward { "il y a $span" } else { "dans $span" }
+            let copy = if n >= 0 { span } else { "-$span" }
+            let sub = "${dt_fr_days_word(hi - lo)}  ·  $word ${dt_fr_long_date(z)}  ·  ${dt_ymd(z)}"
+            return .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: copy.clone(), category: "Date" })
+        }
+    }
+    let tails: [(str, DtDiffUnit); 9] = [
+        (" en jours ouvres", DtDiffUnit.BusinessDays), (" en jours", DtDiffUnit.Days),
+        (" en semaine", DtDiffUnit.Weeks), (" en semaines", DtDiffUnit.Weeks),
+        (" en mois", DtDiffUnit.Months), (" en an", DtDiffUnit.Years), (" en ans", DtDiffUnit.Years),
+        (" en annee", DtDiffUnit.Years), (" en annees", DtDiffUnit.Years),
+    ]
+    for item in tails {
+        let sfx = item.0
+        if q.len() > sfx.len() && std.text.ends_with(q, sfx) {
+            let (z, _) = dt_fr_parse_date_expr(q[0..(q.len() - sfx.len())], today, DtYearBias.Forward) ?? return .None
+            let lo = std.num.min(today, z)
+            let hi = std.num.max(today, z)
+            let title = dt_fr_format_unit_mag(item.1, lo, hi)
+            let word = if z >= today { "jusqu'au" } else { "depuis" }
+            let sub = "$word ${dt_fr_long_date(z)}  ·  ${dt_ymd(z)}"
+            return .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: title.clone(), category: "Date" })
+        }
+    }
+    .None
+}
+
+priv fn dt_fr_eval_info(q: str, today: i64) -> Option<DateTimeAnswer> {
+    if std.text.find_sub_in(q, 0, q.len(), "bissextile") is .Some(_) {
+        let words = dt_fr_words(q)
+        let y_opt = Option<i64>.None
+        for w in words {
+            if dt_parse_year4(w) is .Some(y) { y_opt = Option<i64>.Some(y); break () }
+        }
+        let y = y_opt ?? return .None
+        let leap = dt_is_leap_year(y)
+        let ans = if leap { "Oui" } else { "Non" }
+        let sub = if leap {
+            "$y est une année bissextile  ·  366 jours (29 février)"
+        } else {
+            "$y n'est pas une année bissextile  ·  365 jours"
+        }
+        return .Some(DateTimeAnswer { title: ans.clone(), subtitle: sub.clone(), copy_text: ans.clone(), category: "Date" })
+    }
+
+    let week_now = ["numero de semaine", "numero de semaine actuel", "semaine actuelle", "semaine courante",
+        "semaine iso", "iso semaine", "quelle semaine", "on est quelle semaine", "nous sommes quelle semaine"]
+    for w in week_now {
+        if q == w {
+            let (iso_y, wk) = dt_iso_year_week(today)
+            let ws = dt_week_start(today)
+            let title = "Semaine $wk"
+            let sub = "Semaine ISO $wk de $iso_y  ·  ${dt_ymd(ws)} → ${dt_ymd(ws + 6)}"
+            return .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: title.clone(), category: "Date" })
+        }
+    }
+    let week_pfxs: [str; 9] = [
+        "numero de la semaine de ", "numero de la semaine du ", "numero de semaine pour ",
+        "numero de semaine de ", "numero de semaine du ", "numero de semaine ", "numero semaine de ",
+        "numero semaine du ", "semaine du ",
+    ]
+    for pfx in week_pfxs {
+        if dt_fr_after(q, pfx) is .Some(rest) {
+            let (z, _) = dt_fr_parse_date_expr(rest, today, DtYearBias.Current) ?? return .None
+            let (iso_y, wk) = dt_iso_year_week(z)
+            let title = "Semaine $wk"
+            let sub = "${dt_fr_long_date(z)}  ·  Semaine ISO $wk de $iso_y"
+            return .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: title.clone(), category: "Date" })
+        }
+    }
+    if dt_fr_after(q, "semaine de ") is .Some(rest) {
+        let (z, _) = dt_fr_parse_date_expr(rest, today, DtYearBias.Current) ?? return .None
+        let (iso_y, wk) = dt_iso_year_week(z)
+        let title = "Semaine $wk"
+        let sub = "${dt_fr_long_date(z)}  ·  Semaine ISO $wk de $iso_y"
+        return .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: title.clone(), category: "Date" })
+    }
+
+    let doy_now = ["jour de l annee", "jour de l annee en cours", "quel jour de l annee",
+        "numero du jour de l annee", "jour dans l annee"]
+    for w in doy_now {
+        if q == w {
+            let (y, _, _) = civil_from_days(today)
+            let doy = today - days_from_civil(y, 1, 1) + 1
+            let total: i64 = if dt_is_leap_year(y) { 366 } else { 365 }
+            let title = "Jour $doy sur $total"
+            let sub = "${dt_fr_long_date(today)}  ·  ${dt_fr_plural(total - doy, "jour restant", "jours restants")} en $y"
+            return .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: title.clone(), category: "Date" })
+        }
+    }
+    let doy_pfxs: [str; 4] = [
+        "jour de l annee pour ", "jour de l annee du ", "jour de l annee de ", "jour de l annee ",
+    ]
+    for pfx in doy_pfxs {
+        if dt_fr_after(q, pfx) is .Some(rest) {
+            let (z, _) = dt_fr_parse_date_expr(rest, today, DtYearBias.Current) ?? return .None
+            let (y, _, _) = civil_from_days(z)
+            let doy = z - days_from_civil(y, 1, 1) + 1
+            let total: i64 = if dt_is_leap_year(y) { 366 } else { 365 }
+            let title = "Jour $doy sur $total"
+            let sub = "${dt_fr_long_date(z)}  ·  ${dt_fr_plural(total - doy, "jour restant", "jours restants")} en $y"
+            return .Some(DateTimeAnswer { title: title.clone(), subtitle: sub.clone(), copy_text: title.clone(), category: "Date" })
+        }
+    }
+
+    let dow_pfxs: [str; 16] = [
+        "quel jour de la semaine est le ", "quel jour de la semaine est ",
+        "quel jour de la semaine etait le ", "quel jour de la semaine etait ",
+        "quel jour de la semaine sera le ", "quel jour de la semaine sera ",
+        "quel jour est le ", "quel jour est ", "quel jour etait le ", "quel jour etait ",
+        "quel jour sera le ", "quel jour sera ", "jour de la semaine pour le ",
+        "jour de la semaine pour ", "jour de la semaine du ", "jour de la semaine de ",
+    ]
+    for pfx in dow_pfxs {
+        if dt_fr_after(q, pfx) is .Some(rest) {
+            let (z, _) = dt_fr_parse_date_expr(rest, today, DtYearBias.Current) ?? return .None
+            let (_, wk) = dt_iso_year_week(z)
+            let wname = FR_WEEKDAY_LONG[weekday_index(z)]
+            let sub = "${dt_fr_date_mdy(z)}  ·  Semaine $wk"
+            return .Some(DateTimeAnswer { title: wname.clone(), subtitle: sub.clone(), copy_text: wname.clone(), category: "Date" })
+        }
+    }
+    .None
+}

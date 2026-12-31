@@ -44,14 +44,14 @@ test "open_dialog_path_valid accepts clean POSIX paths and rejects controls, tra
 }
 
 test "open dialog ⌘K actions keep Open primary, stay non-destructive, and match filter queries" {
-    assert open_dialog_action_for(OpenDialogKind.None) is .None
+    assert open_dialog_action_for(OpenDialogKind.None, false) is .None
     assert !action_is_destructive(RowActionKind.UseInOpenDialog)
     assert !action_is_destructive(RowActionKind.CopyForOpenDialog)
 
-    let use_act = open_dialog_action_for(OpenDialogKind.GoToSheet) ?? act_make(RowActionKind.Open, "", "", "")
+    let use_act = open_dialog_action_for(OpenDialogKind.GoToSheet, false) ?? act_make(RowActionKind.Open, "", "", "")
     assert (use_act.kind is RowActionKind.UseInOpenDialog) && use_act.title == "Use in Open Dialog" && use_act.shortcut == ""
 
-    let copy_act = open_dialog_action_for(OpenDialogKind.Panel) ?? act_make(RowActionKind.Open, "", "", "")
+    let copy_act = open_dialog_action_for(OpenDialogKind.Panel, false) ?? act_make(RowActionKind.Open, "", "", "")
     assert (copy_act.kind is RowActionKind.CopyForOpenDialog) && copy_act.title == "Copy for Open Dialog" && copy_act.shortcut == ""
 
     let file_acts = open_dialog_insert_action(build_entry_actions(EntryKind.Code), use_act)
@@ -98,16 +98,16 @@ test "open dialog controller and host guards fail closed without touching apps o
         st.overlay.actions.open_dialog = OpenDialogTarget { kind: OpenDialogKind.GoToSheet, seq: 5 }
         app_exec_root_action(mut st, mut vs, host, 0, RowActionKind.UseInOpenDialog, 100)
         assert st.visible && st.overlay.actions.open_dialog == OpenDialogTarget {}
-        assert st.overlay.toast == open_dialog_toast(OpenDialogOutcome.Unavailable)
+        assert st.overlay.toast == open_dialog_toast(OpenDialogOutcome.Unavailable, false)
 
         // CopyForOpenDialog surfaces the ⇧⌘G + ⌘V hint in demo mode without touching the clipboard.
         app_exec_root_action(mut st, mut vs, host, 0, RowActionKind.CopyForOpenDialog, 200)
-        assert st.visible && st.overlay.toast == open_dialog_toast(OpenDialogOutcome.Copied)
+        assert st.visible && st.overlay.toast == open_dialog_toast(OpenDialogOutcome.Copied, false)
 
         // Non-macOS fails closed with Unavailable.
         st.platform = Platform.Linux
         app_exec_root_action(mut st, mut vs, host, 0, RowActionKind.CopyForOpenDialog, 300)
-        assert st.overlay.toast == open_dialog_toast(OpenDialogOutcome.Unavailable)
+        assert st.overlay.toast == open_dialog_toast(OpenDialogOutcome.Unavailable, false)
 
         // Invalid path fails closed with MissingFile.
         st.platform = Platform.MacOS
@@ -115,7 +115,7 @@ test "open dialog controller and host guards fail closed without touching apps o
         let base = st.idx.entries[ei].clone()
         st.idx.entries[ei] = FileEntry { path: "relative/bad.txt", ..base.clone() }
         app_exec_root_action(mut st, mut vs, host, 0, RowActionKind.CopyForOpenDialog, 400)
-        assert st.overlay.toast == open_dialog_toast(OpenDialogOutcome.MissingFile)
+        assert st.overlay.toast == open_dialog_toast(OpenDialogOutcome.MissingFile, false)
 
         // App entries are never treated as files or folders.
         st.idx.entries[ei] = FileEntry { kind: EntryKind.App, path: "/Applications/Demo.app", ..base.clone() }
@@ -134,14 +134,14 @@ test "open dialog controller and host guards fail closed without touching apps o
             row_from_entry_rc(root_dir, EntryId { raw: 1 }, "file:root", false, RankReceipt {}),
         ]
         app_exec_root_action(mut live, mut vs, host, 0, RowActionKind.CopyForOpenDialog, 500)
-        assert live.visible && live.overlay.toast == open_dialog_toast(OpenDialogOutcome.MissingFile)
+        assert live.visible && live.overlay.toast == open_dialog_toast(OpenDialogOutcome.MissingFile, false)
         if !std.os.windows() {
             live.overlay.actions.open_dialog = OpenDialogTarget { kind: OpenDialogKind.Panel, seq: 3 }
             app_exec_root_action(mut live, mut vs, host, 1, RowActionKind.UseInOpenDialog, 510)
-            assert live.visible && live.overlay.toast == open_dialog_toast(OpenDialogOutcome.Unavailable)
+            assert live.visible && live.overlay.toast == open_dialog_toast(OpenDialogOutcome.Unavailable, false)
             live.overlay.actions.open_dialog = OpenDialogTarget { kind: OpenDialogKind.GoToSheet, seq: 3 }
             app_exec_root_action(mut live, mut vs, host, 1, RowActionKind.UseInOpenDialog, 520)
-            assert live.visible && live.overlay.toast == open_dialog_toast(OpenDialogOutcome.Unavailable)
+            assert live.visible && live.overlay.toast == open_dialog_toast(OpenDialogOutcome.Unavailable, false)
         }
     }
 }

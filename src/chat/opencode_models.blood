@@ -75,14 +75,25 @@ pub fn OcModelInfo.ref_str(m: OcModelInfo, variant: str) -> str {
 
 /// Short status label for Settings › OpenCode.
 @budget(max_heap_allocs: 0)
-priv fn oc_conn_label(conn: OcConnState) -> str {
-    match conn {
-        OcConnState.Unknown => ""
-        OcConnState.Connected => "Connected"
-        OcConnState.NoModels => "No models"
-        OcConnState.AuthRequired => "Password required"
-        OcConnState.OfflineInstalled => "Offline"
-        OcConnState.OfflineMissing => "Not installed"
+priv fn oc_conn_label(conn: OcConnState, french: bool = false) -> str {
+    if french {
+        match conn {
+            OcConnState.Unknown => ""
+            OcConnState.Connected => "Connecté"
+            OcConnState.NoModels => "Aucun modèle"
+            OcConnState.AuthRequired => "Mot de passe requis"
+            OcConnState.OfflineInstalled => "Hors ligne"
+            OcConnState.OfflineMissing => "Non installé"
+        }
+    } else {
+        match conn {
+            OcConnState.Unknown => ""
+            OcConnState.Connected => "Connected"
+            OcConnState.NoModels => "No models"
+            OcConnState.AuthRequired => "Password required"
+            OcConnState.OfflineInstalled => "Offline"
+            OcConnState.OfflineMissing => "Not installed"
+        }
     }
 }
 
@@ -98,12 +109,12 @@ priv fn oc_conn_signal(conn: OcConnState) -> Signal {
 }
 
 /// Friendly, actionable error message matching the current `OcConnState`.
-priv fn oc_conn_error_msg(conn: OcConnState, fallback: str) -> str {
+priv fn oc_conn_error_msg(conn: OcConnState, fallback: str, french: bool = false) -> str {
     match conn {
-        OcConnState.NoModels => "No models available in OpenCode. Open OpenCode to add a provider."
-        OcConnState.AuthRequired => "OpenCode requires a password. Enter it in Settings › OpenCode."
-        OcConnState.OfflineInstalled => "OpenCode isn't running. Open Chat to start it, then try again."
-        OcConnState.OfflineMissing => "OpenCode isn't installed. Get it at opencode.ai (free models included) or set a remote server in Settings."
+        OcConnState.NoModels => tr(french, "No models available in OpenCode. Open OpenCode to add a provider.", "Aucun modèle disponible dans OpenCode. Ouvrez OpenCode pour ajouter un fournisseur.")
+        OcConnState.AuthRequired => tr(french, "OpenCode requires a password. Enter it in Settings › OpenCode.", "OpenCode demande un mot de passe. Saisissez-le dans Réglages › OpenCode.")
+        OcConnState.OfflineInstalled => tr(french, "OpenCode isn't running. Open Chat to start it, then try again.", "OpenCode n’est pas lancé. Ouvrez Chat pour le démarrer, puis réessayez.")
+        OcConnState.OfflineMissing => tr(french, "OpenCode isn't installed. Get it at opencode.ai (free models included) or set a remote server in Settings.", "OpenCode n’est pas installé. Installez-le depuis opencode.ai (modèles gratuits inclus) ou définissez un serveur distant dans Réglages.")
         OcConnState.Connected | OcConnState.Unknown => fallback.clone()
     }
 }
@@ -262,7 +273,7 @@ priv fn oc_split_model_ref(raw: str) -> (str, str) {
 
 priv fn ocm_choice_matches(c: OcModelChoice, q_low: str) -> bool {
     if q_low.len() == 0 { return true }
-    let hay = std.text.ascii_lower_str("${c.title} ${c.subtitle} ${c.ref_str} ${c.variant}${if c.free { " free" } else { "" }}")
+    let hay = fr_cmd_lower("${c.title} ${c.subtitle} ${c.ref_str} ${c.variant}${if c.free { " free gratuit" } else { "" }}${if c.ref_str.len() == 0 { " server serveur default défaut defaut" } else { "" }}")
     for tok in std.text.split(q_low, " ") {
         if tok.len() > 0 && !hay.contains(tok) { return false }
     }
@@ -270,8 +281,8 @@ priv fn ocm_choice_matches(c: OcModelChoice, q_low: str) -> bool {
 }
 
 /// Build filtered, selectable model + variant rows for the picker (`Server default` leads when matched).
-priv fn oc_build_model_choices(status: OcServerStatus, query: str) -> Vec<OcModelChoice> {
-    let q_low = std.text.ascii_lower_str(std.text.trim(query))
+priv fn oc_build_model_choices(status: OcServerStatus, query: str, french: bool = false) -> Vec<OcModelChoice> {
+    let q_low = fr_cmd_lower(std.text.trim(query))
     let out: Vec<OcModelChoice> = []
     if status.models.len() == 0 && status.default_model.len() == 0 { return out }
     let def_sub = if status.default_model_name.len() > 0 {
@@ -279,11 +290,11 @@ priv fn oc_build_model_choices(status: OcServerStatus, query: str) -> Vec<OcMode
     } else if status.default_model.len() > 0 {
         status.default_model.clone()
     } else {
-        "Use OpenCode's default"
+        tr(french, "Use OpenCode's default", "Utiliser le modèle par défaut d’OpenCode")
     }
     let def_row = OcModelChoice {
         ref_str: "",
-        title: "Server default",
+        title: tr(french, "Server default", "Défaut du serveur"),
         subtitle: def_sub,
         free: status.default_model_free,
         is_default: true,

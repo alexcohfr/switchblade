@@ -204,8 +204,8 @@ priv fn camera_scan_is_http_url(payload: str) -> bool {
 }
 
 /// Right-hand action hint inside the frosted Camera scan pill for `platform`.
-priv fn camera_scan_hint(payload: str, platform: Platform) -> str {
-    if camera_scan_is_http_url(payload) { "↵ Open URL · ${platform.mod_symbol()}C Copy" } else { "↵ Copy" }
+priv fn camera_scan_hint(payload: str, platform: Platform, french: bool = false) -> str {
+    if camera_scan_is_http_url(payload) { tr(french, "↵ Open URL · ${platform.mod_symbol()}C Copy", "↵ Ouvrir l’URL · ${platform.mod_symbol()}C Copier") } else { tr(french, "↵ Copy", "↵ Copier") }
 }
 
 /// Single-line truncated preview of a scanned QR/barcode payload.
@@ -281,32 +281,32 @@ pub fn CameraState.reset(mut c: CameraState) {
     c.scan_last_copied = ""
 }
 
-priv fn camera_mirror_label(mirrored: bool) -> str {
-    if mirrored { "Mirrored" } else { "True" }
+priv fn camera_mirror_label(mirrored: bool, french: bool = false) -> str {
+    if mirrored { tr(french, "Mirrored", "Miroir") } else { tr(french, "True", "Normal") }
 }
 
-priv fn camera_status_headline(status: CameraStatus) -> str {
+priv fn camera_status_headline(status: CameraStatus, french: bool = false) -> str {
     match status {
-        CameraStatus.Idle => "Camera ready",
-        CameraStatus.Starting => "Starting camera…",
-        CameraStatus.Live => "Camera live",
-        CameraStatus.PermissionNeeded => "Camera access needed",
-        CameraStatus.Denied => "Camera access denied",
-        CameraStatus.NoCamera => "No camera found",
-        CameraStatus.NeedsPermission => "Camera Access Needed",
+        CameraStatus.Idle => tr(french, "Camera ready", "Caméra prête"),
+        CameraStatus.Starting => tr(french, "Starting camera…", "Démarrage de la caméra…"),
+        CameraStatus.Live => tr(french, "Camera live", "Caméra en direct"),
+        CameraStatus.PermissionNeeded => tr(french, "Camera access needed", "Accès à la caméra requis"),
+        CameraStatus.Denied => tr(french, "Camera access denied", "Accès à la caméra refusé"),
+        CameraStatus.NoCamera => tr(french, "No camera found", "Aucune caméra détectée"),
+        CameraStatus.NeedsPermission => tr(french, "Camera Access Needed", "Accès à la caméra requis"),
     }
 }
 
-priv fn camera_status_hint(status: CameraStatus, platform: Platform) -> str {
+priv fn camera_status_hint(status: CameraStatus, platform: Platform, french: bool = false) -> str {
     let windows = platform.is_windows()
     match status {
-        CameraStatus.Idle => if windows { "Press Enter to start the camera" } else { "Press ↩ to start the camera" },
-        CameraStatus.Starting => "Waiting for video feed",
-        CameraStatus.Live => if windows { "Press Enter to take a photo" } else { "Press ↩ to take a photo" },
-        CameraStatus.PermissionNeeded => if windows { "Allow camera access in Windows Settings → Privacy & security → Camera" } else { "Allow Switchblade in the macOS camera prompt" },
-        CameraStatus.Denied => if windows { "Enable camera access in Windows Settings → Privacy & security → Camera" } else { "Enable Switchblade under Privacy & Security → Camera" },
-        CameraStatus.NoCamera => if windows { "Connect a camera and press Ctrl+K to switch" } else { "Connect a camera and press ⌘K to switch" },
-        CameraStatus.NeedsPermission => if windows { "Switchblade shows a live preview and snaps photos locally. Windows uses Privacy & security → Camera." } else { "Switchblade shows a live preview and snaps photos locally. macOS will ask once." },
+        CameraStatus.Idle => if windows { tr(french, "Press Enter to start the camera", "Appuyez sur Entrée pour démarrer la caméra") } else { tr(french, "Press ↩ to start the camera", "Appuyez sur ↩ pour démarrer la caméra") },
+        CameraStatus.Starting => tr(french, "Waiting for video feed", "En attente du flux vidéo"),
+        CameraStatus.Live => if windows { tr(french, "Press Enter to take a photo", "Appuyez sur Entrée pour prendre une photo") } else { tr(french, "Press ↩ to take a photo", "Appuyez sur ↩ pour prendre une photo") },
+        CameraStatus.PermissionNeeded => if windows { tr(french, "Allow camera access in Windows Settings → Privacy & security → Camera", "Autorisez l’accès à la caméra dans Paramètres Windows → Confidentialité et sécurité → Caméra") } else { tr(french, "Allow Switchblade in the macOS camera prompt", "Autorisez Switchblade dans la demande d’accès à la caméra de macOS") },
+        CameraStatus.Denied => if windows { tr(french, "Enable camera access in Windows Settings → Privacy & security → Camera", "Activez l’accès à la caméra dans Paramètres Windows → Confidentialité et sécurité → Caméra") } else { tr(french, "Enable Switchblade under Privacy & Security → Camera", "Activez Switchblade dans Confidentialité et sécurité → Caméra") },
+        CameraStatus.NoCamera => if windows { tr(french, "Connect a camera and press Ctrl+K to switch", "Connectez une caméra et appuyez sur Ctrl+K pour changer") } else { tr(french, "Connect a camera and press ⌘K to switch", "Connectez une caméra et appuyez sur ⌘K pour changer") },
+        CameraStatus.NeedsPermission => if windows { tr(french, "Switchblade shows a live preview and snaps photos locally. Windows uses Privacy & security → Camera.", "Switchblade affiche un aperçu en direct et enregistre les photos localement. Sous Windows : Confidentialité et sécurité → Caméra.") } else { tr(french, "Switchblade shows a live preview and snaps photos locally. macOS will ask once.", "Switchblade affiche un aperçu en direct et enregistre les photos localement. macOS demandera l’autorisation une fois.") },
     }
 }
 
@@ -317,17 +317,17 @@ priv fn camera_shows_primer(status: CameraStatus) -> bool {
 }
 
 /// Primer copy for the two permission states: (headline, subline, button).
-priv fn camera_perm_copy(denied: bool, platform: Platform) -> (str, str, str) {
+priv fn camera_perm_copy(denied: bool, platform: Platform, french: bool = false) -> (str, str, str) {
     if platform.is_windows() {
         if denied {
-            ("Camera Access Denied", "Enable camera access in Windows Settings → Privacy & security → Camera", "Open Camera Settings  ↵")
+            (tr(french, "Camera Access Denied", "Accès à la caméra refusé"), tr(french, "Enable camera access in Windows Settings → Privacy & security → Camera", "Activez l’accès à la caméra dans Paramètres Windows → Confidentialité et sécurité → Caméra"), tr(french, "Open Camera Settings  ↵", "Ouvrir les réglages de la caméra  ↵"))
         } else {
-            ("Camera Access Needed", "Allow desktop apps to access your camera in Windows Settings → Privacy & security → Camera.", "Open Camera Settings  ↵")
+            (tr(french, "Camera Access Needed", "Accès à la caméra requis"), tr(french, "Allow desktop apps to access your camera in Windows Settings → Privacy & security → Camera.", "Autorisez les applications de bureau à accéder à votre caméra dans Paramètres Windows → Confidentialité et sécurité → Caméra."), tr(french, "Open Camera Settings  ↵", "Ouvrir les réglages de la caméra  ↵"))
         }
     } else if denied {
-        ("Camera Access Denied", "Enable Switchblade in System Settings → Privacy & Security → Camera", "Open Camera Settings  ↵")
+        (tr(french, "Camera Access Denied", "Accès à la caméra refusé"), tr(french, "Enable Switchblade in System Settings → Privacy & Security → Camera", "Activez Switchblade dans Réglages Système → Confidentialité et sécurité → Caméra"), tr(french, "Open Camera Settings  ↵", "Ouvrir les réglages de la caméra  ↵"))
     } else {
-        ("Camera Access Needed", "Switchblade shows a live preview and snaps photos locally. macOS will ask once.", "Continue  ↵")
+        (tr(french, "Camera Access Needed", "Accès à la caméra requis"), tr(french, "Switchblade shows a live preview and snaps photos locally. macOS will ask once.", "Switchblade affiche un aperçu en direct et enregistre les photos localement. macOS demandera l’autorisation une fois."), tr(french, "Continue  ↵", "Continuer  ↵"))
     }
 }
 

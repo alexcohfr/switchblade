@@ -760,3 +760,23 @@ test "macOS-only system commands refuse politely on Linux while mic mute still w
         }
     }
 }
+
+test "French system command helpers keep English defaults and localize dynamic feedback" {
+    assert cmd_confirm_toast(SystemAction.Restart, Platform.MacOS) == "Press ↵ again to restart" && cmd_confirm_toast(SystemAction.Restart, Platform.MacOS, true) == "Appuyez à nouveau sur ↵ pour redémarrer"
+    assert cmd_confirm_toast(SystemAction.ShutDown, Platform.MacOS, true) == "Appuyez à nouveau sur ↵ pour éteindre" && cmd_confirm_toast(SystemAction.LogOut, Platform.Windows, true) == "Appuyez à nouveau sur ↵ pour vous déconnecter"
+    assert cmd_confirm_toast(SystemAction.EmptyTrash, Platform.MacOS, true) == "Appuyez à nouveau sur ↵ pour vider la corbeille" && cmd_confirm_toast(SystemAction.Sleep, Platform.MacOS, true) == "Appuyez à nouveau sur ↵ pour confirmer"
+    assert cmd_confirm_hotkey_query(SystemAction.LogOut, Platform.Windows) == "sign out" && cmd_confirm_hotkey_query(SystemAction.EmptyTrash, Platform.Windows) == "empty recycle bin"
+    assert keep_awake_action(false) == "Prevent Sleep" && keep_awake_action(false, true) == "Empêcher la veille" && keep_awake_action(true, true) == "Autoriser la veille"
+    assert keep_awake_subtitle(Platform.MacOS, false, true) == "Votre Mac peut se mettre en veille en cas d’inactivité" && keep_awake_subtitle(Platform.Windows, true, true) == "Votre PC reste éveillé en cas d’inactivité"
+    assert keep_awake_toast(Platform.MacOS, true, true) == "Votre Mac restera éveillé" && keep_awake_toast(Platform.Windows, false, true) == "Votre PC peut de nouveau se mettre en veille"
+    assert hidden_files_subtitle(true, true) == "Fichiers cachés affichés dans le Finder" && windows_hidden_files_subtitle(false, true) == "Afficher ou masquer les fichiers cachés dans l’Explorateur"
+    assert mic_mute_subtitle(SystemCmdsState {}, true) == "Couper ou réactiver le microphone par défaut" && mic_mute_subtitle(SystemCmdsState { mic_known: true, mic_muted: true }, true) == "Coupé · Microphone par défaut coupé"
+    assert mic_mute_subtitle(SystemCmdsState { mic_known: true }, true) == "Rétabli · Couper ou réactiver le microphone par défaut"
+    assert hide_other_apps_toast(0, true, true) == "Aucune application au premier plan" && hide_other_apps_toast(1, false, true) == "1 autre application masquée" && hide_other_apps_toast(3, false, true) == "3 autres applications masquées"
+    assert unhide_all_apps_toast(0, true) == "Aucune application ouverte à afficher" && unhide_all_apps_toast(2, true) == "2 applications affichées"
+    assert eject_disks_toast(0, true) == "Aucun disque éjectable" && eject_disks_toast(1, true) == "Éjection de 1 disque…" && eject_disks_toast(3, true) == "Éjection de 3 disques…"
+    assert dismiss_notifications_toast(DismissNotifOutcome.NeedsAx, Platform.MacOS, true) == "Autorisez l’accès Accessibilité pour fermer les notifications"
+    assert dismiss_notifications_toast(DismissNotifOutcome.Dismissed { count: 1 }, Platform.MacOS, true) == "1 notification fermée" && dismiss_notifications_toast(DismissNotifOutcome.Dismissed { count: 2 }, Platform.MacOS, true) == "2 notifications fermées"
+    assert dismiss_notifications_toast(DismissNotifOutcome.Unsupported, Platform.Linux, true) == "Indisponible sous Linux" && dismiss_notifications_toast(DismissNotifOutcome.Unsupported, Platform.Windows, true) == "Indisponible sous Windows"
+    assert dismiss_notifications_toast(DismissNotifOutcome.Unsupported, Platform.Linux) == "Unavailable on Linux"
+}

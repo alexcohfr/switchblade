@@ -75,12 +75,12 @@ pub struct ClipboardHistory {
     pub skipped_rows: u64 = 0
 }
 
-priv fn clip_kind_label(k: ClipKind) -> str {
+priv fn clip_kind_label(k: ClipKind, french: bool) -> str {
     match k {
-        ClipKind.Text => "Text",
-        ClipKind.Link => "Link",
+        ClipKind.Text => tr(french, "Text", "Texte"),
+        ClipKind.Link => tr(french, "Link", "Lien"),
         ClipKind.Code => "Code",
-        ClipKind.Color => "Color",
+        ClipKind.Color => tr(french, "Color", "Couleur"),
         ClipKind.Image => "Image",
     }
 }
@@ -96,11 +96,11 @@ priv fn clip_kind_symbol(k: ClipKind) -> str {
     }
 }
 
-priv fn clip_filter_label(f: ClipFilter) -> str {
+priv fn clip_filter_label(f: ClipFilter, french: bool) -> str {
     match f {
-        ClipFilter.All => "All",
-        ClipFilter.Pinned => "Pinned",
-        ClipFilter.Links => "Links",
+        ClipFilter.All => tr(french, "All", "Tout"),
+        ClipFilter.Pinned => tr(french, "Pinned", "Épinglés"),
+        ClipFilter.Links => tr(french, "Links", "Liens"),
         ClipFilter.Code => "Code",
         ClipFilter.Images => "Images",
     }

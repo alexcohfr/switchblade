@@ -1,0 +1,266 @@
+/// French display names for the curated built-in catalog (`emoji_data.blood`), keyed by glyph.
+/// Applied at startup alongside the extended CLDR names.
+namespace switchblade
+
+priv const EMOJI_FR_NAMES: str = "😀|Visage rieur
+😄|Visage riant aux yeux rieurs
+😁|Visage rayonnant
+😅|Visage riant avec une goutte de sueur
+😂|Visage riant aux larmes
+🤣|Se roulant par terre de rire
+😊|Visage souriant
+😇|Visage souriant avec auréole
+🙃|Visage à l’envers
+😉|Visage faisant un clin d’œil
+😍|Visage souriant aux yeux en cœur
+🥰|Visage souriant avec des cœurs
+😘|Visage envoyant un baiser
+😜|Visage faisant un clin d’œil et tirant la langue
+🤨|Visage aux sourcils levés
+🧐|Visage avec un monocle
+🤓|Visage de geek
+😎|Visage souriant avec des lunettes de soleil
+🤩|Visage aux yeux en étoiles
+🥳|Visage festif
+😔|Visage pensif
+😢|Visage qui pleure
+😭|Visage pleurant à chaudes larmes
+😠|Visage en colère
+🤯|Tête qui explose
+😳|Visage qui rougit
+😱|Visage qui hurle de peur
+🤔|Visage en pleine réflexion
+🫡|Visage qui salue
+🫠|Visage qui fond
+😴|Visage endormi
+😬|Visage grimaçant
+🙄|Visage qui lève les yeux au ciel
+🥹|Visage retenant ses larmes
+💀|Crâne
+👻|Fantôme
+🤖|Robot
+💩|Tas de crotte
+👋|Main qui salue
+✋|Main levée
+👌|Main OK
+🤌|Doigts pincés
+✌️|Main en signe de victoire
+🤞|Doigts croisés
+🤙|Main téléphone
+👈|Dos de main index vers la gauche
+👉|Dos de main index vers la droite
+👆|Dos de main index vers le haut
+👇|Dos de main index vers le bas
+☝️|Index levé
+👍|Pouce en l’air
+👎|Pouce vers le bas
+✊|Poing levé
+👊|Poing venant vers vous
+👏|Mains qui applaudissent
+🙌|Mains levées
+🫶|Mains en cœur
+🤝|Poignée de main
+🙏|Mains jointes
+💪|Biceps contracté
+👀|Yeux
+🧠|Cerveau
+❤️|Cœur rouge
+🧡|Cœur orange
+💛|Cœur jaune
+💚|Cœur vert
+💙|Cœur bleu
+💜|Cœur violet
+🖤|Cœur noir
+🤍|Cœur blanc
+💔|Cœur brisé
+💖|Cœur étincelant
+💘|Cœur percé d’une flèche
+✨|Étincelles
+⭐|Étoile
+🌟|Étoile brillante
+💫|Étoile tourbillonnante
+💥|Explosion
+💯|Cent points
+🎉|Lance-confettis
+🔥|Flamme
+💧|Goutte d’eau
+🌊|Vague
+☀️|Soleil
+🌙|Lune croissante
+☁️|Nuage
+🌧️|Nuage avec pluie
+⛈️|Nuage avec éclair et pluie
+⚡|Éclair
+❄️|Flocon de neige
+🌈|Arc-en-ciel
+🌱|Pousse
+🌿|Feuille
+🍀|Trèfle à quatre feuilles
+🌸|Fleur de cerisier
+🌻|Tournesol
+🌲|Sapin
+🐶|Tête de chien
+🐱|Tête de chat
+🦊|Renard
+🐻|Ours
+🦉|Chouette
+🦋|Papillon
+🐛|Chenille
+☕|Café
+🍵|Thé
+🍺|Chope de bière
+🍷|Verre de vin
+🥂|Verres qui trinquent
+🧋|Bubble tea
+🍕|Pizza
+🍔|Hamburger
+🍟|Frites
+🌮|Taco
+🌯|Burrito
+🍣|Sushi
+🍜|Bol de nouilles fumant
+🥗|Salade verte
+🥑|Avocat
+🍎|Pomme rouge
+🍌|Banane
+🍓|Fraise
+🥐|Croissant
+🍩|Beignet
+🍪|Cookie
+🎂|Gâteau d’anniversaire
+🚀|Fusée
+✈️|Avion
+🚗|Voiture
+🚕|Taxi
+🚲|Vélo
+🚂|Locomotive
+🚢|Navire
+⛵|Voilier
+🏠|Maison
+🏢|Immeuble de bureaux
+🏕️|Camping
+🏔️|Montagne enneigée
+🏖️|Plage avec parasol
+🗺️|Carte du monde
+🧭|Boussole
+🌍|Globe Europe-Afrique
+🌎|Globe Amériques
+🎆|Feu d’artifice
+💻|Ordinateur portable
+🖥️|Ordinateur de bureau
+⌨️|Clavier
+📱|Téléphone portable
+🎧|Casque audio
+📷|Appareil photo
+🎬|Clap de cinéma
+🎮|Manette de jeu vidéo
+💡|Ampoule
+🔋|Pile
+🔧|Clé à molette
+🔨|Marteau
+🛠️|Marteau et clé à molette
+⚙️|Engrenage
+🧪|Tube à essai
+🔬|Microscope
+📦|Colis
+📝|Mémo
+📚|Livres
+📌|Punaise
+📎|Trombone
+🔒|Cadenas fermé
+🔑|Clé
+🔍|Loupe
+⏱️|Chronomètre
+🏆|Trophée
+✅|Coche verte
+❌|Croix
+⚠️|Avertissement
+🚫|Interdit
+🛑|Panneau stop
+❓|Point d’interrogation
+❗|Point d’exclamation
+ℹ️|Informations
+➕|Plus
+➖|Moins
+➡️|Flèche vers la droite
+⬅️|Flèche vers la gauche
+⬆️|Flèche vers le haut
+⬇️|Flèche vers le bas
+🔄|Flèches dans le sens antihoraire
+♻️|Symbole de recyclage
+🔴|Cercle rouge
+🟡|Cercle jaune
+🟢|Cercle vert
+🏁|Drapeau à damier
+→|Flèche vers la droite
+←|Flèche vers la gauche
+↑|Flèche vers le haut
+↓|Flèche vers le bas
+↗|Flèche vers le haut à droite
+↘|Flèche vers le bas à droite
+↔|Flèche gauche-droite
+⇒|Double flèche vers la droite
+⇔|Double flèche gauche-droite
+↩|Flèche courbe vers la gauche
+↪|Flèche courbe vers la droite
+↻|Flèche circulaire dans le sens horaire
+⌘|Touche Commande
+⌥|Touche Option
+⇧|Touche Maj
+⌃|Touche Contrôle
+⎋|Touche Échap
+⇥|Touche Tabulation
+⌫|Suppression arrière
+⌦|Suppression avant
+↵|Symbole retour
+␣|Symbole espace
+—|Tiret cadratin
+–|Tiret demi-cadratin
+…|Points de suspension
+•|Puce
+·|Point médian
+§|Paragraphe
+¶|Pied-de-mouche
+†|Obèle
+©|Droits d’auteur
+™|Marque commerciale
+®|Marque déposée
+°|Degré
+′|Prime
+″|Double prime
+€|Symbole euro
+£|Symbole livre sterling
+¥|Symbole yen
+¢|Symbole cent
+×|Signe de multiplication
+÷|Signe de division
+±|Plus ou moins
+≠|Différent de
+≤|Inférieur ou égal
+≥|Supérieur ou égal
+≈|Environ égal
+∞|Infini
+√|Racine carrée
+∑|Sommation
+∏|Produit
+Δ|Delta
+λ|Lambda
+π|Pi
+μ|Micro
+Ω|Oméga
+∈|Appartient à
+∉|N’appartient pas à
+∅|Ensemble vide
+✓|Coche
+✔|Coche grasse
+✗|Croix
+★|Étoile noire
+☆|Étoile blanche
+◆|Losange noir
+◇|Losange blanc
+▸|Petit triangle vers la droite
+▾|Petit triangle vers le bas
+●|Cercle noir
+○|Cercle blanc
+■|Carré noir
+□|Carré blanc"

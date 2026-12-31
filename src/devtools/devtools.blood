@@ -80,20 +80,20 @@ priv fn dt_random_kind(query: str) -> Option<DevToolRandomKind> {
     }
 }
 
-priv fn dt_random_answer(kind: DevToolRandomKind, move val: str) -> DevToolAnswer {
+priv fn dt_random_answer(kind: DevToolRandomKind, move val: str, french: bool = false) -> DevToolAnswer {
     match kind {
         DevToolRandomKind.Uuid => DevToolAnswer {
             title: val.clone(),
-            subtitle: "UUID v4 · press Enter to copy",
+            subtitle: tr(french, "UUID v4 · press Enter to copy", "UUID v4 · Entrée pour copier"),
             copy_text: val,
             category: "UUID",
             symbol: "number.square",
         }
         DevToolRandomKind.Password => DevToolAnswer {
             title: val.clone(),
-            subtitle: "20-char password · press Enter to copy",
+            subtitle: tr(french, "20-char password · press Enter to copy", "Mot de passe de 20 caractères · Entrée pour copier"),
             copy_text: val,
-            category: "Password",
+            category: tr(french, "Password", "Mot de passe"),
             symbol: "lock.fill",
             sensitive: true,
         }
@@ -102,13 +102,13 @@ priv fn dt_random_answer(kind: DevToolRandomKind, move val: str) -> DevToolAnswe
 
 /// Keep one generated password/UUID stable while `query` stays on the same trigger, and draw fresh
 /// OS CSPRNG entropy whenever `query` enters, leaves-and-re-enters, or switches triggers.
-priv fn dt_sync_memo(mut memo: DevToolMemo, query: str) needs { std.sys.Random } {
+priv fn dt_sync_memo(mut memo: DevToolMemo, query: str, french: bool = false) needs { std.sys.Random } {
     let key = std.text.lower(std.text.trim(query))
     if dt_random_kind(key) is .None {
         memo.query = ""
         memo.value = ""
     } else if memo.query != key || memo.value.len() == 0 {
-        let next = if eval_devtools(key, 0) is .Some(ans) { ans.copy_text } else { "" }
+        let next = if eval_devtools(key, 0, french) is .Some(ans) { ans.copy_text } else { "" }
         memo.query = key
         memo.value = next
     }
@@ -191,21 +191,27 @@ priv fn fmt_delta_short(secs: i64) -> str {
     }
 }
 
-priv fn eval_jwt(trimmed: str, now_s: i64) -> Option<DevToolAnswer> {
+priv fn eval_jwt(trimmed: str, now_s: i64, french: bool = false) -> Option<DevToolAnswer> {
     let jwt = jwt_decode_parts(trimmed) ?? return .None
     let exp_s = match json_numeric_date_i64(jwt.payload, "exp") {
         .Some(e) => {
             let diff = e - now_s
-            if diff >= 0 { "Expires in ${fmt_delta_short(diff)}" } else { "Expired ${fmt_delta_short(diff)} ago" }
+            if diff >= 0 { tr(french, "Expires in ${fmt_delta_short(diff)}", "Expire dans ${fmt_delta_short(diff)}") } else { tr(french, "Expired ${fmt_delta_short(diff)} ago", "Expiré depuis ${fmt_delta_short(diff)}") }
         }
-        .None => "No exp claim"
+        .None => tr(french, "No exp claim", "Aucune date d’expiration")
     }
     let title = if jwt.ident.len() > 0 { "JWT · ${jwt.ident}" } else { "JWT · $exp_s" }
     let sub = if jwt.ident.len() > 0 { "$exp_s · ${jwt.payload_raw}" } else { jwt.payload_raw.clone() }
     .Some(DevToolAnswer { title, subtitle: sub, copy_text: jwt.payload_raw, category: "JWT", symbol: "key.fill", sensitive: true })
 }
 
-priv fn cron_dow_name(d: u64) -> str {
+priv fn cron_dow_name(d: u64, french: bool = false) -> str {
+    if french {
+        return match d {
+            0 | 7 => "dimanche", 1 => "lundi", 2 => "mardi", 3 => "mercredi",
+            4 => "jeudi", 5 => "vendredi", 6 => "samedi", _ => "jour",
+        }
+    }
     match d {
         0 | 7 => "Sunday", 1 => "Monday", 2 => "Tuesday", 3 => "Wednesday",
         4 => "Thursday", 5 => "Friday", 6 => "Saturday", _ => "day",
@@ -249,7 +255,7 @@ priv fn cron_fmt_clock(fhr: str, fmin: str) -> str {
     }
 }
 
-priv fn eval_cron(trimmed: str) -> Option<DevToolAnswer> {
+priv fn eval_cron(trimmed: str, french: bool = false) -> Option<DevToolAnswer> {
     let parts = split_query_terms(trimmed)
     if parts.len() != 5 { return .None }
     let fmin = parts[0]
@@ -263,40 +269,40 @@ priv fn eval_cron(trimmed: str) -> Option<DevToolAnswer> {
     let has_wild = fmin.starts_with("*") || fhr.starts_with("*") || fdom.starts_with("*") || fmon.starts_with("*") || fdow.starts_with("*")
     if !has_wild { return .None }
     let title: str = if fmin == "*" && fhr == "*" && fdom == "*" && fmon == "*" && fdow == "*" {
-        "Every minute"
+        tr(french, "Every minute", "Chaque minute")
     } else if fmin.starts_with("*/") && fhr == "*" && fdom == "*" && fmon == "*" && fdow == "*" {
-        if fmin == "*/1" { "Every minute" } else { "Every ${fmin[2..fmin.len()]} minutes" }
+        if fmin == "*/1" { tr(french, "Every minute", "Chaque minute") } else { tr(french, "Every ${fmin[2..fmin.len()]} minutes", "Toutes les ${fmin[2..fmin.len()]} minutes") }
     } else if fmin == "0" && fhr.starts_with("*/") && fdom == "*" && fmon == "*" && fdow == "*" {
-        if fhr == "*/1" { "Every hour" } else { "Every ${fhr[2..fhr.len()]} hours" }
+        if fhr == "*/1" { tr(french, "Every hour", "Chaque heure") } else { tr(french, "Every ${fhr[2..fhr.len()]} hours", "Toutes les ${fhr[2..fhr.len()]} heures") }
     } else if fhr == "*" && fdom == "*" && fmon == "*" && fdow == "*" {
-        if fmin == "0" { "Every hour on the hour" } else { "Every hour at :${cron_fmt_clock_part(fmin)}" }
+        if fmin == "0" { tr(french, "Every hour on the hour", "Chaque heure pile") } else { tr(french, "Every hour at :${cron_fmt_clock_part(fmin)}", "Chaque heure à :${cron_fmt_clock_part(fmin)}") }
     } else {
         let clock = cron_fmt_clock(fhr, fmin)
         if fdom == "*" && fmon == "*" && fdow == "*" {
-            "Every day at $clock"
+            tr(french, "Every day at $clock", "Chaque jour à $clock")
         } else if fdom == "*" && fmon == "*" && fdow == "1-5" {
-            "Every weekday at $clock"
+            tr(french, "Every weekday at $clock", "Du lundi au vendredi à $clock")
         } else if fdom == "*" && fmon == "*" && (fdow == "0,6" || fdow == "6,0") {
-            "Every weekend at $clock"
+            tr(french, "Every weekend at $clock", "Chaque week-end à $clock")
         } else if fdom == "*" && fmon == "*" {
             match parse_u64(fdow) {
-                .Some(d) => "Every ${cron_dow_name(d)} at $clock"
-                .None => "At $clock on days $fdow"
+                .Some(d) => tr(french, "Every ${cron_dow_name(d)} at $clock", "Chaque ${cron_dow_name(d, true)} à $clock")
+                .None => tr(french, "At $clock on days $fdow", "À $clock les jours $fdow")
             }
         } else if fmon == "*" && fdow == "*" {
-            "Day $fdom of every month at $clock"
+            tr(french, "Day $fdom of every month at $clock", "Le $fdom de chaque mois à $clock")
         } else {
-            "At $clock (dom $fdom, mon $fmon, dow $fdow)"
+            tr(french, "At $clock (dom $fdom, mon $fmon, dow $fdow)", "À $clock (jour $fdom, mois $fmon, semaine $fdow)")
         }
     }
     .Some(DevToolAnswer { title: title.clone(), subtitle: "", copy_text: title, category: "Cron", symbol: "clock.badge.checkmark", source: trimmed.clone() })
 }
 
-priv fn eval_cidr(trimmed: str) -> Option<DevToolAnswer> {
+priv fn eval_cidr(trimmed: str, french: bool = false) -> Option<DevToolAnswer> {
     let c = cidr_calc(trimmed) ?? return .None
     let range = "${fmt_ipv4(c.first)} - ${fmt_ipv4(c.last)}"
-    let title = "$range · ${format_u64_commas(c.usable)} hosts"
-    let sub = "Mask ${fmt_ipv4(c.mask)} · Net ${fmt_ipv4(c.net)} · Bcast ${fmt_ipv4(c.bcast)}"
+    let title = tr(french, "$range · ${format_u64_commas(c.usable)} hosts", "$range · ${format_u64_commas(c.usable)} hôtes")
+    let sub = tr(french, "Mask ${fmt_ipv4(c.mask)} · Net ${fmt_ipv4(c.net)} · Bcast ${fmt_ipv4(c.bcast)}", "Masque ${fmt_ipv4(c.mask)} · Réseau ${fmt_ipv4(c.net)} · Diff ${fmt_ipv4(c.bcast)}")
     .Some(DevToolAnswer { title, subtitle: sub, copy_text: range, category: "CIDR", symbol: "network" })
 }
 
@@ -372,89 +378,89 @@ priv fn json_make_preview(text: str) -> str {
     }
 }
 
-priv fn eval_json_devtools(trimmed: str) -> Option<DevToolAnswer> {
+priv fn eval_json_devtools(trimmed: str, french: bool = false) -> Option<DevToolAnswer> {
     let val = sniff_json_container(trimmed) ?? return .None
     let source: str = match val {
         std.json.Value.Object { keys, .. } => {
             let n = keys.len()
-            let u = if n == 1 { "1 key" } else { "$n keys" }
-            "JSON Object · $u"
+            let u = if n == 1 { tr(french, "1 key", "1 clé") } else { tr(french, "$n keys", "$n clés") }
+            tr(french, "JSON Object · $u", "Objet JSON · $u")
         }
         std.json.Value.List { items } => {
             let n = items.len()
-            let u = if n == 1 { "1 item" } else { "$n items" }
-            "JSON Array · $u"
+            let u = if n == 1 { tr(french, "1 item", "1 élément") } else { tr(french, "$n items", "$n éléments") }
+            tr(french, "JSON Array · $u", "Tableau JSON · $u")
         }
         _ => return .None
     }
     let pretty = clip_pretty_json(trimmed) ?? trimmed.clone()
-    .Some(DevToolAnswer { title: json_make_preview(trimmed), subtitle: "${trimmed.len()} B · Tab to inspect", copy_text: pretty, category: "JSON", symbol: "curlybraces", source })
+    .Some(DevToolAnswer { title: json_make_preview(trimmed), subtitle: tr(french, "${trimmed.len()} B · Tab to inspect", "${trimmed.len()} o · Tab pour inspecter"), copy_text: pretty, category: "JSON", symbol: "curlybraces", source })
 }
 
-priv fn eval_url_devtools(trimmed: str) -> Option<DevToolAnswer> {
+priv fn eval_url_devtools(trimmed: str, french: bool = false) -> Option<DevToolAnswer> {
     if !url_is_inspectable(trimmed) { return .None }
     let clean = clip_strip_tracking_url(trimmed) ?? trimmed.clone()
-    let sub = if clean != trimmed { "Tracking params stripped · Tab to inspect" } else { "URL query · Tab to inspect" }
+    let sub = if clean != trimmed { tr(french, "Tracking params stripped · Tab to inspect", "Paramètres de suivi retirés · Tab pour inspecter") } else { tr(french, "URL query · Tab to inspect", "Requête URL · Tab pour inspecter") }
     .Some(DevToolAnswer { title: clip_make_preview(clean), subtitle: sub, copy_text: clean, category: "URL", symbol: "link" })
 }
 
-priv fn eval_bare_b64_devtools(trimmed: str) -> Option<DevToolAnswer> {
+priv fn eval_bare_b64_devtools(trimmed: str, french: bool = false) -> Option<DevToolAnswer> {
     let dec = sniff_bare_base64(trimmed) ?? return .None
-    .Some(DevToolAnswer { title: clip_make_preview(dec), subtitle: "Base64 decoded · ${dec.len()} B", copy_text: dec, category: "Base64", symbol: "chevron.left.forwardslash.chevron.right" })
+    .Some(DevToolAnswer { title: clip_make_preview(dec), subtitle: tr(french, "Base64 decoded · ${dec.len()} B", "Base64 décodé · ${dec.len()} o"), copy_text: dec, category: "Base64", symbol: "chevron.left.forwardslash.chevron.right" })
 }
 
-priv fn eval_devtools_nonrandom(trimmed: str, low: str, now_s: i64) -> Option<DevToolAnswer> {
+priv fn eval_devtools_nonrandom(trimmed: str, low: str, now_s: i64, french: bool = false) -> Option<DevToolAnswer> {
     if low.starts_with("b64 ") && trimmed.len() > 4 {
         let enc = base64_encode_str(trimmed[4..trimmed.len()])
-        return .Some(DevToolAnswer { title: enc.clone(), subtitle: "Base64 encoded", copy_text: enc, category: "Base64", symbol: "chevron.left.forwardslash.chevron.right" })
+        return .Some(DevToolAnswer { title: enc.clone(), subtitle: tr(french, "Base64 encoded", "Base64 encodé"), copy_text: enc, category: "Base64", symbol: "chevron.left.forwardslash.chevron.right" })
     }
     if low.starts_with("unb64 ") && trimmed.len() > 6 {
         if base64_decode_str(trimmed[6..trimmed.len()]) is .Some(dec) {
-            return .Some(DevToolAnswer { title: dec.clone(), subtitle: "Base64 decoded", copy_text: dec, category: "Base64", symbol: "chevron.left.forwardslash.chevron.right" })
+            return .Some(DevToolAnswer { title: dec.clone(), subtitle: tr(french, "Base64 decoded", "Base64 décodé"), copy_text: dec, category: "Base64", symbol: "chevron.left.forwardslash.chevron.right" })
         }
     }
     if low.starts_with("url ") && trimmed.len() > 4 {
         let is_explicit = parse_inline_transform(trimmed) is .Some((SelectionTransformKind.UrlEncode | SelectionTransformKind.UrlDecode, _))
         if !is_explicit {
             let enc = quicklink_percent_encode(trimmed[4..trimmed.len()])
-            return .Some(DevToolAnswer { title: enc.clone(), subtitle: "URL percent-encoded", copy_text: enc, category: "URL", symbol: "link" })
+            return .Some(DevToolAnswer { title: enc.clone(), subtitle: tr(french, "URL percent-encoded", "URL encodée en pourcent"), copy_text: enc, category: "URL", symbol: "link" })
         }
     }
-    if eval_jwt(trimmed, now_s) is .Some(j) { return .Some(j) }
-    if eval_url_devtools(trimmed) is .Some(u) { return .Some(u) }
-    if eval_cidr(trimmed) is .Some(c) { return .Some(c) }
-    if eval_bare_b64_devtools(trimmed) is .Some(b) { return .Some(b) }
-    eval_cron(trimmed)
+    if eval_jwt(trimmed, now_s, french) is .Some(j) { return .Some(j) }
+    if eval_url_devtools(trimmed, french) is .Some(u) { return .Some(u) }
+    if eval_cidr(trimmed, french) is .Some(c) { return .Some(c) }
+    if eval_bare_b64_devtools(trimmed, french) is .Some(b) { return .Some(b) }
+    eval_cron(trimmed, french)
 }
 
 /// Evaluate zero-latency inline developer queries (cron, JWT, JSON, UUID, password, Base64, URL, CIDR).
-priv fn eval_devtools(query: str, now_s: i64) -> Option<DevToolAnswer> needs { std.sys.Random } {
+priv fn eval_devtools(query: str, now_s: i64, french: bool = false) -> Option<DevToolAnswer> needs { std.sys.Random } {
     let trimmed = std.text.trim(query)
     if trimmed.len() < 2 { return .None }
-    if eval_json_devtools(trimmed) is .Some(jdoc) { return .Some(jdoc) }
+    if eval_json_devtools(trimmed, french) is .Some(jdoc) { return .Some(jdoc) }
     if dt_random_kind(trimmed) is .Some(kind) {
         let val = match kind {
             DevToolRandomKind.Uuid => dt_gen_uuid() ?? return .None
             DevToolRandomKind.Password => dt_gen_password() ?? return .None
         }
-        return .Some(dt_random_answer(kind, val))
+        return .Some(dt_random_answer(kind, val, french))
     }
     let low = std.text.lower(trimmed)
-    eval_devtools_nonrandom(trimmed, low, now_s)
+    eval_devtools_nonrandom(trimmed, low, now_s, french)
 }
 
 /// Pure inline developer query evaluator: reuses CSPRNG-seeded `memo` for `uuid`/`pw`/`password`/`genpass`
 /// and evaluates deterministic micro-tools (JSON, Base64, URL, JWT, CIDR, cron) with zero effects.
-priv fn eval_devtools_memo(query: str, now_s: i64, memo: DevToolMemo) -> Option<DevToolAnswer> {
+priv fn eval_devtools_memo(query: str, now_s: i64, memo: DevToolMemo, french: bool = false) -> Option<DevToolAnswer> {
     let trimmed = std.text.trim(query)
     if trimmed.len() < 2 { return .None }
-    if eval_json_devtools(trimmed) is .Some(jdoc) { return .Some(jdoc) }
+    if eval_json_devtools(trimmed, french) is .Some(jdoc) { return .Some(jdoc) }
     let low = std.text.lower(trimmed)
     if dt_random_kind(low) is .Some(kind) {
         if memo.value.len() > 0 && memo.query == low {
-            return .Some(dt_random_answer(kind, memo.value.clone()))
+            return .Some(dt_random_answer(kind, memo.value.clone(), french))
         }
         return .None
     }
-    eval_devtools_nonrandom(trimmed, low, now_s)
+    eval_devtools_nonrandom(trimmed, low, now_s, french)
 }

@@ -82,18 +82,18 @@ priv struct QueryMask {
     bi3: u64 = 0
 }
 
-priv fn emoji_category_name(c: EmojiCategory) -> str {
+priv fn emoji_category_name(c: EmojiCategory, french: bool = false) -> str {
     match c {
-        EmojiCategory.Smileys => "Smileys",
-        EmojiCategory.Gestures => "Gestures",
-        EmojiCategory.Hearts => "Hearts",
-        EmojiCategory.Nature => "Nature",
-        EmojiCategory.Food => "Food",
-        EmojiCategory.Travel => "Travel",
-        EmojiCategory.Objects => "Objects",
-        EmojiCategory.Symbols => "Symbols",
-        EmojiCategory.Unicode => "Unicode Symbols",
-        EmojiCategory.Combos => "Combo",
+        EmojiCategory.Smileys => tr(french, "Smileys", "Émoticônes"),
+        EmojiCategory.Gestures => tr(french, "Gestures", "Gestes"),
+        EmojiCategory.Hearts => tr(french, "Hearts", "Cœurs"),
+        EmojiCategory.Nature => tr(french, "Nature", "Nature"),
+        EmojiCategory.Food => tr(french, "Food", "Nourriture"),
+        EmojiCategory.Travel => tr(french, "Travel", "Voyage"),
+        EmojiCategory.Objects => tr(french, "Objects", "Objets"),
+        EmojiCategory.Symbols => tr(french, "Symbols", "Symboles"),
+        EmojiCategory.Unicode => tr(french, "Unicode Symbols", "Symboles Unicode"),
+        EmojiCategory.Combos => tr(french, "Combo", "Combinaison"),
     }
 }
 
@@ -129,17 +129,20 @@ priv fn emoji_is_query_sep(b: u8) -> bool {
     std.text.is_ascii_space(b) || b == '_' || b == '-'
 }
 
-/// True for `:word` or `:word:` queries (leading `:`, optional trailing `:`, ASCII alnum/`_`/`-`).
+/// Accept `:word` or `:word:` including French letters; reject spaces and punctuation.
 priv fn is_emoji_shortcode_query(query: str) -> bool {
     if query.len() < 2 || query.byte(0) != ':' {
         false
     } else {
         let end: u64 = if query.len() > 2 && query.byte(query.len() - 1) == ':' { query.len() - 1 } else { query.len() }
-        for i: u64 in 1..end {
-            if !emoji_is_shortcode_byte(query.byte(i)) { break false }
-        } else {
-            end > 1
+        let i: u64 = 1
+        while i < end {
+            let b = query.byte(i)
+            if emoji_is_shortcode_byte(b) { i += 1 }
+            else if (b == 0xC3 || b == 0xC5) && i + 1 < end && french_letter(b, query.byte(i + 1)).len() > 0 { i += 2 }
+            else { return false }
         }
+        end > 1
     }
 }
 
@@ -547,6 +550,7 @@ priv fn emoji_rank_single(
     usage: UsageStore,
     now_s: i64,
     limit: u64,
+    fuzzy: bool = true,
 ) -> Vec<EmojiHit> {
     let n = catalog.len()
     let cap = std.num.min(limit, n)
@@ -571,7 +575,7 @@ priv fn emoji_rank_single(
             hits.insert_top_k(move EmojiHit { emoji_idx: i, score: base + boost }, limit, |a: EmojiHit, b: EmojiHit| -> bool { a.score > b.score })
         }
     }
-    if hits.len() == 0 {
+    if fuzzy && hits.len() == 0 {
         emoji_rank_fuzzy_term(catalog, term, raw_lower, q_chars, usage, has_usage, now_s, limit, mut hits)
     }
     hits
@@ -615,14 +619,16 @@ priv fn emoji_rank_multi(
     hits
 }
 
-/// Rank emojis for `query` (stripping a leading `:`), boosting recently used
-/// and learned picks from `usage`, sorted descending by score and capped to `limit`.
-priv fn search_emojis(
+/// English ranking for `query` (stripping a leading `:`), boosting recently used and learned picks
+/// from `usage`, sorted descending by score and capped to `limit`. `fuzzy: false` returns strict
+/// hits only, so a bilingual caller can tell real English matches from the spelling fallback.
+priv fn emoji_search_en(
     catalog: Vec<EmojiEntry>,
     query: str,
     usage: UsageStore,
     now_s: i64,
     limit: u64,
+    fuzzy: bool = true,
 ) -> Vec<EmojiHit> {
     if limit == 0 || catalog.len() == 0 { return Vec.new() }
     let trimmed = std.text.trim(query)
@@ -632,14 +638,47 @@ priv fn search_emojis(
     let clean = raw_lower[lo..hi]
     if clean.len() == 0 { return emoji_rank_empty(catalog, usage, now_s, limit) }
     if !emoji_has_query_sep(clean) {
-        return emoji_rank_single(catalog, clean, raw_lower, usage, now_s, limit)
+        return emoji_rank_single(catalog, clean, raw_lower, usage, now_s, limit, fuzzy)
     }
     let terms = emoji_split_terms(clean)
     if terms.len() == 0 { return Vec.new() }
     if terms.len() == 1 {
-        return emoji_rank_single(catalog, terms[0], raw_lower, usage, now_s, limit)
+        return emoji_rank_single(catalog, terms[0], raw_lower, usage, now_s, limit, fuzzy)
     }
     emoji_rank_multi(catalog, clean, raw_lower, terms, usage, now_s, limit)
+}
+
+/// Rank emojis for `query` bilingually: strict English hits come first and keep their exact order;
+/// when there are none, the French synonym translation (`emoji_fr.blood`) ranks normally and beats
+/// the English fuzzy/typo fallback, so `feu` finds 🔥 and `rire` finds the laughing faces instead of
+/// sub-sequence near-misses. With strict English hits, French hits follow strictly below them.
+priv fn search_emojis(
+    catalog: Vec<EmojiEntry>,
+    query: str,
+    usage: UsageStore,
+    now_s: i64,
+    limit: u64,
+) -> Vec<EmojiHit> {
+    let folded = french_fold(query)
+    let en_strict = emoji_search_en(catalog, folded, usage, now_s, limit, false)
+    if limit == 0 || catalog.len() == 0 { return en_strict }
+    let fr_q = emoji_fr_translate_query(query)
+    let fr: Vec<EmojiHit> = if fr_q.len() > 0 { emoji_search_en(catalog, fr_q, usage, now_s, limit) } else { Vec.new() }
+    if en_strict.len() == 0 {
+        if fr.len() > 0 { return fr }
+        return if fr_q.len() == 0 { emoji_search_en(catalog, query, usage, now_s, limit) } else { fr }
+    }
+    if fr.len() == 0 { return en_strict }
+    let out: Vec<EmojiHit> = Vec.with_capacity(limit)
+    for h in en_strict { out.push(h) }
+    let floor: u64 = if en_strict[en_strict.len() - 1].score > 0 { en_strict[en_strict.len() - 1].score - 1 } else { 0 }
+    for h in fr {
+        if out.len() >= limit { break () }
+        let dup = for x in out { if x.emoji_idx == h.emoji_idx { break true } } else { false }
+        if dup { continue }
+        out.push(EmojiHit { emoji_idx: h.emoji_idx, score: std.num.min(h.score, floor) })
+    }
+    out
 }
 
 /// Below this many keyword and vibe hits, the platform semantic matcher fills in: live macOS asks
@@ -660,7 +699,7 @@ priv fn emoji_semantic_tsv(catalog: Vec<EmojiEntry>) -> str {
     let out = std.bytes.Bytes.with_capacity(catalog.len() * 96)
     for i: u64 in 0..catalog.len() {
         let e = catalog[i]
-        if emoji_category_is_monochrome(e.category) || e.category == EmojiCategory.Combos || e.name.starts_with("Flag Of ") { continue }
+        if emoji_category_is_monochrome(e.category) || e.category == EmojiCategory.Combos || e.name_lower.starts_with("flag of ") { continue }
         out.push_str("$i\t${e.name_lower} ${e.keywords} ${e.vibes}\n")
     }
     bytes_into_str(out)

@@ -72,7 +72,7 @@ didReceiveNotificationResponse:(UNNotificationResponse *)response
 /// The actionable meeting-notification category: a foreground Join button (no auth needed).
 static UNNotificationCategory *switchblade_meeting_category(void) {
     UNNotificationAction *join = [UNNotificationAction actionWithIdentifier:@"switchblade.meeting.join"
-                                                                      title:@"Join"
+                                                                      title:sb_menu_text(@"Join")
                                                                     options:0];
     return [UNNotificationCategory categoryWithIdentifier:@"switchblade.meeting"
                                                   actions:@[join]

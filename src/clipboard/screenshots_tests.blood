@@ -62,13 +62,17 @@ test "screenshots_build_rows merges name matches ahead of deduplicated Spotlight
             screenshot_make_item("/Users/demo/Desktop/receipt-scan.png", "receipt-scan.png", 1500, 1000, 500, 2000, ""),
         ],
     }
-    let rows = screenshots_build_rows(s, "invoice", "/Users/demo", 1600, 10, false)
+    let rows = screenshots_build_rows(s, "invoice", "/Users/demo", 1600, 10, false, false)
     assert rows.len() == 2
     assert rows[0].title == "invoice-march.png" && rows[0].kind_label == "Screenshot" && rows[0].uri_key == ""
     assert rows[1].title == "receipt-scan.png" && rows[1].kind_label == "Text match" && rows[1].uri_key == ""
     assert rows[1].subtitle == "~/Desktop · 1m ago · 1000×500"
+    let fr_rows = screenshots_build_rows(s, "invoice", "/Users/demo", 1600, 10, false, true)
+    assert fr_rows[0].kind_label == "Capture d’écran" && fr_rows[1].kind_label == "Correspondance texte"
+    assert fr_rows[1].subtitle == "~/Desktop · il y a 1 min · 1000×500"
     let no_dims = screenshot_make_item("/Users/demo/Desktop/plain.png", "", 1580, 0, 0, 2048, "")
-    assert no_dims.name == "plain.png" && screenshot_subtitle(no_dims, "/Users/demo", 1600) == "~/Desktop · Just now · 2 KB"
+    assert no_dims.name == "plain.png" && screenshot_subtitle(no_dims, "/Users/demo", 1600, false) == "~/Desktop · Just now · 2 KB"
+    assert screenshot_subtitle(no_dims, "/Users/demo", 1600, true) == "~/Desktop · À l’instant · 2 Kio"
 }
 
 test "Search Screenshots command enters demo scope, filters text, reuses file actions, and pops cleanly" {

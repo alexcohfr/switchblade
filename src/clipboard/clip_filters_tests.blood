@@ -157,20 +157,38 @@ test "clip_preview_hidden_lines counts wrapped continuation rows beyond max_line
 }
 
 test "clipboard empty state explains unknown type and conflicting date filters" {
-    let bad_type = clip_query_empty_state("type:foo")
+    let bad_type = clip_query_empty_state("type:foo", false)
     assert bad_type.headline == "Unknown type filter"
     assert bad_type.message.contains("type:text") && bad_type.message.contains("type:link")
     assert bad_type.message.contains("type:code") && bad_type.message.contains("type:color") && bad_type.message.contains("type:image")
 
-    let bad_date = clip_query_empty_state("today yesterday")
+    let bad_date = clip_query_empty_state("today yesterday", false)
     assert bad_date.headline == "Conflicting date filters"
     assert bad_date.message.contains("today") && bad_date.message.contains("yesterday")
 
-    let both = clip_query_empty_state("type:foo today yesterday")
+    let both = clip_query_empty_state("type:foo today yesterday", false)
     assert both.headline == "Invalid search filters"
 
-    let plain = clip_query_empty_state("zzqqxx")
+    let plain = clip_query_empty_state("zzqqxx", false)
     assert plain.headline == "No matching clips"
+
+    let fr_type = clip_query_empty_state("type:foo", true)
+    assert fr_type.headline == "Type de filtre inconnu" && fr_type.message.contains("type:texte")
+    let fr_plain = clip_query_empty_state("zzqqxx", true)
+    assert fr_plain.headline == "Aucun extrait correspondant"
+}
+
+test "bilingual clipboard query accepts French type, date and source tokens" {
+    let q1 = clip_parse_search_query("aujourd’hui type:lien de:Safari")
+    assert q1.date == ClipDateFilter.Today && q1.kinds.len() == 1 && q1.kinds[0] == ClipKind.Link && q1.sources[0] == "safari"
+    let q2 = clip_parse_search_query("hier type:couleur depuis:Notes")
+    assert q2.date == ClipDateFilter.Yesterday && q2.kinds[0] == ClipKind.Color && q2.sources[0] == "notes"
+    let q3 = clip_parse_search_query("type:texte")
+    assert q3.kinds.len() == 1 && q3.kinds[0] == ClipKind.Text
+    let conflict = clip_parse_search_query("aujourd’hui hier")
+    assert conflict.date_conflict
+    let en = clip_parse_search_query("today type:link from:Safari")
+    assert en.date == ClipDateFilter.Today && en.kinds[0] == ClipKind.Link && en.sources[0] == "safari"
 }
 
 priv layer CfNewYork2024Clock: std.sys.Clock {

@@ -40,6 +40,35 @@ test "stock price, volume, and delta formatters handle commas, currencies, and s
     assert !u3 && !d3 && fl_s == "$0.00 (0.00%)"
 }
 
+test "stock French formatters localize prices, volumes, percentages and copied values" {
+    assert stock_fmt_price_lang(26247, "USD", true) == "262,47 $"
+    assert stock_fmt_price_lang(9842500, "USD", true) == "98 425,00 $"
+    assert stock_fmt_price_lang(14210, "EUR", true) == "142,10 €"
+    assert stock_fmt_price_lang(8405, "GBP", true) == "84,05 £"
+    assert stock_fmt_price_lang(-228, "USD", true) == "-2,28 $"
+    assert stock_fmt_price_lang(26247, "USD") == "$262.47"
+    assert stock_fmt_volume_lang(42840000, true) == "42,8 M"
+    assert stock_fmt_volume_lang(1250000000, true) == "1,25 Md"
+    assert stock_fmt_volume_lang(84500, true) == "84,5 k"
+    assert stock_fmt_volume_lang(0, true) == "—"
+    assert stock_fmt_volume_lang(42840000) == "42.8M"
+    let (up_fr, u_fr, d_fr) = stock_fmt_delta_lang(26247, 25835, "USD", true)
+    assert u_fr && !d_fr && up_fr == "▲ +4,12 $ (+1,59 %)"
+    let (dn_fr, u2_fr, d2_fr) = stock_fmt_delta_lang(14182, 14410, "USD", true)
+    assert !u2_fr && d2_fr && dn_fr == "▼ -2,28 $ (-1,58 %)"
+    let (fl_fr, u3_fr, d3_fr) = stock_fmt_delta_lang(10000, 10000, "USD", true)
+    assert !u3_fr && !d3_fr && fl_fr == "0,00 $ (0,00 %)"
+
+    let amzn = stock_demo_quote("AMZN", StockRange.D1, 1000)
+    let fr = stock_build_root_row(amzn, "AMZN", true)
+    assert fr.title == "262,47 $" && fr.copy_text == "262,47 $"
+    assert fr.subtitle == "▲ +4,12 $ (+1,59 %)"
+    assert fr.url == "https://finance.yahoo.com/quote/AMZN"
+    assert fr.answer_from == "Amazon.com, Inc." && fr.kind_label == "AMZN · NASDAQ"
+    let en = stock_build_root_row(amzn, "AMZN")
+    assert en.title == "$262.47" && en.copy_text == "$262.47" && en.subtitle == "▲ +$4.12 (+1.59%)"
+}
+
 test "stock_range_step cycles 1D through 5Y both directions" {
     assert stock_range_label(StockRange.D1) == "1D"
     assert stock_range_step(StockRange.D1, false) == StockRange.W1

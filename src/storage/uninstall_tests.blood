@@ -12,6 +12,26 @@ test "uninstall_format_bytes formats B, KB, MB, and GB cleanly" {
     assert uninstall_format_bytes(1_450_000_000) == "1.5 GB"
 }
 
+test "French uninstall and storage sizes keep the scale with comma and octets" {
+    assert uninstall_format_bytes(0, true) == "0 o"
+    assert uninstall_format_bytes(14_400, true) == "14,4 Ko"
+    assert uninstall_format_bytes(320_000, true) == "320 Ko"
+    assert uninstall_format_bytes(64_200_000, true) == "64,2 Mo"
+    assert uninstall_format_bytes(1_450_000_000, true) == "1,5 Go"
+    assert storage_size(2_740_000_000_000, true) == "2,7 To"
+    let d = UninstallDone { trashed: 2, failed: 1, trashed_bytes: 312_000_000, app_removed: true, brewed: false, first_error: "refus" }
+    assert uninstall_result_message(d, true) == "2 éléments déplacés vers la corbeille · 312 Mo · 1 élément incomplet · refus"
+    let u = uninstall_proof("uninstall-zap")
+    assert uninstall_row_kind(u, 0, u.row(0), Platform.MacOS, true) == "Cask Homebrew"
+    assert uninstall_row_kind(u, 2, u.row(2), Platform.MacOS, true) == "Données de l’app"
+    assert uninstall_row_size(u, 1, u.row(1), true) == "Facultatif"
+    assert uninstall_row_label(u, 1, u.row(1), true).starts_with("Nettoyage à fond")
+    assert uninstall_commit_label(u) == "Uninstall & Deep Clean"
+    let bad = UninstallState { status: UninstallStatus.Scanning, ticket: 3 }
+    assert UninstallState.accept_scan(mut bad, "UNINSTALL_SCAN_V2\t3\n", true)
+    assert bad.status is UninstallStatus.Failed && bad.note == "Impossible de vérifier l’application. Relancez l’analyse."
+}
+
 test "storage size labels round whole KB and MB directly without double rounding" {
     let s = StorageState { request: 1 }
     assert s.accept("1\tdone\t100450304\t1\t0\t0\t1\nrow\t100450304\t0\tExample\n", "")

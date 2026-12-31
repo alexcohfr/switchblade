@@ -1,0 +1,1542 @@
+switchblade-language-v1	ja
+Search apps, files, and commands…	アプリ、ファイル、コマンドを検索…
+Search files…	ファイルを検索…
+Ask	質問
+Actions	アクション
+Files	ファイル
+Screenshots	スクリーンショット
+1 result	1 件の結果
+{n} results	{n} 件の結果
+No results for “{q}”	「{q}」の結果はありません
+Check your spelling or press {key} to ask OpenCode	スペルを確認するか、{key} を押して OpenCode に質問してください
+Check your spelling or try a different path	スペルを確認するか、別のパスを試してください
+No matching results	一致する結果はありません
+Search for an app, file, or command above	上の検索欄からアプリ、ファイル、コマンドを検索してください
+Open Switchblade	Switchblade を開く
+Settings	設定
+Hide Menu Bar Icon	メニューバーアイコンを隠す
+View	表示
+Enter Full Screen	フルスクリーンにする
+Use ⌘Space (Disable Spotlight)	⌘Space を使用（Spotlight を無効化）
+Application	アプリケーション
+App	アプリ
+Applications	アプリケーション
+Command	コマンド
+Commands	コマンド
+Search	検索
+Open	開く
+Suggestions	候補
+Recent	最近
+Pinned	ピン留め
+Running	実行中
+Show in Finder	Finder で表示
+Copy	コピー
+Paste	貼り付け
+Back	戻る
+Continue	続ける
+Skip for Now	今はスキップ
+Skip	スキップ
+Done	完了
+Delete	削除
+Cancel	キャンセル
+Quit	終了
+Edit	編集
+Change	変更
+Pin	ピン留め
+Unpin	ピン留めを解除
+Remove	削除
+Save	保存
+Close	閉じる
+Start	開始
+Stop	停止
+Create	作成
+Reset	リセット
+Try Again	再試行
+Loading…	読み込み中…
+All	すべて
+Add	追加
+Select	選択
+Show	表示
+Hide	隠す
+On	オン
+Off	オフ
+System	システム
+Light	ライト
+Dark	ダーク
+Automatic	自動
+Enabled	有効
+Disabled	無効
+Allow	許可
+Granted	許可済み
+Denied	拒否済み
+Limited	制限付き
+Restricted	制限あり
+Unavailable	利用不可
+Required	必須
+Small	小
+Default	デフォルト
+Large	大
+None	なし
+Always	常に
+Never	繰り返さない
+Copy Only	コピーのみ
+Paste to App	アプリに貼り付け
+Server default	サーバーのデフォルト
+Filter settings…	設定を絞り込み…
+No matching settings	一致する設定はありません
+Try another word, like Clipboard or Accent	「クリップボード」や「アクセント」など、別の単語をお試しください
+No matching actions	一致するアクションはありません
+Filter actions…	アクションを絞り込み…
+Search actions…	アクションを検索…
+Step {n} of {total}	ステップ {n}/{total}
+All set	準備完了
+No instant answer	インスタント回答なし
+Try math, a date, a unit, or a feeling	計算、日付、単位、気持ちを試してみましょう
+A fast, native launcher built in Blood.	Blood で作られた高速なネイティブランチャー。
+Summon	呼び出す
+Bind this command to a shortcut	このコマンドをショートカットに割り当てる
+in your compositor settings:	コンポジター設定で：
+Summon with	呼び出すキー
+Space	Space
+Replace Spotlight	Spotlight を置き換える
+Alongside Spotlight	Spotlight と併用
+Alternative launcher shortcut	代替ランチャーのショートカット
+Default on Windows	Windows のデフォルト
+Turns off Spotlight’s shortcut	Spotlight のショートカットを無効にします
+The classic launcher chord	定番のランチャーキー
+Nothing else changes	ほかに変更はありません
+Change it anytime in Settings.	設定でいつでも変更できます。
+Instant answers, zero wait.	待ち時間ゼロのインスタント回答。
+Math, dates, units and emoji, as you type.	入力するだけで計算、日付、単位、絵文字に。
+Type anything…	何でも入力…
+Paste & expand anywhere.	どこでも貼り付けて展開。
+Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	アクセシビリティを許可すると、Switchblade が他のアプリでクリップボードの項目を貼り付けたり、スニペットを自動展開したりできるようになります。
+Not granted yet	まだ許可されていません
+Open Accessibility Settings	アクセシビリティ設定を開く
+Switchblade can paste and expand snippets now.	Switchblade でスニペットの貼り付けと展開ができるようになりました。
+Optional. You can grant it later in Settings.	任意です。後から設定で許可できます。
+Set your feel.	好みの操作感に。
+Every change applies right away.	変更はすべてすぐに反映されます。
+Accent	アクセント
+Size	サイズ
+Panel	パネル
+Expanded	広め
+Compact	コンパクト
+App Icon	アプリアイコン
+Import from Raycast or Alfred…	Raycast または Alfred からインポート…
+Try It	試す
+Import from Raycast or Alfred	Raycast または Alfred からインポート
+Appearance	外観
+General	一般
+Hotkeys	ホットキー
+Clipboard	クリップボード
+Extensions	拡張機能
+OpenCode	OpenCode
+Permissions	権限
+Updates	アップデート
+Labs	ラボ
+Interface Size	インターフェースサイズ
+Default Panel	デフォルトパネル
+Glass	ガラス
+Glass Knobs	ガラス調整
+Widgets	ウィジェット
+Launch at Login	ログイン時に起動
+Show Dock Icon	Dock アイコンを表示
+Show Menu Bar Icon	メニューバーアイコンを表示
+Meeting Reminders	会議リマインダー
+Auto-Expand Snippets	スニペットを自動展開
+Hide from Screen Share	画面共有から隠す
+Replace ⌘Tab Switcher	⌘Tab スイッチャーを置き換える
+Hyperkey	Hyperkey
+Window Gaps	ウィンドウの間隔
+Aliases	エイリアス
+Fallback Commands	フォールバックコマンド
+Summon Hotkey	呼び出しホットキー
+Clipboard History	クリップボード履歴
+Retention	保持期間
+History Size	履歴サイズ
+Storage Limit	保存容量の上限
+Return Key	Return キー
+Ignored Apps	除外アプリ
+Ignored Patterns	除外パターン
+Ignore API Keys & Secrets	API キーとシークレットを無視
+Link Previews	リンクプレビュー
+Show Clipboard Items in Search	検索結果にクリップボード項目を表示
+Show Files in Search	検索結果にファイルを表示
+Default Currency	デフォルト通貨
+Extensions Folder	拡張機能フォルダ
+Server URL	サーバー URL
+Server Password	サーバーパスワード
+Configure via CLI	CLI で設定
+Default AI Command Model	デフォルトの AI コマンドモデル
+Accessibility	アクセシビリティ
+Camera	カメラ
+Calendar	カレンダー
+Contacts	連絡先
+Automatic Updates	自動アップデート
+Check for Updates	アップデートを確認
+Send Feedback	フィードバックを送信
+Expand Motion	展開アニメーション
+Hide Row Types	行の種類を非表示
+Inline Autocomplete	インライン自動補完
+GIF Mode	GIF モード
+Search copied text & images	コピーしたテキストと画像を検索
+Emoji	絵文字
+Search and copy emoji	絵文字を検索してコピー
+Preview and snap a photo	写真をプレビューして撮影
+Processes	プロセス
+Inspect processes & listening ports	プロセスと待ち受けポートを確認
+Weather	天気
+Current conditions & 7-day forecast	現在の状況と 7 日間予報
+Schedule	予定
+Upcoming calendar events & meetings	今後のカレンダー予定と会議
+Search Files	ファイルを検索
+Browse and fuzzy-search all indexed files	インデックス済みの全ファイルを閲覧・あいまい検索
+Ask AI	AI に質問
+Quick read-only answer via OpenCode	OpenCode ですばやく読み取り専用の回答を取得
+Dictionary & Thesaurus	辞書・類語辞典
+Definitions, synonyms & word origins	定義、類義語、語源
+Timers & Countdowns	タイマー・カウントダウン
+Start countdowns & Pomodoro timers	カウントダウンとポモドーロタイマーを開始
+Browser Tabs	ブラウザのタブ
+Search & switch open browser tabs	開いているブラウザのタブを検索して切り替え
+Switch Window	ウィンドウを切り替え
+Search & switch open application windows	開いているアプリのウィンドウを検索して切り替え
+Storage	ストレージ
+Explore disk usage by folder and file	フォルダとファイルごとのディスク使用量を確認
+Play / Pause Media	メディアを再生／一時停止
+Toggle playback on Music, Spotify or browser	Music、Spotify、ブラウザの再生を切り替え
+Toggle playback on Spotify, browser or media player	Spotify、ブラウザ、メディアプレーヤーの再生を切り替え
+Next Track	次のトラック
+Skip to next track	次のトラックへスキップ
+Previous Track	前のトラック
+Go back to previous track	前のトラックに戻る
+Copy Now Playing	再生中の曲をコピー
+Copy current track title & artist	現在の曲のタイトルとアーティストをコピー
+Pick Color	色を取得
+Sample a color from anywhere on screen	画面上の任意の場所から色を取得
+Glass Settings	ガラス設定
+Tune glass opacity, backdrop, rim, and frost	ガラスの不透明度、背景、縁、すりガラス感を調整
+Customize Root widgets and follow a stock or crypto price	ホームのウィジェットをカスタマイズし、株式や暗号資産の価格を追跡
+Sleep Displays	ディスプレイをスリープ
+Turn off monitors	モニターの電源を切る
+Lock Screen	画面をロック
+Lock your Mac	Mac をロック
+Lock your session	セッションをロック
+Start Screen Saver	スクリーンセーバーを開始
+Launch macOS screen saver	macOS のスクリーンセーバーを起動
+Toggle Dark Mode	ダークモードを切り替え
+Switch macOS appearance	macOS の外観を切り替え
+Empty Trash	ゴミ箱を空にする
+Permanently empty Finder Trash	Finder のゴミ箱を完全に空にする
+Reindex Apps & Files	アプリとファイルを再インデックス
+Rescan applications and rebuild file index	アプリを再スキャンしてファイルインデックスを再構築
+Reload Applications	アプリケーションを再読み込み
+Rescan macOS application bundles	macOS のアプリケーションバンドルを再スキャン
+Rescan desktop application entries	デスクトップアプリのエントリを再スキャン
+Reset All Ranking	すべてのランキングをリセット
+Clear all learned frecency & query history	学習した利用頻度とクエリ履歴をすべて消去
+Unhide Hidden Items	非表示の項目を再表示
+Restore all hidden apps and excluded files	非表示のアプリと除外ファイルをすべて復元
+Audio & Volume	オーディオと音量
+Switch input/output devices & control volume	入出力デバイスを切り替えて音量を調整
+Bluetooth	Bluetooth
+Connect & disconnect paired Bluetooth devices	ペアリング済みの Bluetooth デバイスを接続・切断
+Toggle Mute	ミュートを切り替え
+Mute or unmute system audio	システム音声をミュート／解除
+Volume Up	音量を上げる
+Increase system volume by 10%	システム音量を 10% 上げる
+Volume Down	音量を下げる
+Decrease system volume by 10%	システム音量を 10% 下げる
+Next Output Device	次の出力デバイス
+Switch to the next audio output	次のオーディオ出力に切り替え
+Next Input Device	次の入力デバイス
+Switch to the next audio input	次のオーディオ入力に切り替え
+Screen OCR	画面 OCR
+Select screen region and copy text	画面の範囲を選択してテキストをコピー
+Snippets	スニペット
+Search and paste reusable text templates	再利用可能なテキストテンプレートを検索して貼り付け
+Create Snippet	スニペットを作成
+Save a reusable text template	再利用可能なテキストテンプレートを保存
+Paste Deck	ペーストデッキ
+Peel & paste queued clips in FIFO order	キューに並んだクリップを先入れ先出しでめくって貼り付け
+Preview snippets and Quicklinks	スニペットとクイックリンクをプレビュー
+Quicklinks	クイックリンク
+Browse, add, and edit quicklinks in Switchblade	Switchblade でクイックリンクを閲覧、追加、編集
+Save Current Page as Quicklink	現在のページをクイックリンクとして保存
+Save the active browser tab as a quicklink	アクティブなブラウザタブをクイックリンクとして保存
+Open Scripts Folder	スクリプトフォルダを開く
+Open ~/.config/switchblade/scripts in Finder	Finder で ~/.config/switchblade/scripts を開く
+Open ~/.config/switchblade/scripts	~/.config/switchblade/scripts を開く
+Reload Scripts	スクリプトを再読み込み
+Rescan ~/.config/switchblade/scripts	~/.config/switchblade/scripts を再スキャン
+Switch Summon Hotkey	呼び出しホットキーを切り替え
+Toggle between ⌘Space and ⌥Space	⌘Space と ⌥Space を切り替え
+Restore Spotlight ⌘Space	Spotlight の ⌘Space を復元
+Re-enable macOS Spotlight on ⌘Space and switch Switchblade to ⌥Space	macOS の Spotlight を ⌘Space で再び有効にし、Switchblade を ⌥Space に切り替え
+Toggle Dock Icon	Dock アイコンを切り替え
+Show or hide Switchblade in the macOS Dock	macOS の Dock で Switchblade の表示／非表示を切り替え
+Toggle Menu Bar Icon	メニューバーアイコンを切り替え
+Show or hide Switchblade in the macOS menu bar	macOS のメニューバーで Switchblade の表示／非表示を切り替え
+Choose the Vamp or Velvet app icon	Vamp または Velvet のアプリアイコンを選択
+Copy Latest Download	最新のダウンロードをコピー
+Copy the newest file from ~/Downloads	~/Downloads の最新ファイルをコピー
+Open Latest Download	最新のダウンロードを開く
+Open the newest file in ~/Downloads	~/Downloads の最新ファイルを開く
+Switchblade Settings	Switchblade 設定
+Accent, glass, privacy and permissions	アクセント、ガラス、プライバシー、権限
+Accent, clipboard, updates and labs	アクセント、クリップボード、アップデート、ラボ
+Welcome Tour	ウェルカムツアー
+Replay the interactive first-run walkthrough	初回起動時のインタラクティブなガイドを再生
+Confetti	紙吹雪
+Flood the screen with blood from the top, then let it drain	画面上部から血をあふれ出させ、そのまま流れ落とす
+Open the GitHub issue form with version details	バージョン情報付きで GitHub の Issue フォームを開く
+Quit Switchblade	Switchblade を終了
+Exit Switchblade	Switchblade を終了
+Restart	再起動
+Restart your Mac	Mac を再起動
+Restart your computer	コンピューターを再起動
+Shut Down	シャットダウン
+Shut down your Mac	Mac をシャットダウン
+Power off your computer	コンピューターの電源を切る
+Log Out	ログアウト
+Log out of your current user account	現在のユーザーアカウントからログアウト
+End your current desktop session	現在のデスクトップセッションを終了
+Sleep	スリープ
+Put your Mac to sleep	Mac をスリープ
+Suspend your computer	コンピューターをスリープ
+Eject All Disks	すべてのディスクを取り出す
+Unmount and eject external drives & disk images	外付けドライブとディスクイメージをマウント解除して取り出す
+Toggle Microphone Mute	マイクのミュートを切り替え
+Mute or unmute default microphone	デフォルトのマイクをミュート／解除
+Keep Awake	スリープを防ぐ
+Toggle Hidden Files	隠しファイルの表示を切り替え
+Show or hide hidden files in Finder	Finder で隠しファイルの表示／非表示を切り替え
+Show Desktop	デスクトップを表示
+Reveal desktop via Mission Control	Mission Control でデスクトップを表示
+Hide All Apps Except Frontmost	最前面以外のアプリをすべて隠す
+Hide every open app except the current one	現在のアプリ以外の開いているアプリをすべて隠す
+Unhide All Apps	すべてのアプリを再表示
+Show windows for all hidden applications	非表示のアプリすべてのウィンドウを表示
+Restart Frontmost App	最前面のアプリを再起動
+Quit and relaunch the active application	アクティブなアプリケーションを終了して再起動
+Dismiss Notifications	通知を閉じる
+Clear active Notification Center banners	表示中の通知センターバナーを消去
+Open Trash	ゴミ箱を開く
+Open Trash in Finder	Finder でゴミ箱を開く
+Open Trash folder	ゴミ箱フォルダを開く
+Search Menu Items	メニュー項目を検索
+Search & press menu bar items of the frontmost app	最前面のアプリのメニューバー項目を検索して実行
+Join Next Meeting	次の会議に参加
+Open the next calendar video call in Meet, Zoom, Teams or FaceTime	次のカレンダー予定のビデオ通話を Meet、Zoom、Teams、FaceTime で開く
+Create Event	予定を作成
+Add a calendar event with natural language	自然言語でカレンダー予定を追加
+Calculator History	電卓の履歴
+Browse, copy and paste recent calculations & conversions	最近の計算と変換を閲覧、コピー、貼り付け
+Left Half	左半分
+Tile frontmost window to left half (cycles ½ → ⅔ → ⅓)	最前面のウィンドウを左半分にタイル（½ → ⅔ → ⅓ を巡回）
+Right Half	右半分
+Tile frontmost window to right half (cycles ½ → ⅔ → ⅓)	最前面のウィンドウを右半分にタイル（½ → ⅔ → ⅓ を巡回）
+Top Half	上半分
+Tile frontmost window to top half (cycles ½ → ⅔ → ⅓)	最前面のウィンドウを上半分にタイル（½ → ⅔ → ⅓ を巡回）
+Bottom Half	下半分
+Tile frontmost window to bottom half (cycles ½ → ⅔ → ⅓)	最前面のウィンドウを下半分にタイル（½ → ⅔ → ⅓ を巡回）
+First Third	左の 1/3
+Tile frontmost window to leftmost third	最前面のウィンドウを左端の 1/3 にタイル
+Center Third	中央の 1/3
+Tile frontmost window to middle third	最前面のウィンドウを中央の 1/3 にタイル
+Last Third	右の 1/3
+Tile frontmost window to rightmost third	最前面のウィンドウを右端の 1/3 にタイル
+First Two Thirds	左の 2/3
+Tile frontmost window across left two thirds	最前面のウィンドウを左側の 2/3 にタイル
+Last Two Thirds	右の 2/3
+Tile frontmost window across right two thirds	最前面のウィンドウを右側の 2/3 にタイル
+Top-Left Quarter	左上 1/4
+Tile frontmost window to top-left corner	最前面のウィンドウを左上隅にタイル
+Top-Right Quarter	右上 1/4
+Tile frontmost window to top-right corner	最前面のウィンドウを右上隅にタイル
+Bottom-Left Quarter	左下 1/4
+Tile frontmost window to bottom-left corner	最前面のウィンドウを左下隅にタイル
+Bottom-Right Quarter	右下 1/4
+Tile frontmost window to bottom-right corner	最前面のウィンドウを右下隅にタイル
+Maximize	最大化
+Fill usable display area with frontmost window	最前面のウィンドウを使用可能な表示領域いっぱいに広げる
+Almost Maximize	ほぼ最大化
+Resize frontmost window to 90% centered	最前面のウィンドウを 90% のサイズにして中央に配置
+Maximize Width	幅を最大化
+Stretch frontmost window horizontally across display	最前面のウィンドウを画面の横幅いっぱいに広げる
+Maximize Height	高さを最大化
+Stretch frontmost window vertically across display	最前面のウィンドウを画面の高さいっぱいに広げる
+Center	中央に配置
+Center frontmost window on its display without resizing	サイズを変えずに最前面のウィンドウを画面中央に配置
+Reasonable Size	適正サイズ
+Resize and center frontmost window to comfortable dimensions	最前面のウィンドウを使いやすいサイズに変更して中央に配置
+Restore	復元
+Restore frontmost window to its previous frame	最前面のウィンドウを元のサイズと位置に戻す
+Next Display	次のディスプレイ
+Move frontmost window to next display	最前面のウィンドウを次のディスプレイへ移動
+Previous Display	前のディスプレイ
+Move frontmost window to previous display	最前面のウィンドウを前のディスプレイへ移動
+Make Larger	大きくする
+Grow frontmost window symmetrically	最前面のウィンドウを左右対称に拡大
+Make Smaller	小さくする
+Shrink frontmost window symmetrically	最前面のウィンドウを左右対称に縮小
+Move Up	上へ移動
+Nudge frontmost window upward	最前面のウィンドウを少し上へ移動
+Move Down	下へ移動
+Nudge frontmost window downward	最前面のウィンドウを少し下へ移動
+Move Left	左へ移動
+Nudge frontmost window left	最前面のウィンドウを少し左へ移動
+Move Right	右へ移動
+Nudge frontmost window right	最前面のウィンドウを少し右へ移動
+Toggle Fullscreen	フルスクリーンを切り替え
+Enter or exit native fullscreen on frontmost window	最前面のウィンドウのネイティブフルスクリーンを開始／終了
+Enter or exit fullscreen on frontmost window	最前面のウィンドウのフルスクリーンを開始／終了
+Search contacts, birthdays & quick actions	連絡先、誕生日、クイックアクションを検索
+System Monitor	システムモニター
+CPU, memory, disk, battery & network	CPU、メモリ、ディスク、バッテリー、ネットワーク
+Translate	翻訳
+Translate text side by side	テキストを並べて翻訳
+Set Default AI Command Model	デフォルトの AI コマンドモデルを設定
+Edit or reset the default in OpenCode settings	OpenCode の設定でデフォルトを編集またはリセット
+GIF	GIF
+Search your GIFs or turn a link into one	GIF を検索、またはリンクを GIF に変換
+Search Screenshots	スクリーンショットを検索
+Find screenshots on disk by name or text	名前またはテキストでディスク上のスクリーンショットを検索
+Quit All Apps	すべてのアプリを終了
+Gracefully quit all open applications	開いているすべてのアプリケーションを正常に終了
+Quit All Apps Except Frontmost	最前面以外のアプリをすべて終了
+Gracefully quit every app except the current one	現在のアプリ以外のすべてのアプリを正常に終了
+Start with Windows	Windows と同時に起動
+Show Tray Icon	トレイアイコンを表示
+Replace Alt+Tab Switcher	Alt+Tab スイッチャーを置き換える
+Enter Key	Enter キー
+Backdrop	背景
+Search for a city…	都市を検索…
+Search City	都市を検索
+Select City	都市を選択
+Fetching forecast…	予報を取得中…
+Weather unavailable	天気情報は利用できません
+Checking current conditions and hourly outlook	現在の状況と 1 時間ごとの予報を確認中
+Current Location	現在地
+Feels like	体感温度
+Precipitation	降水確率
+Humidity	湿度
+Wind	風
+Sunny	晴れ
+Clear	消去
+Mostly Sunny	おおむね晴れ
+Mostly Clear	おおむね快晴
+Partly Cloudy	晴れ時々曇り
+Overcast	曇り
+Fog	霧
+Drizzle	霧雨
+Freezing Rain	着氷性の雨
+Rain	雨
+Snow	雪
+Showers	にわか雨
+Thunderstorm	雷雨
+Today	今日
+Tomorrow	明日
+Yesterday	昨日
+Now	現在
+Mon	月
+Tue	火
+Wed	水
+Thu	木
+Fri	金
+Sat	土
+Sun	日
+Color	色
+Quicklink	クイックリンク
+Search Web	ウェブを検索
+Process	プロセス
+Calculator	電卓
+Convert	変換
+Currency	通貨
+Date	日付
+Time	時刻
+Timestamp	タイムスタンプ
+Duration	期間
+Time Zone	タイムゾーン
+World Clock	世界時計
+Timer	タイマー
+New Event	新しい予定
+App Setting	アプリ設定
+Setting	設定
+Snippet	スニペット
+Script	スクリプト
+Extension	拡張機能
+Transform	変換
+Font	フォント
+Screenshot	スクリーンショット
+Text match	テキスト一致
+Password	パスワード
+Folder	フォルダ
+File	ファイル
+Text	テキスト
+Log	ログ
+Executable	実行可能ファイル
+Installer	インストーラー
+Shortcut	ショートカット
+Library	ライブラリ
+Archive	アーカイブ
+Registry	レジストリ
+Config	設定ファイル
+Undo	元に戻す
+Change Hotkey	ホットキーを変更
+Choose	選択
+Choose App	アプリを選択
+Complete	補完
+Confirm	確認
+Connect	接続
+Continue in Chat	チャットで続ける
+Copy All	すべてコピー
+Copy Def	定義をコピー
+Copy Email	メールをコピー
+Copy Field	フィールドをコピー
+Copy GIF	GIF をコピー
+Copy Origin	語源をコピー
+Copy Phone	電話番号をコピー
+Copy URL	URL をコピー
+Deck	デッキ
+Define	定義
+Delete Alias	エイリアスを削除
+Delete Hotkey	ホットキーを削除
+Dictionary	辞書
+Disconnect	切断
+Dismiss	閉じる
+Drop	外す
+Edit Alias	エイリアスを編集
+Enter Password	パスワードを入力
+Etymology	語源
+Explore	探索
+Finish	仕上げ
+Focus	フォーカス
+Follow	追跡
+Force Quit	強制終了
+Get OpenCode	OpenCode を入手
+Inspect	検査
+Join	参加
+List	一覧
+Look Up	調べる
+Make a Combo…	組み合わせを作成…
+Mark	マーク
+Minimize	最小化
+Move	移動
+Move to Trash	ゴミ箱へ移動
+Move to Recycle Bin	ごみ箱へ移動
+New Line	改行
+Next	次へ
+Next Field	次のフィールド
+Open Settings	設定を開く
+Open OpenCode	OpenCode を開く
+Open in OpenCode	OpenCode で開く
+Paste Next	次を貼り付け
+Play	再生
+Play / Pause	再生／一時停止
+Presets	プリセット
+Press	押す
+Preview	プレビュー
+Quick Look	Quick Look
+Queue 1 Match	一致を 1 件キューに追加
+Quit & Deep Clean	終了して完全にクリーンアップ
+Quit & Move to Trash	終了してゴミ箱へ移動
+Quit & Move to Recycle Bin	終了してごみ箱へ移動
+Quit & Uninstall Cask	終了して Cask をアンインストール
+Release to Switch	離して切り替え
+Reload	再読み込み
+Remove Last	最後を削除
+Reorder	並べ替え
+Resume	再開
+Retry	再試行
+Reveal	表示
+Review Event	予定を確認
+Run	実行
+Run Again	もう一度実行
+Run Test	テストを実行
+Save…	保存…
+Save Combo	組み合わせを保存
+Save Event	予定を保存
+Scan Again	再スキャン
+Send	送信
+Sink	一番下へ
+Sort by CPU	CPU 順に並べ替え
+Sort by Memory	メモリ順に並べ替え
+Stack	重ねる
+Start OpenCode	OpenCode を開始
+Start Preset	プリセットを開始
+Start Timer	タイマーを開始
+Steer	指示
+Swap	入れ替え
+Switch	切り替え
+Tab	タブ
+Thesaurus	類語辞典
+Thread	糸
+Toggle	切り替え
+Turn Off	オフにする
+Turn On	オンにする
+Uninstall	アンインストール
+Uninstall Cask	Cask をアンインストール
+Uninstall & Deep Clean	アンインストールして完全にクリーンアップ
+Unmark	マーク解除
+Audio	オーディオ
+Emoji Combo	絵文字の組み合わせ
+Open With	別のアプリで開く
+Network	ネットワーク
+Tabs	タブ
+Root Widgets	ホームのウィジェット
+Window Layout	ウィンドウレイアウト
+Search audio devices…	オーディオデバイスを検索…
+Search calculator history…	電卓の履歴を検索…
+Ask anything…	何でも質問…
+Ask a follow-up…	追加の質問をする…
+Working…	処理中…
+Search contacts…	連絡先を検索…
+Look up a word…	単語を検索…
+Search GIFs or paste a link…	GIF を検索、またはリンクを貼り付け…
+Search screenshots…	スクリーンショットを検索…
+Search menu items…	メニュー項目を検索…
+Search…	検索…
+Search applications…	アプリケーションを検索…
+Search quicklinks…	クイックリンクを検索…
+Search currencies…	通貨を検索…
+Search snippets…	スニペットを検索…
+Filter files and folders…	ファイルとフォルダを絞り込み…
+Search Bluetooth devices…	Bluetooth デバイスを検索…
+Search open browser tabs…	開いているブラウザタブを検索…
+Translating…	翻訳中…
+Filter apps…	アプリを絞り込み…
+Checking for updates…	アップデートを確認中…
+Filter processes or :port…	プロセスまたは :port を絞り込み…
+Search emoji…	絵文字を検索…
+Filter upcoming events…	今後の予定を絞り込み…
+Search open windows…	開いているウィンドウを検索…
+Search clipboard…	クリップボードを検索…
+No results	結果なし
+No items	項目なし
+No matching clips	一致するクリップはありません
+No matching contacts	一致する連絡先はありません
+No matching applications	一致するアプリケーションはありません
+No matching quicklinks	一致するクイックリンクはありません
+No matching snippets	一致するスニペットはありません
+No matching tabs	一致するタブはありません
+No matching emoji	一致する絵文字はありません
+No matching events	一致する予定はありません
+No matching windows	一致するウィンドウはありません
+No active timers	アクティブなタイマーはありません
+No matching calculations	一致する計算はありません
+No calculations yet	計算履歴はまだありません
+No matching processes	一致するプロセスはありません
+No matching devices	一致するデバイスはありません
+No upcoming events	今後の予定はありません
+No entry found	エントリが見つかりません
+No custom hotkeys	カスタムホットキーはありません
+No clipboard text available	クリップボードにテキストがありません
+No screenshots found	スクリーンショットが見つかりません
+Results	結果
+Answer	回答
+Answers	回答
+Clear sky	快晴
+Search {name} for "{q}"	{name} で「{q}」を検索
+@weather	*の天気|* 天気|天気 *|*天気|天気：*
+@to	を|から
+@convert	変換
+@decimal	.
+@m	メートル
+@km	キロメートル
+@mi	マイル
+@ft	フィート
+@in	インチ
+@lb	ポンド
+@hr	時間
+@min	分
+@s	秒
+Couldn’t copy to clipboard	クリップボードにコピーできませんでした
+Pasted image	画像を貼り付けました
+Copied image	画像をコピーしました
+Show in File Explorer	エクスプローラーで表示
+Show in Folder	フォルダで表示
+Switch Output & Input	出力と入力を切り替え
+Customize Root Widgets	ルートウィジェットをカスタマイズ
+Refresh Menu Items	メニュー項目を更新
+Downloads unavailable in preview	ダウンロードはプレビューでは利用できません
+Nothing playing	再生中の項目はありません
+No files in Downloads	ダウンロードにファイルはありません
+Unavailable on Linux	Linux では利用できません
+Finish editing before importing	インポートする前に編集を完了してください
+Color picker disabled in demo	デモではカラーピッカーは無効です
+Color picker unavailable	カラーピッカーは利用できません
+Reloading apps…	アプリを再読み込み中…
+Reset all learned ranking	学習したランキングをすべてリセット
+Press ↵ again to reset all ranking	もう一度 ↵ を押すとランキングをすべてリセットします
+No hidden items	非表示の項目はありません
+Open In… is unavailable on Linux	Linux では Open In… は利用できません
+Reset timer	タイマーをリセット
+Removed timer	タイマーを削除しました
+Cleared finished timers	終了したタイマーをクリアしました
+Browser does not expose this action	ブラウザはこの操作を公開していません
+Tab unavailable · Refresh the list	タブは利用できません · リストを更新してください
+Closed tab	タブを閉じました
+Copied tab URL	タブの URL をコピーしました
+Cleared unpinned	固定解除済みの項目をクリアしました
+plain text	プレーンテキスト
+clip	クリップ
+Image file missing	画像ファイルが見つかりません
+Copied clip	クリップをコピーしました
+Copied image text	画像のテキストをコピーしました
+No text found in image	画像にテキストが見つかりません
+Copied Markdown link	Markdown リンクをコピーしました
+Copied preview text	プレビューテキストをコピーしました
+Unpinned	固定を解除しました
+Deleted	削除しました
+transform	変換
+Nothing to transform	変換するものがありません
+Protected system process	保護されたシステムプロセス
+Refresh Processes	プロセスを更新
+Camera disabled in demo	デモではカメラは無効です
+Photo saved & copied	写真を保存してコピーしました
+Photo copied	写真をコピーしました
+Waiting for frame…	フレームを待機中…
+Opened scanned URL	スキャンした URL を開きました
+Switched camera	カメラを切り替えました
+Switched to °F	°F に切り替えました
+Switched to °C	°C に切り替えました
+Using current location…	現在地を使用中…
+Refreshing forecast…	予報を更新中…
+Copied weather summary	天気概要をコピーしました
+Couldn't open calendar	カレンダーを開けませんでした
+Copied meeting link	会議リンクをコピーしました
+Copied message	メッセージをコピーしました
+Copied event details	予定の詳細をコピーしました
+Refreshing schedule…	スケジュールを更新中…
+App changed — select it again	アプリが変わりました — もう一度選択してください
+Force quit	強制終了
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	パスワードを安全にコピーできませんでした（Wayland では wl-clipboard 2.3+ が必要です）
+Couldn't copy password safely	パスワードを安全にコピーできませんでした
+Quicklinks changed. Choose a link again.	クイックリンクが変更されました。リンクをもう一度選択してください。
+Run as Administrator (demo)	管理者として実行 (デモ)
+Quick Look disabled in demo	デモでは Quick Look は無効です
+Quick Look unavailable	Quick Look は利用できません
+Packaged apps can't be shown in File Explorer	パッケージアプリはエクスプローラーで表示できません
+Couldn't open terminal	ターミナルを開けませんでした
+Type a search query first	先に検索クエリを入力してください
+Copied URL	URL をコピーしました
+Copied path	パスをコピーしました
+Copied password	パスワードをコピーしました
+Demo prices are fixed	デモの価格は固定です
+Price refresh unavailable	価格を更新できません
+password	パスワード
+answer	回答
+Could not change Keep Awake	スリープ防止を変更できませんでした
+Could not change hidden files	隠しファイルを変更できませんでした
+Explorer	エクスプローラー
+Finder	Finder
+No microphone volume control	マイクの音量を調整できません
+Microphone muted	マイクをミュートしました
+Microphone unmuted	マイクのミュートを解除しました
+No frontmost app detected	最前面のアプリを検出できません
+Couldn't open Recycle Bin	ごみ箱を開けませんでした
+Windows couldn't complete that action	Windows はその操作を完了できませんでした
+Copied system summary	システム概要をコピーしました
+Refreshed	更新しました
+This output has no volume control	この出力には音量調節がありません
+Muted	ミュートしました
+Unmuted	ミュートを解除しました
+Refreshed audio devices	オーディオデバイスを更新しました
+Screen OCR ready	画面 OCR の準備ができました
+Screen OCR is already running	画面 OCR はすでに実行中です
+Screen capture or text recognition failed	画面キャプチャまたはテキスト認識に失敗しました
+No text found in selection	選択範囲にテキストが見つかりません
+Audio device unavailable	オーディオデバイスは利用できません
+No input devices	入力デバイスがありません
+No output devices	出力デバイスがありません
+Fixed	固定
+Loading audio devices…	オーディオデバイスを読み込み中…
+Waiting for system audio	システムオーディオを待機中
+No audio devices	オーディオデバイスがありません
+Connect speakers, headphones, or a microphone	スピーカー、ヘッドホン、またはマイクを接続してください
+Try another device name or clear your filter	別のデバイス名を試すか、フィルターをクリアしてください
+Couldn't schedule meeting reminders	会議のリマインダーをスケジュールできませんでした
+Checking Calendar…	カレンダーを確認中…
+Meetings overlap · Choose one to join	会議が重複しています · 参加する会議を選択してください
+No upcoming meetings with a link	リンク付きの今後の会議はありません
+Copy Event Details	予定の詳細をコピー
+Couldn't create event	予定を作成できませんでした
+Allow Calendar access in Settings to save the event	予定を保存するには設定でカレンダーへのアクセスを許可してください
+No writable default calendar	書き込み可能なデフォルトのカレンダーがありません
+Check the event date and local time	予定の日付と現地時刻を確認してください
+Meeting reminders on	会議のリマインダーをオンにしました
+Meeting reminders off	会議のリマインダーをオフにしました
+Saving event	予定を保存中
+Tab to edit details	Tab で詳細を編集
+Event draft	予定の下書き
+Can't start selection capture — reopen Switchblade	選択範囲のキャプチャを開始できません — Switchblade を再度開いてください
+Focus changed — select the text again	フォーカスが変わりました — テキストをもう一度選択してください
+Allow Accessibility to read the selection	選択範囲を読み取るにはアクセシビリティを許可してください
+Secure field excluded	セキュリティフィールドは除外されます
+App didn't respond — wait until it's ready	アプリが応答しません — 準備が完了するまでお待ちください
+Couldn't confirm the editor — nothing was sent	エディターを確認できませんでした — 何も送信されていません
+Selection unavailable — use another editor	選択範囲は利用できません — 別のエディターを使用してください
+Selection changed — select the text again	選択範囲が変わりました — テキストをもう一度選択してください
+Incomplete selection — select one block of text	選択範囲が不完全です — テキストを1つのブロックで選択してください
+Selection too large — select less text	選択範囲が大きすぎます — テキストを少なく選択してください
+Select some text first	先にテキストを選択してください
+Can't paste into this app	このアプリには貼り付けできません
+OpenCode server isn't reachable	OpenCode サーバーに接続できません
+Continued in Chat	チャットで続行しました
+Wait for answer to finish	回答が完了するまでお待ちください
+No answer to paste	貼り付ける回答がありません
+No answer from OpenCode	OpenCode から回答がありません
+OpenCode request failed	OpenCode のリクエストに失敗しました
+Default changed via CLI. Save to replace it or press Esc to keep it.	CLI でデフォルトが変更されました。置き換えるには保存、維持するには Esc を押してください。
+AI command model reset to server default	AI コマンドのモデルをサーバーのデフォルトにリセットしました
+Default AI command model saved	デフォルトの AI コマンドモデルを保存しました
+Copied model	モデルをコピーしました
+OpenCode URL reset to auto-discovery	OpenCode URL を自動検出にリセットしました
+Use Server Password instead of user:pass@ in URL	URL の user:pass@ の代わりにサーバーパスワードを使用してください
+Enter a valid http:// or https:// URL without query or fragment	クエリやフラグメントを含まない有効な http:// または https:// URL を入力してください
+Free	無料
+Detached clipboard	クリップボードを切り離しました
+Attached clipboard	クリップボードを接続しました
+Copied answer	回答をコピーしました
+No answer to copy	コピーする回答がありません
+Couldn't open session in OpenCode	OpenCode でセッションを開けませんでした
+Send a message first to open in OpenCode	OpenCode で開くには先にメッセージを送信してください
+No OpenCode session to open yet	開く OpenCode セッションはまだありません
+Starting OpenCode…	OpenCode を起動中…
+Opening OpenCode…	OpenCode を開いています…
+Approved permission	許可を承認しました
+Denied permission	許可を拒否しました
+New thread	新しいスレッド
+Interrupted session	セッションを中断しました
+Steer session…	セッションを操作…
+Steer follow-up…	追加の指示…
+Copied	コピーしました
+Press ↵ to retry	↵ で再試行
+Enter	Enter
+No models available	利用可能なモデルがありません
+Open OpenCode to add a provider or enable a model	プロバイダーを追加するかモデルを有効にするには OpenCode を開いてください
+Password required	パスワードが必要です
+Enter your OpenCode server password in Settings	設定で OpenCode サーバーのパスワードを入力してください
+OpenCode isn’t running	OpenCode が実行されていません
+Start OpenCode to chat and run AI commands	チャットや AI コマンドを実行するには OpenCode を起動してください
+Free models included, no account needed · ⌘, for a remote server	無料モデル付き、アカウント不要 · リモートサーバーは ⌘,
+Ask OpenCode	OpenCode に質問
+Filter models or variants…	モデルやバリアントを絞り込み…
+No matching models	一致するモデルがありません
+Loading models from OpenCode…	OpenCode からモデルを読み込み中…
+↓ Latest	↓ 最新
+No text to save as a snippet	スニペットとして保存するテキストがありません
+No text to ask about	質問するテキストがありません
+Attached the clip · ask anything	クリップを添付しました · 何でも質問してください
+last card	最後のカード
+Clip no longer in history	クリップは履歴にありません
+Paste Deck empty	ペーストデッキは空です
+Cycled card to bottom	カードを末尾に移動しました
+Cleared Paste Deck	ペーストデッキをクリアしました
+Paste Deck is empty	ペーストデッキは空です
+Paste interrupted · Queue kept	貼り付けが中断されました · キューは保持されています
+Partial paste · Check the text before retrying · Queue kept	一部のみ貼り付けました · 再試行する前にテキストを確認してください · キューは保持されています
+Partial paste · Check the text before retrying	一部のみ貼り付けました · 再試行する前にテキストを確認してください
+Pasted stack	スタックを貼り付けました
+Cleared Paste Stack	ペーストスタックをクリアしました
+Search Screenshots is macOS-only	スクリーンショット検索は macOS 専用です
+Refreshed screenshots	スクリーンショットを更新しました
+0 queued	0 件キュー内
+Link	リンク
++1 more line	+1 行
+Paste Together	まとめて貼り付け
+Newlines	改行
+Markdown list	Markdown リスト
+Tab to switch	Tab で切り替え
+Drop non-text clips to combine. Queue stays unchanged.	テキスト以外のクリップをドロップして結合します。キューは変更されません。
+Queue stays kept if paste fails	貼り付けに失敗してもキューは保持されます
+Copied email	メールアドレスをコピーしました
+Copied phone number	電話番号をコピーしました
+Couldn't open contact	連絡先を開けませんでした
+Refreshing contacts…	連絡先を更新中…
+Birthday	誕生日
+Email	メール
+Phone	電話
+Address	住所
+No Windows Contacts folder	Windows の連絡先フォルダーがありません
+Contacts unavailable	連絡先は利用できません
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	ここで検索するには、Windows の連絡先フォルダーに .vcf または .contact カードを追加してください
+Contacts integration is not supported on this platform	このプラットフォームでは連絡先の統合はサポートされていません
+Loading contacts…	連絡先を読み込み中…
+Reading your Windows Contacts folder	Windows の連絡先フォルダーを読み取り中
+Reading cards from Contacts	連絡先からカードを読み取り中
+Allow Contacts Access	連絡先へのアクセスを許可
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade は連絡先を検索し、今後の誕生日をローカルで表示します。
+Contacts Access Denied	連絡先へのアクセスが拒否されました
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Windows は連絡先フォルダーを読み取れませんでした。フォルダーのアクセス権を確認してから更新してください。
+Enable Switchblade in Privacy & Security → Contacts, then return here.	プライバシーとセキュリティ → 連絡先 で Switchblade を有効にしてから、ここに戻ってください。
+Contacts Access Restricted	連絡先へのアクセスが制限されています
+Check Screen Time restrictions or ask your administrator to allow access.	スクリーンタイムの制限を確認するか、管理者にアクセス許可を依頼してください。
+Couldn’t Load Contacts	連絡先を読み込めませんでした
+Check that you can open your Contacts folder in File Explorer.	エクスプローラーで連絡先フォルダーを開けるか確認してください。
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	システム設定 › プライバシーとセキュリティ › 連絡先 で Switchblade のアクセスを確認してください。
+Try another name, company, email or phone	別の名前、会社、メールアドレス、電話番号を試してください
+No shared contacts	共有された連絡先はありません
+Only contacts you share with Switchblade appear here	Switchblade と共有した連絡先のみがここに表示されます
+No contacts	連絡先がありません
+Your Windows Contacts folder is empty	Windows の連絡先フォルダーは空です
+Your contacts will appear here	連絡先がここに表示されます
+Contacts · Limited Access	連絡先 · 限定的なアクセス
+OpenCode password saved	OpenCode のパスワードを保存しました
+OpenCode password cleared	OpenCode のパスワードをクリアしました
+Open Dictionary	辞書を開く
+Copy Answer	回答をコピー
+Look Up Selected Word	選択した単語を調べる
+Copy Selected Synonym	選択した同義語をコピー
+Copy Definition	定義をコピー
+Copy Etymology	語源をコピー
+Copy Headword	見出し語をコピー
+Looking up…	検索中…
+Copied definition	定義をコピーしました
+Copied etymology	語源をコピーしました
+Definitions, synonyms, and word origins	定義、同義語、語源
+Look up any word	任意の単語を調べる
+Searching definitions and thesaurus	定義と類語辞典を検索中
+No exact match	完全一致なし
+DERIVATIVES	派生語
+No synonyms found	同義語が見つかりません
+synonyms	同義語
+ANTONYMS	対義語
+No origin recorded	語源の記録なし
+ORIGIN	語源
+Add to Combo	コンボに追加
+Save Combo…	コンボを保存…
+Remove Last Emoji	最後の絵文字を削除
+Cancel Combo	コンボをキャンセル
+Rename Combo…	コンボの名前を変更…
+Remove Combo	コンボを削除
+Unpin Favorite	お気に入りから固定解除
+Pin to Favorites	お気に入りに固定
+Save Emoji Combo…	絵文字コンボを保存…
+Pick at least one emoji first	先に絵文字を1つ以上選んでください
+Paste or copy a few emoji first	先に絵文字をいくつか貼り付けまたはコピーしてください
+Couldn’t remove combo. Check emoji-combos.tsv.	コンボを削除できませんでした。emoji-combos.tsv を確認してください。
+Couldn’t save. Check emoji-combos.tsv for changes.	保存できませんでした。emoji-combos.tsv の変更を確認してください。
+Give the combo a name first	先にコンボに名前を付けてください
+Couldn’t save. Check emoji-favorites.tsv.	保存できませんでした。emoji-favorites.tsv を確認してください。
+Rename Combo	コンボの名前を変更
+Save Emoji Combo	絵文字コンボを保存
+New combo	新しいコンボ
+Name, e.g. always has been	名前（例: always has been）
+Search the name in Emoji to paste the whole combo	絵文字で名前を検索するとコンボ全体を貼り付けられます
+Pick emoji to build a combo	絵文字を選んでコンボを作成
+an argument	引数
+Editing disabled in demo	デモでは編集は無効です
+Bundled extension has no local manifest file	バンドルされた拡張機能にはローカルのマニフェストファイルがありません
+Extensions folder disabled in demo	デモでは拡張機能フォルダーは無効です
+Couldn't open extensions folder	拡張機能フォルダーを開けませんでした
+Still converting the last one…	前の項目を変換中です…
+Couldn’t create a scratch folder	スクラッチフォルダーを作成できませんでした
+Copy Path	パスをコピー
+Copy Source Link	ソースリンクをコピー
+Reload Library	ライブラリを再読み込み
+Edit GIF Settings	GIF 設定を編集
+Copied source link	ソースリンクをコピーしました
+Couldn’t open the folder	フォルダーを開けませんでした
+Couldn't start OpenCode	OpenCode を起動できませんでした
+Approve Permission	許可を承認
+Deny Permission	許可を拒否
+Paste Answer	回答を貼り付け
+Switch Model	モデルを切り替え
+Copy Session ID	セッション ID をコピー
+Interrupt Session	セッションを中断
+New Thread	新しいスレッド
+Quick-Steer in Chat	チャットですばやく操作
+Use Current Location	現在地を使用
+Switch to Celsius (°C)	摂氏 (°C) に切り替え
+Switch to Fahrenheit (°F)	華氏 (°F) に切り替え
+Refresh Forecast	予報を更新
+Copy Weather Summary	天気概要をコピー
+Paste Snippet	スニペットを貼り付け
+Copy Expanded	展開してコピー
+Edit Snippet	スニペットを編集
+Enter Argument	引数を入力
+Run on Selection & Paste Back	選択範囲で実行して貼り戻し
+Run on Clipboard & Copy	クリップボードで実行してコピー
+Open in Editor	エディターで開く
+Open Manifest in Editor	マニフェストをエディターで開く
+Copy Command Title	コマンド名をコピー
+New from Clipboard	クリップボードから新規作成
+Delete Snippet	スニペットを削除
+Save Current Browser Tab	現在のブラウザタブを保存
+Open Quicklink	クイックリンクを開く
+Edit Quicklink	クイックリンクを編集
+New Quicklink	新しいクイックリンク
+Edit quicklinks.tsv	quicklinks.tsv を編集
+Delete Quicklink	クイックリンクを削除
+Copy Meeting Link	会議リンクをコピー
+Copy Running Late Message	遅刻連絡のメッセージをコピー
+Refresh Schedule	スケジュールを更新
+Uninstall App	アプリをアンインストール
+Run as Administrator	管理者として実行
+Copy Name	名前をコピー
+Open Folder	フォルダーを開く
+Open In…	開く…
+Open in Terminal	ターミナルで開く
+Copy File	ファイルをコピー
+Copy Result	結果をコピー
+Copy Contrast Ratio	コントラスト比をコピー
+Copy HEX	HEX をコピー
+Copy RGB	RGB をコピー
+Copy HSL	HSL をコピー
+Copy OKLCH	OKLCH をコピー
+Focus Search	検索にフォーカス
+Open in Browser	ブラウザで開く
+Quit Process (SIGTERM)	プロセスを終了 (SIGTERM)
+Force Kill (SIGKILL)	強制終了 (SIGKILL)
+Copy PID	PID をコピー
+Open Setting	設定を開く
+Copy Settings URL	設定 URL をコピー
+Paste Back	貼り戻し
+Copy Transformed	変換結果をコピー
+Paste Emoji	絵文字を貼り付け
+Copy Emoji	絵文字をコピー
+Copy Emoji Name	絵文字名をコピー
+Run Command	コマンドを実行
+Open Scanned URL	スキャンした URL を開く
+Copy Scanned URL	スキャンした URL をコピー
+Copy Photo	写真をコピー
+Save Photo	写真を保存
+Couldn’t save shortcuts	ショートカットを保存できませんでした
+Already your summon shortcut	すでに召喚ショートカットに設定されています
+Reserved for Summon Switchblade	Summon Switchblade 用に予約されています
+Shortcuts changed. Press the keys again.	ショートカットが変更されました。キーをもう一度押してください。
+Multiple owners. Remove duplicates in Hotkeys.	複数の所有者があります。ホットキーで重複を削除してください。
+Shortcut changed. Press the keys again.	ショートカットが変更されました。キーをもう一度押してください。
+Enable or reinstall this item first	先にこの項目を有効化または再インストールしてください
+Already using default shortcut	すでにデフォルトのショートカットを使用しています
+No shortcut to remove	削除するショートカットがありません
+Unsupported key for a shortcut	ショートカットに使用できないキーです
+Restoring your previous keyboard mapping	以前のキーボードマッピングを復元中
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	キーボードマッピングを復元できませんでした。⌘R で再試行してください。
+Copied query	クエリをコピーしました
+Refreshed processes	プロセスを更新しました
+Stopped	停止しました
+Stopped steering	操作を停止しました
+Copied code	コードをコピーしました
+Copied glass values	ガラス設定値をコピーしました
+Move Up in Favorites	お気に入りで上へ移動
+Move Down in Favorites	お気に入りで下へ移動
+None (unavailable)	なし (利用不可)
+Turn off Spotlight’s ⌘Space shortcut in System Settings	システム設定で Spotlight の ⌘Space ショートカットをオフにしてください
+Record Hotkey	ホットキーを記録
+Use Alt+Space	Alt+Space を使用
+Use Ctrl+Space	Ctrl+Space を使用
+Use ⌥Space	⌥Space を使用
+Use ⌃Space	⌃Space を使用
+Reset to Default	デフォルトにリセット
+Cut	切り取り
+Enter argument…	引数を入力…
+Describe your event	予定を説明
+Couldn't read menu items	メニュー項目を読み取れませんでした
+Menu access unavailable	メニューにアクセスできません
+Menu item unavailable	メニュー項目は利用できません
+Import Snippets…	スニペットをインポート…
+Import Quicklinks…	クイックリンクをインポート…
+Undo Last Import	最後のインポートを元に戻す
+Import undone	インポートを元に戻しました
+Couldn't read this export. Check its format and size.	このエクスポートを読み取れませんでした。形式とサイズを確認してください。
+Choose a Raycast JSON export or an Alfred collection	Raycast の JSON エクスポートまたは Alfred コレクションを選択
+Choose a Raycast snippet JSON or an Alfred collection	Raycast のスニペット JSON または Alfred コレクションを選択
+Choose a Raycast Quicklinks JSON export	Raycast のクイックリンク JSON エクスポートを選択
+snippet	スニペット
+snippets	スニペット
+quicklink	クイックリンク
+quicklinks	クイックリンク
+Plugin pack not found	プラグインパックが見つかりません
+Plugin has no resolved .wasm module path	プラグインに解決済みの .wasm モジュールパスがありません
+Could not read plugin module (missing, symlink, or over 16 MiB)	プラグインモジュールを読み取れませんでした（欠落、シンボリックリンク、または 16 MiB 超）
+Copied secret	シークレットをコピーしました
+plugin text	プラグインテキスト
+No plugin module to reload	再読み込みするプラグインモジュールがありません
+Could not read plugin module	プラグインモジュールを読み取れませんでした
+Plugin data cleared	プラグインデータをクリアしました
+Plugin error	プラグインエラー
+Waiting for plugin results	プラグインの結果を待機中
+Try a different search	別の検索を試してください
+Nothing to show	表示するものがありません
+Plugin	プラグイン
+Form	フォーム
+Plugin stopped	プラグインを停止しました
+Couldn't load plugin	プラグインを読み込めませんでした
+Submit	送信
+No plugin open	開いているプラグインはありません
+Run a plugin command from Search.	検索からプラグインコマンドを実行してください。
+Detail	詳細
+Finish editing this Quicklink first	先にこのクイックリンクの編集を完了してください
+No active browser tab found	アクティブなブラウザタブが見つかりません
+This tab has no supported URL	このタブにはサポートされている URL がありません
+Quicklink not found	クイックリンクが見つかりません
+Couldn't save. Check quicklinks.tsv	保存できませんでした。quicklinks.tsv を確認してください
+No quicklink selected	クイックリンクが選択されていません
+This link changed elsewhere. Reopen it to edit the latest version.	このリンクは別の場所で変更されました。最新版を編集するには再度開いてください。
+Couldn't save. Check for changes to quicklinks.tsv	保存できませんでした。quicklinks.tsv の変更を確認してください
+Not installed	インストールされていません
+System Default	システムデフォルト
+Try another name or clear the search	別の名前を試すか、検索をクリアしてください
+Search ({query})	検索 ({query})
+Direct URL	直接 URL
+Built-in	組み込み
+Custom	カスタム
+Trigger	トリガー
+Opens In	開く場所
+Keyword	キーワード
+Name	名前
+Switchblade docs	Switchblade ドキュメント
+https://example.com or …?q={query}	https://example.com または …?q={query}
+Add {query} to the link to create a search shortcut.	リンクに {query} を追加すると検索ショートカットを作成できます。
+Try another keyword or name	別のキーワードまたは名前を試してください
+No quicklinks yet	クイックリンクはまだありません
+Save search URLs or active browser tabs for instant launch	検索 URL やアクティブなブラウザタブを保存して即座に起動
+New quicklink	新しいクイックリンク
+Couldn’t save aliases	エイリアスを保存できませんでした
+Type an alias first	先にエイリアスを入力してください
+Analyze Storage	ストレージを分析
+Reset Ranking	ランキングをリセット
+Bluetooth Device	Bluetooth デバイス
+Type a bundle ID or app name	バンドル ID またはアプリ名を入力
+Type a pattern to ignore	無視するパターンを入力
+Already ignored, or not a valid ID	すでに無視されているか、有効な ID ではありません
+Already ignored, or empty pattern	すでに無視されているか、パターンが空です
+Couldn't clear the password	パスワードをクリアできませんでした
+Couldn't save that password	そのパスワードを保存できませんでした
+Type a password first	先にパスワードを入力してください
+No matching currencies	一致する通貨がありません
+Try a code or a name, like IDR or Rupiah	IDR や Rupiah などのコードまたは名前を試してください
+Accessibility enabled	アクセシビリティを有効にしました
+Import disabled in demo	デモではインポートは無効です
+Tray icon	トレイアイコン
+Menu bar icon	メニューバーアイコン
+Clipboard History on	クリップボード履歴をオンにしました
+Clipboard History off	クリップボード履歴をオフにしました
+Clipboard items shown in search	クリップボード項目を検索に表示しています
+Clipboard items hidden from search	クリップボード項目を検索から非表示にしています
+Files shown in search	ファイルを検索に表示しています
+Files hidden from search	ファイルを検索から非表示にしています
+Ignore API Keys & Secrets on	API キーとシークレットを無視: オン
+Ignore API Keys & Secrets off	API キーとシークレットを無視: オフ
+Link Previews on	リンクプレビュー: オン
+Link Previews off	リンクプレビュー: オフ
+Hidden from screen share	画面共有から非表示
+Visible in screen share	画面共有で表示
+Panel starts compact	パネルはコンパクトで開始
+Panel starts expanded	パネルは展開して開始
+Alt+Tab window switcher on	Alt+Tab ウィンドウスイッチャー: オン
+Alt+Tab switcher on (shortcut hook unavailable)	Alt+Tab スイッチャー: オン（ショートカットフック利用不可）
+⌘Tab window switcher on	⌘Tab ウィンドウスイッチャー: オン
+⌘Tab switcher on (grant Accessibility in Permissions)	⌘Tab スイッチャー: オン（権限でアクセシビリティを許可してください）
+Alt+Tab window switcher off	Alt+Tab ウィンドウスイッチャー: オフ
+⌘Tab window switcher off	⌘Tab ウィンドウスイッチャー: オフ
+Copied CLI command	CLI コマンドをコピーしました
+Row types hidden	行の種類を非表示
+Row types shown	行の種類を表示
+Inline autocomplete on	インライン入力補完: オン
+Inline autocomplete off	インライン入力補完: オフ
+GIF Mode on: search GIF in Root	GIF モード: オン（ルートで GIF を検索）
+GIF Mode off	GIF モード: オフ
+Reading Windows Contacts…	Windows の連絡先を読み取り中…
+Check Screen Time or ask your administrator	スクリーンタイムを確認するか、管理者に尋ねてください
+Can’t verify access. Check Privacy & Security › Contacts.	アクセスを確認できません。プライバシーとセキュリティ › 連絡先 を確認してください。
+Restored Spotlight ⌘Space (⌥Space unavailable)	Spotlight の ⌘Space を復元しました（⌥Space は利用不可）
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space は利用できません — システム設定で Spotlight を再度有効にしてください
+Dock icon shown	Dock アイコンを表示
+Dock icon hidden	Dock アイコンを非表示
+Start with Windows enabled	Windows と同時に起動: 有効
+Launch at login enabled	ログイン時に起動: 有効
+Start with Windows disabled	Windows と同時に起動: 無効
+Launch at login disabled	ログイン時に起動: 無効
+Approve Switchblade in System Settings › Login Items	システム設定 › ログイン項目 で Switchblade を承認してください
+Couldn't update startup setting	起動設定を更新できませんでした
+Couldn't update login item — install in Applications first	ログイン項目を更新できませんでした — 先にアプリケーションにインストールしてください
+Feedback link disabled in demo	デモではフィードバックリンクは無効です
+Couldn't open feedback page	フィードバックページを開けませんでした
+1 match	1 件一致
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	X11 または GlobalShortcuts を使用します。それ以外の場合は switchblade --show をバインドしてください。
+Add from an item	項目から追加
+Hidden	非表示
+Try another name or an alias	別の名前またはエイリアスを試してください
+No applications yet	アプリケーションはまだありません
+They appear here once Switchblade has found them	Switchblade が見つけるとここに表示されます
+Custom URL	カスタム URL
+Auto-discovery	自動検出
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374（空欄で自動）
+Leave empty to auto-discover via service.json (49374, fallback 4096).	空欄にすると service.json から自動検出します（49374、フォールバック 4096）。
+Remote servers	リモートサーバー
+Enter an http:// or https:// base URL. Put credentials in Server Password.	http:// または https:// のベース URL を入力してください。認証情報はサーバーパスワードに入力してください。
+Custom default	カスタムデフォルト
+Filter models or type provider/model#variant	モデルを絞り込むか provider/model#variant を入力
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	Ask AI と AI コマンドで使用されます。↑↓ で選択、↵ で保存。
+The variant is optional. For example: provider/model#variant	バリアントは任意です。例: provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	一致するモデルがありません。↵ を押してカスタムの provider/model を保存してください。
+How Switchblade chooses a model	Switchblade がモデルを選ぶ方法
+A command’s own model takes priority. Otherwise it uses this default.	コマンド固有のモデルが優先されます。それ以外はこのデフォルトを使用します。
+Without a default	デフォルトなし
+Ask AI and AI commands use the OpenCode server’s default model.	Ask AI と AI コマンドは OpenCode サーバーのデフォルトモデルを使用します。
+A password is stored for OpenCode	OpenCode のパスワードが保存されています
+No password is stored	パスワードは保存されていません
+Server password	サーバーパスワード
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	HTTP Basic 認証 (user: opencode) として送信されます。ローカルに保存され、ご使用のアカウントのみが読み取れます。
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	HTTP Basic 認証 (user: opencode) として送信されます。ローカルに保存されます (0600)。
+Nothing is ignored yet	まだ無視されているものはありません
+No ignored apps	無視されたアプリはありません
+1 app skipped while recording	記録中に 1 つのアプリをスキップしました
+apps	アプリ
+Clips copied from the apps you add here are never recorded	ここに追加したアプリからコピーされたクリップは記録されません
+App name or .exe	アプリ名または .exe
+App ID or window class	アプリ ID またはウィンドウクラス
+Bundle ID or app name	バンドル ID またはアプリ名
+Matches active app on X11, Hyprland, and Sway	X11、Hyprland、Sway のアクティブアプリに一致します
+Ignore clips copied from an app	アプリからコピーされたクリップを無視
+No patterns are ignored yet	まだ無視されているパターンはありません
+No ignored patterns	無視されたパターンはありません
+1 pattern skipped while recording	記録中に 1 つのパターンをスキップしました
+patterns	パターン
+Clips matching the patterns you add here are never recorded	ここに追加したパターンに一致するクリップは記録されません
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	* をワイルドカードとして使用（例: sk-*, ghp_*, Bearer *）
+This snippet changed. Reopen it before editing.	このスニペットは変更されました。編集する前に再度開いてください。
+Couldn't save. Check whether snippets.tsv changed or is read-only.	保存できませんでした。snippets.tsv が変更されたか読み取り専用か確認してください。
+Snippet auto-expand on	スニペットの自動展開: オン
+Snippet auto-expand off	スニペットの自動展開: オフ
+Clipboard trimmed to 256 KB	クリップボードを 256 KB に切り詰めました
+Copy some text first	先にテキストをコピーしてください
+Couldn't save snippets.tsv	snippets.tsv を保存できませんでした
+No selection captured	選択範囲を取得できませんでした
+Scripts folder disabled in demo	デモではスクリプトフォルダーは無効です
+Couldn't open scripts folder	スクリプトフォルダーを開けませんでした
+Loaded 1 script	1 つのスクリプトを読み込みました
+Template changed. Open it again.	テンプレートが変更されました。もう一度開いてください。
+URL must start with https:// or http://	URL は https:// または http:// で始まる必要があります
+Save as Snippet	スニペットとして保存
+Standup update	朝会のアップデート
+Optional, e.g. ;standup	任意（例: ;standup）
+Type your snippet or insert a placeholder below	スニペットを入力するか、下のプレースホルダーを挿入してください
+Symbol	記号
+Optional, e.g. text.quote	任意（例: text.quote）
+Tokens	トークン
+Length	長さ
+1 char	1 文字
+Try another keyword or phrase	別のキーワードまたはフレーズを試してください
+No snippets yet	スニペットはまだありません
+Save reusable text with {date}, {time}, or {clipboard} placeholders	{date}、{time}、{clipboard} プレースホルダー付きの再利用可能なテキストを保存
+Optional	任意
+Only the first 3 named fields are editable; extras stay as written.	名前付きフィールドは最初の 3 つだけ編集可能で、それ以外は入力どおりに残ります。
+Tab moves between fields. Esc cancels.	Tab でフィールド間を移動します。Esc でキャンセルします。
+Press Return to continue, or Esc to cancel.	Return で続行、Esc でキャンセルします。
+PREVIEW	プレビュー
+Empty output	出力なし
+Field	フィールド
+Speedtest is off. Turn it on in Settings › Extensions.	スピードテストはオフです。設定 › 拡張機能 でオンにしてください。
+Copy Results	結果をコピー
+Back to Search	検索に戻る
+Results copied	結果をコピーしました
+Not reported	報告なし
+Speed Test	スピードテスト
+Explore Folder	フォルダーを探索
+Reveal in Finder	Finder で表示
+Mark for Trash	ゴミ箱用にマーク
+Review Marked Items	マークした項目を確認
+Rescan	再スキャン
+Scan Home Folder	ホームフォルダーをスキャン
+Scan Data Volume	データボリュームをスキャン
+Path copied	パスをコピーしました
+Item no longer available	項目は利用できなくなりました
+Wait for the scan to finish	スキャンの完了を待ってください
+This item is protected	この項目は保護されています
+Mark an item with ⌘D first	先に ⌘D で項目をマークしてください
+Can’t start the move. Rescan and try again.	移動を開始できません。再スキャンして再試行してください。
+Press ⌘↵ to move the marked items to Trash	⌘↵ を押すとマークした項目をゴミ箱に移動します
+This app can’t be uninstalled here	このアプリはここではアンインストールできません
+An uninstall is already in progress	アンインストールはすでに進行中です
+Couldn’t start the scan.	スキャンを開始できませんでした。
+Demo · No changes made	デモ · 変更は行われていません
+Couldn’t start uninstall	アンインストールを開始できませんでした
+Couldn’t open Login Items	ログイン項目を開けませんでした
+Go back	戻る
+Home	ホーム
+Disk	ディスク
+Moving to Trash…	ゴミ箱に移動中…
+Couldn’t move these items	これらの項目を移動できませんでした
+Review marked items	マークした項目を確認
+Check permissions or rescan changed items	権限を確認するか、変更された項目を再スキャンしてください
+Space is freed when you empty Trash	ゴミ箱を空にすると容量が解放されます
+Manage Bluetooth devices in Settings	設定で Bluetooth デバイスを管理
+Bluetooth Settings	Bluetooth 設定
+Battery	バッテリー
+Start a timer, e.g. 12m pasta	タイマーを開始（例: 12m pasta）
+New Timer	新しいタイマー
+Timers	タイマー
+1 timer	1 つのタイマー
+Translate prefs unreadable · OpenCode only	翻訳設定を読み取れません · OpenCode のみ
+Press Return to translate · OpenCode only	Return で翻訳 · OpenCode のみ
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode はこれを翻訳できませんでした。翻訳設定を読み取れないため、Google Translate へのフォールバックはオフです。Return で再試行してください。
+OpenCode isn't reachable, so Google Translate opened in the browser	OpenCode に接続できないため、Google Translate をブラウザで開きました
+Translation unavailable. Press Return to retry.	翻訳は利用できません。Return で再試行してください。
+Couldn’t save · Applies until you quit	保存できませんでした · 終了するまで適用されます
+OpenCode only	OpenCode のみ
+Google Translate fallback enabled	Google Translate フォールバックを有効にしました
+Copied translation	翻訳をコピーしました
+Nothing to copy yet	コピーするものがまだありません
+Nothing to paste yet	貼り付けるものがまだありません
+Type or paste text	テキストを入力または貼り付け
+Translates when you pause	入力が止まると翻訳します
+Translation	翻訳
+Google Translate	Google Translate
+OpenCode · Google Translate fallback	OpenCode · Google Translate フォールバック
+Scope	範囲
+Event description	予定の説明
+Glass Preset	ガラスプリセット
+Search applications	アプリケーションを検索
+Price symbol	価格記号
+Search for a city	都市を検索
+Scrollbar	スクロールバー
+Press a shortcut	ショートカットを押してください
+Filter actions	アクションを絞り込み
+Accessibility Required	アクセシビリティが必要です
+Not Now	今はしない
+Combo draft	コンボの下書き
+Bundle ID	バンドル ID
+Pattern	パターン
+Use Hyperkey	Hyperkey を使用
+Type a duration above, or start a quick preset	上に時間を入力するか、クイックプリセットを開始してください
+Minimized	最小化済み
+Open Bluetooth Settings	Bluetooth 設定を開く
+Open Privacy Settings	プライバシー設定を開く
+Allow Bluetooth	Bluetooth を許可
+Weather hero	天気ヒーロー
+Units	単位
+City suggestions	都市の候補
+Allow Calendar	カレンダーを許可
+Allow Camera	カメラを許可
+Snap	撮影
+Dismiss Context	コンテキストを閉じる
+Latest	最新
+Copy Code	コードをコピー
+Item	項目
+Root	ルート
+Scan failed	スキャンに失敗しました
+Partial scan	部分スキャン
+Restart Switchblade to install update	更新をインストールするには Switchblade を再起動してください
+Automatic updates on	自動更新: オン
+Automatic updates off	自動更新: オフ
+Try another port or open Processes to inspect live sockets	別のポートを試すか、プロセスを開いて使用中のソケットを確認してください
+Set Alias	エイリアスを設定
+No aliases yet	エイリアスはまだありません
+· Needed to paste into other apps	· 他のアプリに貼り付けるために必要です
+Copied · Enable Switchblade in Privacy → Accessibility	コピーしました · プライバシー → アクセシビリティ で Switchblade を有効にしてください
+No matching apps	一致するアプリがありません
+Allow Accessibility for Windows	ウィンドウ操作用のアクセシビリティを許可
+Allow Accessibility to Paste	貼り付け用のアクセシビリティを許可
+Enable Switchblade in Privacy → Accessibility	プライバシー → アクセシビリティ で Switchblade を有効にしてください
+Try a different app name or PID	別のアプリ名または PID を試してください
+Add emoji…	絵文字を追加…
+Add these emoji to your combo	これらの絵文字をコンボに追加
+Press ↵ to append them to the draft above	↵ を押すと上の下書きに追加されます
+Save these emoji as a combo	これらの絵文字をコンボとして保存
+Press ↵ to name it, then search the name to paste it whole	↵ を押して名前を付け、その名前を検索するとコンボ全体を貼り付けられます
+Try another keyword or clear your filter	別のキーワードを試すか、フィルターをクリアしてください
+Follow a stock or crypto symbol, like AAPL or BTC	AAPL や BTC などの株式・暗号資産のティッカーをフォロー
+Up to 3 on Root	ルートに最大 3 個
+No widgets on Root	ルートにウィジェットはありません
+Enter a ticker symbol	ティッカーシンボルを入力
+Try AAPL for Apple or BTC for Bitcoin.	Apple なら AAPL、Bitcoin なら BTC を試してください。
+… +1 more line	… +1 行
+Loading Calendar events…	カレンダーの予定を読み込み中…
+Reading upcoming meetings from Calendar	カレンダーから今後の会議を読み取り中
+Try another title or calendar name	別のタイトルまたはカレンダー名を試してください
+Looking further ahead…	さらに先を確認中…
+Scanning upcoming calendar events	今後のカレンダー予定をスキャン中
+Clear schedule	予定はありません
+Refreshing price	価格を更新中
+Copy Price	価格をコピー
+Open on Yahoo Finance	Yahoo Finance で開く
+Quote unavailable	相場を取得できません
+Loading chart…	チャートを読み込み中…
+DAY RANGE	日中レンジ
+PREV CLOSE	前日終値
+52W RANGE	52週レンジ
+Save Window Layout…	ウィンドウレイアウトを保存…
+Refresh Windows	ウィンドウを更新
+Couldn't read saved layouts	保存されたレイアウトを読み取れませんでした
+Couldn't read open window frames	開いているウィンドウのフレームを読み取れませんでした
+Skipped ambiguous windows; nothing to save	曖昧なウィンドウをスキップしました。保存するものはありません
+No resizable windows on this desktop	このデスクトップにサイズ変更可能なウィンドウはありません
+Couldn't save. Reopen layouts to refresh.	保存できませんでした。レイアウトを再度開いて更新してください。
+Give the layout a name first	先にレイアウトに名前を付けてください
+Couldn't save layout	レイアウトを保存できませんでした
+Couldn't focus window	ウィンドウにフォーカスできませんでした
+Couldn’t read the window list. Try Restore again.	ウィンドウリストを読み取れませんでした。復元をもう一度お試しください。
+Couldn’t verify both windows. Try Restore again.	両方のウィンドウを確認できませんでした。復元をもう一度お試しください。
+Window: Restored pair	ウィンドウ: ペアを復元しました
+Switch to Window	ウィンドウに切り替え
+Pair with Current	現在のウィンドウとペアにする
+Restore Window	ウィンドウを復元
+Minimize Window	ウィンドウを最小化
+Close Window	ウィンドウを閉じる
+Couldn't close window	ウィンドウを閉じられませんでした
+Closed window	ウィンドウを閉じました
+Couldn't update window	ウィンドウを更新できませんでした
+Restored window	ウィンドウを復元しました
+Minimized window	ウィンドウを最小化しました
+No active window to resize	サイズ変更するアクティブなウィンドウがありません
+No previous frame to restore	復元する以前のフレームがありません
+Couldn't move window	ウィンドウを移動できませんでした
+Use in Open Dialog	開くダイアログで使用
+Copy for Open Dialog	開くダイアログ用にコピー
+Reference rate	基準レート
+Rate	レート
+Review text and languages before translating	翻訳する前にテキストと言語を確認してください
+Open Browser Tabs	ブラウザのタブを開く
+Switch to Tab	タブに切り替え
+Close Tab	タブを閉じる
+Copy Tab URL	タブの URL をコピー
+Save as Quicklink	クイックリンクとして保存
+Refresh Tabs	タブを更新
+Open Processes	プロセスを開く
+Copy Summary	概要をコピー
+Refresh	更新
+Set as Default Input	デフォルトの入力に設定
+Set as Default Output	デフォルトの出力に設定
+Set as Default Output & Input	デフォルトの出力と入力に設定
+Unpin from Favorites	お気に入りから外す
+Add to Favorites	お気に入りに追加
+Unmute	ミュート解除
+Mute	ミュート
+Bluetooth Devices	Bluetooth デバイス
+Refresh Devices	デバイスを更新
+Copy Expression & Answer	式と答えをコピー
+Delete Entry	エントリを削除
+Clear Calculator History	電卓の履歴を消去
+Paste Result	結果を貼り付け
+Paste Together (Newlines)	まとめて貼り付け（改行）
+Paste Together (Markdown List)	まとめて貼り付け（Markdown リスト）
+Unpin Entry	項目のピン留めを解除
+Pin Entry	項目をピン留め
+Copy to Clipboard	クリップボードにコピー
+Preview Image	画像をプレビュー
+Quick Look Image	画像を Quick Look で表示
+Copy Image Text	画像のテキストをコピー
+Copy Markdown Link	Markdown リンクをコピー
+Copy Body Text	本文をコピー
+Clear Unpinned	ピン留め以外を消去
+Paste as Plain Text	プレーンテキストとして貼り付け
+Paste Clean URL (Strip Tracking)	クリーンな URL を貼り付け（トラッキング除去）
+Paste Pretty JSON	整形した JSON を貼り付け
+Paste as Single Line	1 行で貼り付け
+Paste Trimmed	余分な空白を除いて貼り付け
+Paste Title Case	タイトルケースで貼り付け
+Paste UPPERCASE	大文字で貼り付け
+Paste lowercase	小文字で貼り付け
+Ask AI About This Clip	このクリップについて AI に質問
+Add to Paste Stack	ペーストスタックに追加
+Open Paste Deck	ペーストデッキを開く
+Clear Paste Stack	ペーストスタックを消去
+Paste Combined Text	結合したテキストを貼り付け
+Switch to Markdown List	Markdown リストに切り替え
+Switch to Newlines	改行区切りに切り替え
+Cancel Preview	プレビューをキャンセル
+Return to Clipboard List	クリップボード一覧に戻る
+Paste Top Card	先頭のカードを貼り付け
+Sink Card to Bottom	カードを一番下へ移動
+Drop Top Card from Deck	先頭のカードをデッキから外す
+Clear Paste Deck	ペーストデッキを消去
+Show Contact	連絡先を表示
+Open Contact	連絡先を開く
+Open in Contacts	連絡先で開く
+Compose Email	メールを作成
+FaceTime Video	FaceTime ビデオ
+FaceTime Audio	FaceTime オーディオ
+Refresh Contacts	連絡先を更新
+JSON Web Token	JSON Web トークン
+Text replacement	テキスト置換
+Reload Plugin	プラグインを再読み込み
+Reset Plugin Data	プラグインデータをリセット
+Browse open browser tabs	開いているブラウザタブを閲覧
+Refresh Price	価格を更新
+Press ↵ again to restart	もう一度 ↵ を押すと再起動します
+Press ↵ again to shut down	もう一度 ↵ を押すとシャットダウンします
+Press ↵ again to sign out	もう一度 ↵ を押すとサインアウトします
+Press ↵ again to log out	もう一度 ↵ を押すとログアウトします
+Press ↵ again to empty Recycle Bin	もう一度 ↵ を押すとごみ箱を空にします
+Press ↵ again to empty trash	もう一度 ↵ を押すとゴミ箱を空にします
+Press ↵ again to confirm	もう一度 ↵ を押すと確定します
+Allow Sleep	スリープを許可
+Prevent Sleep	スリープを防ぐ
+Your PC stays awake when idle	アイドル状態でも PC はスリープしません
+Your Mac stays awake when idle	アイドル状態でも Mac はスリープしません
+Showing hidden files in Finder	Finder で隠しファイルを表示中
+Showing hidden files in Explorer	エクスプローラーで隠しファイルを表示中
+Show or hide hidden files in Explorer	エクスプローラーで隠しファイルの表示／非表示を切り替え
+Muted · Default microphone is muted	ミュート中 · デフォルトのマイクをミュートしています
+Unmuted · Mute or unmute default microphone	ミュート解除 · デフォルトのマイクをミュート／解除
+No other apps to hide	ほかに隠すアプリはありません
+Hid 1 other app	ほかのアプリを 1 件隠しました
+No open apps to unhide	再表示する開いているアプリはありません
+Unhid 1 app	アプリを 1 件再表示しました
+No ejectable disks	取り出せるディスクはありません
+Ejecting 1 disk…	ディスクを 1 件取り出し中…
+Grant Accessibility to dismiss notifications	通知を閉じるにはアクセシビリティを許可してください
+No notifications to dismiss	閉じる通知はありません
+Dismissed 1 notification	通知を 1 件閉じました
+Toggle Selected Item	選択項目を切り替え
+Toggle App and Files	アプリとファイルを切り替え
+Review Login Items in System Settings	システム設定でログイン項目を確認
+Memory	メモリ
+Disk Available	ディスクの空き容量
+Retry Translation	翻訳を再試行
+Translate Now	今すぐ翻訳
+Copy Translation	翻訳をコピー
+Paste Translation	翻訳を貼り付け
+Swap Languages	言語を入れ替え
+Change Target Language	翻訳先の言語を変更
+Change Source Language	翻訳元の言語を変更
+Allow Google Translate Fallback	Google Translate へのフォールバックを許可
+Use OpenCode Only	OpenCode のみ使用
+Change Price Symbol	価格記号を変更
+Set Price Symbol	価格記号を設定
+No summon hotkey active · select to retry	呼び出しホットキーなし · 選択して再試行
+Currently ⌘Space · switch to ⌥Space	現在 ⌘Space · ⌥Space に切り替え
+Currently {key} · switch to ⌘Space	現在 {key} · ⌘Space に切り替え
+Disable macOS Spotlight ⌘Space and switch from {key}	macOS の Spotlight ⌘Space を無効にして {key} から切り替え
+{n} matches	{n} 件一致
+Local	現在地
+Type	タイプ
+Source	ソース
+Alias	エイリアス
+Search {name}...	{name} を検索…
+Switch to {name}	{name} に切り替え
+Fetching USD price	USD 価格を取得中
+USD price unavailable	USD 価格は利用できません
+Refreshing	更新中
+Open Calendar Settings  ↵	カレンダー設定を開く  ↵
+Continue  ↵	続ける  ↵
+Section	セクション
+H	最高
+L	最低
+@kg	キロ|キログラム
+@g	グラム
+@l	リットル
+Check Again	再確認
+Checking Accessibility…	アクセシビリティを確認中…
+Checking automatically while you enable it.	有効にする間、自動的に確認します。
+Next Meeting	次の会議
+Live Weather	現在の天気
+Latest Clip	直前のコピー
+Live Timer	実行中のタイマー
+Now Playing	再生中
+Price	価格
+Your next event in the coming 30 minutes, with Join	30 分以内に始まる次の予定に参加できます
+Open Weather to set a location · Updates every 15 minutes on Root	「天気」で場所を設定 · ホームでは 15 分ごとに更新
+The last thing you copied	最後にコピーした内容
+Your latest OpenCode chat	直近の OpenCode チャット
+Active countdown with one-click Pause	実行中のタイマーをワンクリックで一時停止
+Current track with Play / Pause	現在の曲と再生・一時停止ボタン
+Type a stock or crypto symbol above to change it	変更するには上に株式や暗号資産の銘柄コードを入力
+Live card from an installed plugin	インストール済みプラグインのライブカード
+Data volume	データボリューム

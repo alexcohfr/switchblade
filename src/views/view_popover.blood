@@ -244,7 +244,7 @@ priv fn view_emit_actions_popover_content(mut vs: LauncherViewState, actions: Ac
     let n = actions.filtered.len()
     let vis = actions_popover_rows(actions)
     if n == 0 {
-        view_text(mut vs, lay.place(POP_SPINE_X, POP_PAD + 6.0, POP_W - POP_SPINE_X * 2.0, 20.0), clip, "No matching actions", align: RUN_OV, ink: Ink.Faint)
+        view_text(mut vs, lay.place(POP_SPINE_X, POP_PAD + 6.0, POP_W - POP_SPINE_X * 2.0, 20.0), clip, vs.pack.ui(vs.french, "No matching actions", "Aucune action correspondante"), align: RUN_OV, ink: Ink.Faint)
     } else {
         for i: u64 in 0..vis {
             let ai = actions.scroll + i
@@ -267,7 +267,7 @@ priv fn view_emit_actions_popover_content(mut vs: LauncherViewState, actions: Ac
             let ic_tint = IconTint.Role { ink: ic_ink, state: st_role }
             view_emit_icon(mut vs, lay.place(POP_SPINE_X, ly + 8.0, 14.0, 14.0), clip, act.symbol, ICON_SF_SYMBOL | RUN_OV, 1, 12.0, ic_tint)
             let show_sc = act_shortcut_visible(act.shortcut, vs.linux_keys && std.os.windows())
-            let caps_w: f32 = if show_sc { mini_keycaps_w_for(act.shortcut, vs.linux_keys) + POP_CAPS_GAP } else { 0.0 }
+            let caps_w: f32 = if show_sc { mini_keycaps_w_for(act.shortcut, vs.linux_keys, vs.french) + POP_CAPS_GAP } else { 0.0 }
             let title_w = POP_W - POP_CAPS_RIGHT - caps_w - POP_TEXT_X
             view_text(mut vs, lay.place(POP_TEXT_X, ly + (POP_ROW_H - 20.0) * 0.5, title_w, 20.0), clip, act.title, align: RUN_OV, ink: tx_ink, state: st_role)
             if show_sc {
@@ -288,7 +288,7 @@ priv fn view_emit_actions_popover_content(mut vs: LauncherViewState, actions: Ac
     if has_q && actions.query_sel_all {
         view_layer_box(mut vs, lay.place(POP_SPINE_X - 2.0, foot_y + 7.5, qw + 4.0, 20.0), clip, LAYER_OV, 4.0, 0.0, view_glass_themed(vs.th, GlassTone.AccentFill), ui.Color.clear())
     }
-    let q_txt = if has_q { actions.query.clone() } else { ACTIONS_SEARCH_PLACEHOLDER }
+    let q_txt = if has_q { actions.query.clone() } else { tr(vs.french, ACTIONS_SEARCH_PLACEHOLDER, "Filtrer les actions…") }
     view_text(mut vs, lay.place(POP_SPINE_X, foot_y + 7.5, max_qw, 20.0), clip, q_txt, align: RUN_OV, ink: if has_q { Ink.Title } else { Ink.Faint }, state: if has_q { State.Selected } else { State.Rest })
     if !actions.query_sel_all {
         let cx = if has_q { POP_SPINE_X + qw + 1.5 } else { POP_SPINE_X - 2.0 }

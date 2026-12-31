@@ -384,3 +384,21 @@ test "Reload Library keeps the selected GIF in range after files are removed" {
         assert build_gif_actions(st)[0].title == "Reload Library"
     }
 }
+
+test "French GIF mode localizes actions, toasts and the empty state" {
+    provide { std.sys.Host, AppTest } {
+        let st = test_launcher(ViewMode.Gif, true)
+        st.french = true
+        let host = HostHandle { raw: 0 }
+        app_gif_on_enter(mut st)
+        app_gif_rebuild(mut st)
+        assert build_gif_actions(st)[0].title == "Copier le GIF"
+        app_gif_action(mut st, host, RowActionKind.CopyFile, 10)
+        assert st.overlay.toast == "Copié ship it"
+        let empty = test_launcher(ViewMode.Gif, true)
+        empty.french = true
+        app_gif_proof(mut empty, "gif-empty")
+        assert gif_empty_state(empty.live.gif, true).headline == "Aucun GIF pour l’instant"
+        assert build_gif_actions(empty)[0].title == "Recharger la bibliothèque"
+    }
+}

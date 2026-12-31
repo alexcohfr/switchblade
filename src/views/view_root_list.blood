@@ -33,6 +33,7 @@ priv fn root_is_empty(st: LauncherState) -> bool {
 }
 
 priv const ROOT_SECTION_PINNED: str = "Pinned"
+priv const ROOT_SECTION_PINNED_FR: str = "Épinglés"
 
 /// How Root groups its list: empty Root, a Root search, or one flat list (the Files scope and a
 /// quicklink or script taking its argument).
@@ -64,19 +65,20 @@ priv fn row_is_answer(row: DisplayRow) -> bool {
 /// Empty Root: `Pinned` above `Suggestions` when both exist, `Suggestions` alone when nothing is
 /// pinned, or `Pinned` alone when every row is pinned. A search: its leading inline answers under
 /// `Answer` above `Results`, or `Results` alone.
-priv fn root_sections(rows: Vec<DisplayRow>, shape: RootListShape) -> Vec<ListSection> {
+priv fn root_sections_lang(rows: Vec<DisplayRow>, shape: RootListShape, french: bool) -> Vec<ListSection> {
     let n = rows.len()
     if shape is RootListShape.Flat || n == 0 { return [] }
     if shape is RootListShape.Search {
         let answers: u64 = 0
         while answers < n && row_is_answer(rows[answers]) { answers = answers + 1 }
-        let answer_title: str = if answers > 1 { "Answers" } else { "Answer" }
+        let answer_title: str = if answers > 1 { tr(french, "Answers", "Réponses") } else { tr(french, "Answer", "Réponse") }
+        let results_title = tr(french, "Results", "Résultats")
         return if answers == 0 {
-            [ListSection { start_row: 0, title: "Results" }]
+            [ListSection { start_row: 0, title: results_title }]
         } else if answers == n {
             [ListSection { start_row: 0, title: answer_title }]
         } else {
-            [ListSection { start_row: 0, title: answer_title }, ListSection { start_row: answers, title: "Results" }]
+            [ListSection { start_row: 0, title: answer_title }, ListSection { start_row: answers, title: results_title }]
         }
     }
     let pinned: u64 = 0
@@ -84,19 +86,25 @@ priv fn root_sections(rows: Vec<DisplayRow>, shape: RootListShape) -> Vec<ListSe
     for i: u64 in pinned..n {
         if rows[i].is_pinned { return [] }
     }
+    let pinned_title = tr(french, ROOT_SECTION_PINNED, ROOT_SECTION_PINNED_FR)
     if pinned == 0 {
         [ListSection { start_row: 0, title: "Suggestions" }]
     } else if pinned == n {
-        [ListSection { start_row: 0, title: ROOT_SECTION_PINNED }]
+        [ListSection { start_row: 0, title: pinned_title }]
     } else {
-        [ListSection { start_row: 0, title: ROOT_SECTION_PINNED }, ListSection { start_row: pinned, title: "Suggestions" }]
+        [ListSection { start_row: 0, title: pinned_title }, ListSection { start_row: pinned, title: "Suggestions" }]
     }
 }
 
-/// Whether `lv` gathers its pinned rows under `Pinned`, so they need no pin glyph of their own.
+/// English section titles, kept for callers and tests that do not know the UI language.
+priv fn root_sections(rows: Vec<DisplayRow>, shape: RootListShape) -> Vec<ListSection> {
+    root_sections_lang(rows, shape, false)
+}
+
+/// Whether `lv` gathers its pinned rows under `Pinned` (or its French title), so they need no pin glyph of their own.
 @budget(max_heap_allocs: 0)
 priv fn root_groups_pins(lv: ListViewport) -> bool {
-    lv.sections.len() > 0 && lv.sections[0].title == ROOT_SECTION_PINNED
+    lv.sections.len() > 0 && (lv.sections[0].title == ROOT_SECTION_PINNED || lv.sections[0].title == ROOT_SECTION_PINNED_FR)
 }
 
 /// Focused Search compact capsule height (pure floating search bar).
@@ -200,7 +208,7 @@ priv fn root_viewport(st: LauncherState) -> ListViewport {
     } else {
         let lv = root_list_viewport_ex(st.rows.len(), st.live.root_widgets.len() > 0)
         let shape = root_list_shape(st)
-        lv.sections = root_sections(st.rows, shape)
+        lv.sections = root_sections_lang(st.rows, shape, st.french)
         if shape is RootListShape.Search {
             // A quicklink or another inline answer can precede the calculation.
             for i: u64 in 0..lv.count {

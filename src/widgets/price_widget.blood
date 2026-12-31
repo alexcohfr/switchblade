@@ -74,7 +74,7 @@ priv fn price_fresh(fetched: i64, now_s: i64, ttl: i64) -> bool {
     fetched > 0 && fetched <= now_s && now_s - fetched < ttl
 }
 
-priv fn price_widget(live: LiveWidgetsState, now_s: i64) -> ActiveWidget {
+priv fn price_widget(live: LiveWidgetsState, now_s: i64, french: bool = false) -> ActiveWidget {
     let sym = live.widgets_cfg.price_symbol
     let p = live.price
     let price = ""
@@ -85,25 +85,26 @@ priv fn price_widget(live: LiveWidgetsState, now_s: i64) -> ActiveWidget {
         let usd = live.rates.table.crypto_usd_per[i]
         if usd > 0.0 && usd != (1.0 / 0.0) {
             let (amount, _) = crypto_usd_price(usd)
-            price = "$amount USD"
+            price = if french { conv_fr_value(amount, true) } else { "$amount USD" }
         }
         fetched = live.rates.table.crypto_updated_s[i]
         loading = live.rates.crypto_in_flight
         ttl = RATES_CRYPTO_TTL_S
     } else if sym == p.symbol {
         if p.cents > 0 {
-            price = "${conv_money_symbol(p.currency)}${stock_fmt_amount(p.cents)} ${p.currency}"
+            let amount = stock_fmt_amount(p.cents)
+            price = if french { "${conv_fr_value(amount, true)} ${p.currency}" } else { "${conv_money_symbol(p.currency)}$amount ${p.currency}" }
         }
         fetched = p.fetched_s
         loading = p.loading
     }
     let fresh = price.len() > 0 && price_fresh(fetched, now_s, ttl)
-    let age = if !fresh { "Stale" } else if loading { "Refreshing" } else if now_s - fetched < 60 {
-        "Just now"
-    } else { "${(now_s - fetched) / 60}m ago" }
+    let age = if !fresh { tr(french, "Stale", "Obsolète") } else if loading { tr(french, "Refreshing", "Actualisation…") } else if now_s - fetched < 60 {
+        tr(french, "Just now", "À l’instant")
+    } else { tr(french, "${(now_s - fetched) / 60}m ago", "il y a ${(now_s - fetched) / 60} min") }
     ActiveWidget {
         kind: WidgetKind.Price, symbol: PRICE_ICON, title: sym.clone(),
-        detail: if price.len() > 0 { price.clone() } else if loading { "Fetching price" } else { "Unavailable" },
+        detail: if price.len() > 0 { price.clone() } else if loading { tr(french, "Fetching price", "Chargement du cours") } else { tr(french, "Unavailable", "Indisponible") },
         trail: if price.len() > 0 { age } else { "" },
         icon_ink: if fresh || loading { Ink.AccentSoft } else { Ink.Warn },
     }
@@ -118,7 +119,7 @@ priv fn price_visible(st: LauncherState) -> bool {
 priv fn app_price_repaint(mut st: LauncherState, now_s: i64) {
     for i: u64 in 0..st.live.root_widgets.len() {
         if st.live.root_widgets[i].kind is WidgetKind.Price {
-            let next = price_widget(st.live, now_s)
+            let next = price_widget(st.live, now_s, st.french)
             let old = st.live.root_widgets[i]
             if old.detail != next.detail || old.trail != next.trail || old.title != next.title || old.icon_ink != next.icon_ink {
                 st.live.root_widgets[i] = next
@@ -157,10 +158,10 @@ priv fn app_price_tick(mut st: LauncherState, host: HostHandle, now_s: i64, forc
 }
 
 priv fn app_price_refresh(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { Http, std.sys.Clock } {
-    if !st.is_live() { app_set_toast(mut st, "Demo prices are fixed", now_ns); return () }
+    if !st.is_live() { app_set_toast(mut st, st.pack.ui(st.french, "Demo prices are fixed", "Les cours de démo sont fixes"), now_ns); return () }
     app_price_tick(mut st, host, now_epoch_s(), true)
     let loading = if widgets_follow_stock(st.live.widgets_cfg) { st.live.price.loading } else { st.live.rates.crypto_in_flight }
-    app_set_toast(mut st, if loading { "Refreshing price" } else { "Price refresh unavailable" }, now_ns)
+    app_set_toast(mut st, if loading { st.pack.ui(st.french, "Refreshing price", "Actualisation du cours") } else { st.pack.ui(st.french, "Price refresh unavailable", "Actualisation du cours impossible") }, now_ns)
 }
 
 priv fn app_price_accept_stock(mut st: LauncherState, q: StockQuote, now_s: i64) needs { Store } {
@@ -176,11 +177,11 @@ priv fn widget_row_count(st: LauncherState) -> u64 {
     else if price_symbol(st.query) is .Some { 1 } else { 0 }
 }
 
-priv fn price_follow_labels(sym: str) -> (str, str) {
+priv fn price_follow_labels(sym: str, french: bool = false) -> (str, str) {
     let desc = if rates_crypto_ticker(sym) is .Some(i) {
         "${RATES_CRYPTO_NAMES[i]} · Crypto · USD"
-    } else { "Market quote · Yahoo Finance" }
-    ("Follow $sym on Root", desc)
+    } else { tr(french, "Market quote · Yahoo Finance", "Cotation boursière · Yahoo Finance") }
+    (tr(french, "Follow $sym on Root", "Suivre $sym sur l’accueil"), desc)
 }
 
 pub struct WidgetRow {
@@ -191,13 +192,15 @@ pub struct WidgetRow {
 }
 
 priv fn widget_display_row(st: LauncherState, i: u64) -> WidgetRow {
+    let fr = st.french
     if price_symbol(st.query) is .Some(sym) {
-        let (title, desc) = price_follow_labels(sym)
+        let (title, desc) = price_follow_labels(sym, fr)
         return WidgetRow { kind: WidgetKind.Price, title, desc, enabled: true }
     }
     let slot = st.live.widgets_cfg.slots[i]
-    let title = if slot.kind is WidgetKind.Price { "Price · ${st.live.widgets_cfg.price_symbol}" } else { widget_kind_title(slot.kind) }
-    WidgetRow { kind: slot.kind, title, desc: widget_kind_desc(slot.kind), enabled: slot.enabled }
+    let name = st.pack.label(widget_kind_title(slot.kind, fr))
+    let title = if slot.kind is WidgetKind.Price { "$name · ${st.live.widgets_cfg.price_symbol}" } else { name }
+    WidgetRow { kind: slot.kind, title, desc: st.pack.label(widget_kind_desc(slot.kind, fr)), enabled: slot.enabled }
 }
 
 priv fn price_focused(st: LauncherState) -> bool {
@@ -209,25 +212,26 @@ priv fn price_focused(st: LauncherState) -> bool {
     i < st.live.root_widgets.len() && st.live.root_widgets[i].kind is WidgetKind.Price
 }
 
-priv fn push_follow_price(mut out: Vec<RowAction>, query: str) {
+priv fn push_follow_price(mut out: Vec<RowAction>, query: str, french: bool = false) {
     let sym = price_symbol(query) ?? return ()
-    let (label, _) = price_follow_labels(sym)
+    let (label, _) = price_follow_labels(sym, french)
     out.push(act_make(RowActionKind.FollowPrice, label, PRICE_ICON, ""))
 }
 
-priv fn price_actions() -> Vec<RowAction> {
-    let out = [act_make(RowActionKind.EditPrice, "Change Price Symbol", "pencil", "")]
-    act_push_refresh(mut out, RowActionKind.RefreshQuote, "Refresh Price")
+priv fn price_actions(french: bool = false) -> Vec<RowAction> {
+    let out = [act_make(RowActionKind.EditPrice, tr(french, "Change Price Symbol", "Modifier le symbole"), "pencil", "")]
+    act_push_refresh(mut out, RowActionKind.RefreshQuote, tr(french, "Refresh Price", "Actualiser le cours"))
     out
 }
 
 priv fn widget_actions(st: LauncherState) -> Vec<RowAction> {
-    if price_focused(st) { return price_actions() }
+    let fr = st.french
+    if price_focused(st) { return price_actions(fr) }
     let out: Vec<RowAction> = []
     if st.query.len() > 0 {
-        push_follow_price(mut out, st.query)
+        push_follow_price(mut out, st.query, fr)
     } else {
-        out.push(act_make(RowActionKind.EditPrice, "Set Price Symbol", PRICE_ICON, ""))
+        out.push(act_make(RowActionKind.EditPrice, tr(fr, "Set Price Symbol", "Définir le symbole"), PRICE_ICON, ""))
     }
     out
 }
@@ -279,6 +283,6 @@ priv fn app_follow_price(mut st: LauncherState, mut vs: LauncherViewState, host:
     app_set_query_plain(mut st, "")
     app_refresh_results(mut st, mut vs, host)
     if st.mode is ViewMode.Widgets { st.selected = idx }
-    let msg = if root_widgets_shows(st.live.root_widgets, WidgetKind.Price) { "Following $sym" } else { "Following $sym · Move Price up in Widgets to show it" }
+    let msg = if root_widgets_shows(st.live.root_widgets, WidgetKind.Price) { tr(st.french, "Following $sym", "Suivi de $sym") } else { tr(st.french, "Following $sym · Move Price up in Widgets to show it", "Suivi de $sym · Remontez Cours dans Widgets pour l’afficher") }
     app_set_toast(mut st, msg, now_ns)
 }

@@ -33,6 +33,26 @@ Linux needs glibc 2.38 or newer (`getconf GNU_LIBC_VERSION`). Make the AppImage 
 > [!WARNING]
 > Uninstall normally moves apps to the Trash, but Homebrew removals are permanent. The optional Deep Clean runs Homebrew’s `--zap`, which can also delete data that isn’t on the list you reviewed.
 
+## Languages
+
+The desktop launcher reads your UI language at startup. English is built in. For a supported language, it loads the matching text pack from the local data directory or downloads just that pack in the background. English commands, shortcuts and `ctl` identifiers keep working. Try `Wetter in Köln`, `2 kilómetros a metros` or `東京の天気`.
+
+Available packs: Czech, Danish, Dutch, Finnish, French, German, Indonesian, Italian, Japanese, Korean, Norwegian Bokmål, Polish, Portuguese, Russian, Spanish, Swedish, Turkish, Ukrainian, Simplified Chinese and Traditional Chinese. Regional variants share a pack. Coverage varies: some prompts, dynamic messages and specialized queries still use English. French also has built-in translations and additional query support.
+
+- Set `SWITCHBLADE_LANGUAGE=de` (or `fr-CA`, `zh-TW`, `en`, etc.) to override detection. On Linux, detection uses `LC_ALL`, `LC_MESSAGES`, then `LANG`.
+- Set `SWITCHBLADE_LANGUAGE_DOWNLOAD=0` to use only built-in text and previously cached packs. Demo and headless modes default to English and never download packs.
+- The pack request is a public HTTPS GET to `raw.githubusercontent.com` for the language code and a pinned revision of this fork. It sends no search text, filenames or clipboard contents. Switchblade checks the size and SHA-256 before use, including on every cache read. Missing or invalid packs leave the built-in text available. The next normal launch can retry.
+
+### Français
+
+Switchblade suit la langue du système au démarrage. Pour forcer le français ou l’anglais, lancez le programme avec `SWITCHBLADE_LANGUAGE=fr` ou `SWITCHBLADE_LANGUAGE=en`. Les démos utilisent l’anglais par défaut.
+
+Dans la barre de recherche, essayez `météo à La Rochelle`, `72 °F en °C`, `500 Mo en Go`, `1 500 dollars en euros`, `15 % de 240`, `demain à 14h30` ou `minuteur 5 minutes`. En français, la virgule sépare les décimales et l’espace sépare les milliers. Utilisez `;` entre les arguments d’une fonction.
+
+Validez une recherche météo avec Entrée pour consulter une ville sans remplacer votre lieu habituel. Pour changer le lieu enregistré, choisissez une ville dans Météo. Essayez aussi `:café` pour un émoji, `$AAPL` pour un cours boursier ou `traduire Bonjour en anglais` pour préparer une traduction à confirmer. Les commandes anglaises et les identifiants `switchblade ctl` restent disponibles.
+
+Pour `définir bonjour`, macOS consulte en priorité le Multidictionnaire de la langue française s’il est installé, puis les dictionnaires anglais. Sous Windows et Linux, la saisie en français consulte uniquement le cache local. Validez avec Entrée pour chercher le mot dans le [Wiktionnaire](https://fr.wiktionary.org/) et afficher un aperçu de la première définition, avec les synonymes et l’étymologie disponibles.
+
 ## Build
 
 ```sh

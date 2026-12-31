@@ -17,7 +17,7 @@ priv fn app_settings_set_app_icon(mut st: LauncherState, host: HostHandle, raw_s
     if changed { save_override_store(st.home, st.overrides) }
     let _ = host_apply_app_icon(slug, st.overrides.app_icon_blood)
     if changed { host_haptic(host, HapticKind.Alignment) }
-    app_set_toast(mut st, "App Icon · ${app_icon_toast_label(slug, st.overrides.app_icon_blood)}", now_ns)
+    app_set_toast(mut st, tr(st.french, "App Icon · ${app_icon_toast_label(slug, st.overrides.app_icon_blood)}", "Icône de l’app · ${app_icon_toast_label(slug, st.overrides.app_icon_blood)}"), now_ns)
     st.dirty = true
 }
 
@@ -26,7 +26,7 @@ priv fn app_toggle_app_icon_blood(mut st: LauncherState, host: HostHandle, now_n
     save_override_store(st.home, st.overrides)
     let _ = host_apply_app_icon(st.overrides.app_icon, st.overrides.app_icon_blood)
     host_haptic(host, HapticKind.Alignment)
-    app_set_toast(mut st, "App Icon · ${app_icon_toast_label(st.overrides.app_icon, st.overrides.app_icon_blood)}", now_ns)
+    app_set_toast(mut st, tr(st.french, "App Icon · ${app_icon_toast_label(st.overrides.app_icon, st.overrides.app_icon_blood)}", "Icône de l’app · ${app_icon_toast_label(st.overrides.app_icon, st.overrides.app_icon_blood)}"), now_ns)
     st.dirty = true
 }
 
@@ -54,12 +54,12 @@ priv fn app_restore_spotlight_hotkey(mut st: LauncherState, host: HostHandle, no
     if host_set_spotlight_cmd_space(true) {
         st.panel.spotlight_owns_cmd_space = true
         app_sync_hotkey_cmds(mut st)
-        app_set_toast(mut st, if active_ok { "Restored Spotlight ⌘Space (Switchblade now $cur)" } else { "Restored Spotlight ⌘Space (⌥Space unavailable)" }, now_ns)
+        app_set_toast(mut st, if active_ok { tr(st.french, "Restored Spotlight ⌘Space (Switchblade now $cur)", "Spotlight ⌘Space restauré (Switchblade utilise $cur)") } else { st.pack.ui(st.french, "Restored Spotlight ⌘Space (⌥Space unavailable)", "Spotlight ⌘Space restauré (⌥Space indisponible)") }, now_ns)
     } else {
         st.panel.spotlight_owns_cmd_space = host_spotlight_cmd_space_active()
         host_open_keyboard_shortcuts()
         app_sync_hotkey_cmds(mut st)
-        app_set_toast(mut st, if active_ok { "Switchblade set to $cur — re-enable Spotlight in System Settings" } else { "⌥Space unavailable — re-enable Spotlight in System Settings" }, now_ns)
+        app_set_toast(mut st, if active_ok { tr(st.french, "Switchblade set to $cur — re-enable Spotlight in System Settings", "Switchblade utilise $cur — réactivez Spotlight dans Réglages Système") } else { st.pack.ui(st.french, "⌥Space unavailable — re-enable Spotlight in System Settings", "⌥Space indisponible — réactivez Spotlight dans Réglages Système") }, now_ns)
     }
 }
 
@@ -71,7 +71,7 @@ priv fn app_toggle_dock_icon(mut st: LauncherState, host: HostHandle, now_ns: u6
     if st.overrides.show_dock_icon && (st.overrides.app_icon != DEFAULT_APP_ICON || st.overrides.app_icon_blood) {
         let _ = host_apply_app_icon(st.overrides.app_icon, st.overrides.app_icon_blood)
     }
-    app_set_toast(mut st, if st.overrides.show_dock_icon { "Dock icon shown" } else { "Dock icon hidden" }, now_ns)
+    app_set_toast(mut st, if st.overrides.show_dock_icon { st.pack.ui(st.french, "Dock icon shown", "Icône du Dock affichée") } else { st.pack.ui(st.french, "Dock icon hidden", "Icône du Dock masquée") }, now_ns)
 }
 
 priv fn app_toggle_login_item(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
@@ -79,21 +79,21 @@ priv fn app_toggle_login_item(mut st: LauncherState, host: HostHandle, now_ns: u
     match host_system_login_item_set(want) {
         LoginItemStatus.On => {
             st.panel.login_item_enabled = true
-            app_set_toast(mut st, if st.platform.is_windows() { "Start with Windows enabled" } else { "Launch at login enabled" }, now_ns)
+            app_set_toast(mut st, if st.platform.is_windows() { st.pack.ui(st.french, "Start with Windows enabled", "Démarrage avec Windows activé") } else { st.pack.ui(st.french, "Launch at login enabled", "Lancement à l’ouverture activé") }, now_ns)
         }
         LoginItemStatus.Off => {
             st.panel.login_item_enabled = false
-            app_set_toast(mut st, if st.platform.is_windows() { "Start with Windows disabled" } else { "Launch at login disabled" }, now_ns)
+            app_set_toast(mut st, if st.platform.is_windows() { st.pack.ui(st.french, "Start with Windows disabled", "Démarrage avec Windows désactivé") } else { st.pack.ui(st.french, "Launch at login disabled", "Lancement à l’ouverture désactivé") }, now_ns)
         }
         LoginItemStatus.RequiresApproval => {
             st.panel.login_item_enabled = false
-            app_set_toast(mut st, "Approve Switchblade in System Settings › Login Items", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Approve Switchblade in System Settings › Login Items", "Autorisez Switchblade dans Réglages Système › Ouverture"), now_ns)
             if open_url_opened(LOGIN_ITEMS_URL) { app_hide(mut st, host) }
         }
         LoginItemStatus.Unsupported => if st.platform.is_windows() {
-            app_set_toast(mut st, "Couldn't update startup setting", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Couldn't update startup setting", "Impossible de modifier le démarrage"), now_ns)
         } else {
-            app_set_toast(mut st, "Couldn't update login item — install in Applications first", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Couldn't update login item — install in Applications first", "Impossible de modifier l’ouverture — installez d’abord dans Applications"), now_ns)
         }
     }
     st.dirty = true
@@ -110,13 +110,13 @@ priv fn feedback_issue_url(version: str, channel: str, platform: Platform) -> st
 
 priv fn app_send_feedback(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !st.is_live() {
-        app_set_toast(mut st, "Feedback link disabled in demo", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Feedback link disabled in demo", "Lien d’avis désactivé en mode démo"), now_ns)
         return ()
     }
     let url = feedback_issue_url(SWITCHBLADE_VERSION, SWITCHBLADE_BUILD_CHANNEL, st.platform)
     if open_url_opened(url) {
         app_hide(mut st, host)
     } else {
-        app_set_toast(mut st, "Couldn't open feedback page", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Couldn't open feedback page", "Impossible d’ouvrir la page d’avis"), now_ns)
     }
 }

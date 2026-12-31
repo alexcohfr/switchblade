@@ -41,6 +41,8 @@ pub struct WeatherDay {
 
 pub struct WeatherState {
     pub status: WeatherStatus = WeatherStatus.Loading
+    /// Display language for labels, conditions, dates and the metric default.
+    pub french: bool = false
     pub location_label: str = ""
     pub query_city: str = ""
     pub error_msg: str = ""
@@ -320,7 +322,7 @@ pub fn WeatherState.apply_prefs(mut w: WeatherState, raw: str, locale_raw: str) 
     let lines: Vec<str> = std.text.split(raw, "\n")
     w.query_city = if lines.len() > 0 { std.text.trim(lines[0]) } else { "" }
     w.units_picked = false
-    w.units = weather_locale_units(locale_raw)
+    w.units = if w.french { WeatherUnits.Metric } else { weather_locale_units(locale_raw) }
     w.saved_lat = 0.0
     w.saved_lon = 0.0
     w.saved_label = ""
@@ -488,7 +490,7 @@ pub fn WeatherState.parse_tsv(mut w: WeatherState, raw: str) {
         } else if cols.len() >= 5 && cols[0] == "HR" {
             let hi = hrs.len()
             hrs.push(WeatherHour {
-                label: w_parse_hour_label(cols[1], hi),
+                label: weather_hour_label_lang(cols[1], hi, w.french),
                 wall_hour: weather_clock(cols[1], -1.0),
                 sunrise: if cols.len() > 10 { weather_clock(cols[10], 6.0) } else { 6.0 },
                 sunset: if cols.len() > 11 { weather_clock(cols[11], 18.0) } else { 18.0 },
@@ -507,7 +509,7 @@ pub fn WeatherState.parse_tsv(mut w: WeatherState, raw: str) {
             let di = days.len()
             days.push(WeatherDay {
                 iso_date: cols[1].clone(),
-                day_label: w_parse_day_label(cols[1], di),
+                day_label: weather_day_label_lang(cols[1], di, w.french),
                 hi_x10: std.num.parse_i64(cols[2]) ?? 0,
                 lo_x10: std.num.parse_i64(cols[3]) ?? 0,
                 code: (std.num.parse_u64(cols[4]) ?? 0).to_u16(),
@@ -532,6 +534,7 @@ pub fn WeatherState.parse_tsv(mut w: WeatherState, raw: str) {
         w.forecast_city = w.query_city.clone()
     } else {
         if err_s.len() == 0 { err_s = "Weather unavailable" }
+        if w.french { err_s = weather_error_fr(err_s) }
         let keeps_forecast = w.has_forecast && w.forecast_city == w.query_city
         w.status = if keeps_forecast { WeatherStatus.Ready } else { WeatherStatus.Error }
         w.error_msg = err_s
@@ -546,11 +549,11 @@ pub fn WeatherState.apply_tsv(mut w: WeatherState, raw: str) {
 }
 
 /// Compact live subtitle for the Weather row in Root (empty until a forecast has arrived).
-pub fn WeatherState.root_preview(w: WeatherState) -> str {
+pub fn WeatherState.root_preview(w: WeatherState, pack: LanguagePack = LanguagePack {}) -> str {
     if !w.has_forecast {
         ""
     } else {
-        let (cond, _, _) = weather_cond_info(w.code, w.is_day)
+        let (cond, _, _) = weather_cond_info_lang(w.code, w.is_day, w.french, pack)
         let t = weather_fmt_temp(w.temp_x10, w.units)
         let city = if find_sub_from(w.location_label, ",", 0) is .Some(ci) {
             w.location_label[0..ci].clone()
@@ -560,7 +563,9 @@ pub fn WeatherState.root_preview(w: WeatherState) -> str {
         let hilo = if w.daily.len() > 0 {
             let hi = weather_fmt_temp(w.daily[0].hi_x10, w.units)
             let lo = weather_fmt_temp(w.daily[0].lo_x10, w.units)
-            " · H:$hi L:$lo"
+            let hi_k = "${pack.ui(w.french, "H", "Max")}:"
+            let lo_k = "${pack.ui(w.french, "L", "Min")}:"
+            " · $hi_k$hi $lo_k$lo"
         } else {
             ""
         }
@@ -569,21 +574,26 @@ pub fn WeatherState.root_preview(w: WeatherState) -> str {
 }
 
 /// Compact single-line summary copied by Cmd+C / Copy Summary.
-pub fn WeatherState.summary_text(w: WeatherState) -> str {
+pub fn WeatherState.summary_text(w: WeatherState, pack: LanguagePack = LanguagePack {}) -> str {
     if !(w.status is WeatherStatus.Ready) {
         ""
     } else {
-        let (desc, _, _) = weather_cond_info(w.code, w.is_day)
+        let (desc, _, _) = weather_cond_info_lang(w.code, w.is_day, w.french, pack)
         let t = weather_fmt_temp(w.temp_x10, w.units)
         let fl = weather_fmt_temp(w.feels_x10, w.units)
-        let wind = weather_fmt_wind(w.wind_x10, w.wind_dir, w.units)
-        "${w.location_label}: $t $desc (Feels like $fl, Humidity ${w.humidity}%, Wind $wind)"
+        let wind = weather_fmt_wind_lang(w.wind_x10, w.wind_dir, w.units, w.french)
+        let sep = tr(w.french, ": ", " : ")
+        let feels = pack.ui(w.french, "Feels like", "Ressenti")
+        let hum = pack.ui(w.french, "Humidity", "Humidité")
+        let wind_k = pack.ui(w.french, "Wind", "Vent")
+        let pct = tr(w.french, "%", " %")
+        "${w.location_label}$sep$t $desc ($feels $fl, $hum ${w.humidity}$pct, $wind_k $wind)"
     }
 }
 
 /// The demo forecast shown in `units` (it is recorded in °F).
-pub fn WeatherState.demo_in(units: WeatherUnits) -> WeatherState {
-    let w = WeatherState.demo()
+pub fn WeatherState.demo_in(units: WeatherUnits, french: bool = false) -> WeatherState {
+    let w = WeatherState.demo_lang(french)
     WeatherState.set_units(mut w, units)
     w
 }
@@ -629,6 +639,7 @@ pub fn WeatherState.demo() -> WeatherState {
         forecast_city: "",
     }
     for i in 0..demo.hourly.len() {
+        demo.hourly[i].wall_hour = 12.0 + i.to_f32()
         demo.hourly[i].feels_x10 = .Some(demo.hourly[i].temp_x10 - 14)
         demo.hourly[i].humidity = .Some((62 + i * 2).to_u8())
         demo.hourly[i].wind_x10 = .Some(114 - i.to_i64() * 6)

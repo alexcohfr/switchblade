@@ -59,17 +59,15 @@ priv fn open_dialog_path_valid(path: str) -> bool {
 }
 
 /// Contextual explicit ⌘K action for a verified macOS open-dialog state, or None when absent.
-priv fn open_dialog_action_for(kind: OpenDialogKind) -> Option<RowAction> {
+priv fn open_dialog_action_for(kind: OpenDialogKind, french: bool = false) -> Option<RowAction> {
     match kind {
         OpenDialogKind.None => Option<RowAction>.None
-        OpenDialogKind.GoToSheet => Option<RowAction>.Some(RowAction {
-                keywords: "open dialog file picker attach upload choose go to folder fill path",
-                ..act_make(RowActionKind.UseInOpenDialog, "Use in Open Dialog", "folder.badge.plus", "")
-            })
-        OpenDialogKind.Panel => Option<RowAction>.Some(RowAction {
-                keywords: "open dialog file picker attach upload choose go to folder copy path",
-                ..act_make(RowActionKind.CopyForOpenDialog, "Copy for Open Dialog", "doc.on.clipboard", "")
-            })
+        OpenDialogKind.GoToSheet => Option<RowAction>.Some(act_bi(french, RowActionKind.UseInOpenDialog,
+            ("Use in Open Dialog", "Utiliser dans la boîte de dialogue"), "folder.badge.plus", "",
+            "open dialog file picker attach upload choose go to folder fill path"))
+        OpenDialogKind.Panel => Option<RowAction>.Some(act_bi(french, RowActionKind.CopyForOpenDialog,
+            ("Copy for Open Dialog", "Copier pour la boîte de dialogue"), "doc.on.clipboard", "",
+            "open dialog file picker attach upload choose go to folder copy path"))
     }
 }
 
@@ -94,11 +92,11 @@ priv fn open_dialog_insert_action(acts: Vec<RowAction>, item: RowAction) -> Vec<
     out
 }
 
-priv fn open_dialog_toast(outcome: OpenDialogOutcome) -> str {
+priv fn open_dialog_toast(outcome: OpenDialogOutcome, french: bool = false) -> str {
     match outcome {
-        OpenDialogOutcome.Copied => "Copied path — press ⇧⌘G, then ⌘V"
-        OpenDialogOutcome.Unavailable => "Open dialog unavailable — use Copy Path and ⇧⌘G"
-        OpenDialogOutcome.MissingFile => "File not found"
-        OpenDialogOutcome.CopyFailed => "Couldn't copy path"
+        OpenDialogOutcome.Copied => tr(french, "Copied path — press ⇧⌘G, then ⌘V", "Chemin copié — appuyez sur ⇧⌘G, puis ⌘V")
+        OpenDialogOutcome.Unavailable => tr(french, "Open dialog unavailable — use Copy Path and ⇧⌘G", "Boîte de dialogue indisponible — utilisez Copier le chemin puis ⇧⌘G")
+        OpenDialogOutcome.MissingFile => tr(french, "File not found", "Fichier introuvable")
+        OpenDialogOutcome.CopyFailed => tr(french, "Couldn't copy path", "Impossible de copier le chemin")
     }
 }

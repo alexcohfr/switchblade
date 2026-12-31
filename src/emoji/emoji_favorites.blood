@@ -254,23 +254,24 @@ priv fn emoji_tile_rect(lv: ListViewport, scroll_y: f32, row: u64, col: u64) -> 
 
 /// Emoji grid viewport: identical to `emoji_list_viewport_ex` when `fav_count == 0`, otherwise
 /// sectioned into `Favorites` and (when remaining hits exist) `All`.
-priv fn emoji_list_viewport_sectioned(count: u64, has_draft: bool, fav_count: u64) -> ListViewport {
+priv fn emoji_list_viewport_sectioned(count: u64, has_draft: bool, fav_count: u64, french: bool = false) -> ListViewport {
     let fav = std.num.min(fav_count, count)
     if fav == 0 { return emoji_list_viewport_ex(count, has_draft) }
     let top = if has_draft { EMOJI_DRAFT_LIST_TOP } else { LIST_TOP }
     let fav_rows = emoji_fav_rows(fav)
     let rows = emoji_grid_row_count(count, fav)
+    let fav_title = tr(french, "Favorites", "Favoris")
     let sections: Vec<ListSection> = if fav < count {
-        [ListSection { start_row: 0, title: "Favorites" }, ListSection { start_row: fav_rows, title: "All" }]
+        [ListSection { start_row: 0, title: fav_title }, ListSection { start_row: fav_rows, title: tr(french, "All", "Tous") }]
     } else {
-        [ListSection { start_row: 0, title: "Favorites" }]
+        [ListSection { start_row: 0, title: fav_title }]
     }
     ListViewport.standard_ex(top, rows, row_h: EMOJI_TILE_H + EMOJI_GAP, tail_gap: EMOJI_GAP, sections: sections)
 }
 
 /// The active Emoji grid viewport for `st`.
 priv fn emoji_viewport_for(st: LauncherState) -> ListViewport {
-    emoji_list_viewport_sectioned(st.catalog.emoji_hits.len(), emoji_draft_active(st), emoji_fav_section_count(st))
+    emoji_list_viewport_sectioned(st.catalog.emoji_hits.len(), emoji_draft_active(st), emoji_fav_section_count(st), st.french)
 }
 
 /// Hit-test an emoji tile in the sectioned (or flat when `fav_count == 0`) grid at `scroll_y`.
@@ -382,7 +383,7 @@ priv fn app_toggle_emoji_favorite(mut st: LauncherState, host: HostHandle, now_n
     let next = st.catalog.emoji_favorites.clone()
     let now_pin = emoji_toggle_favorite_entry(mut next, st.catalog.emojis, glyph)
     if !app_commit_emoji_favorites(mut st, move next) {
-        return app_set_toast(mut st, "Couldn’t save. Check emoji-favorites.tsv.", now_ns)
+        return app_set_toast(mut st, st.pack.ui(st.french, "Couldn’t save. Check emoji-favorites.tsv.", "Impossible d’enregistrer. Vérifiez emoji-favorites.tsv."), now_ns)
     }
     host_haptic(host, HapticKind.Alignment)
     app_rebuild_emoji_rows(mut st, host, now_epoch_s())
@@ -399,11 +400,11 @@ priv fn app_toggle_emoji_favorite(mut st: LauncherState, host: HostHandle, now_n
         }
         st.selected = std.num.min(target, n - 1)
         let fav = emoji_fav_section_count(st)
-        let lv = emoji_list_viewport_sectioned(n, emoji_draft_active(st), fav)
+        let lv = emoji_list_viewport_sectioned(n, emoji_draft_active(st), fav, st.french)
         let (row, _) = emoji_tile_row_col(st.selected, fav)
         st.scroll_y = lv.reveal(lv.clamp(st.scroll_y), row)
     }
-    app_set_toast(mut st, if now_pin { "Pinned $glyph $name" } else { "Unpinned $glyph $name" }, now_ns)
+    app_set_toast(mut st, if now_pin { tr(st.french, "Pinned $glyph $name", "$glyph $name épinglé") } else { tr(st.french, "Unpinned $glyph $name", "$glyph $name retiré des favoris") }, now_ns)
     st.dirty = true
 }
 

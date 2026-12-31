@@ -159,23 +159,23 @@ pub fn WinSnapshot.has(s: WinSnapshot, bit: u64) -> bool {
     (s.caps & bit) != 0
 }
 
-pub fn WinRejectReason.message(r: WinRejectReason) -> str {
+pub fn WinRejectReason.message(r: WinRejectReason, french: bool = false) -> str {
     match r {
-        WinRejectReason.UnsupportedPlatform => "Pairing windows is only available on macOS"
-        WinRejectReason.NoAccessibility => "Allow Accessibility to pair windows"
-        WinRejectReason.NoDisplays => "No display available to pair windows"
-        WinRejectReason.DisplayTooSmall => "Display is too narrow to pair windows"
-        WinRejectReason.NoOriginWindow => "No current window to pair with"
-        WinRejectReason.InvalidIdentity => "Can't verify window identity to pair"
-        WinRejectReason.SameWindow => "Select a different window to pair with"
-        WinRejectReason.WindowNotFound => "Window is no longer available"
-        WinRejectReason.OtherSpace => "Can't pair a window on another Space"
-        WinRejectReason.Minimized => "Can't pair a minimized window"
-        WinRejectReason.HiddenApp => "Can't pair a hidden app's window"
-        WinRejectReason.Fullscreen => "Can't pair a fullscreen window"
-        WinRejectReason.NotStandardWindow => "Only standard windows can be paired"
-        WinRejectReason.NotMovable => "Window can't be moved"
-        WinRejectReason.NotResizable => "Window can't be resized"
+        WinRejectReason.UnsupportedPlatform => tr(french, "Pairing windows is only available on macOS", "L’association de fenêtres n’est disponible que sur macOS")
+        WinRejectReason.NoAccessibility => tr(french, "Allow Accessibility to pair windows", "Autorisez l’accessibilité pour associer des fenêtres")
+        WinRejectReason.NoDisplays => tr(french, "No display available to pair windows", "Aucun écran disponible pour associer des fenêtres")
+        WinRejectReason.DisplayTooSmall => tr(french, "Display is too narrow to pair windows", "L’écran est trop étroit pour associer des fenêtres")
+        WinRejectReason.NoOriginWindow => tr(french, "No current window to pair with", "Aucune fenêtre active avec laquelle associer")
+        WinRejectReason.InvalidIdentity => tr(french, "Can't verify window identity to pair", "Impossible de vérifier l’identité de la fenêtre à associer")
+        WinRejectReason.SameWindow => tr(french, "Select a different window to pair with", "Sélectionnez une autre fenêtre à associer")
+        WinRejectReason.WindowNotFound => tr(french, "Window is no longer available", "La fenêtre n’est plus disponible")
+        WinRejectReason.OtherSpace => tr(french, "Can't pair a window on another Space", "Impossible d’associer une fenêtre sur un autre espace")
+        WinRejectReason.Minimized => tr(french, "Can't pair a minimized window", "Impossible d’associer une fenêtre réduite")
+        WinRejectReason.HiddenApp => tr(french, "Can't pair a hidden app's window", "Impossible d’associer la fenêtre d’une app masquée")
+        WinRejectReason.Fullscreen => tr(french, "Can't pair a fullscreen window", "Impossible d’associer une fenêtre en plein écran")
+        WinRejectReason.NotStandardWindow => tr(french, "Only standard windows can be paired", "Seules les fenêtres standard peuvent être associées")
+        WinRejectReason.NotMovable => tr(french, "Window can't be moved", "La fenêtre ne peut pas être déplacée")
+        WinRejectReason.NotResizable => tr(french, "Window can't be resized", "La fenêtre ne peut pas être redimensionnée")
     }
 }
 
@@ -313,12 +313,15 @@ priv fn win_pair_plan(geom: WinGeometry, wins: Vec<WinSnapshot>, sel: OpenWindow
     }
 }
 
-priv fn win_pair_success_toast(origin_app: str, selected_app: str) -> str {
+priv fn win_pair_success_toast(origin_app: str, selected_app: str, french: bool = false) -> str {
     if origin_app.len() > 0 && selected_app.len() > 0 {
-        if origin_app == selected_app { "Paired two ${origin_app} windows" }
-        else { "Paired ${origin_app} and ${selected_app}" }
+        if origin_app == selected_app {
+            tr(french, "Paired two ${origin_app} windows", "Deux fenêtres ${origin_app} associées")
+        } else {
+            tr(french, "Paired ${origin_app} and ${selected_app}", "${origin_app} et ${selected_app} associées")
+        }
     } else {
-        "Paired windows"
+        tr(french, "Paired windows", "Fenêtres associées")
     }
 }
 
@@ -526,13 +529,16 @@ priv fn win_group_demo_snapshots(layout: WindowLayoutState) -> Vec<WinSnapshot> 
     out
 }
 
-priv fn win_batch_error_toast(phase: WinBatchPhase, is_restore: bool) -> str {
+priv fn win_batch_error_toast(phase: WinBatchPhase, is_restore: bool, french: bool = false) -> str {
     if phase is WinBatchPhase.PartialRollback {
-        if is_restore { "Couldn't restore both windows cleanly" }
-        else { "Couldn't pair windows; a window stayed moved" }
+        if is_restore {
+            tr(french, "Couldn't restore both windows cleanly", "Impossible de restaurer proprement les deux fenêtres")
+        } else {
+            tr(french, "Couldn't pair windows; a window stayed moved", "Impossible d’associer les fenêtres ; une fenêtre est restée déplacée")
+        }
     } else if is_restore {
-        "Couldn't restore paired windows"
+        tr(french, "Couldn't restore paired windows", "Impossible de restaurer les fenêtres associées")
     } else {
-        "Couldn't pair windows — restored previous frames"
+        tr(french, "Couldn't pair windows — restored previous frames", "Impossible d’associer les fenêtres — positions précédentes restaurées")
     }
 }

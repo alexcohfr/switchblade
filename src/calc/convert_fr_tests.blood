@@ -1,0 +1,155 @@
+/// Bilingual FR/EN conversion tests: decimal comma, thousands safety, accents, plurals, multi-word units, currencies.
+namespace switchblade
+
+test "French conversion answers use local decimal marks for display and copy" {
+    assert eval_convert("1,500 km en mètres", true) is .Some(a) && a.title == "1500 m" && a.subtitle == "1,5 km"
+    assert eval_convert("1,500 km to m") is .Some(en) && en.title == "1500000 m"
+    assert eval_convert("72 °F en °C", true) is .Some(t) && t.title == "22,2222 °C" && t.copy_text == "22,2222"
+    assert eval_convert("500 Mo en Go", true) is .Some(b) && b.title == "0,5 Go" && b.subtitle == "500 Mo"
+    assert eval_convert("1 500 dollars en euros", true) is .Some(m) && m.title == "1 388,89 €" && m.subtitle == "1 500 $"
+    assert eval_convert("2,5 heures en minutes", true) is .Some(h) && h.title == "150 min" && h.subtitle == "2,5 h"
+    assert eval_convert("Conversion 10 euros en dollars", true) is .Some(usd) && usd.title == "10,80 $"
+    assert eval_convert("convertir 1,5 km en m", true) is .Some(km) && km.title == "1500 m"
+    assert eval_convert("convertisseur 1,5 km en m", true) is .None
+}
+
+priv fn fr_conv(query: str) -> ConvertAnswer {
+    if eval_convert(query) is .Some(ans) { return ans }
+    ConvertAnswer { title: "none", subtitle: "none", copy_text: "none", category: "none" }
+}
+
+priv fn fr_rejects(query: str) -> bool {
+    eval_convert(query) is .None
+}
+
+priv fn fr_title_with(query: str, rates: RateTable, dc: str) -> str {
+    if eval_convert_with(query, rates, dc) is .Some(ans) { ans.title } else { "none" }
+}
+
+priv fn fr_fx_table() -> RateTable {
+    let rs = RatesState {}
+    let wire = "FIAT\t2026-12-11\tEUR=0.8\tMXN=20\tSGD=1.25\tPLN=4\tTHB=35\tVND=25000\tCZK=24\tZAR=18\tBRL=5\tMYR=4.5\tPHP=56\tCLP=950\tCOP=4000\tTRY=35\tALL=90\tCUP=24\tTOP=2.4\tPEN=3.75\tMAD=10\tKGS=85\tKMF=450\n"
+    let _ = rates_apply_wire_record(mut rs, wire, 1_000_000)
+    rs.table
+}
+
+test "french lengths accept decimal comma, accents, plurals and en/vers/a" {
+    let a = fr_conv("1,5 km en mètres")
+    assert a.title == "1500 m" && a.subtitle == "1.5 km" && a.copy_text == "1500"
+    assert fr_conv("1,5 km vers metres").copy_text == "1500"
+    assert fr_conv("1,5 km à mi").title == "0.9321 mi"
+    assert fr_conv("1,5 km en mè").copy_text == "1500"
+    assert fr_conv("500 mètres en kilomètres").copy_text == "0.5"
+    assert fr_conv("2,5 pouces en centimètres").copy_text == "6.35"
+    assert fr_conv("10 pieds en mètres").copy_text == "3.048"
+    assert fr_conv("5 milles en kilomètres").copy_text == "8.0467"
+    assert fr_conv("3 milles marins en km").copy_text == "5.556"
+    assert fr_conv("5 milles nautiques en km").copy_text == "9.26"
+    assert fr_conv("1,5 km en millimètres").copy_text == "1500000"
+}
+
+test "english thousands win over comma decimals while space thousands stay accepted" {
+    assert fr_conv("1,000 m to km").copy_text == "1"
+    assert fr_conv("1,500 m en km").copy_text == "1.5"
+    assert fr_conv("1 500 m en km").copy_text == "1.5"
+    assert fr_conv("1 500,5 m en km").copy_text == "1.5005"
+    assert fr_conv("1,5 km en mètres").copy_text == "1500"
+    assert fr_conv("1,500 km en mètres").copy_text == "1500000"
+    assert fr_conv("1,23 km en m").copy_text == "1230"
+    assert fr_conv("1,5000 km en m").copy_text == "1500"
+}
+
+test "french temperatures handle degree signs and multi-word degres phrases" {
+    let a = fr_conv("72 °F en °C")
+    assert a.title == "22.2222 °C" && a.subtitle == "72 °F" && a.copy_text == "22.2222"
+    assert fr_conv("0 °C en °F").copy_text == "32"
+    assert fr_conv("-40 °C en °F").copy_text == "-40"
+    assert fr_conv("72°F vers °C").copy_text == "22.2222"
+    assert fr_conv("72 F en C").copy_text == "22.2222"
+    let b = fr_conv("100 degrés Celsius en degrés Fahrenheit")
+    assert b.title == "212 °F" && b.subtitle == "100 °C"
+    assert fr_conv("72 degres fahrenheit en degres celsius").copy_text == "22.2222"
+    assert fr_conv("72 degrés f en degrés c").copy_text == "22.2222"
+    assert fr_conv("300 kelvins en degrés Celsius").copy_text == "26.85"
+}
+
+test "french mass, volume, time and speed units convert with plural aliases" {
+    assert fr_conv("500 grammes en livres").title == "1.1023 lb"
+    assert fr_conv("1,5 kg en livres").title == "3.3069 lb"
+    assert fr_conv("100 livres en kg").title == "45.3592 kg"
+    assert fr_conv("1 once en grammes").title == "28.3495 g"
+    assert fr_conv("2 tasses en millilitres").copy_text == "473.1765"
+    assert fr_conv("1 cuillère à soupe en millilitres").copy_text == "14.7868"
+    assert fr_conv("1 once liquide en millilitres").copy_text == "29.5735"
+    assert fr_conv("1,5 heures en minutes").copy_text == "90"
+    assert fr_conv("3 jours en heures").copy_text == "72"
+    assert fr_conv("2 semaines en jours").copy_text == "14"
+    assert fr_conv("1 an en jours").copy_text == "365"
+    assert fr_conv("2 ans en jours").copy_text == "730"
+    assert fr_conv("36 km/h en m/s").title == "10 m/s"
+    assert fr_conv("60 kilomètres par heure en miles par heure").copy_text == "37.2823"
+    assert fr_conv("10 noeuds en km/h").copy_text == "18.52"
+}
+
+test "french data abbreviations Mo Go Ko To work without breaking English month mo" {
+    assert fr_conv("500 Mo en Go").title == "0.5 GB"
+    assert fr_conv("2 Go en Mo").title == "2000 MB"
+    assert fr_conv("2 Ko en octets").title == "2000 B"
+    assert fr_conv("1 To en Go").title == "1000 GB"
+    assert fr_conv("1,5 To en Go").title == "1500 GB"
+    assert fr_conv("1,5 mégaoctets en kilooctets").title == "1500 KB"
+    assert fr_conv("2 mo en jours").copy_text == "60"
+    assert fr_conv("2 mo to days").copy_text == "60"
+}
+
+test "french currencies convert by name and suffix symbol" {
+    let e = fr_conv("100 dollars en euros")
+    assert e.title == "€92.59" && e.subtitle == "$100" && e.category == "Currency"
+    assert e.note == "Reference rate"
+    assert fr_conv("100 euros en dollars").title == "$108.00"
+    assert fr_conv("100 dollars canadiens en euros").title == "€66.67"
+    assert fr_conv("100 dollars canadiens en dollars américains").title == "$72.00"
+    assert fr_conv("50 livres sterling en euros").title == "€58.80"
+    assert fr_conv("100 francs suisses en euros").title == "€104.63"
+    assert fr_conv("50 yens en euros").title == "€0.30"
+    let suffix = fr_conv("100 € en dollars")
+    assert suffix.title == "$108.00" && suffix.subtitle == "€100"
+    assert fr_conv("100 $ en €").title == "€92.59"
+    assert fr_conv("1 500 dollars en euros").title == "€1,388.89"
+    assert fr_conv("1,500 dollars en euros").title == "€1,388.89"
+    assert fr_conv("1,5 dollars en euros").title == "€1.39"
+}
+
+test "french extra currency names use loaded rates and lose the English-code ambiguity guard" {
+    let t = fr_fx_table()
+    assert fr_title_with("10 euros en zlotys", t, "USD") == fr_title_with("10 eur in pln", t, "USD")
+    assert fr_title_with("100 livres turques en euros", t, "USD") == fr_title_with("100 try to eur", t, "USD")
+    assert fr_title_with("100 couronnes tcheques en euros", t, "USD") == fr_title_with("100 czk to eur", t, "USD")
+    assert fr_title_with("100 pesos mexicains en dollars", t, "USD") == fr_title_with("100 mxn to usd", t, "USD")
+    assert fr_title_with("100 livres turques", t, "USD") == fr_title_with("100 try to usd", t, "USD")
+    // Ambiguous lowercase codes still need an explicit target, uppercase codes stay valid.
+    assert fr_title_with("100 all", t, "USD") == "none"
+    assert fr_title_with("100 all en euros", t, "USD") != "none"
+    assert fr_title_with("900 ALL", t, "USD") == fr_title_with("900 all to usd", t, "USD")
+}
+
+test "partial french connectors and false positives behave" {
+    let home = fr_conv("1,5 km e")
+    assert home.title == "0.9321 mi"
+    let en = fr_conv("1,5 km en")
+    assert en.title == "0.9321 mi"
+    assert fr_conv("1,5 km vers").title == "0.9321 mi"
+    assert fr_conv("1,5 km vers mi").title == "0.9321 mi"
+    assert fr_rejects("100 francs")
+    assert fr_rejects("10 mille")
+    assert fr_rejects("1 environ")
+    assert fr_rejects("100 livres sterling extra")
+    assert fr_rejects("hello")
+    assert fr_conv("100 livres en kg").title == "45.3592 kg"
+}
+
+test "french compound height accepts pieds and pouces" {
+    let h = fr_conv("5 pieds 10 pouces")
+    assert h.title == "177.8 cm" && h.subtitle == "5 ft 10 in" && h.note == "1.78 m"
+    assert fr_conv("5pi 10po").title == "177.8 cm"
+}

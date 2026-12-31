@@ -4,47 +4,78 @@
 /// app_translator.blood and the view is view_translator.blood.
 namespace switchblade
 
-/// One language the pickers offer: a Google Translate / BCP 47 code and its English name.
+/// One language the pickers offer: a Google Translate / BCP 47 code, its English name and its French name.
 pub struct TrLang {
     pub code: str
     pub name: str
+    pub fr: str
 }
 
 /// Index 0 is the source picker's Detect Language; the target picker lists every other entry.
 priv const TR_LANG_COUNT: u64 = 25
 priv const TR_LANG_DETECT: u64 = 0
 priv const TR_LANG_ENGLISH: u64 = 1
-/// Spanish until the user picks a target language; the last pick is remembered after that.
+/// Spanish until the user picks a target language; French when the UI is French.
 priv const TR_DEFAULT_TARGET: u64 = 2
+priv const TR_DEFAULT_TARGET_FR: u64 = 3
 /// Longest source sent anywhere: the Google Translate web URL caps the text near 5,000 characters.
 priv const TR_MAX_SOURCE: u64 = 4800
 
 priv const TR_LANGS: [TrLang; 25] = [
-    TrLang { code: "auto", name: "Detect Language" },
-    TrLang { code: "en", name: "English" },
-    TrLang { code: "es", name: "Spanish" },
-    TrLang { code: "fr", name: "French" },
-    TrLang { code: "de", name: "German" },
-    TrLang { code: "it", name: "Italian" },
-    TrLang { code: "pt", name: "Portuguese" },
-    TrLang { code: "nl", name: "Dutch" },
-    TrLang { code: "ca", name: "Catalan" },
-    TrLang { code: "sv", name: "Swedish" },
-    TrLang { code: "pl", name: "Polish" },
-    TrLang { code: "uk", name: "Ukrainian" },
-    TrLang { code: "ru", name: "Russian" },
-    TrLang { code: "el", name: "Greek" },
-    TrLang { code: "tr", name: "Turkish" },
-    TrLang { code: "ar", name: "Arabic" },
-    TrLang { code: "he", name: "Hebrew" },
-    TrLang { code: "hi", name: "Hindi" },
-    TrLang { code: "ja", name: "Japanese" },
-    TrLang { code: "ko", name: "Korean" },
-    TrLang { code: "zh-CN", name: "Chinese (Simplified)" },
-    TrLang { code: "zh-TW", name: "Chinese (Traditional)" },
-    TrLang { code: "vi", name: "Vietnamese" },
-    TrLang { code: "th", name: "Thai" },
-    TrLang { code: "id", name: "Indonesian" },
+    TrLang { code: "auto", name: "Detect Language", fr: "Détecter la langue" },
+    TrLang { code: "en", name: "English", fr: "Anglais" },
+    TrLang { code: "es", name: "Spanish", fr: "Espagnol" },
+    TrLang { code: "fr", name: "French", fr: "Français" },
+    TrLang { code: "de", name: "German", fr: "Allemand" },
+    TrLang { code: "it", name: "Italian", fr: "Italien" },
+    TrLang { code: "pt", name: "Portuguese", fr: "Portugais" },
+    TrLang { code: "nl", name: "Dutch", fr: "Néerlandais" },
+    TrLang { code: "ca", name: "Catalan", fr: "Catalan" },
+    TrLang { code: "sv", name: "Swedish", fr: "Suédois" },
+    TrLang { code: "pl", name: "Polish", fr: "Polonais" },
+    TrLang { code: "uk", name: "Ukrainian", fr: "Ukrainien" },
+    TrLang { code: "ru", name: "Russian", fr: "Russe" },
+    TrLang { code: "el", name: "Greek", fr: "Grec" },
+    TrLang { code: "tr", name: "Turkish", fr: "Turc" },
+    TrLang { code: "ar", name: "Arabic", fr: "Arabe" },
+    TrLang { code: "he", name: "Hebrew", fr: "Hébreu" },
+    TrLang { code: "hi", name: "Hindi", fr: "Hindi" },
+    TrLang { code: "ja", name: "Japanese", fr: "Japonais" },
+    TrLang { code: "ko", name: "Korean", fr: "Coréen" },
+    TrLang { code: "zh-CN", name: "Chinese (Simplified)", fr: "Chinois (simplifié)" },
+    TrLang { code: "zh-TW", name: "Chinese (Traditional)", fr: "Chinois (traditionnel)" },
+    TrLang { code: "vi", name: "Vietnamese", fr: "Vietnamien" },
+    TrLang { code: "th", name: "Thai", fr: "Thaï" },
+    TrLang { code: "id", name: "Indonesian", fr: "Indonésien" },
+]
+
+/// ASCII-folded French search aliases (with English names) for every language picker row.
+priv const TR_LANG_SEARCH: [str; 25] = [
+    "detecter detect language langue",
+    "anglais english",
+    "espagnol spanish",
+    "francais french",
+    "allemand german",
+    "italien italian",
+    "portugais portuguese",
+    "neerlandais dutch",
+    "catalan",
+    "suedois swedish",
+    "polonais polish",
+    "ukrainien ukrainian",
+    "russe russian",
+    "grec greek",
+    "turc turkish",
+    "arabe arabic",
+    "hebreu hebrew",
+    "hindi",
+    "japonais japanese",
+    "coreen korean",
+    "chinois simplifie chinese simplified",
+    "chinois traditionnel chinese traditional",
+    "vietnamien vietnamese",
+    "thai",
+    "indonesien indonesian",
 ]
 
 /// One translation run: the text and both languages.
@@ -124,8 +155,23 @@ priv fn tr_lang_code(i: u64) -> str {
     TR_LANGS[tr_lang_clamp(i)].code
 }
 
-priv fn tr_lang_name(i: u64) -> str {
-    TR_LANGS[tr_lang_clamp(i)].name
+/// The default target language: French in the French UI, Spanish otherwise.
+priv fn tr_default_target(french: bool) -> u64 {
+    if french { TR_DEFAULT_TARGET_FR } else { TR_DEFAULT_TARGET }
+}
+
+/// Display name of language `i` in the UI language; the OpenCode prompt always uses English.
+priv fn tr_lang_name(i: u64, french: bool = false) -> str {
+    let l = TR_LANGS[tr_lang_clamp(i)]
+    if french { l.fr.clone() } else { l.name.clone() }
+}
+
+/// Search aliases for language `i`: code, French and English names, and ASCII-folded French terms.
+priv fn tr_lang_keywords(i: u64) -> str {
+    let k = tr_lang_clamp(i)
+    let low_fr = std.text.lower(TR_LANGS[k].fr)
+    let low_en = std.text.lower(TR_LANGS[k].name)
+    "${TR_LANGS[k].code} $low_fr ${TR_LANG_SEARCH[k]} $low_en"
 }
 
 /// The language with `code` (case-insensitive, `zh` alone is Simplified Chinese).
@@ -160,13 +206,14 @@ pub fn TranslatorState.is_stale(tr: TranslatorState, query: str) -> bool {
 }
 
 /// The source picker's label: the language, or the language Google detected.
-priv fn tr_source_label(tr: TranslatorState) -> str {
-    if tr.src_lang == TR_LANG_DETECT && tr.detected.len() > 0 {
-        if tr_lang_find(tr.detected) is .Some(i) && i != TR_LANG_DETECT {
-            return "${tr_lang_name(i)} (Detected)"
+priv fn tr_source_label(t: TranslatorState, french: bool = false) -> str {
+    if t.src_lang == TR_LANG_DETECT && t.detected.len() > 0 {
+        if tr_lang_find(t.detected) is .Some(i) && i != TR_LANG_DETECT {
+            let suffix = tr(french, "Detected", "Détecté")
+            return "${tr_lang_name(i, french)} ($suffix)"
         }
     }
-    tr_lang_name(tr.src_lang)
+    tr_lang_name(t.src_lang, french)
 }
 
 /// The instruction an OpenCode run gets: translate into the target, keep the layout, answer with only
@@ -254,20 +301,20 @@ priv fn tr_parse_google(raw: str) -> Option<(str, str)> {
 
 /// Apply the host's `<seq>\t<body>` Google reply to the run it answers. False for a stale or foreign
 /// reply; otherwise the translation is Ready, or Failed when the body carries none.
-pub fn TranslatorState.apply_google(mut tr: TranslatorState, raw: str) -> bool {
+pub fn TranslatorState.apply_google(mut ts: TranslatorState, raw: str, french: bool = false) -> bool {
     let tab = (try std.text.find(raw, "\t")).ok() ?? return false
-    if raw[0..tab] != "${tr.seq}" || tr.status != TrStatus.Translating || tr.engine != TrEngine.Google { return false }
+    if raw[0..tab] != "${ts.seq}" || ts.status != TrStatus.Translating || ts.engine != TrEngine.Google { return false }
     match tr_parse_google(raw[(tab + 1)..raw.len()].clone()) {
         .Some((text, detected)) => {
-            tr.result = text
-            tr.detected = detected
-            tr.result_key = tr.pending.key()
-            tr.status = TrStatus.Ready
-            tr.error = ""
+            ts.result = text
+            ts.detected = detected
+            ts.result_key = ts.pending.key()
+            ts.status = TrStatus.Ready
+            ts.error = ""
         }
         .None => {
-            tr.status = TrStatus.Failed
-            tr.error = "Couldn't reach Google Translate"
+            ts.status = TrStatus.Failed
+            ts.error = tr(french, "Couldn't reach Google Translate", "Impossible de joindre Google Traduction")
         }
     }
     true
@@ -276,12 +323,12 @@ pub fn TranslatorState.apply_google(mut tr: TranslatorState, raw: str) -> bool {
 /// Swap languages: the translation becomes the source (returned for the editor) and the target
 /// the source language. A detected source becomes the target; with nothing detected, English (or
 /// Spanish when English is the new source).
-pub fn TranslatorState.swap(mut tr: TranslatorState) -> str {
+pub fn TranslatorState.swap(mut tr: TranslatorState, french: bool = false) -> str {
     let old_src = if tr.src_lang == TR_LANG_DETECT { tr_lang_find(tr.detected) ?? TR_LANG_DETECT } else { tr.src_lang }
     let new_dst = if old_src != TR_LANG_DETECT && old_src != tr.dst_lang {
         old_src
     } else if tr.dst_lang == TR_LANG_ENGLISH {
-        TR_DEFAULT_TARGET
+        tr_default_target(french)
     } else {
         TR_LANG_ENGLISH
     }
@@ -331,11 +378,11 @@ priv fn tr_demo_source() -> str {
 priv const TR_DEMO_EDIT: str = "Saturday in Barcelona\n\nMeet me at the café near the station at nine.\nBring a notebook and a pencil."
 
 /// Demo translations of the fixtures; other text comes back tagged with its target language.
-priv fn tr_demo_translate(text: str, dst_lang: u64) -> str {
+priv fn tr_demo_translate(text: str, dst_lang: u64, french: bool = false) -> str {
     if text == TR_DEMO_EDIT && dst_lang == TR_DEFAULT_TARGET {
         return "Sábado en Barcelona\n\nNos vemos a las nueve en la cafetería cerca de la estación.\nTrae un cuaderno y un lápiz."
     }
-    if std.text.trim(text) != TR_DEMO_SOURCE { return "[${tr_lang_name(dst_lang)}] ${std.text.trim(text)}" }
+    if std.text.trim(text) != TR_DEMO_SOURCE { return "[${tr_lang_name(dst_lang, french)}] ${std.text.trim(text)}" }
     match tr_lang_code(dst_lang) {
         "es" => "¿Podrías recomendarnos una cafetería tranquila cerca de la estación? Nos gustaría sentarnos fuera y trabajar durante una hora."
         "fr" => "Pourriez-vous nous recommander un café calme près de la gare ? Nous aimerions nous installer dehors et travailler pendant une heure."
@@ -343,6 +390,6 @@ priv fn tr_demo_translate(text: str, dst_lang: u64) -> str {
         "it" => "Potresti consigliarci un bar tranquillo vicino alla stazione? Vorremmo sederci fuori e lavorare per un'ora."
         "pt" => "Você poderia nos recomendar um café tranquilo perto da estação? Gostaríamos de sentar do lado de fora e trabalhar por uma hora."
         "ja" => "駅の近くに静かなカフェはありますか？外の席で1時間ほど仕事をしたいです。"
-        _ => "[${tr_lang_name(dst_lang)}] $text"
+        _ => "[${tr_lang_name(dst_lang, french)}] $text"
     }
 }

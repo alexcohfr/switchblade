@@ -1,0 +1,7 @@
+"NSCalendarsFullAccessUsageDescription" = "Switchblade affiche et crée des événements et ouvre les liens de réunion sur votre Mac.";
+"NSCalendarsUsageDescription" = "Switchblade affiche et crée des événements et ouvre les liens de réunion sur votre Mac.";
+"NSCameraUsageDescription" = "Switchblade affiche l’image de votre caméra sur votre Mac en mode miroir.";
+"NSAppleEventsUsageDescription" = "Switchblade utilise l’automatisation pour afficher vos onglets, passer de l’un à l’autre, enregistrer la page en cours et exécuter les commandes système ou multimédias que vous lancez.";
+"NSBluetoothAlwaysUsageDescription" = "Switchblade affiche les appareils Bluetooth jumelés et permet de les connecter ou de les déconnecter sur votre Mac.";
+"NSBluetoothPeripheralUsageDescription" = "Switchblade affiche les appareils Bluetooth jumelés et permet de les connecter ou de les déconnecter sur votre Mac.";
+"NSContactsUsageDescription" = "Switchblade recherche vos contacts et affiche les anniversaires à venir. Ces données restent en mémoire sur votre Mac.";

@@ -58,6 +58,7 @@ pub struct HttpEvent {
 /// Subsystem owning an in-flight HTTP request (extensible for OpenCode, Update).
 @derive(Copy, Eq)
 pub enum HttpOwner {
+    LanguagePack,
     RatesFiatPrimary,
     RatesFiatFallback,
     RatesCryptoPrimary,
@@ -283,7 +284,7 @@ priv fn oc_open_session(sid: str) -> bool needs { Shell } {
 priv fn app_oc_report_open_failed(mut st: LauncherState, host: HostHandle, sid: str, now_ns: u64) needs { Clipboard } {
     let cmd = "opencode --session $sid"
     host_write_clipboard(host, cmd)
-    app_set_toast(mut st, "No opencode:// handler found; copied '$cmd'", now_ns)
+    app_set_toast(mut st, tr(st.french, "No opencode:// handler found; copied '$cmd'", "Aucune app pour ouvrir opencode://. Commande copiée : $cmd"), now_ns)
 }
 
 /// Drain queued `LaunchOpenCode` requests now, copying the CLI command and showing a toast on failure.
@@ -430,7 +431,7 @@ priv fn app_oc_flush(mut st: LauncherState, host: HostHandle, now_ns: u64) needs
             if oc_start_installed(inst) {
                 st.live.http.oc_reprobe_at_ns = now_ns + 1_200_000_000
             } else {
-                app_set_toast(mut st, "Couldn't start OpenCode", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Couldn't start OpenCode", "Impossible de démarrer OpenCode"), now_ns)
             }
         }
     }
@@ -707,6 +708,7 @@ priv fn app_http_on_ready(mut st: LauncherState, mut vs: LauncherViewState, host
         }
         if owner is .Some(ow) {
             match ow {
+                HttpOwner.LanguagePack => app_language_response(mut st, mut vs, host, events[i])
                 HttpOwner.RatesFiatPrimary | HttpOwner.RatesFiatFallback
                 | HttpOwner.RatesCryptoPrimary | HttpOwner.RatesCryptoFallback => {
                     if rates_net_on_event(mut st.live.http, st.live.rates, host, ow, events[i]) is .Some(rec) {

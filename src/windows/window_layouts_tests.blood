@@ -219,11 +219,11 @@ test "win_layout_plan_apply scales relative frames, matches by wid ordinal, refu
 }
 
 test "layout apply toast distinguishes failed moves from fixed windows" {
-    assert win_layout_applied_toast("Focus", 0, 0, 0, 0, 2) == "Couldn't move windows for \"Focus\""
-    assert win_layout_applied_toast("Focus", 0, 0, 1, 1, 1) == "Couldn't move windows for \"Focus\""
-    assert win_layout_applied_toast("Focus", 0, 0, 0, 2, 0) == "\"Focus\": no resizable matching windows"
-    assert win_layout_applied_toast("Focus", 0, 0, 1, 1, 0) == "\"Focus\": 1 fixed, 1 missing"
-    assert win_layout_applied_toast("Focus", 0, 1, 0, 0, 2) == "Applied \"Focus\" (1 set, 2 skipped)"
+    assert win_layout_applied_toast("Focus", 0, 0, 0, 0, 2, false) == "Couldn't move windows for \"Focus\""
+    assert win_layout_applied_toast("Focus", 0, 0, 1, 1, 1, false) == "Couldn't move windows for \"Focus\""
+    assert win_layout_applied_toast("Focus", 0, 0, 0, 2, 0, false) == "\"Focus\": no resizable matching windows"
+    assert win_layout_applied_toast("Focus", 0, 0, 1, 1, 0, false) == "\"Focus\": 1 fixed, 1 missing"
+    assert win_layout_applied_toast("Focus", 0, 1, 0, 0, 2, false) == "Applied \"Focus\" (1 set, 2 skipped)"
 
     provide { std.sys.Host, Windows.None, Notify.None } {
         let host = HostHandle { raw: 0 }
@@ -409,4 +409,16 @@ test "window_layouts.h and windows_mac.m never log, capture screen, or read wind
         assert mac.contains("wins_find_ax_window_mode(pid, wid32, true)")
         assert mac.contains("wins_find_ax_window_exact(pid, wid32)")
     }
+}
+
+test "French layout messages keep singular/plural and English defaults intact" {
+    assert win_layout_applied_toast("Focus", 2, 1, 0, 0, 0, true) == "Disposition « Focus » appliquée (2 déplacées, 1 déjà en place)"
+    assert win_layout_nothing_toast("Focus", 1, 1, true) == "« Focus » : 1 non redimensionnables, 1 manquantes"
+    let ed1 = WinLayoutEditorState { slots: [WinLayoutSlot {}], display_count: 1 }
+    assert win_layout_editor_status(ed1, true) == "1 fenêtre"
+    assert win_layout_editor_tip(ed1, true) == "1 écran"
+    let ed3 = WinLayoutEditorState { slots: [WinLayoutSlot {}, WinLayoutSlot {}, WinLayoutSlot {}], display_count: 2, skipped_fixed: 2 }
+    assert win_layout_editor_status(ed3, true) == "3 fenêtres · 2 ignorées"
+    assert win_layout_editor_tip(ed3, true) == "2 écrans"
+    assert win_layout_editor_status(ed3, false) == "3 windows · 2 skipped"
 }

@@ -28,7 +28,7 @@ priv fn view_contact_avatar(mut vs: LauncherViewState, rect: ui.Rect, clip: ui.R
 
 priv fn contacts_emit_row(mut vs: LauncherViewState, c: ContactEntry, ry: f32, is_sel: bool, clip: ui.Rect) {
     view_contact_avatar(mut vs, row_icon_rect(ry), clip, c.photo, is_sel, LAYER_BASE)
-    let name = contact_display_name(c)
+    let name = contact_display_name(c, vs.french)
     let sub = contact_row_subtitle_named(c, name)
     let cy = ry + ROW_H * 0.5
     let text_w = SPLIT_ROW_RIGHT - ROW_TEXT_X - 8.0
@@ -48,7 +48,7 @@ priv fn contacts_emit_detail(mut vs: LauncherViewState, c: ContactEntry, full_cl
     let w = card.w - 28.0
     let avatar = ui.Rect { x: lx, y: card.y + 14.0, w: 36.0, h: 36.0 }
     view_contact_avatar(mut vs, avatar, full_clip, c.photo, false, LAYER_BASE)
-    let name = contact_display_name(c)
+    let name = contact_display_name(c, vs.french)
     let company = contact_company_line(c)
     let show_company = company.len() > 0 && company != name
     let text_w = card.w - 34.0 - 48.0
@@ -58,8 +58,8 @@ priv fn contacts_emit_detail(mut vs: LauncherViewState, c: ContactEntry, full_cl
     }
     let mut_y = card.y + 66.0
     if c.birthday.has_date() {
-        view_ink_text(mut vs, ui.Rect { x: lx, y: mut_y, w, h: 15.0 }, full_clip, "Birthday", TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
-        view_ink_text(mut vs, ui.Rect { x: lx, y: mut_y + 15.0, w, h: 17.0 }, full_clip, contact_birthday_label(c.birthday), TYPE_UI, 0, 0, Ink.Text, State.Rest)
+        view_ink_text(mut vs, ui.Rect { x: lx, y: mut_y, w, h: 15.0 }, full_clip, vs.pack.ui(vs.french, "Birthday", "Anniversaire"), TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
+        view_ink_text(mut vs, ui.Rect { x: lx, y: mut_y + 15.0, w, h: 17.0 }, full_clip, contact_birthday_label(c.birthday, vs.french), TYPE_UI, 0, 0, Ink.Text, State.Rest)
         mut_y = mut_y + 34.0
     }
     // Reserve the bottom strip for "+N more" so a 17 pt value line stops cleanly above it.
@@ -69,7 +69,7 @@ priv fn contacts_emit_detail(mut vs: LauncherViewState, c: ContactEntry, full_cl
         if hidden > 0 || mut_y + 15.0 > line_limit {
             hidden = hidden + 1
         } else {
-            view_ink_text(mut vs, ui.Rect { x: lx, y: mut_y, w, h: 15.0 }, full_clip, contact_field_label(em.label, "Email"), TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
+            view_ink_text(mut vs, ui.Rect { x: lx, y: mut_y, w, h: 15.0 }, full_clip, contact_field_label(em.label, vs.pack.ui(vs.french, "Email", "E-mail")), TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
             view_ink_text(mut vs, ui.Rect { x: lx, y: mut_y + 15.0, w, h: 17.0 }, full_clip, em.value, TYPE_UI, 0, 0, Ink.Text, State.Rest)
             mut_y = mut_y + 33.0
         }
@@ -78,7 +78,7 @@ priv fn contacts_emit_detail(mut vs: LauncherViewState, c: ContactEntry, full_cl
         if hidden > 0 || mut_y + 15.0 > line_limit {
             hidden = hidden + 1
         } else {
-            view_ink_text(mut vs, ui.Rect { x: lx, y: mut_y, w, h: 15.0 }, full_clip, contact_field_label(ph.label, "Phone"), TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
+            view_ink_text(mut vs, ui.Rect { x: lx, y: mut_y, w, h: 15.0 }, full_clip, contact_field_label(ph.label, vs.pack.ui(vs.french, "Phone", "Téléphone")), TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
             view_ink_text(mut vs, ui.Rect { x: lx, y: mut_y + 15.0, w, h: 17.0 }, full_clip, ph.value, TYPE_UI, 0, 0, Ink.Text, State.Rest)
             mut_y = mut_y + 33.0
         }
@@ -87,7 +87,7 @@ priv fn contacts_emit_detail(mut vs: LauncherViewState, c: ContactEntry, full_cl
         if hidden > 0 || mut_y + 15.0 > line_limit {
             hidden = hidden + 1
         } else {
-            view_ink_text(mut vs, ui.Rect { x: lx, y: mut_y, w, h: 15.0 }, full_clip, contact_field_label(ad.label, "Address"), TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
+            view_ink_text(mut vs, ui.Rect { x: lx, y: mut_y, w, h: 15.0 }, full_clip, contact_field_label(ad.label, vs.pack.ui(vs.french, "Address", "Adresse")), TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
             mut_y = mut_y + 15.0
             for line in std.text.split(ad.value, "\n") {
                 if hidden > 0 || mut_y > line_limit {
@@ -101,7 +101,7 @@ priv fn contacts_emit_detail(mut vs: LauncherViewState, c: ContactEntry, full_cl
         }
     }
     if hidden > 0 {
-        view_ink_text(mut vs, ui.Rect { x: lx, y: card.bottom() - 24.0, w, h: 15.0 }, full_clip, "+$hidden more", TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
+        view_ink_text(mut vs, ui.Rect { x: lx, y: card.bottom() - 24.0, w, h: 15.0 }, full_clip, tr(vs.french, "+$hidden more", "+$hidden de plus"), TYPE_MICRO, 1, 0, Ink.Faint, State.Rest)
     }
 }
 
@@ -122,38 +122,43 @@ priv fn render_contacts_view(
     let cnt = cs.filtered.len()
     let win = platform.is_windows()
     let mod = if platform.is_macos() { "⌘" } else { "Ctrl" }
-    let probe = if win { "Search contact names, companies, email or phone" } else { "Search contacts…" }
+    let probe = if win {
+        if vs.french { "Rechercher un nom, une entreprise, un e-mail ou un téléphone" } else { "Search contact names, companies, email or phone" }
+    } else {
+        vs.pack.ui(vs.french, "Search contacts…", "Rechercher des contacts…")
+    }
     view_emit_mode_header(mut vs, query, query_w_pt, probe, 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
-    let button = contacts_access_label(cs.status, platform)
+    let button = contacts_access_label(cs.status, platform, vs.french)
+    let button_en = contacts_access_label(cs.status, platform)
     match cs.status {
-        ContactsStatus.Unsupported => view_emit_empty_state(mut vs, EmptyState { symbol: "person.crop.circle", headline: if win { "No Windows Contacts folder" } else { "Contacts unavailable" }, message: if win { "Add .vcf or .contact cards to your Windows Contacts folder to search them here" } else { "Contacts integration is not supported on this platform" } }, full_clip),
-        ContactsStatus.Loading => view_emit_empty_state(mut vs, EmptyState { symbol: "person.crop.circle", headline: "Loading contacts…", message: if win { "Reading your Windows Contacts folder" } else { "Reading cards from Contacts" } }, full_clip),
+        ContactsStatus.Unsupported => view_emit_empty_state(mut vs, EmptyState { symbol: "person.crop.circle", headline: if win { vs.pack.ui(vs.french, "No Windows Contacts folder", "Aucun dossier Contacts Windows") } else { vs.pack.ui(vs.french, "Contacts unavailable", "Contacts indisponibles") }, message: if win { vs.pack.ui(vs.french, "Add .vcf or .contact cards to your Windows Contacts folder to search them here", "Ajoutez des fiches .vcf ou .contact dans votre dossier Contacts Windows pour les rechercher ici") } else { vs.pack.ui(vs.french, "Contacts integration is not supported on this platform", "L’intégration Contacts n’est pas prise en charge sur cette plateforme") } }, full_clip),
+        ContactsStatus.Loading => view_emit_empty_state(mut vs, EmptyState { symbol: "person.crop.circle", headline: vs.pack.ui(vs.french, "Loading contacts…", "Chargement des contacts…"), message: if win { vs.pack.ui(vs.french, "Reading your Windows Contacts folder", "Lecture de votre dossier Contacts Windows") } else { vs.pack.ui(vs.french, "Reading cards from Contacts", "Lecture des fiches dans Contacts") } }, full_clip),
         ContactsStatus.NeedsPermission => view_emit_permission_primer(mut vs, PermissionPrimer {
-            symbol: "person.crop.circle", headline: "Allow Contacts Access",
-            detail: "Switchblade searches your contacts and shows upcoming birthdays locally.", button: button.clone(),
+            symbol: "person.crop.circle", headline: vs.pack.ui(vs.french, "Allow Contacts Access", "Autoriser l’accès aux contacts"),
+            detail: vs.pack.ui(vs.french, "Switchblade searches your contacts and shows upcoming birthdays locally.", "Switchblade recherche dans vos contacts et affiche les anniversaires à venir localement."), button: button.clone(),
         }, full_clip)
         ContactsStatus.Denied => view_emit_permission_primer(mut vs, PermissionPrimer {
-            symbol: "person.crop.circle", headline: "Contacts Access Denied",
-            detail: if win { "Windows could not read your Contacts folder. Check the folder's access, then refresh." }
-                else { "Enable Switchblade in Privacy & Security → Contacts, then return here." }, button: button.clone(),
+            symbol: "person.crop.circle", headline: vs.pack.ui(vs.french, "Contacts Access Denied", "Accès aux contacts refusé"),
+            detail: if win { vs.pack.ui(vs.french, "Windows could not read your Contacts folder. Check the folder's access, then refresh.", "Windows n’a pas pu lire votre dossier Contacts. Vérifiez l’accès au dossier, puis actualisez.") }
+                else { vs.pack.ui(vs.french, "Enable Switchblade in Privacy & Security → Contacts, then return here.", "Activez Switchblade dans Confidentialité et sécurité → Contacts, puis revenez ici.") }, button: button.clone(),
         }, full_clip)
         ContactsStatus.Restricted => view_emit_empty_state(mut vs, EmptyState {
-            symbol: "lock", headline: "Contacts Access Restricted",
-            message: "Check Screen Time restrictions or ask your administrator to allow access.",
+            symbol: "lock", headline: vs.pack.ui(vs.french, "Contacts Access Restricted", "Accès aux contacts restreint"),
+            message: vs.pack.ui(vs.french, "Check Screen Time restrictions or ask your administrator to allow access.", "Vérifiez les restrictions Temps d’écran ou demandez à votre administrateur d’autoriser l’accès."),
         }, full_clip)
         ContactsStatus.Error => view_emit_permission_primer(mut vs, PermissionPrimer {
-            symbol: "person.crop.circle", headline: "Couldn’t Load Contacts",
-            detail: if win { "Check that you can open your Contacts folder in File Explorer." }
-                else { "Check Switchblade’s access in System Settings › Privacy & Security › Contacts." }, button: button.clone(),
+            symbol: "person.crop.circle", headline: vs.pack.ui(vs.french, "Couldn’t Load Contacts", "Impossible de charger les contacts"),
+            detail: if win { vs.pack.ui(vs.french, "Check that you can open your Contacts folder in File Explorer.", "Vérifiez que vous pouvez ouvrir votre dossier Contacts dans l’Explorateur de fichiers.") }
+                else { vs.pack.ui(vs.french, "Check Switchblade’s access in System Settings › Privacy & Security › Contacts.", "Vérifiez l’accès de Switchblade dans Réglages Système › Confidentialité et sécurité › Contacts.") }, button: button.clone(),
         }, full_clip)
         ContactsStatus.Ready => {
             if cnt == 0 {
                 if query.len() > 0 {
-                    view_emit_empty_state(mut vs, EmptyState { symbol: "person.crop.circle", headline: "No matching contacts", message: "Try another name, company, email or phone" }, full_clip)
+                    view_emit_empty_state(mut vs, EmptyState { symbol: "person.crop.circle", headline: vs.pack.ui(vs.french, "No matching contacts", "Aucun contact correspondant"), message: vs.pack.ui(vs.french, "Try another name, company, email or phone", "Essayez un autre nom, une entreprise, un e-mail ou un téléphone") }, full_clip)
                 } else if cs.limited {
-                    view_emit_empty_state(mut vs, EmptyState { symbol: "person.crop.circle", headline: "No shared contacts", message: "Only contacts you share with Switchblade appear here" }, full_clip)
+                    view_emit_empty_state(mut vs, EmptyState { symbol: "person.crop.circle", headline: vs.pack.ui(vs.french, "No shared contacts", "Aucun contact partagé"), message: vs.pack.ui(vs.french, "Only contacts you share with Switchblade appear here", "Seuls les contacts que vous partagez avec Switchblade apparaissent ici") }, full_clip)
                 } else {
-                    view_emit_empty_state(mut vs, EmptyState { symbol: "person.crop.circle", headline: "No contacts", message: if win { "Your Windows Contacts folder is empty" } else { "Your contacts will appear here" } }, full_clip)
+                    view_emit_empty_state(mut vs, EmptyState { symbol: "person.crop.circle", headline: vs.pack.ui(vs.french, "No contacts", "Aucun contact"), message: if win { vs.pack.ui(vs.french, "Your Windows Contacts folder is empty", "Votre dossier Contacts Windows est vide") } else { vs.pack.ui(vs.french, "Your contacts will appear here", "Vos contacts apparaîtront ici") } }, full_clip)
                 }
             } else {
                 view_emit_split_frame(
@@ -184,11 +189,15 @@ priv fn render_contacts_view(
         }
         hints.push(FooterHint { label: open_lbl, keys: ["↵"], primary: true })
         hints.push(footer_actions_hint_for(platform))
-    } else if button.len() > 0 {
-        hints.push(FooterHint { label: button, keys: ["↵"], primary: true })
+    } else if button_en.len() > 0 {
+        hints.push(FooterHint { label: button_en, keys: ["↵"], primary: true })
         hints.push(footer_actions_hint_for(platform))
     } else {
         hints.push(footer_actions_hint_for(platform))
     }
-    view_emit_footer(mut vs, FooterLeft { symbol: "person.crop.circle", label: if cs.limited { "Contacts · Limited Access" } else { "Contacts" } }, toast, hints, full_clip)
+    let left_lbl = if cs.limited { vs.pack.ui(vs.french, "Contacts · Limited Access", "Contacts · accès limité") } else { vs.pack.label("Contacts") }
+    let right = view_emit_footer_hints(mut vs, hints, full_clip)
+    let room = right - SPINE_X - 20.0 - 16.0
+    let label = if view_text_w(left_lbl, TYPE_UI, 1) <= room { left_lbl } else { "" }
+    view_emit_footer_left(mut vs, FooterLeft { symbol: "person.crop.circle", label, mark_only: true }, toast, right, full_clip)
 }

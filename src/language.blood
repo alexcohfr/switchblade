@@ -1,0 +1,248 @@
+/// Resolve the UI language once at startup. Commands keep stable slugs and shortcuts.
+namespace switchblade
+
+priv fn tr(french: bool, en: str, fr: str) -> str {
+    if french { fr.clone() } else { en.clone() }
+}
+
+/// Screenshots and GIFs use binary steps and one decimal place above a MiB.
+priv fn file_size_label(bytes: u64, french: bool = false) -> str {
+    if bytes >= 1_048_576 {
+        let tenths = bytes / 1_048_576 * 10 + (bytes % 1_048_576 * 10 + 524_288) / 1_048_576
+        if french { "${tenths / 10},${tenths % 10} Mio" } else { "${tenths / 10}.${tenths % 10} MB" }
+    } else if bytes >= 1024 {
+        "${(bytes + 512) / 1024} ${tr(french, "KB", "Kio")}"
+    } else {
+        "$bytes ${tr(french, "B", "o")}"
+    }
+}
+
+/// Fold a two-byte Latin letter for accent-insensitive search and unit matching.
+@budget(max_heap_allocs: 0)
+priv fn french_letter(lead: u8, c: u8) -> str {
+    if lead == 0xC5 {
+        return match c {
+            0x92 | 0x93 => "oe"
+            0x81 | 0x82 => "l"
+            0x83 | 0x84 => "n"
+            0x9A | 0x9B => "s"
+            0xB8 => "y"
+            0xB9 | 0xBA | 0xBB | 0xBC | 0xBD | 0xBE | 0xBF => "z"
+            _ => ""
+        }
+    }
+    match c {
+        0x80 | 0x81 | 0x82 | 0x83 | 0x84 | 0x85 | 0xA0 | 0xA1 | 0xA2 | 0xA3 | 0xA4 | 0xA5 => "a"
+        0x86 | 0xA6 => "ae"
+        0x87 | 0xA7 => "c"
+        0x88 | 0x89 | 0x8A | 0x8B | 0xA8 | 0xA9 | 0xAA | 0xAB => "e"
+        0x8C | 0x8D | 0x8E | 0x8F | 0xAC | 0xAD | 0xAE | 0xAF => "i"
+        0x90 | 0xB0 => "d"
+        0x91 | 0xB1 => "n"
+        0x92 | 0x93 | 0x94 | 0x95 | 0x96 | 0x98 | 0xB2 | 0xB3 | 0xB4 | 0xB5 | 0xB6 | 0xB8 => "o"
+        0x99 | 0x9A | 0x9B | 0x9C | 0xB9 | 0xBA | 0xBB | 0xBC => "u"
+        0x9D | 0xBD | 0xBF => "y"
+        0x9E | 0xBE => "th"
+        0x9F => "ss"
+        _ => ""
+    }
+}
+
+priv fn french_fold(raw: str) -> str {
+    let out = std.bytes.Bytes.with_capacity(raw.len())
+    let i: u64 = 0
+    while i < raw.len() {
+        let b = raw.byte(i)
+        if (b == 0xC3 || b == 0xC5) && i + 1 < raw.len() {
+            let letter = french_letter(b, raw.byte(i + 1))
+            if letter.len() > 0 {
+                out.push_str(letter)
+                i += 2
+                continue
+            }
+        }
+        out.push_byte(std.text.ascii_lower(b))
+        i += 1
+    }
+    bytes_into_str(out)
+}
+
+/// Accept BCP 47 tags and POSIX locales without mistaking a region (en_FR) for a language.
+priv fn language_is_french(tag: str) -> bool {
+    let s = std.text.lower(std.text.trim(tag))
+    s == "fr" || s.starts_with("fr-") || s.starts_with("fr_") || s.starts_with("fr.") || s.starts_with("fr@")
+}
+
+priv fn launcher_locale(platform: Platform, offscreen: bool) -> str needs { System, std.sys.Env } {
+    let forced = std.os.env("SWITCHBLADE_LANGUAGE") ?? ""
+    if forced.len() > 0 { return forced }
+    // Screenshots and simulations are reproducible regardless of the developer's desktop.
+    if offscreen { return "en" }
+    if !platform.is_linux() { return System.ui_language() }
+    for key in ["LC_ALL", "LC_MESSAGES", "LANG"] {
+        let value = std.os.env(key) ?? ""
+        if value.len() > 0 { return value }
+    }
+    "en"
+}
+
+@derive(Copy)
+pub enum NumberFormat { Default, Point, Comma, CommaDotGroups }
+
+pub fn NumberFormat.comma(format: NumberFormat) -> bool {
+    format is .Comma || format is .CommaDotGroups
+}
+
+/// The desktop's number preferences are independent of its UI language. Keep region
+/// hints for deterministic demos and machines without a usable numeric locale.
+priv fn language_numbers(locale: str, system: NumberFormat) -> NumberFormat {
+    if !(system is .Default) { return system }
+    let tag = std.text.replace(std.text.lower(std.text.trim(locale)), "_", "-")
+    let base = std.text.split(std.text.split(tag, ".")[0], "@")[0]
+    match base {
+        "es-mx" | "es-419" | "es-us" | "de-ch" => .Point
+        "es" | "es-es" | "de" | "de-de" => .CommaDotGroups
+        _ => .Default
+    }
+}
+
+/// FooterHint.label doubles as the action identifier. Translate the caption only.
+priv fn footer_caption(french: bool, label: str) -> str {
+    if !french { return label.clone() }
+    match label {
+        "Add" => "Ajouter"
+        "Ask" => "Demander"
+        "Back" => "Retour"
+        "Cancel" | "Undo" => "Annuler"
+        "Change" => "Modifier"
+        "Change Hotkey" => "Modifier le raccourci"
+        "Choose" => "Choisir"
+        "Choose App" => "Choisir une application"
+        "Clear" => "Effacer"
+        "Close" => "Fermer"
+        "Complete" => "Compléter"
+        "Confirm" => "Confirmer"
+        "Connect" => "Connecter"
+        "Continue" => "Continuer"
+        "Continue in Chat" => "Poursuivre la discussion"
+        "Convert" => "Convertir"
+        "Copy" => "Copier"
+        "Copy All" => "Tout copier"
+        "Copy Def" => "Copier la définition"
+        "Copy Email" => "Copier l’adresse e-mail"
+        "Copy Field" => "Copier le champ"
+        "Copy GIF" => "Copier le GIF"
+        "Copy Origin" => "Copier l’étymologie"
+        "Copy Phone" => "Copier le numéro"
+        "Copy URL" => "Copier le lien"
+        "Create" => "Créer"
+        "Create Event" => "Créer un événement"
+        "Deck" => "Pile"
+        "Define" => "Définir"
+        "Delete" => "Supprimer"
+        "Delete Alias" => "Supprimer l’alias"
+        "Delete Hotkey" => "Supprimer le raccourci"
+        "Dictionary" => "Dictionnaire"
+        "Disconnect" => "Déconnecter"
+        "Dismiss" => "Fermer"
+        "Done" => "Terminé"
+        "Drop" => "Retirer"
+        "Edit" => "Modifier"
+        "Edit Alias" => "Modifier l’alias"
+        "Enter Password" => "Saisir le mot de passe"
+        "Etymology" => "Étymologie"
+        "Explore" => "Explorer"
+        "Finish" => "Terminer"
+        "Focus" => "Activer"
+        "Follow" => "Suivre"
+        "Force Quit" => "Forcer à quitter"
+        "Get OpenCode" => "Installer OpenCode"
+        "Hide" => "Masquer"
+        "Inspect" => "Inspecter"
+        "Join" => "Rejoindre"
+        "List" => "Liste"
+        "Look Up" => "Rechercher"
+        "Make a Combo…" => "Créer une combinaison…"
+        "Mark" => "Marquer"
+        "Minimize" => "Réduire"
+        "Move" => "Déplacer"
+        "Move to Trash" | "Move to Recycle Bin" => "Mettre à la corbeille"
+        "New Line" => "Nouvelle ligne"
+        "Next" => "Suivant"
+        "Next Field" => "Champ suivant"
+        "Open" => "Ouvrir"
+        "Open Settings" => "Ouvrir les réglages"
+        "Open Switchblade" => "Ouvrir Switchblade"
+        "Open OpenCode" => "Ouvrir OpenCode"
+        "Open in OpenCode" => "Ouvrir dans OpenCode"
+        "Paste" => "Coller"
+        "Paste Next" => "Coller le suivant"
+        "Play" => "Lire"
+        "Play / Pause" => "Lecture / Pause"
+        "Presets" => "Préréglages"
+        "Press" => "Appuyer"
+        "Preview" | "Quick Look" => "Aperçu"
+        "Processes" => "Processus"
+        "Queue 1 Match" => "Ajouter le résultat"
+        "Quit" => "Quitter"
+        "Quit & Deep Clean" => "Quitter et nettoyer"
+        "Quit & Move to Trash" | "Quit & Move to Recycle Bin" => "Quitter et mettre à la corbeille"
+        "Quit & Uninstall Cask" => "Quitter et désinstaller le cask"
+        "Release to Switch" => "Relâcher pour basculer"
+        "Reload" => "Recharger"
+        "Remove" => "Retirer"
+        "Remove Last" => "Retirer le dernier"
+        "Reorder" => "Réorganiser"
+        "Reset" => "Réinitialiser"
+        "Restart" => "Redémarrer"
+        "Resume" => "Reprendre"
+        "Retry" => "Réessayer"
+        "Reveal" => "Afficher"
+        "Review Event" => "Vérifier l’événement"
+        "Run" => "Exécuter"
+        "Run Again" => "Relancer"
+        "Run Test" => "Lancer le test"
+        "Save" => "Enregistrer"
+        "Save…" => "Enregistrer…"
+        "Save Combo" => "Enregistrer la combinaison"
+        "Save Event" => "Enregistrer l’événement"
+        "Scan Again" => "Relancer l’analyse"
+        "Search" => "Rechercher"
+        "Search City" => "Rechercher une ville"
+        "Select" => "Sélectionner"
+        "Select City" => "Choisir la ville"
+        "Send" => "Envoyer"
+        "Settings" => "Réglages"
+        "Show" => "Afficher"
+        "Show in Finder" => "Afficher dans le Finder"
+        "Sink" => "Mettre en fin de pile"
+        "Skip for Now" => "Plus tard"
+        "Sort by CPU" => "Trier par processeur"
+        "Sort by Memory" => "Trier par mémoire"
+        "Stack" => "Empiler"
+        "Start" => "Démarrer"
+        "Start OpenCode" => "Démarrer OpenCode"
+        "Start Preset" => "Lancer le préréglage"
+        "Start Timer" => "Lancer le minuteur"
+        "Steer" => "Guider"
+        "Stop" => "Arrêter"
+        "Swap" => "Inverser"
+        "Switch" => "Basculer"
+        "Tab" => "Onglet"
+        "Thesaurus" => "Synonymes"
+        "Thread" => "Discussion"
+        "Toggle" => "Basculer"
+        "Translate" => "Traduire"
+        "Turn Off" => "Désactiver"
+        "Turn On" => "Activer"
+        "Uninstall" => "Désinstaller"
+        "Uninstall Cask" => "Désinstaller le cask"
+        "Uninstall & Deep Clean" => "Désinstaller et nettoyer"
+        "Unmark" => "Démarquer"
+        _ => {
+            if label.starts_with("Queue Top ") { return "Ajouter les ${label[10..]} premiers" }
+            if label.starts_with("Queue ") && label.ends_with(" Matches") { return "Ajouter ${label[6..(label.len() - 8)]} résultats" }
+            label.clone()
+        }
+    }
+}

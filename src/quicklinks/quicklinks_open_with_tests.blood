@@ -86,23 +86,23 @@ test "quicklinks.tsv app column round-trips, overrides a built-in, and drops fla
 
 test "quicklinks_upsert stores a cleaned app and rejects one that starts with a dash" {
     let base = builtin_quicklinks()
-    let (added, err) = quicklinks_upsert(base, "", QuicklinkInput { keyword: "docs", name: "Docs", url: "docs.example.com", symbol: "book", app: " Arc\t" })
+    let (added, err) = quicklinks_upsert(base, "", QuicklinkInput { keyword: "docs", name: "Docs", url: "docs.example.com", symbol: "book", app: " Arc\t" }, false)
     assert err == ""
     let docs = qow_find(added, "docs")
     assert docs.keyword_lower == "docs"
     assert docs.app == "Arc"
     assert docs.url == "https://docs.example.com"
 
-    let (cleared, err2) = quicklinks_upsert(added, "docs", QuicklinkInput { keyword: "docs", name: "Docs", url: "https://docs.example.com", symbol: "book", app: "" })
+    let (cleared, err2) = quicklinks_upsert(added, "docs", QuicklinkInput { keyword: "docs", name: "Docs", url: "https://docs.example.com", symbol: "book", app: "" }, false)
     assert err2 == ""
     let docs2 = qow_find(cleared, "docs")
     assert docs2.keyword_lower == "docs"
     assert docs2.app == ""
 
-    let (same, err3) = quicklinks_upsert(base, "", QuicklinkInput { keyword: "docs", name: "Docs", url: "https://docs.example.com", symbol: "book", app: "--args" })
+    let (same, err3) = quicklinks_upsert(base, "", QuicklinkInput { keyword: "docs", name: "Docs", url: "https://docs.example.com", symbol: "book", app: "--args" }, false)
     assert err3 == "App name cannot start with -"
     assert same.len() == base.len()
-    assert quicklink_validate(QuicklinkInput { keyword: "docs", name: "Docs", url: "https://docs.example.com", app: "Safari" }) == ""
+    assert quicklink_validate(QuicklinkInput { keyword: "docs", name: "Docs", url: "https://docs.example.com", app: "Safari" }, false) == ""
 }
 
 /// One 11-column Windows catalog row: a Start Menu `.lnk` (`path`) whose canonical target is
@@ -422,8 +422,8 @@ test "demo quicklinks add made-up links that open in a named app and toast the a
     let board = qow_find(links, "board")
     assert board.keyword_lower == "board"
     assert board.app == "Firefox"
-    assert quicklink_opened_toast(docs) == "Opened Blood Docs in Safari"
-    assert quicklink_opened_toast(links[0]) == "Opened Google"
+    assert quicklink_opened_toast(docs, false) == "Opened Blood Docs in Safari"
+    assert quicklink_opened_toast(links[0], false) == "Opened Google"
 }
 
 test "Quicklinks detail names the app a link opens in and the editor shows the Open With field" {

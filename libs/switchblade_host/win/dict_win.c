@@ -26,6 +26,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <wchar.h>
+#include "language_win.h"
+#include "../dict_fr.h"
 
 #define DICT_EV_MENU 9u
 #define DICT_MENU_READY 309
@@ -123,6 +125,21 @@ static bool dict_clean_word(const uint8_t *q, uint64_t len, char *word, size_t w
             any = true;
             continue;
         }
+        // Keep French letters as UTF-8 for both the URL encoder and the wide cache path.
+        if ((c == 0xc3 || c == 0xc5) && i + 1 < len && o + 2 < word_cap && s + 2 < slug_cap) {
+            unsigned char b = q[++i];
+            if (c == 0xc3) {
+                if (b < 0x80 || b > 0xbf || b == 0x97 || b == 0xb7) return false;
+                if (b <= 0x9e) b += 0x20;
+            } else if (b == 0x92 || b == 0x93) b = 0x93; // Œ, œ
+            else if (b == 0xb8) { c = 0xc3; b = 0xbf; } // Ÿ
+            else return false;
+            word[o++] = slug[s++] = (char)c;
+            word[o++] = slug[s++] = (char)b;
+            prev_sp = false;
+            any = true;
+            continue;
+        }
         return false;
     }
     while (o > 0 && word[o - 1] == ' ') o--;
@@ -153,7 +170,7 @@ static bool dict_cache_path(const char *slug, char *out, size_t cap) {
     if (!slug || !slug[0] || !out || cap == 0) return false;
     char dir[1600];
     if (!dict_cache_dir(dir, sizeof(dir))) return false;
-    int w = snprintf(out, cap, "%s\\%s.tsv", dir, slug);
+    int w = snprintf(out, cap, "%s\\%s%s.tsv", dir, sb_win_french() ? "fr." : "", slug);
     return w > 0 && (size_t)w < cap;
 }
 
@@ -748,6 +765,23 @@ static DWORD WINAPI dict_worker(LPVOID param) {
     char enc[256];
     dict_urlencode(j->word, enc, sizeof(enc));
     char u_def[384], u_syn[384], u_wik[640], u_sug[384];
+    char out[DICT_TSV_CAP];
+    size_t out_len = 0;
+    bool ok = false;
+    if (sb_win_french()) {
+        snprintf(u_wik, sizeof(u_wik), DICT_FR_URL, enc);
+        char *json = dict_http_get(u_wik, DICT_HTTP_MAX_WIK, NULL);
+        char extract[DICT_HTTP_MAX_WIK + 1u];
+        if (json && dict_json_str(json, "extract", extract, sizeof(extract)))
+            out_len = dict_fr_tsv(j->word, extract, out, sizeof(out));
+        free(json);
+        ok = out_len > 0;
+        if (!ok) {
+            memcpy(out, DICT_FR_MISS, sizeof(DICT_FR_MISS));
+            out_len = sizeof(DICT_FR_MISS) - 1u;
+        }
+        goto finish;
+    }
     snprintf(u_def, sizeof(u_def), "https://api.dictionaryapi.dev/api/v2/entries/en/%s", enc);
     snprintf(u_syn, sizeof(u_syn), "https://api.datamuse.com/words?ml=%s&max=20", enc);
     snprintf(u_wik, sizeof(u_wik),
@@ -763,9 +797,7 @@ static DWORD WINAPI dict_worker(LPVOID param) {
     (void)syn_len;
     (void)wik_len;
 
-    char out[DICT_TSV_CAP];
-    size_t out_len = 0;
-    bool ok = dict_build_ok(j->word, def_json, syn_json, wik_json, out, sizeof(out), &out_len);
+    ok = dict_build_ok(j->word, def_json, syn_json, wik_json, out, sizeof(out), &out_len);
     if (!ok) {
         size_t sug_len = 0;
         char *sug_json = dict_http_get(u_sug, DICT_HTTP_MAX_SUG, &sug_len);
@@ -778,6 +810,7 @@ static DWORD WINAPI dict_worker(LPVOID param) {
     free(syn_json);
     free(wik_json);
 
+finish:
     if (ok && out_len > 0) {
         dict_write_cache(j->slug, out, out_len);
         dict_mem_put(j->word, out, out_len);

@@ -10,17 +10,17 @@ priv fn app_storage_mark(mut st: LauncherState, now_ns: u64) {
     let target = storage_selected(p, st.selected) ?? return ()
     let item = p.rows[target.row].item
     let path = storage_local_path(storage_target_path(p, target))
-    let msg = if st.storage.cleanup.index(path) is .Some { st.storage.cleanup.toggle(path, item) }
-        else if p.status != StorageStatus.Ready { "Wait for the scan to finish" }
-        else if st.is_live() && item.inode == 0 { "This item is protected" }
-        else { st.storage.cleanup.toggle(path, item) }
+    let msg = if st.storage.cleanup.index(path) is .Some { st.storage.cleanup.toggle(path, item, st.french) }
+        else if p.status != StorageStatus.Ready { st.pack.ui(st.french, "Wait for the scan to finish", "Attendez la fin de l’analyse") }
+        else if st.is_live() && item.inode == 0 { st.pack.ui(st.french, "This item is protected", "Cet élément est protégé") }
+        else { st.storage.cleanup.toggle(path, item, st.french) }
     st.storage.page.track_selection = true
     app_set_toast(mut st, msg, now_ns)
 }
 
 priv fn app_storage_review(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, now_ns: u64) needs { System } {
     if st.storage.cleanup.marks.len() == 0 {
-        app_set_toast(mut st, "Mark an item with ⌘D first", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Mark an item with ⌘D first", "Marquez d’abord un élément avec ⌘D"), now_ns)
         return ()
     }
     if st.storage.cleanup.reviewing { return }
@@ -66,10 +66,10 @@ priv fn app_storage_confirm(mut st: LauncherState, mut vs: LauncherViewState, ho
     let c = st.storage.cleanup
     if !c.reviewing || c.moving || c.marks.len() == 0 { return }
     if !st.is_live() {
-        let label = c.label()
+        let label = c.label(st.french)
         st.storage.cleanup.marks.clear()
         app_storage_resume(mut st, mut vs, host)
-        app_set_toast(mut st, "Demo: would move $label to Trash", now_ns)
+        app_set_toast(mut st, tr(st.french, "Demo: would move $label to Trash", "Démo : déplacerait $label vers la corbeille"), now_ns)
         return ()
     }
     // A command queued before the review was ever painted cannot confirm.
@@ -77,7 +77,7 @@ priv fn app_storage_confirm(mut st: LauncherState, mut vs: LauncherViewState, ho
     let records = c.records()
     let request = if records.len() > 0 { host_storage_trash(host, records) } else { 0 }
     if request == 0 {
-        app_set_toast(mut st, "Can’t start the move. Rescan and try again.", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Can’t start the move. Rescan and try again.", "Impossible de lancer le déplacement. Relancez l’analyse et réessayez."), now_ns)
         return ()
     }
     st.storage.request = request
@@ -94,16 +94,18 @@ priv fn app_storage_receipt(mut st: LauncherState, mut vs: LauncherViewState, ho
     if moved > 0 {
         vs.storage = StorageMotion {}
         if st.storage.page.path.len() == 0 {
-            st.storage.page = StoragePage { path: storage_home(st), title: "Home" }
+            st.storage.page = StoragePage { path: storage_home(st), title: storage_root_title(false, st.french, st.pack) }
             app_set_query_plain(mut st, "")
             st.input.query_w = 0.0
         }
     }
     if left == 0 {
         app_storage_resume(mut st, mut vs, host)
-        app_set_toast(mut st, "Moved $moved to Trash", now_ns)
+        let fr = if moved == 1 { "1 élément déplacé vers la corbeille" } else { "$moved éléments déplacés vers la corbeille" }
+        app_set_toast(mut st, tr(st.french, "Moved $moved to Trash", fr), now_ns)
     } else {
-        app_set_toast(mut st, "$moved moved · $left couldn’t be moved", now_ns)
+        let fr = if moved == 1 { "1 déplacé · $left en échec" } else { "$moved déplacés · $left en échec" }
+        app_set_toast(mut st, tr(st.french, "$moved moved · $left couldn’t be moved", fr), now_ns)
     }
 }
 
@@ -117,7 +119,7 @@ priv fn app_storage_review_key(mut st: LauncherState, mut vs: LauncherViewState,
     } else if mods.only_cmd() && key == KEY_RETURN {
         app_storage_confirm(mut st, mut vs, host, now_ns)
     } else if key == KEY_RETURN {
-        app_set_toast(mut st, "Press ⌘↵ to move the marked items to Trash", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Press ⌘↵ to move the marked items to Trash", "Appuyez sur ⌘↵ pour mettre les éléments marqués à la corbeille"), now_ns)
     } else if NavStep.for_key(key, mods) is .Some {
         let lv = storage_review_viewport(st.storage.cleanup.marks.len())
         app_step_list(mut st, mut vs, lv, key, mods, now_ns)

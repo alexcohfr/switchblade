@@ -107,10 +107,10 @@ priv fn lc_emit_site_icon(mut vs: LauncherViewState, r: ui.Rect, clip: ui.Rect, 
     }
 }
 
-priv fn lc_status_footer(m: LinkPreview, fallback_right: str) -> str {
+priv fn lc_status_footer(m: LinkPreview, fallback_right: str, french: bool) -> str {
     match m.status {
-        LinkPreviewStatus.Pending => "Fetching preview…",
-        LinkPreviewStatus.Failed => "Preview unavailable",
+        LinkPreviewStatus.Pending => tr(french, "Fetching preview…", "Chargement de l’aperçu…"),
+        LinkPreviewStatus.Failed => tr(french, "Preview unavailable", "Aperçu indisponible"),
         LinkPreviewStatus.LocalOnly | LinkPreviewStatus.Ready => fallback_right.clone(),
     }
 }
@@ -164,7 +164,7 @@ priv fn lc_emit_tweet(mut vs: LauncherViewState, m: LinkPreview, clip: ui.Rect) 
         view_emit_icon(mut vs, s, clip, "bubble.left", ICON_SF_SYMBOL, 0, 11.0, IconTint.Role { ink: Ink.Faint, state: State.Rest })
         view_ink_text(mut vs, s.offset(16.0, -2.0).with_w(46.0).with_h(16.0), clip, m.stat_c, TYPE_MICRO, 0, 0, Ink.Faint, State.Rest)
     }
-    let right_lbl = lc_status_footer(m, m.date_label)
+    let right_lbl = lc_status_footer(m, m.date_label, vs.french)
     if right_lbl.len() > 0 {
         view_ink_text(mut vs, lc_right_align(150.0, LC_FOOT_Y, 16.0), clip, right_lbl, TYPE_MICRO, 0, 2, Ink.Faint, State.Rest)
     }
@@ -190,7 +190,7 @@ priv fn lc_emit_github(mut vs: LauncherViewState, m: LinkPreview, headless: bool
         let body = if m.body.len() > 0 {
             m.body.clone()
         } else if m.status is LinkPreviewStatus.Ready | LinkPreviewStatus.Failed {
-            "GitHub repository · press $open_key to open in browser"
+            tr(vs.french, "GitHub repository · press $open_key to open in browser", "Dépôt GitHub · $open_key pour ouvrir dans le navigateur")
         } else {
             ""
         }
@@ -238,7 +238,7 @@ priv fn lc_emit_github(mut vs: LauncherViewState, m: LinkPreview, headless: bool
         if m.stat_c.len() > 0 {
             view_ink_text(mut vs, ui.Rect { x: fx, y: LC_FOOT_Y, w: 96.0, h: 16.0 }, clip, m.stat_c, TYPE_MICRO, 0, 0, Ink.Faint, State.Rest)
         }
-        let right_lbl = lc_status_footer(m, m.author)
+        let right_lbl = lc_status_footer(m, m.author, vs.french)
         if right_lbl.len() > 0 {
             view_ink_text(mut vs, lc_right_align(140.0, LC_FOOT_Y, 16.0), clip, right_lbl, TYPE_MICRO, 0, 2, Ink.Faint, State.Rest)
         }
@@ -257,7 +257,7 @@ priv fn lc_emit_github(mut vs: LauncherViewState, m: LinkPreview, headless: bool
         } else if m.stat_c.len() > 0 {
             view_ink_text(mut vs, mid_r, clip, m.stat_c, TYPE_MICRO, 0, 0, Ink.Faint, State.Rest)
         }
-        let right_lbl = lc_status_footer(m, m.date_label)
+        let right_lbl = lc_status_footer(m, m.date_label, vs.french)
         if right_lbl.len() > 0 {
             view_ink_text(mut vs, lc_right_align(150.0, LC_FOOT_Y, 16.0), clip, right_lbl, TYPE_MICRO, 0, 2, Ink.Faint, State.Rest)
         }
@@ -266,7 +266,7 @@ priv fn lc_emit_github(mut vs: LauncherViewState, m: LinkPreview, headless: bool
             view_emit_icon(mut vs, ui.Rect { x: fx, y: LC_FOOT_Y + 2.0, w: 12.0, h: 12.0 }, clip, "bubble.left", ICON_SF_SYMBOL, 0, 11.0, IconTint.Role { ink: Ink.Faint, state: State.Rest })
             view_ink_text(mut vs, ui.Rect { x: fx + 16.0, y: LC_FOOT_Y, w: 120.0, h: 16.0 }, clip, m.stat_a, TYPE_MICRO, 0, 0, Ink.Faint, State.Rest)
         }
-        let right_lbl = lc_status_footer(m, m.author)
+        let right_lbl = lc_status_footer(m, m.author, vs.french)
         if right_lbl.len() > 0 {
             view_ink_text(mut vs, lc_right_align(140.0, LC_FOOT_Y, 16.0), clip, right_lbl, TYPE_MICRO, 0, 2, Ink.Faint, State.Rest)
         }
@@ -317,7 +317,7 @@ priv fn lc_emit_video(mut vs: LauncherViewState, m: LinkPreview, headless: bool,
     lc_emit_meta_rule(mut vs, clip)
     lc_emit_site_icon(mut vs, ui.Rect { x: LC_INNER_X, y: LC_FOOT_Y + 1.0, w: 14.0, h: 14.0 }, clip, "youtube.com", "play.fill", headless)
     view_ink_text(mut vs, ui.Rect { x: LC_INNER_X + 18.0, y: LC_FOOT_Y, w: 150.0, h: 16.0 }, clip, m.domain, TYPE_MICRO, 0, 0, Ink.Faint, State.Rest)
-    let right_lbl = lc_status_footer(m, if m.stat_a.len() > 0 { m.stat_a } else { m.date_label })
+    let right_lbl = lc_status_footer(m, if m.stat_a.len() > 0 { m.stat_a } else { m.date_label }, vs.french)
     if right_lbl.len() > 0 {
         view_ink_text(mut vs, lc_right_align(180.0, LC_FOOT_Y, 16.0), clip, right_lbl, TYPE_MICRO, 0, 2, Ink.Faint, State.Rest)
     }
@@ -331,7 +331,7 @@ priv fn lc_emit_article(mut vs: LauncherViewState, m: LinkPreview, headless: boo
         lc_emit_site_icon(mut vs, meta.with_w(16.0), clip, m.domain, "globe", headless)
         let sn_fit = lc_truncate_fit(if m.site_name.len() > 0 { m.site_name } else { m.domain }, meta.w, TYPE_MICRO, 1)
         view_ink_text(mut vs, meta.offset(20.0, 0.0), clip, sn_fit, TYPE_MICRO, 1, 0, Ink.Quiet, State.Rest)
-        let right_top = lc_status_footer(m, m.domain)
+        let right_top = lc_status_footer(m, m.domain, vs.french)
         view_ink_text(mut vs, lc_right_align(160.0, meta.y, 16.0), clip, lc_truncate_fit(right_top, 160.0, TYPE_MICRO, 0), TYPE_MICRO, 0, 2, Ink.Faint, State.Rest)
         let tlines = lc_wrap_lines(m.title, 2, LC_INNER_W, TYPE_HEADLINE, 2)
         let tline = ui.Rect { x: LC_INNER_X, y: meta.y + 22.0, w: LC_INNER_W, h: 20.0 }
@@ -374,7 +374,7 @@ priv fn lc_emit_article(mut vs: LauncherViewState, m: LinkPreview, headless: boo
         let body = if m.body.len() > 0 {
             m.body.clone()
         } else if m.status is LinkPreviewStatus.Failed {
-            "↵ Paste · $open_key Open in Browser"
+            tr(vs.french, "↵ Paste · $open_key Open in Browser", "↵ Coller · $open_key Ouvrir dans le navigateur")
         } else {
             ""
         }
@@ -395,7 +395,7 @@ priv fn lc_emit_article(mut vs: LauncherViewState, m: LinkPreview, headless: boo
         } else if m.stat_b.len() > 0 {
             view_ink_text(mut vs, lf_r, clip, m.stat_b, TYPE_MICRO, 0, 0, Ink.Quiet, State.Rest)
         }
-        let right_lbl = lc_status_footer(m, if m.author.len() > 0 { m.author } else { m.domain })
+        let right_lbl = lc_status_footer(m, if m.author.len() > 0 { m.author } else { m.domain }, vs.french)
         if right_lbl.len() > 0 {
             view_ink_text(mut vs, lc_right_align(160.0, LC_FOOT_Y, 16.0), clip, lc_truncate_fit(right_lbl, 160.0, TYPE_MICRO, 0), TYPE_MICRO, 0, 2, Ink.Faint, State.Rest)
         }

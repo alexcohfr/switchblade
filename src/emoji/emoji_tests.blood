@@ -215,6 +215,9 @@ test "shortcode detection accepts colon words and rejects bare colons or spaces"
     assert is_emoji_shortcode_query(":thumbs_up")
     assert is_emoji_shortcode_query(":thumbs-up")
     assert is_emoji_shortcode_query(":A1")
+    assert is_emoji_shortcode_query(":café")
+    assert is_emoji_shortcode_query(":cœur:")
+    assert !is_emoji_shortcode_query(":café!")
 
     assert !is_emoji_shortcode_query("")
     assert !is_emoji_shortcode_query(":")
@@ -594,4 +597,79 @@ test "double-hyphen :--: and :-- shortcodes find Em Dash without breaking hyphen
     let td_dbl = search_emojis(cat, ":thumbs--down:", usage, 0, 12)
     assert td_dbl.len() >= 1 && cat[td_dbl[0].emoji_idx].glyph == "👎"
     assert search_emojis(cat, ":-:", usage, 0, 12).len() == 0
+}
+test "French synonyms find emoji bilingually while English ranking stays intact" {
+    let cat = builtin_emojis()
+    let usage = UsageStore.new()
+    assert emoji_test_top_glyph(cat, "fire") == "🔥"
+    assert emoji_test_top_glyph(cat, "heart") == "❤️"
+    assert emoji_test_top_glyph(cat, "feu") == "🔥"
+    assert emoji_test_top_glyph(cat, "coeur") == "❤️"
+    assert emoji_test_top_glyph(cat, "cœur") == "❤️"
+    assert emoji_test_has_glyph(cat, search_emojis(cat, "amour", usage, 1000, 50), "😍")
+    assert emoji_test_has_glyph(cat, search_emojis(cat, "rire", usage, 1000, 50), "😂")
+    // "rire" maps to laugh: a laughing face leads both the word and the :rire Root shortcode.
+    let rire = search_emojis(cat, "rire", usage, 1000, 50)
+    let rire_top = cat[rire[0].emoji_idx].glyph.clone()
+    assert rire_top == "😂" || rire_top == "🤣"
+    let rire_sc = search_emojis(cat, ":rire", usage, 1000, 50)
+    assert cat[rire_sc[0].emoji_idx].glyph == rire_top
+    assert emoji_test_has_glyph(cat, search_emojis(cat, "merci", usage, 1000, 50), "🙏")
+    assert emoji_test_has_glyph(cat, search_emojis(cat, "bonne chance", usage, 1000, 50), "🍀")
+    assert emoji_test_has_glyph(cat, search_emojis(cat, "anniversaire", usage, 1000, 50), "🎂")
+
+    // Both cat glyphs are below the last English match, even when they share the same score.
+    let chat = search_emojis(cat, "chat", usage, 1000, 50)
+    let english = emoji_search_en(cat, "chat", usage, 1000, 50, false)
+    assert english.len() > 0 && chat[0].emoji_idx == english[0].emoji_idx
+    let cat_rank = emoji_test_rank(cat, chat, "🐱")
+    assert cat_rank >= english.len() && cat_rank < chat.len() && chat[english.len() - 1].score > chat[cat_rank].score
+    assert search_emojis(cat, "zzzzzz", usage, 1000, 10).len() == 0
+
+    assert emoji_category_name(EmojiCategory.Hearts, true) == "Cœurs"
+    assert emoji_category_name(EmojiCategory.Hearts) == "Hearts"
+    let lv = emoji_list_viewport_sectioned(20, false, 3, true)
+    assert lv.sections[0].title == "Favoris" && lv.sections[1].title == "Tous"
+    assert emoji_list_viewport_sectioned(20, false, 3).sections[0].title == "Favorites"
+}
+
+test "French catalog translates built-in display names and keeps English search and custom combos" {
+    let en = emoji_catalog_with_combos(EmojiComboStore.starter())
+    let fr = emoji_catalog_with_combos(EmojiComboStore.starter(), true)
+    assert fr.len() == en.len()
+
+    let laugh = for i: u64 in 0..fr.len() { if fr[i].glyph == "🤣" { break i } } else { 9999 }
+    assert laugh < fr.len() && fr[laugh].name == "Se roulant par terre de rire"
+    assert en[laugh].name == "Rolling on the Floor Laughing"
+    // English search indices stay identical while the display name changes.
+    assert fr[laugh].name_lower == en[laugh].name_lower && fr[laugh].name_compact == en[laugh].name_compact
+    assert fr[laugh].keywords == en[laugh].keywords && (fr[laugh].search_mask & en[laugh].search_mask) == en[laugh].search_mask
+
+    // Both Unicode symbols and the extended catalog have French names.
+    let cmd = for i: u64 in 0..fr.len() { if fr[i].glyph == "⌘" { break i } } else { 9999 }
+    assert cmd < fr.len() && fr[cmd].name == "Touche Commande" && en[cmd].name == "Command Key"
+    let bat = for i: u64 in 0..fr.len() { if fr[i].glyph == "🦇" { break i } } else { 9999 }
+    assert bat < fr.len() && fr[bat].name == "Chauve-souris" && en[bat].name == "Bat"
+    assert emoji_test_top_glyph(fr, ":chauve-souris") == "🦇"
+    assert emoji_test_top_glyph(fr, ":café") == "☕"
+    let starter = EmojiComboStore.starter()
+    for i in 0..starter.items.len() {
+        let tile = fr[fr.len() - starter.items.len() + i]
+        assert tile.category == EmojiCategory.Combos && tile.name == starter.items[i].name
+    }
+
+    // English ranking is unchanged on the French catalog.
+    let usage = UsageStore.new()
+    let en_laugh = search_emojis(en, "laugh", usage, 1000, 10)
+    let fr_laugh = search_emojis(fr, "laugh", usage, 1000, 10)
+    assert en_laugh.len() > 0 && fr_laugh.len() == en_laugh.len()
+    assert fr[fr_laugh[0].emoji_idx].glyph == en[en_laugh[0].emoji_idx].glyph
+
+    // Editing combos refreshes the catalog while keeping the French built-in names and custom names.
+    let edited = EmojiComboStore {}
+    EmojiComboStore.put(mut edited, "🐶☕", "Mon combo")
+    emoji_catalog_set_combos(mut fr, edited)
+    assert fr[laugh].name == "Se roulant par terre de rire" && fr[cmd].name == "Touche Commande"
+    let last = fr[fr.len() - 1]
+    assert last.category == EmojiCategory.Combos && last.name == "Mon combo"
 }

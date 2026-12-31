@@ -396,7 +396,7 @@ priv fn app_pin_drag_up(mut st: LauncherState, mut vs: LauncherViewState, host: 
         vs.pin_drag = PinDrag {}
         app_place_pin(mut st, mut vs, host, from, slot, snap, now_ns)
         vs.row_flip.hold(st.panel.reduced_motion, now_ns)
-        if joined { app_set_toast(mut st, "Pinned $title", now_ns) }
+        if joined { app_set_toast(mut st, tr(st.french, "Pinned $title", "Épinglé : $title"), now_ns) }
     }
 }
 
@@ -455,8 +455,8 @@ priv fn push_pin_moves(mut out: Vec<RowAction>, st: LauncherState) {
     let at = for i: u64 in 0..out.len() { if out[i].kind is RowActionKind.ToggleFavorite { break i } } else { return () }
     let leads = out[at].divider_before
     let moves: Vec<RowAction> = []
-    if st.selected > 0 { moves.push(act_make(RowActionKind.MoveFavoriteUp, "Move Up in Favorites", "arrow.up", "⌘⇧↑")) }
-    if st.selected + 1 < (root_pin_run(st.rows) ?? 0) { moves.push(act_make(RowActionKind.MoveFavoriteDown, "Move Down in Favorites", "arrow.down", "⌘⇧↓")) }
+    if st.selected > 0 { moves.push(act_bi(st.french, RowActionKind.MoveFavoriteUp, ("Move Up in Favorites", "Monter dans les favoris"), "arrow.up", "⌘⇧↑", "move up favorite pin monter epingler favoris")) }
+    if st.selected + 1 < (root_pin_run(st.rows) ?? 0) { moves.push(act_bi(st.french, RowActionKind.MoveFavoriteDown, ("Move Down in Favorites", "Descendre dans les favoris"), "arrow.down", "⌘⇧↓", "move down favorite pin descendre epingler favoris")) }
     if moves.len() == 0 { return () }
     if leads {
         out[at].divider_before = false

@@ -30,8 +30,8 @@ priv fn app_snippet_preview_ctx(st: LauncherState, now_s: i64) -> SnippetExpandC
 
 priv const SNIPPET_HUD_TOAST_MS: u64 = 2400
 
-priv fn snippet_clip_toast(base: str, truncated: bool) -> str {
-    if truncated { "$base (clipboard trimmed to 256 KB)" } else { base.clone() }
+priv fn snippet_clip_toast(base: str, truncated: bool, french: bool) -> str {
+    if truncated { tr(french, "$base (clipboard trimmed to 256 KB)", "$base (presse-papiers tronqué à 256 Ko)") } else { base.clone() }
 }
 
 /// Re-read the clipboard text `{clipboard}` expands to (the demo history in demo and headless runs).
@@ -75,7 +75,7 @@ priv fn app_toggle_snippets_auto_expand(mut st: LauncherState, host: HostHandle,
         st.overrides.snippets_auto_expand_set = true
     }
     app_sync_snippet_expander(st, host)
-    app_commit_override_toggle(mut st, host, next, "Snippet auto-expand on", "Snippet auto-expand off", now_ns)
+    app_commit_override_toggle(mut st, host, next, st.pack.ui(st.french, "Snippet auto-expand on", "Extension auto des extraits activée"), st.pack.ui(st.french, "Snippet auto-expand off", "Extension auto des extraits désactivée"), now_ns)
 }
 
 /// Sync global snippet auto-expansion rules (`""` pauses and tears down the mac tap or Windows
@@ -109,7 +109,7 @@ priv fn app_poll_snippet_candidate(mut st: LauncherState, host: HostHandle) need
         if app_expand_pending_snippet(mut st, host, payload) is .Some(exp) {
             let _ = host_snippets_apply(host, exp.text, exp.cursor_back)
             if snippet_uses_clipboard(payload) && st.catalog.snippet_clip_truncated {
-                Notify.hud_toast(host, "Clipboard trimmed to 256 KB", SNIPPET_HUD_TOAST_MS)
+                Notify.hud_toast(host, st.pack.ui(st.french, "Clipboard trimmed to 256 KB", "Presse-papiers tronqué à 256 Ko"), SNIPPET_HUD_TOAST_MS)
             }
         }
     }
@@ -190,17 +190,17 @@ priv fn app_expand_snippet(mut st: LauncherState, host: HostHandle, id: SnippetI
 /// over the text that followed `{cursor}`; without the Accessibility grant the primer copies it.
 priv fn app_paste_back_snippet(mut st: LauncherState, host: HostHandle, exp: SnippetExpanded, label: str, clip_truncated: bool, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !st.is_live() {
-        app_set_toast(mut st, snippet_clip_toast("Pasted $label", clip_truncated), now_ns)
+        app_set_toast(mut st, snippet_clip_toast(tr(st.french, "Pasted $label", "Collé : $label"), clip_truncated, st.french), now_ns)
     } else if app_ax_primer_if_untrusted(mut st, host, exp.text, false) {
         ()
     } else if host_ax_paste_back_cursor(host, exp.text, exp.cursor_back) {
         app_hide(mut st, host)
         if clip_truncated {
-            Notify.hud_toast(host, snippet_clip_toast("Pasted $label", true), SNIPPET_HUD_TOAST_MS)
+            Notify.hud_toast(host, snippet_clip_toast(tr(st.french, "Pasted $label", "Collé : $label"), true, st.french), SNIPPET_HUD_TOAST_MS)
         }
     } else {
         host_write_clipboard(host, exp.text)
-        app_set_toast(mut st, snippet_clip_toast("Copied $label", clip_truncated), now_ns)
+        app_set_toast(mut st, snippet_clip_toast(tr(st.french, "Copied $label", "Copié : $label"), clip_truncated, st.french), now_ns)
     }
 }
 
@@ -209,7 +209,7 @@ priv fn app_paste_snippet(mut st: LauncherState, host: HostHandle, id: SnippetId
     if app_try_open_snippet_template(mut st, host, id, false) { return () }
     if app_expand_snippet(mut st, host, id) is .Some((exp, name, clip_truncated)) {
         if exp.text.len() == 0 {
-            app_set_toast(mut st, "$name is empty", now_ns)
+            app_set_toast(mut st, tr(st.french, "$name is empty", "« $name » est vide"), now_ns)
         } else {
             app_paste_back_snippet(mut st, host, exp, name, clip_truncated, now_ns)
         }
@@ -221,10 +221,10 @@ priv fn app_copy_snippet(mut st: LauncherState, host: HostHandle, id: SnippetId,
     if app_try_open_snippet_template(mut st, host, id, true) { return () }
     if app_expand_snippet(mut st, host, id) is .Some((exp, name, clip_truncated)) {
         if exp.text.len() == 0 {
-            app_set_toast(mut st, "$name is empty", now_ns)
+            app_set_toast(mut st, tr(st.french, "$name is empty", "« $name » est vide"), now_ns)
         } else {
             host_write_clipboard(host, exp.text)
-            app_set_toast(mut st, snippet_clip_toast("Copied $name", clip_truncated), now_ns)
+            app_set_toast(mut st, snippet_clip_toast(tr(st.french, "Copied $name", "Copié : $name"), clip_truncated, st.french), now_ns)
         }
     }
 }
@@ -234,11 +234,11 @@ priv fn app_snippet_new_from_clip(mut st: LauncherState, host: HostHandle, now_n
     app_snippets_refresh_clip(mut st, host)
     let text = st.catalog.snippet_clip.clone()
     if std.text.trim(text).len() == 0 {
-        app_set_toast(mut st, "Copy some text first", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Copy some text first", "Copiez d’abord du texte"), now_ns)
     } else {
         SnippetEditorState.open_from_text(mut st.overlay.snip_ed, st.catalog.snippets, text)
         if st.catalog.snippet_clip_truncated {
-            app_set_toast(mut st, "Clipboard trimmed to 256 KB", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Clipboard trimmed to 256 KB", "Presse-papiers tronqué à 256 Ko"), now_ns)
         }
         st.dirty = true
     }
@@ -251,9 +251,9 @@ priv fn app_delete_selected_snippet(mut st: LauncherState, host: HostHandle, now
         let index = st.catalog.snippet_indices[st.selected]
         if SnippetStore.delete(mut next, id) && app_commit_snippets(mut st, host, move next, .Remove { index }) {
             app_refilter_snippets(mut st, .None)
-            app_set_toast(mut st, "Deleted $name", now_ns)
+            app_set_toast(mut st, tr(st.french, "Deleted $name", "Extrait supprimé : $name"), now_ns)
         } else {
-            app_set_toast(mut st, "Couldn't save snippets.tsv", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Couldn't save snippets.tsv", "Impossible d’enregistrer snippets.tsv"), now_ns)
         }
     }
 }
@@ -261,7 +261,7 @@ priv fn app_delete_selected_snippet(mut st: LauncherState, host: HostHandle, now
 /// Open `quicklinks.tsv` in the default editor, seeded with a commented example when missing.
 priv fn app_edit_quicklinks_file(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Fs, std.sys.Clock } {
     if !st.is_live() {
-        app_set_toast(mut st, "Editing disabled in demo", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Editing disabled in demo", "Modification désactivée en mode démo"), now_ns)
     } else {
         st.panel.reset_to_root_on_show = true
         app_hide(mut st, host)
@@ -355,9 +355,9 @@ priv fn app_bg_prepare_launch(mut st: LauncherState, host: HostHandle, mode: Scr
 priv fn app_bg_exec_finish(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, title: str, plan: BgLaunchPlan, started: bool, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !started {
         host_log(mut st.logs, "switchblade: failed to run $title")
-        app_summon_toast(mut st, mut vs, host, "Could not run $title", now_ns)
+        app_summon_toast(mut st, mut vs, host, tr(st.french, "Could not run $title", "Impossible d’exécuter $title"), now_ns)
     } else if !plan.quiet {
-        app_set_toast(mut st, "Running $title…", now_ns)
+        app_set_toast(mut st, tr(st.french, "Running $title…", "Exécution de $title…"), now_ns)
     }
 }
 
@@ -376,12 +376,12 @@ priv fn app_launch_script_req(mut st: LauncherState, mut vs: LauncherViewState, 
     }
     if !st.is_live() {
         UsageStore.record_launch(mut st.catalog.usage, key, launch_query, now_epoch_s())
-        app_set_toast(mut st, "Ran $title", now_ns)
+        app_set_toast(mut st, tr(st.french, "Ran $title", "$title exécuté"), now_ns)
     } else if is_path_cmd && (mode is ScriptMode.Silent) && !paste_back {
         let mode_code = script_mode_code(mode) | SCRIPT_DETACHED_BIT
         if !host_run_script(host, path, mode_code, ScriptRunContext { arg: arg.clone(), stdin_text: stdin_text.clone(), cwd: cwd.clone(), selection: sel.clone() }) {
             host_log(mut st.logs, "switchblade: failed to run $title ($path)")
-            app_set_toast(mut st, "Could not run $title", now_ns)
+            app_set_toast(mut st, tr(st.french, "Could not run $title", "Impossible d’exécuter $title"), now_ns)
         } else {
             UsageStore.record_launch(mut st.catalog.usage, key, launch_query, now_epoch_s())
             save_usage_store(st.home, st.catalog.usage)
@@ -398,8 +398,8 @@ priv fn app_launch_script_req(mut st: LauncherState, mut vs: LauncherViewState, 
 }
 
 priv fn app_script_missing_arg_toast(mut st: LauncherState, sc: ScriptCmd, now_ns: u64) {
-    let ph = if sc.arg_placeholder.len() > 0 { sc.arg_placeholder.clone() } else { "an argument" }
-    app_set_toast(mut st, "Enter $ph first", now_ns)
+    let ph = if sc.arg_placeholder.len() > 0 { sc.arg_placeholder.clone() } else { st.pack.ui(st.french, "an argument", "un argument") }
+    app_set_toast(mut st, tr(st.french, "Enter $ph first", "Saisissez d’abord $ph"), now_ns)
 }
 
 priv fn app_script_optional_staged_arg(mut st: LauncherState, sc: ScriptCmd, now_ns: u64) -> Option<str> {
@@ -441,7 +441,7 @@ priv fn app_run_script_selection_paste(mut st: LauncherState, mut vs: LauncherVi
         let sc = script_at(st.catalog.scripts, id)
         let sel = app_script_selection(st)
         if sel.len() == 0 {
-            app_set_toast(mut st, "No selection captured", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "No selection captured", "Aucune sélection capturée"), now_ns)
         } else if app_script_optional_staged_arg(mut st, sc, now_ns) is .Some(arg) {
             app_launch_script_req(mut st, mut vs, host, sc, arg, sel, ScriptMode.Paste, true, now_ns)
         }
@@ -454,7 +454,7 @@ priv fn app_run_script_clipboard_copy(mut st: LauncherState, mut vs: LauncherVie
         let sc = script_at(st.catalog.scripts, id)
         let clip = app_read_script_clipboard(st, host)
         if clip.len() == 0 {
-            app_set_toast(mut st, "No clipboard text available", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "No clipboard text available", "Aucun texte dans le presse-papiers"), now_ns)
         } else if app_script_optional_staged_arg(mut st, sc, now_ns) is .Some(arg) {
             app_launch_script_req(mut st, mut vs, host, sc, arg, clip, ScriptMode.FullOutput, false, now_ns)
         }
@@ -465,7 +465,7 @@ priv fn app_open_script_in_editor(mut st: LauncherState, host: HostHandle, id: S
     if id.raw.to_u64() < st.catalog.scripts.items.len() {
         let path = script_at(st.catalog.scripts, id).path
         if !st.is_live() {
-            app_set_toast(mut st, "Editing disabled in demo", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Editing disabled in demo", "Modification désactivée en mode démo"), now_ns)
         } else {
             st.panel.reset_to_root_on_show = true
             app_hide(mut st, host)
@@ -497,7 +497,7 @@ priv fn app_finish_scripts(mut st: LauncherState, mut vs: LauncherViewState, hos
                     .None => script_pretty_title(script_file_name(res.path))
                 }
             }
-            match script_outcome(res, title) {
+            match script_outcome(res, title, st.french) {
                 ScriptOutcome.StayHidden => ()
                 ScriptOutcome.Toast { msg } => app_set_toast(mut st, msg, now_ns)
                 ScriptOutcome.CopyOutput { text, msg } => app_copy_to_clipboard(mut st, host, text, msg, now_ns)
@@ -514,13 +514,13 @@ priv fn app_finish_scripts(mut st: LauncherState, mut vs: LauncherViewState, hos
 /// Create `~/.config/switchblade/scripts` when missing and open it in Finder.
 priv fn app_open_scripts_folder(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Fs, std.sys.Clock } {
     if !st.is_live() {
-        app_set_toast(mut st, "Scripts folder disabled in demo", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Scripts folder disabled in demo", "Dossier des scripts désactivé en mode démo"), now_ns)
     } else {
         host_ensure_scripts_dir(st.home)
         let dir = host_scripts_dir(st.home)
         if !open_path_ok(dir, false) {
             host_log(mut st.logs, "switchblade: failed to open scripts folder ($dir)")
-            app_set_toast(mut st, "Couldn't open scripts folder", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Couldn't open scripts folder", "Impossible d’ouvrir le dossier des scripts"), now_ns)
         } else {
             st.panel.reset_to_root_on_show = true
             app_hide(mut st, host)
@@ -533,7 +533,7 @@ priv fn app_reload_scripts(mut st: LauncherState, mut vs: LauncherViewState, hos
     if st.is_live() { st.catalog.scripts = ScriptCatalog.load_from_dir(st.home) }
     app_refresh_results(mut st, mut vs, host)
     let n = st.catalog.scripts.items.len()
-    app_set_toast(mut st, if n == 1 { "Loaded 1 script" } else { "Loaded $n scripts" }, now_ns)
+    app_set_toast(mut st, if n == 1 { st.pack.ui(st.french, "Loaded 1 script", "1 script chargé") } else { tr(st.french, "Loaded $n scripts", "$n scripts chargés") }, now_ns)
 }
 
 /// A user hotkey bound to a snippet (`snip:`) or script (`script:`) key: paste or run it.

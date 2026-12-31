@@ -76,9 +76,9 @@ pub enum GifImportHow {
 /// repo-style library, and return its path, or why it failed.
 pub struct GifImportSpec { pub base: str, pub src: str, pub tags: str, pub source: str }
 
-priv fn gif_import_file(root: str, repo_layout: bool, spec: GifImportSpec, how: GifImportHow) -> (str, str) needs { std.sys.Fs } {
+priv fn gif_import_file(root: str, repo_layout: bool, spec: GifImportSpec, how: GifImportHow, french: bool = false) -> (str, str) needs { std.sys.Fs } {
     let dir = if repo_layout { "$root/gifs" } else { root.clone() }
-    if !(try std.sys.Fs.make_dir_all(dir)).is_ok() { return ("", "Couldn’t create $dir") }
+    if !(try std.sys.Fs.make_dir_all(dir)).is_ok() { return ("", tr(french, "Couldn’t create $dir", "Impossible de créer $dir")) }
     let (names, _) = gif_list_gif_names(dir)
     let taken: Vec<str> = []
     for n in names { taken.push(std.text.lower(n)) }
@@ -87,8 +87,8 @@ priv fn gif_import_file(root: str, repo_layout: bool, spec: GifImportSpec, how: 
     let dest = "$root/$rel"
     let moved = how is GifImportHow.Move && (try std.sys.Fs.rename(spec.src, dest)).is_ok()
     if !moved {
-        let bytes = (try std.sys.Fs.read(spec.src)).ok() ?? return ("", "Couldn’t read the GIF")
-        if !(try std.sys.Fs.write(dest, bytes)).is_ok() { return ("", "Couldn’t write $dest") }
+        let bytes = (try std.sys.Fs.read(spec.src)).ok() ?? return ("", tr(french, "Couldn’t read the GIF", "Impossible de lire le GIF"))
+        if !(try std.sys.Fs.write(dest, bytes)).is_ok() { return ("", tr(french, "Couldn’t write $dest", "Impossible d’écrire $dest")) }
     }
     if repo_layout {
         let index_path = "$root/$GIF_INDEX_FILE"
@@ -177,7 +177,7 @@ priv const GIF_LAB_OFF_TOAST: str = "GIF Mode is a Lab — turn it on in Setting
 /// `cmd:gif` hotkey, `--mode gif`, `ctl mode gif`) keeps the current view and says where to turn it on.
 priv fn app_gif_lab_blocks(mut st: LauncherState, next_mode: ViewMode) -> bool needs { std.sys.Clock } {
     if !(next_mode is ViewMode.Gif) || st.overrides.labs_gif_mode { return false }
-    app_set_toast(mut st, GIF_LAB_OFF_TOAST, std.sys.Clock.now())
+    app_set_toast(mut st, tr(st.french, GIF_LAB_OFF_TOAST, "Le mode GIF est un labo — activez-le dans Réglages › Labs"), std.sys.Clock.now())
     true
 }
 
@@ -206,7 +206,7 @@ priv fn app_gif_proof(mut st: LauncherState, card: str) {
         let replies: Vec<(u32, u64)> = if card == "gif-failed" { [(127, 0)] } else { [(0, 0), (0, 0), (0, 5_400_000)] }
         for r in replies {
             let (code, size) = r
-            let _ = GifJob.advance(mut st.live.gif.job, code, "", GIF_DEMO_POST, size, st.platform)
+            let _ = GifJob.advance(mut st.live.gif.job, code, "", GIF_DEMO_POST, size, st.platform, st.french)
         }
     }
     app_gif_rebuild(mut st)
@@ -258,15 +258,17 @@ priv fn app_gif_run(mut st: LauncherState, host: HostHandle, step: GifStep) need
     } else {
         st.live.gif.running = ""
         st.live.gif.job.stage = .Failed
-        st.live.gif.job.error = "Couldn’t start ${step.tool.name()}. ${gif_install_hint(step.tool, st.platform)}"
+        let tool_name = step.tool.name()
+        let hint = gif_install_hint(step.tool, st.platform, st.french)
+        st.live.gif.job.error = tr(st.french, "Couldn’t start $tool_name. $hint", "Impossible de démarrer $tool_name. $hint")
     }
 }
 
 /// Start converting the query's request in the background.
 priv fn app_gif_convert(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Fs } {
     let req = (if st.is_live() { gif_request_for(st.query, st_user_home(st)) } else { st.live.gif.request.clone() }) ?? return ()
-    if st.live.gif.job.busy() { app_set_toast(mut st, "Still converting the last one…", now_ns); return () }
-    if !st.is_live() { app_set_toast(mut st, "Preview: would convert ${req.source.label()} into a GIF", now_ns); return () }
+    if st.live.gif.job.busy() { app_set_toast(mut st, st.pack.ui(st.french, "Still converting the last one…", "Conversion de l’élément précédent en cours…"), now_ns); return () }
+    if !st.is_live() { app_set_toast(mut st, tr(st.french, "Preview: would convert ${req.source.label()} into a GIF", "Aperçu : créerait un GIF à partir de ${req.source.label(st.french)}"), now_ns); return () }
     let user_home = st_user_home(st)
     st.live.gif.user_home = user_home.clone()
     st.live.gif.request = .Some(req.clone())
@@ -274,16 +276,17 @@ priv fn app_gif_convert(mut st: LauncherState, host: HostHandle, now_ns: u64) ne
     let full = gif_expand_request(req, user_home)
     if full.source is GifSource.Local { path } {
         let size = gif_file_size(path)
-        if size == 0 { app_set_toast(mut st, "No file at ${gif_file_leaf(path)}", now_ns); return () }
+        if size == 0 { app_set_toast(mut st, tr(st.french, "No file at ${gif_file_leaf(path)}", "Aucun fichier : ${gif_file_leaf(path)}"), now_ns); return () }
         if gif_import_as_is(full, size, st.live.gif.config.max_bytes) {
-            let (dest, err) = gif_import_file(st.live.gif.root, st.live.gif.repo_layout, GifImportSpec { base: gif_base_name(full), src: path.clone(), tags: "", source: "" }, GifImportHow.Copy)
-            app_gif_imported(mut st, host, full, dest, err, gif_size_label(size), now_ns)
+            let (dest, err) = gif_import_file(st.live.gif.root, st.live.gif.repo_layout, GifImportSpec { base: gif_base_name(full), src: path.clone(), tags: "", source: "" }, GifImportHow.Copy, st.french)
+            let size_label = file_size_label(size, st.french)
+            app_gif_imported(mut st, host, full, dest, err, size_label, now_ns)
             return ()
         }
     }
     st.live.gif.gen = st.live.gif.gen + 1
     let (work, cap, font) = gif_prepare_work(st.home, st.platform, full, now_ns)
-    if work.len() == 0 { app_set_toast(mut st, "Couldn’t create a scratch folder", now_ns); return () }
+    if work.len() == 0 { app_set_toast(mut st, st.pack.ui(st.french, "Couldn’t create a scratch folder", "Impossible de créer un dossier temporaire"), now_ns); return () }
     let step = GifJob.begin(mut st.live.gif.job, full, work, st.live.gif.config.max_bytes, cap, font) ?? return ()
     app_gif_run(mut st, host, step)
     app_clear_toast(mut st)
@@ -317,7 +320,7 @@ priv fn app_gif_imported(mut st: LauncherState, host: HostHandle, done_req: GifR
         }
     }
     let leaf = gif_file_leaf(dest)
-    app_set_toast(mut st, if copied { "Copied $leaf · $detail" } else { "Saved $leaf · $detail" }, now_ns)
+    app_set_toast(mut st, if copied { tr(st.french, "Copied $leaf · $detail", "Copié $leaf · $detail") } else { tr(st.french, "Saved $leaf · $detail", "Enregistré $leaf · $detail") }, now_ns)
 }
 
 /// Take a `gif:` step result: run the next step, or import, copy and report. Stale tags are dropped.
@@ -326,17 +329,17 @@ priv fn app_gif_result(mut st: LauncherState, host: HostHandle, res: ScriptRunRe
     if res.path != st.live.gif.running || st.live.gif.running.len() == 0 { return true }
     st.live.gif.running = ""
     let (json, size) = gif_step_inputs(st.live.gif.job)
-    match GifJob.advance(mut st.live.gif.job, res.exit_code, res.output, json, size, st.platform) {
+    match GifJob.advance(mut st.live.gif.job, res.exit_code, res.output, json, size, st.platform, st.french) {
         .Some(step) => app_gif_run(mut st, host, step)
         .None => {
             let j = st.live.gif.job.clone()
             if j.stage is GifStage.Done {
-                let (dest, err) = gif_import_file(st.live.gif.root, st.live.gif.repo_layout, GifImportSpec { base: gif_base_name(j.req), src: j.out.clone(), tags: std.text.lower(j.req.caption), source: gif_source_link(j.req) }, GifImportHow.Move)
-                app_gif_imported(mut st, host, j.req, dest, err, j.summary(), now_ns)
+                let (dest, err) = gif_import_file(st.live.gif.root, st.live.gif.repo_layout, GifImportSpec { base: gif_base_name(j.req), src: j.out.clone(), tags: std.text.lower(j.req.caption), source: gif_source_link(j.req) }, GifImportHow.Move, st.french)
+                app_gif_imported(mut st, host, j.req, dest, err, j.summary(st.french), now_ns)
             } else if j.stage is GifStage.Failed {
                 let stale_fail = if st.live.gif.request is .Some(cur) { !gif_request_matches(cur, j.req, st_user_home(st)) } else { false }
                 if stale_fail {
-                    app_set_toast(mut st, "Couldn’t make the GIF: ${j.error}", now_ns)
+                    app_set_toast(mut st, tr(st.french, "Couldn’t make the GIF: ${j.error}", "Impossible de créer le GIF : ${j.error}"), now_ns)
                     st.live.gif.job = GifJob {}
                 }
             }
@@ -350,15 +353,15 @@ priv fn app_gif_result(mut st: LauncherState, host: HostHandle, res: ScriptRunRe
 priv fn build_gif_actions(st: LauncherState) -> Vec<RowAction> {
     let out: Vec<RowAction> = []
     if st.live.gif.request is .Some(req) {
-        if !st.live.gif.job.busy() { out.push(act_make(RowActionKind.GifConvert, "Convert to GIF · ${req.source.label()}", "play.rectangle.on.rectangle", "↵")) }
+        if !st.live.gif.job.busy() { out.push(act_bi(st.french, RowActionKind.GifConvert, ("Convert to GIF · ${req.source.label()}", "Convertir en GIF · ${req.source.label(true)}"), "play.rectangle.on.rectangle", "↵")) }
     } else if GifState.selected_item(st.live.gif, st.selected) is .Some(it) {
-        out.push(act_make(RowActionKind.CopyFile, "Copy GIF", "doc.on.doc", "↵"))
-        out.push(act_make(RowActionKind.CopyPath, "Copy Path", "link", "⌘⇧C"))
-        if it.source.starts_with("https://") { out.push(act_make(RowActionKind.CopyUrl, "Copy Source Link", "link", "")) }
-        out.push(act_make(RowActionKind.RevealInFinder, if st.platform.is_macos() { "Show in Finder" } else { "Show in Folder" }, "folder", "⌘↵"))
+        out.push(act_bi(st.french, RowActionKind.CopyFile, ("Copy GIF", "Copier le GIF"), "doc.on.doc", "↵"))
+        out.push(act_bi(st.french, RowActionKind.CopyPath, ("Copy Path", "Copier le chemin"), "link", "⌘⇧C"))
+        if it.source.starts_with("https://") { out.push(act_bi(st.french, RowActionKind.CopyUrl, ("Copy Source Link", "Copier le lien source"), "link", "")) }
+        out.push(if st.platform.is_macos() { act_bi(st.french, RowActionKind.RevealInFinder, ("Show in Finder", "Afficher dans le Finder"), "folder", "⌘↵") } else { act_bi(st.french, RowActionKind.RevealInFinder, ("Show in Folder", "Afficher dans le dossier"), "folder", "⌘↵") })
     }
-    act_push_refresh(mut out, RowActionKind.GifRefresh, "Reload Library")
-    out.push(act_make(RowActionKind.OpenInEditor, "Edit GIF Settings", "gearshape", ""))
+    act_push_refresh(mut out, RowActionKind.GifRefresh, tr(st.french, "Reload Library", "Recharger la bibliothèque"))
+    out.push(act_bi(st.french, RowActionKind.OpenInEditor, ("Edit GIF Settings", "Modifier les réglages GIF"), "gearshape", ""))
     out
 }
 
@@ -388,7 +391,7 @@ priv fn app_gif_action(mut st: LauncherState, host: HostHandle, kind: RowActionK
             return ()
         }
         RowActionKind.OpenInEditor => {
-            if !st.is_live() { app_set_toast(mut st, "Editing disabled in demo", now_ns); return () }
+            if !st.is_live() { app_set_toast(mut st, st.pack.ui(st.french, "Editing disabled in demo", "Modification désactivée en démo"), now_ns); return () }
             st.panel.reset_to_root_on_show = true
             app_hide(mut st, host)
             host_edit_config_file(st.home, GIF_CONFIG_FILE, GIF_CONFIG_SEED)
@@ -403,12 +406,12 @@ priv fn app_gif_action(mut st: LauncherState, host: HostHandle, kind: RowActionK
     let it = GifState.selected_item(st.live.gif, st.selected) ?? return ()
     match kind {
         RowActionKind.CopyFile | RowActionKind.CopyResult => {
-            if !host_write_clipboard_file(host, it.path) { app_set_toast(mut st, "Couldn’t copy ${it.name}", now_ns) }
-            else { app_set_toast(mut st, "Copied ${it.name}", now_ns) }
+            if !host_write_clipboard_file(host, it.path) { app_set_toast(mut st, tr(st.french, "Couldn’t copy ${it.name}", "Impossible de copier ${it.name}"), now_ns) }
+            else { app_set_toast(mut st, tr(st.french, "Copied ${it.name}", "Copié ${it.name}"), now_ns) }
         }
-        RowActionKind.CopyPath => app_copy_to_clipboard(mut st, host, it.path, "Copied path", now_ns)
-        RowActionKind.CopyUrl => app_copy_to_clipboard(mut st, host, it.source, "Copied source link", now_ns)
-        RowActionKind.RevealInFinder => if !open_path_ok(it.path, true) { app_set_toast(mut st, "Couldn’t open the folder", now_ns) }
+        RowActionKind.CopyPath => app_copy_to_clipboard(mut st, host, it.path, st.pack.ui(st.french, "Copied path", "Chemin copié"), now_ns)
+        RowActionKind.CopyUrl => app_copy_to_clipboard(mut st, host, it.source, st.pack.ui(st.french, "Copied source link", "Lien source copié"), now_ns)
+        RowActionKind.RevealInFinder => if !open_path_ok(it.path, true) { app_set_toast(mut st, st.pack.ui(st.french, "Couldn’t open the folder", "Impossible d’ouvrir le dossier"), now_ns) }
         _ => ()
     }
 }
@@ -495,7 +498,7 @@ priv fn cli_try_gif_subcommand(args: Vec<str>, home: str) -> Option<u8> needs { 
         let _ = std.os.eprint("· ${job.status()}\n") ?? ()
         let (code, output) = gif_cli_run_step(step)
         let (json, size) = gif_step_inputs(job)
-        if job.stage is GifStage.Encoding && size > 0 { let _ = std.os.eprint("  ${gif_size_label(size)}\n") ?? () }
+        if job.stage is GifStage.Encoding && size > 0 { let _ = std.os.eprint("  ${file_size_label(size)}\n") ?? () }
         next = GifJob.advance(mut job, code, output, json, size, platform)
     }
     let code: u8 = if job.stage is GifStage.Done {

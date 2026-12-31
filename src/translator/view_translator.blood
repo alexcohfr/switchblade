@@ -21,8 +21,8 @@ priv fn tr_text_rect(right: bool) -> ui.Rect {
     ui.Rect { x, y: HEADER_H, w: TR_MID - SPINE_X * 2.0, h: PANEL_H - FOOTER_H - HEADER_H - TR_CAPTION_H }
 }
 
-priv fn tr_lang_label(tr: TranslatorState, target: bool) -> str {
-    if target { tr_lang_name(tr.dst_lang) } else { tr_source_label(tr) }
+priv fn tr_lang_label(tr: TranslatorState, target: bool, french: bool = false) -> str {
+    if target { tr_lang_name(tr.dst_lang, french) } else { tr_source_label(tr, french) }
 }
 
 priv fn tr_lang_pill_rect(target: bool, label: str) -> ui.Rect needs { TextMeasure } {
@@ -36,10 +36,10 @@ priv fn tr_swap_rect() -> ui.Rect {
     ui.Rect { x: TR_MID - TR_CONTROL_H * 0.5, y: TR_CONTROL_Y, w: TR_CONTROL_H, h: TR_CONTROL_H }
 }
 
-priv fn hit_test_tr_control(tr: TranslatorState, px: f32, py: f32) -> Option<TrControl> needs { TextMeasure } {
+priv fn hit_test_tr_control(tr: TranslatorState, px: f32, py: f32, french: bool = false) -> Option<TrControl> needs { TextMeasure } {
     if hit_test_rect(tr_text_rect(false), 0.0, px, py) { return .Some(TrControl.Editor) }
-    if hit_test_rect(tr_lang_pill_rect(false, tr_lang_label(tr, false)), 0.0, px, py) { return .Some(TrControl.Source) }
-    if hit_test_rect(tr_lang_pill_rect(true, tr_lang_label(tr, true)), 0.0, px, py) { return .Some(TrControl.Target) }
+    if hit_test_rect(tr_lang_pill_rect(false, tr_lang_label(tr, false, french)), 0.0, px, py) { return .Some(TrControl.Source) }
+    if hit_test_rect(tr_lang_pill_rect(true, tr_lang_label(tr, true, french)), 0.0, px, py) { return .Some(TrControl.Target) }
     if hit_test_rect(tr_swap_rect(), 0.0, px, py) { return .Some(TrControl.Swap) }
     .None
 }
@@ -85,11 +85,18 @@ priv fn tr_emit_caption(mut vs: LauncherViewState, right: bool, text: str, clip:
     view_text(mut vs, r, clip, text, size: TYPE_MICRO, ink: Ink.Faint)
 }
 
-priv fn tr_source_caption(tr: TranslatorState, query: str) -> str {
+/// Counts prepared for display, including the default "empty" pane not laid out yet.
+priv fn tr_counts_label(counts: str, french: bool) -> str {
+    if french && counts == TR_EMPTY_COUNTS { tr_empty_counts(true) } else { counts.clone() }
+}
+
+priv fn tr_source_caption(t: TranslatorState, query: str, french: bool = false) -> str {
+    let counts = tr_counts_label(t.left.counts, french)
     if query.len() > TR_MAX_SOURCE && std.text.trim(query).len() > TR_MAX_SOURCE {
-        return "${tr.left.counts} · ${format_u64_commas(TR_MAX_SOURCE)}-byte limit"
+        let limit = tr(french, "${format_u64_commas(TR_MAX_SOURCE)}-byte limit", "limite de ${format_u64_commas(TR_MAX_SOURCE)} octets")
+        return "$counts · $limit"
     }
-    tr.left.counts.clone()
+    counts
 }
 
 priv fn tr_footer_hints(tr: TranslatorState, query: str) -> Vec<FooterHint> {
@@ -121,7 +128,7 @@ priv fn tr_emit_pill(mut vs: LauncherViewState, r: ui.Rect, label: str, symbol: 
     }
     // The standard tooltip would obscure the first line. Keep the chord in the header.
     if hovered {
-        let end = r.right() + PAD_INNER + mini_keycaps_w_for(shortcut, vs.linux_keys)
+        let end = r.right() + PAD_INNER + mini_keycaps_w_for(shortcut, vs.linux_keys, vs.french)
         let limit = if r.x < tr_swap_rect().x { tr_swap_rect().x } else { PANEL_W - INSET_OUTER }
         if end < limit {
             let _ = view_emit_mini_keycaps(mut vs, end, (HEADER_H - 18.0) * 0.5, shortcut, clip, LAYER_BASE, true)
@@ -131,7 +138,7 @@ priv fn tr_emit_pill(mut vs: LauncherViewState, r: ui.Rect, label: str, symbol: 
 
 priv fn render_translator_view(
     mut vs: LauncherViewState,
-    tr: TranslatorState,
+    t: TranslatorState,
     query: str,
     cursor: u64,
     anchor: u64,
@@ -143,52 +150,54 @@ priv fn render_translator_view(
     let left = tr_text_rect(false)
     let right = tr_text_rect(true)
     view_rule(mut vs, ui.Rect { x: TR_MID, y: left.y, w: RULE_W, h: PANEL_H - FOOTER_H - left.y }, full_clip, view_glass_themed(vs.th, GlassTone.Hairline))
-    let src_lbl = tr_lang_label(tr, false)
-    let dst_lbl = tr_lang_label(tr, true)
+    let src_lbl = tr_lang_label(t, false, vs.french)
+    let dst_lbl = tr_lang_label(t, true, vs.french)
     tr_emit_pill(mut vs, tr_lang_pill_rect(false, src_lbl), src_lbl, "globe", "⌘⇧L", full_clip)
     tr_emit_pill(mut vs, tr_lang_pill_rect(true, dst_lbl), dst_lbl, "globe", "⌘L", full_clip)
     tr_emit_pill(mut vs, tr_swap_rect(), "", "arrow.left.arrow.right", "⌘S", full_clip)
 
-    let caret: Option<u64> = if actions_open { .None } else { .Some(tr.left.row(cursor, tr.upstream)) }
-    if tr.marked.len() > 0 {
-        let (preview, end, _) = ti_replace_sel(query, cursor, anchor, tr.marked)
-        let pane = tr_layout(preview)
-        pane.scroll = std.num.min(tr.left.scroll, pane.max_scroll())
-        tr_emit_rows(mut vs, pane, preview, false, end, end - tr.marked.len(), .Some(pane.row(end, false)), Ink.Title, full_clip)
+    let caret: Option<u64> = if actions_open { .None } else { .Some(t.left.row(cursor, t.upstream)) }
+    if t.marked.len() > 0 {
+        let (preview, end, _) = ti_replace_sel(query, cursor, anchor, t.marked)
+        let pane = tr_layout(preview, vs.french)
+        pane.scroll = std.num.min(t.left.scroll, pane.max_scroll())
+        tr_emit_rows(mut vs, pane, preview, false, end, end - t.marked.len(), .Some(pane.row(end, false)), Ink.Title, full_clip)
     } else {
-        tr_emit_rows(mut vs, tr.left, query, false, cursor, anchor, caret, Ink.Title, full_clip)
+        tr_emit_rows(mut vs, t.left, query, false, cursor, anchor, caret, Ink.Title, full_clip)
     }
-    if query.len() == 0 && tr.marked.len() == 0 {
-        view_text(mut vs, left.with_h(TR_LINE_H), full_clip, "Type or paste text", size: TYPE_HEADLINE, ink: Ink.Faint)
+    if query.len() == 0 && t.marked.len() == 0 {
+        view_text(mut vs, left.with_h(TR_LINE_H), full_clip, vs.pack.ui(vs.french, "Type or paste text", "Saisissez ou collez du texte"), size: TYPE_HEADLINE, ink: Ink.Faint)
     }
-    let ready = tr_return_copies(tr, query)
+    let ready = tr_return_copies(t, query)
     if ready {
-        tr_emit_rows(mut vs, tr.right, tr.result, true, 0, 0, .None, Ink.Title, full_clip)
-    } else if tr.status == TrStatus.Failed {
-        tr_emit_rows(mut vs, tr_layout(tr.error), tr.error, true, 0, 0, .None, Ink.Warn, full_clip)
+        tr_emit_rows(mut vs, t.right, t.result, true, 0, 0, .None, Ink.Title, full_clip)
+    } else if t.status == TrStatus.Failed {
+        tr_emit_rows(mut vs, tr_layout(t.error, vs.french), t.error, true, 0, 0, .None, Ink.Warn, full_clip)
     } else {
-        let hint = if tr.status == TrStatus.Translating { "Translating…" }
-            else if tr.due_ns > 0 || tr.marked.len() > 0 { "Translates when you pause" }
-            else { "Translation" }
+        let hint = if t.status == TrStatus.Translating { vs.pack.ui(vs.french, "Translating…", "Traduction en cours…") }
+            else if t.due_ns > 0 || t.marked.len() > 0 { vs.pack.ui(vs.french, "Translates when you pause", "Traduit après une pause") }
+            else { vs.pack.ui(vs.french, "Translation", "Traduction") }
         view_text(mut vs, right.with_h(TR_LINE_H), full_clip, hint, size: TYPE_HEADLINE, ink: Ink.Faint)
     }
-    tr_emit_caption(mut vs, false, tr_source_caption(tr, query), full_clip)
-    let provider = if (ready || tr.status == TrStatus.Translating) && tr.engine is TrEngine.Google { "Google Translate" }
-        else if tr.opencode_only { "OpenCode only" }
+    tr_emit_caption(mut vs, false, tr_source_caption(t, query, vs.french), full_clip)
+    let provider = if (ready || t.status == TrStatus.Translating) && t.engine is TrEngine.Google { vs.pack.ui(vs.french, "Google Translate", "Google Traduction") }
+        else if t.opencode_only { vs.pack.ui(vs.french, "OpenCode only", "OpenCode uniquement") }
         else if ready { "OpenCode" }
-        else { "OpenCode · Google Translate fallback" }
-    tr_emit_caption(mut vs, true, if ready { "${tr.right.counts} · $provider" } else { provider }, full_clip)
-    view_emit_footer(mut vs, FooterLeft { symbol: "character.bubble", label: "Translate" }, toast, tr_footer_hints(tr, query), full_clip)
+        else { vs.pack.ui(vs.french, "OpenCode · Google Translate fallback", "OpenCode · Google Traduction en cas d’échec") }
+    let right_counts = tr_counts_label(t.right.counts, vs.french)
+    tr_emit_caption(mut vs, true, if ready { "$right_counts · $provider" } else { provider }, full_clip)
+    let footer_lbl = vs.pack.ui(vs.french, "Translate", "Traduire")
+    view_emit_footer(mut vs, FooterLeft { symbol: "character.bubble", label: footer_lbl }, toast, tr_footer_hints(t, query), full_clip)
 }
 
 /// The Translate view's controls and panes for `ctl inspect`; live text is redacted unless allowed.
-priv fn ui_emit_translator(tr: TranslatorState, query: str, redact: bool, mut els: Vec<UiElement>) needs { TextMeasure } {
-    let src_lbl = tr_lang_label(tr, false)
-    let dst_lbl = tr_lang_label(tr, true)
-    els.push(UiElement { ref_id: "translate:source_lang", role: UiRole.Pill, label: "Source Language", value: src_lbl.clone(), shortcut: "⌘⇧L", rect: tr_lang_pill_rect(false, src_lbl) })
-    els.push(UiElement { ref_id: "translate:target_lang", role: UiRole.Pill, label: "Target Language", value: dst_lbl.clone(), shortcut: "⌘L", rect: tr_lang_pill_rect(true, dst_lbl) })
-    els.push(UiElement { ref_id: "translate:swap", role: UiRole.Button, label: "Swap Languages", shortcut: "⌘S", rect: tr_swap_rect() })
-    let ready = tr_return_copies(tr, query)
+priv fn ui_emit_translator(t: TranslatorState, query: str, redact: bool, mut els: Vec<UiElement>, french: bool = false) needs { TextMeasure } {
+    let src_lbl = tr_lang_label(t, false, french)
+    let dst_lbl = tr_lang_label(t, true, french)
+    els.push(UiElement { ref_id: "translate:source_lang", role: UiRole.Pill, label: tr(french, "Source Language", "Langue source"), value: src_lbl.clone(), shortcut: "⌘⇧L", rect: tr_lang_pill_rect(false, src_lbl) })
+    els.push(UiElement { ref_id: "translate:target_lang", role: UiRole.Pill, label: tr(french, "Target Language", "Langue cible"), value: dst_lbl.clone(), shortcut: "⌘L", rect: tr_lang_pill_rect(true, dst_lbl) })
+    els.push(UiElement { ref_id: "translate:swap", role: UiRole.Button, label: tr(french, "Swap Languages", "Inverser les langues"), shortcut: "⌘S", rect: tr_swap_rect() })
+    let ready = tr_return_copies(t, query)
     els.push(UiElement { ref_id: "translate:source", role: UiRole.SearchBox, label: "Source", value: if redact && query.len() > 0 { REDACTED_CLIP } else { query.clone() }, rect: tr_text_rect(false) })
-    els.push(UiElement { ref_id: "translate:translation", role: UiRole.Widget, label: "Translation", value: if !ready { "" } else if redact { REDACTED_CLIP } else { tr.result.clone() }, rect: tr_text_rect(true), interactive_override: .Some(false) })
+    els.push(UiElement { ref_id: "translate:translation", role: UiRole.Widget, label: tr(french, "Translation", "Traduction"), value: if !ready { "" } else if redact { REDACTED_CLIP } else { t.result.clone() }, rect: tr_text_rect(true), interactive_override: .Some(false) })
 }

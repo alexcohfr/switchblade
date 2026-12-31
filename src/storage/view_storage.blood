@@ -171,7 +171,7 @@ priv fn storage_map(mut vs: LauncherViewState, p: StoragePage, sel: u64, can_go_
 
     let reading = if preview is .Some { preview } else if explicit { selected } else { Option<StorageTarget>.None }
     if hover is .None && can_go_back && vs.ptr_in && !vs.actions_open && !vs.card_open && storage_in_hub(vs.ptr_x, vs.ptr_y) {
-        storage_hub(mut vs, "Go back", p.total, clip, "", "")
+        storage_hub(mut vs, vs.pack.ui(vs.french, "Go back", "Retour"), p.total, clip, "", "")
     } else if reading is .Some(t) {
         let row = p.rows[t.row]
         if t.child is .Some(i) {
@@ -278,10 +278,10 @@ priv fn storage_reading(mut vs: LauncherViewState, slot: ui.Rect, text: str, wid
     }
 }
 
-priv fn storage_caption_text(c: StorageCaption, room: f32, age: str) -> str needs { TextMeasure } {
+priv fn storage_caption_text(c: StorageCaption, room: f32, age: str, french: bool) -> str needs { TextMeasure } {
     if room <= 0.0 { return "" }
     let ready = c.status == StorageStatus.Ready
-    let full = if ready && c.skipped == 0 && age.len() > 0 { age.clone() } else { c.words() }
+    let full = if ready && c.skipped == 0 && age.len() > 0 { age.clone() } else { c.words(french) }
     if full.len() == 0 { return "" }
     if ready && c.skipped > 0 && age.len() > 0 {
         let combined = "$full · $age"
@@ -289,7 +289,7 @@ priv fn storage_caption_text(c: StorageCaption, room: f32, age: str) -> str need
     }
     if view_text_w(full, TYPE_UI, 1) <= room { return full }
     let fitted = if c.has_skip_reasons() {
-        view_fit_text(storage_skip_detail(c.skipped, c.skip_denied, c.skip_unreadable, c.skip_deep), room, TYPE_UI, 1)
+        view_fit_text(storage_skip_detail(c.skipped, c.skip_denied, c.skip_unreadable, c.skip_deep, french), room, TYPE_UI, 1)
     } else {
         view_fit_text(full, room, TYPE_UI, 1)
     }
@@ -298,7 +298,7 @@ priv fn storage_caption_text(c: StorageCaption, room: f32, age: str) -> str need
 }
 
 priv fn storage_caption(mut vs: LauncherViewState, p: StoragePage, toast: str, right: f32, clip: ui.Rect, dt: f32, now_s: i64) needs { TextMeasure } {
-    let reading = if p.free > 0 { "${storage_size(p.free)} free" } else { "" }
+    let reading = if p.free > 0 { tr(vs.french, "${storage_size(p.free)} free", "${storage_size(p.free, true)} libres") } else { "" }
     let width = if p.free > 0 { view_text_w(reading, TYPE_UI, 1) } else { 0.0 }
     let now = vs.storage.time
     if vs.storage.caption.step(p, width, now, dt, vs.frame_snap || toast.len() > 0) { vs.any_active = true }
@@ -316,13 +316,13 @@ priv fn storage_caption(mut vs: LauncherViewState, p: StoragePage, toast: str, r
     if c.previous != 0 {
         let f = storage_smooth((now - c.changed_at).to_f32() / 0.18)
         vs.fade = fade * (1.0 - f)
-        view_text(mut vs, slot, slot, "${storage_size(c.previous)} free", size: TYPE_UI, weight: 1, align: RUN_OV, ink: Ink.Faint, state: State.Selected)
+        view_text(mut vs, slot, slot, tr(vs.french, "${storage_size(c.previous)} free", "${storage_size(c.previous, true)} libres"), size: TYPE_UI, weight: 1, align: RUN_OV, ink: Ink.Faint, state: State.Selected)
         vs.fade = fade * f
     }
     if p.free > 0 {
         storage_reading(mut vs, slot, reading, width, c.width.x)
     } else if c.free > 0 {
-        let last = "${storage_size(c.free)} free"
+        let last = tr(vs.french, "${storage_size(c.free)} free", "${storage_size(c.free, true)} libres")
         storage_reading(mut vs, slot, last, view_text_w(last, TYPE_UI, 1), c.width.x)
     }
     vs.fade = fade
@@ -330,7 +330,7 @@ priv fn storage_caption(mut vs: LauncherViewState, p: StoragePage, toast: str, r
     let mark = storage_smooth(c.width.x / STORAGE_MARK_W)
     let offset = c.width.x + STORAGE_MARK_W * mark
     let room = slot.w - offset
-    let text = storage_caption_text(c, room, storage_age_label(c.scanned_at_s, now_s))
+    let text = storage_caption_text(c, room, storage_age_label(c.scanned_at_s, now_s, vs.french), vs.french)
     if text.len() == 0 { return }
     vs.fade = fade * storage_smooth(c.result.x)
     if mark > 0.0 {
@@ -342,12 +342,16 @@ priv fn storage_caption(mut vs: LauncherViewState, p: StoragePage, toast: str, r
     vs.fade = fade
 }
 
+priv fn storage_heading(title: str, largest: u64, french: bool) -> str {
+    if largest > 0 { tr(french, "$title · Largest $largest", "$title · Les $largest plus volumineux") } else { title.clone() }
+}
+
 priv fn storage_departure(mut vs: LauncherViewState, glass: GlassConfig, clip: ui.Rect, head: ui.Rect) needs { TextMeasure } {
     let line = vs.storage.line(false)
     if line.alpha <= 0.0 { return }
     let fade = vs.fade
     vs.fade *= line.alpha
-    let title = vs.storage.departure.title.clone()
+    let title = storage_heading(vs.storage.departure.title, vs.storage.departure.largest, vs.french)
     let batch = storage_begin(vs)
     let local = line.bounds(clip).offset(-line.x, 0.0)
     view_text(mut vs, head, local, title, size: TYPE_HERO, weight: 2, ink: Ink.Title)
@@ -379,11 +383,15 @@ pub fn render_storage_view(mut vs: LauncherViewState, st: LauncherState, options
     if vs.ptr_in && !vs.actions_open && !vs.card_open {
         vs.hover_row = vs.storage.hit_row(p, vs.ptr_x, vs.ptr_y, scroll)
     }
-    view_emit_mode_header(mut vs, q, st.input.query_w, "Filter files and folders…", storage_header_width(st.storage.cleanup), SearchInputOptions { sel_all: options.query_sel_all, hide_caret: st.overlay.actions.open }, clip)
-    view_emit_storage_root_pill(mut vs, storage_is_disk_path(p.path), clip)
+    let home_label = vs.pack.ui(vs.french, "Home", "Accueil")
+    let disk_label = vs.pack.ui(vs.french, "Disk", "Disque")
+    let widest = std.num.max(view_text_w(home_label, TYPE_CHIP, 1), view_text_w(disk_label, TYPE_CHIP, 1))
+    vs.storage_root_w = std.num.max(STORAGE_ROOT_W, 2.0 * (widest.ceil() + PAD_INNER * 2.0) + 4.0)
+    view_emit_mode_header(mut vs, q, st.input.query_w, vs.pack.ui(vs.french, "Filter files and folders…", "Filtrer fichiers et dossiers…"), storage_header_width(st.storage.cleanup, vs.storage_root_w), SearchInputOptions { sel_all: options.query_sel_all, hide_caret: st.overlay.actions.open }, clip)
+    view_emit_storage_root_pill(mut vs, storage_is_disk_path(p.path), home_label, disk_label, clip)
     let count = st.storage.cleanup.marks.len()
     if count > 0 {
-        view_emit_header_pill(mut vs, storage_review_rect(), HeaderPill { label: "Review $count", shortcut: "⌘L", lead: .Symbol { name: "trash" } }, clip)
+        view_emit_header_pill(mut vs, storage_review_rect(vs.storage_root_w), HeaderPill { label: tr(vs.french, "Review $count", "Vérifier $count"), shortcut: "⌘L", lead: .Symbol { name: "trash" } }, clip)
     }
 
     let lv = storage_viewport(p.visible.len())
@@ -394,9 +402,9 @@ pub fn render_storage_view(mut vs: LauncherViewState, st: LauncherState, options
     vs.fade = page_fade * line.alpha
     let batch = storage_begin(vs)
     let local = line.bounds(clip).offset(-line.x, 0.0)
-    if line.alpha > 0.0 { view_text(mut vs, head, local, storage_heading(p), size: TYPE_HERO, weight: 2, ink: Ink.Title) }
+    if line.alpha > 0.0 { view_text(mut vs, head, local, storage_heading(p.title, storage_largest(p), vs.french), size: TYPE_HERO, weight: 2, ink: Ink.Title) }
     if p.visible.len() == 0 {
-        let msg = p.empty_note(q)
+        let msg = p.empty_note(q, vs.french)
         let r = ui.Rect.new(SPINE_X, lv.top, STORAGE_ROW_W - 20.0, 22.0)
         if msg.len() > 0 && line.alpha > 0.0 {
             view_text(mut vs, r, local, msg, ink: Ink.Quiet)

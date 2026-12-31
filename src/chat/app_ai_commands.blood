@@ -40,7 +40,7 @@ priv fn app_ai_launch(mut st: LauncherState, mut vs: LauncherViewState, host: Ho
 priv fn app_ai_await_selection(mut st: LauncherState, host: HostHandle, cmd: ExtCmd, arg: str, seq: u64, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if seq == 0 {
         host_log(mut st.logs, "ai-selection stage=start result=unavailable")
-        app_ai_notify(mut st, host, "Can't start selection capture — reopen Switchblade", AI_TOAST_ERR_MS, now_ns)
+        app_ai_notify(mut st, host, st.pack.ui(st.french, "Can't start selection capture — reopen Switchblade", "Impossible de lire la sélection — rouvrez Switchblade"), AI_TOAST_ERR_MS, now_ns)
         return ()
     }
     let pending = AiPendingRun {
@@ -66,16 +66,16 @@ priv fn app_ai_on_context(mut st: LauncherState, mut vs: LauncherViewState, host
     st.live.ai.awaiting = .None
     if ctx.capture_seq > pending.capture_seq { return () }
     if ai_cmd_wants_selection(pending.cmd) {
-        let err = if ctx.capture_seq != pending.capture_seq || ctx.from_clipboard { "Focus changed — select the text again" }
-            else if ctx.status is AxStatus.NoGrant { "Allow Accessibility to read the selection" }
-            else if ctx.status is AxStatus.ExcludedSecure { "Secure field excluded" }
-            else if ctx.status is AxStatus.TimedOut { "App didn't respond — wait until it's ready" }
-            else if ctx.status is AxStatus.NoFocus { "Couldn't confirm the editor — nothing was sent" }
-            else if ctx.status is AxStatus.Unsupported { "Selection unavailable — use another editor" }
-            else if ctx.status is AxStatus.Changed { "Selection changed — select the text again" }
-            else if ctx.status is AxStatus.Incomplete { "Incomplete selection — select one block of text" }
-            else if ctx.status is AxStatus.TooLarge { "Selection too large — select less text" }
-            else if !(ctx.status is AxStatus.Ready) || std.text.trim(ctx.selected_text).len() == 0 { "Select some text first" }
+        let err = if ctx.capture_seq != pending.capture_seq || ctx.from_clipboard { st.pack.ui(st.french, "Focus changed — select the text again", "Le focus a changé — sélectionnez à nouveau le texte") }
+            else if ctx.status is AxStatus.NoGrant { st.pack.ui(st.french, "Allow Accessibility to read the selection", "Autorisez l’accès Accessibilité pour lire la sélection") }
+            else if ctx.status is AxStatus.ExcludedSecure { st.pack.ui(st.french, "Secure field excluded", "Champ sécurisé exclu") }
+            else if ctx.status is AxStatus.TimedOut { st.pack.ui(st.french, "App didn't respond — wait until it's ready", "L’app ne répond pas — attendez qu’elle soit prête") }
+            else if ctx.status is AxStatus.NoFocus { st.pack.ui(st.french, "Couldn't confirm the editor — nothing was sent", "Impossible de confirmer l’éditeur — rien n’a été envoyé") }
+            else if ctx.status is AxStatus.Unsupported { st.pack.ui(st.french, "Selection unavailable — use another editor", "Sélection indisponible — utilisez un autre éditeur") }
+            else if ctx.status is AxStatus.Changed { st.pack.ui(st.french, "Selection changed — select the text again", "La sélection a changé — sélectionnez à nouveau le texte") }
+            else if ctx.status is AxStatus.Incomplete { st.pack.ui(st.french, "Incomplete selection — select one block of text", "Sélection incomplète — sélectionnez un seul bloc de texte") }
+            else if ctx.status is AxStatus.TooLarge { st.pack.ui(st.french, "Selection too large — select less text", "Sélection trop volumineuse — sélectionnez moins de texte") }
+            else if !(ctx.status is AxStatus.Ready) || std.text.trim(ctx.selected_text).len() == 0 { st.pack.ui(st.french, "Select some text first", "Sélectionnez d’abord du texte") }
             else { "" }
         if err.len() > 0 {
             app_ai_notify(mut st, host, err, AI_TOAST_ERR_MS, now_ns)
@@ -91,14 +91,14 @@ priv fn app_ai_start(mut st: LauncherState, mut vs: LauncherViewState, host: Hos
         _ => return ()
     }
     let clip = if (input is ScriptInput.Clipboard) || std.text.contains(template, "{clipboard}") { app_read_clipboard_context(st, host) } else { "" }
-    let err = ai_input_error(input, sel, clip)
+    let err = ai_input_error(input, sel, clip, st.french)
     if err.len() > 0 {
         app_ai_notify(mut st, host, err, AI_TOAST_ERR_MS, now_ns)
         return ()
     }
     let paste = ai_run_mode(cmd.mode) is AiRunMode.Paste
     if paste && !host_ai_pin_target(host) {
-        app_ai_notify(mut st, host, "Can't paste into this app", AI_TOAST_ERR_MS, now_ns)
+        app_ai_notify(mut st, host, st.pack.ui(st.french, "Can't paste into this app", "Impossible de coller dans cette app"), AI_TOAST_ERR_MS, now_ns)
         return ()
     }
     let ctx = AiPromptContext {
@@ -123,13 +123,13 @@ priv fn app_ai_start(mut st: LauncherState, mut vs: LauncherViewState, host: Hos
         attached: source.len() > 0 && !(input is ScriptInput.None),
         from_clipboard: input is ScriptInput.Clipboard,
     }
-    let _ = ChatState.begin_turn(mut chat, cmd.title, now_ns)
+    let _ = ChatState.begin_turn(mut chat, cmd.title, now_ns, st.french)
     let sid = chat.run_sid.clone()
     let dir = st_user_home(st)
     if paste {
         st.live.ai.paste_chat = chat
         if !st.is_live() {
-            app_set_toast(mut st, "Pasted ${cmd.title}", now_ns)
+            app_set_toast(mut st, tr(st.french, "Pasted ${cmd.title}", "Collé : ${cmd.title}"), now_ns)
         } else {
             // Selection runs may already be hidden after handing key back.
             st.live.ai.paste_live = true
@@ -140,7 +140,8 @@ priv fn app_ai_start(mut st: LauncherState, mut vs: LauncherViewState, host: Hos
                 }
             } else {
                 app_ai_end_paste(mut st, host)
-                app_ai_notify(mut st, host, oc_conn_error_msg(st.live.http.oc.status.conn, "OpenCode server isn't reachable"), AI_TOAST_ERR_MS, now_ns)
+                let unreachable = st.pack.ui(st.french, "OpenCode server isn't reachable", "Le serveur OpenCode est injoignable")
+                app_ai_notify(mut st, host, oc_conn_error_msg(st.live.http.oc.status.conn, unreachable, st.french), AI_TOAST_ERR_MS, now_ns)
             }
         }
     } else {
@@ -153,7 +154,8 @@ priv fn app_ai_start(mut st: LauncherState, mut vs: LauncherViewState, host: Hos
             app_ai_fill_demo_result(mut st.chat, now_ns)
         } else if !host_ai_prompt(mut st, host, OcPrompt { sid: sid.clone(), dir: dir.clone(), prompt: prompt.clone(), model: model.clone() }) {
             st.chat.phase = ChatPhase.Failed
-            st.chat.error_msg = oc_conn_error_msg(st.live.http.oc.status.conn, "OpenCode server isn't reachable")
+            let unreachable = st.pack.ui(st.french, "OpenCode server isn't reachable", "Le serveur OpenCode est injoignable")
+            st.chat.error_msg = oc_conn_error_msg(st.live.http.oc.status.conn, unreachable, st.french)
         }
     }
     st.dirty = true
@@ -216,7 +218,7 @@ priv fn app_ai_continue_in_chat(mut st: LauncherState, host: HostHandle, now_ns:
     let cur_sid = ChatState.session_id(st.chat)
     host_ai_unrestrict(mut st, host, cur_sid)
     st.chat.result_title = ""
-    app_set_toast(mut st, "Continued in Chat", now_ns)
+    app_set_toast(mut st, st.pack.ui(st.french, "Continued in Chat", "Poursuivi dans la discussion"), now_ns)
 }
 
 /// Retry an AI command run's first turn with its expanded prompt: with its model and tool rules while
@@ -234,23 +236,24 @@ priv fn app_ai_retry(mut st: LauncherState, host: HostHandle, sid: str, prompt: 
     }
     if !ok {
         st.chat.phase = ChatPhase.Failed
-        st.chat.error_msg = oc_conn_error_msg(st.live.http.oc.status.conn, "OpenCode server isn't reachable")
+        let unreachable = st.pack.ui(st.french, "OpenCode server isn't reachable", "Le serveur OpenCode est injoignable")
+        st.chat.error_msg = oc_conn_error_msg(st.live.http.oc.status.conn, unreachable, st.french)
     }
 }
 
 /// Paste the result view's answer over the selection, then end the run.
 priv fn app_ai_paste_result(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if ChatState.is_live(st.chat) {
-        app_set_toast(mut st, "Wait for answer to finish", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Wait for answer to finish", "Attendez la fin de la réponse"), now_ns)
         return ()
     }
     if st.chat.phase != ChatPhase.Complete {
-        app_set_toast(mut st, "No answer to paste", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "No answer to paste", "Aucune réponse à coller"), now_ns)
         return ()
     }
     let txt = ai_clean_answer(ChatState.last_assistant_text(st.chat))
     if txt.len() == 0 {
-        app_set_toast(mut st, "No answer to paste", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "No answer to paste", "Aucune réponse à coller"), now_ns)
     } else {
         app_paste_back_text(mut st, host, txt, "answer", false, now_ns)
         app_ai_dismiss_result(mut st, host, AiRunEnd.Pasted)
@@ -286,25 +289,25 @@ priv fn app_ai_cancel_paste(mut st: LauncherState, host: HostHandle) needs { Htt
 priv fn app_ai_apply_wire(mut st: LauncherState, host: HostHandle, evs: Vec<OcEvent>, now_ns: u64) needs { AppServices } {
     if app_tr_owns_wire(st) { return app_tr_apply_wire(mut st, host, evs, now_ns) }
     if !st.live.ai.paste_live { return () }
-    let _ = ChatState.apply_batch(mut st.live.ai.paste_chat, evs, now_ns)
+    let _ = ChatState.apply_batch(mut st.live.ai.paste_chat, evs, now_ns, st.french)
     let phase = st.live.ai.paste_chat.phase
     if phase == ChatPhase.Complete {
         let txt = ai_clean_answer(ChatState.last_assistant_text(st.live.ai.paste_chat))
         if txt.len() == 0 {
             app_ai_end_paste(mut st, host)
-            app_ai_notify(mut st, host, "No answer from OpenCode", AI_TOAST_ERR_MS, now_ns)
+            app_ai_notify(mut st, host, st.pack.ui(st.french, "No answer from OpenCode", "Aucune réponse d’OpenCode"), AI_TOAST_ERR_MS, now_ns)
         } else {
             let pasted = host_ai_paste_back(host, txt)
             app_ai_end_paste(mut st, host)
             if !pasted {
                 host_write_clipboard(host, txt)
-                app_ai_notify(mut st, host, ai_paste_fallback_toast(host_ax_is_trusted(), st.platform.mod_symbol()), AI_TOAST_ERR_MS, now_ns)
+                app_ai_notify(mut st, host, ai_paste_fallback_toast(host_ax_is_trusted(), st.platform.mod_symbol(), st.french), AI_TOAST_ERR_MS, now_ns)
             }
         }
     } else if phase == ChatPhase.Failed {
         let msg = st.live.ai.paste_chat.error_msg.clone()
         app_ai_end_paste(mut st, host)
-        let fallback = if msg.len() > 0 { msg } else { "OpenCode request failed" }
-        app_ai_notify(mut st, host, oc_conn_error_msg(st.live.http.oc.status.conn, fallback), AI_TOAST_ERR_MS, now_ns)
+        let fallback = if msg.len() > 0 { msg } else { st.pack.ui(st.french, "OpenCode request failed", "Échec de la requête OpenCode") }
+        app_ai_notify(mut st, host, oc_conn_error_msg(st.live.http.oc.status.conn, fallback, st.french), AI_TOAST_ERR_MS, now_ns)
     }
 }

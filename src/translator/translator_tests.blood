@@ -734,3 +734,21 @@ test "Translate preserves two separate Markdown code blocks around prose" {
         }
     }
 }
+
+test "French UI localizes language names, counts and actions while the OpenCode prompt stays English" {
+    assert tr_lang_name(TR_LANG_DETECT, true) == "Détecter la langue" && tr_lang_name(3, true) == "Français"
+    let ts = TranslatorState { src_lang: 1, dst_lang: 3 }
+    assert tr_source_label(ts, true) == "Anglais" && tr_source_label(TranslatorState { detected: "en" }, true) == "Anglais (Détecté)"
+    assert tr_counts("é", true) == "1 caractère · 1 mot" && tr_counts("", true) == "0 caractère · 0 mot"
+    assert tr_default_target(true) == 3 && tr_default_target(false) == 2
+    let prompt = tr_prompt("Bonjour", 1, 3)
+    assert prompt.starts_with("Translate the text below from English into French.")
+    assert std.text.contains(tr_lang_keywords(3), "francais") && std.text.contains(tr_lang_keywords(3), "french")
+    let acts = build_translator_actions(TranslatorState {}, "", true)
+    assert acts.len() == 4 && acts[0].title == "Inverser les langues"
+    let langs = build_tr_lang_actions(TranslatorState {}, true, true)
+    assert langs[2].title == "Français" && std.text.contains(langs[2].keywords, "francais")
+    let sw = TranslatorState { source: "Hi", src_lang: TR_LANG_DETECT, dst_lang: 1 }
+    let _ = TranslatorState.swap(mut sw, true)
+    assert sw.dst_lang == 3
+}

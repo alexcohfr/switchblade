@@ -374,7 +374,15 @@ int64_t  switchblade_mac_app_lifecycle(const uint8_t *path_or_bid, uint64_t len,
 uint64_t switchblade_mac_system_command(uint64_t op);
 uint64_t switchblade_mac_open_url(const uint8_t *url, uint64_t url_len);
 
-// Weather locale, shared async HTTP, schedule, TCC permissions.
+// Locale, shared async HTTP, schedule, TCC permissions.
+uint64_t switchblade_mac_ui_language(uint8_t *buf, uint64_t cap);
+// NumberFormat in System.Live: unknown, decimal point, decimal comma, or comma with dot grouping.
+static inline uint64_t switchblade_number_format(unsigned decimal, unsigned grouping) {
+    if (decimal == '.') return 1;
+    if (decimal == ',') return grouping == '.' ? 3 : 2;
+    return 0;
+}
+uint64_t switchblade_mac_number_format(void);
 uint64_t switchblade_mac_weather_locale(uint8_t *buf, uint64_t cap);
 // Shared async HTTP client and async 0600 image-to-PNG transcoder (posts SWITCHBLADE_MENU_HTTP_READY).
 // Image completion posts 'R' status 200 (empty meta/body) on success or 'E' with body "image_decode" on failure.

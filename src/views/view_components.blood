@@ -70,7 +70,7 @@ priv fn hit_test_split_list_row(lv: ListViewport, right_x: f32, px: f32, py: f32
 
 /// A list section's quiet title (`Pinned`, `Output`, `Today`) on the left spine, its header top at `y`.
 priv fn view_emit_section_header(mut vs: LauncherViewState, y: f32, title: str, clip: ui.Rect) {
-    view_text(mut vs, ui.Rect { x: 0.0, y: y + 5.0, w: PANEL_W, h: 16.0 }.inset_xy(SPINE_X, 0.0), clip, title, size: TYPE_CHIP, weight: 1, ink: Ink.Faint)
+    view_text(mut vs, ui.Rect { x: 0.0, y: y + 5.0, w: PANEL_W, h: 16.0 }.inset_xy(SPINE_X, 0.0), clip, vs.pack.label(title), size: TYPE_CHIP, weight: 1, ink: Ink.Faint)
 }
 
 /// One list row's surface: the keyboard selection pill while `selected`, else the quiet hover wash
@@ -338,7 +338,7 @@ priv fn view_emit_empty_state(mut vs: LauncherViewState, es: EmptyState, clip: u
     if has_hint {
         let cy = snap_half_pt(y + 14.0)
         let lw = view_text_w(es.hint_label, TYPE_UI, 1)
-        let kw = mini_keycaps_w_for(es.hint_keys, vs.linux_keys)
+        let kw = mini_keycaps_w_for(es.hint_keys, vs.linux_keys, vs.french)
         let gap: f32 = 7.0
         let row_w = lw + gap + kw
         let lx = snap_half_pt((PANEL_W - row_w) * 0.5)
@@ -438,7 +438,7 @@ priv fn view_emit_keycap(mut vs: LauncherViewState, x: f32, y: f32, w: f32, labe
 
 /// Display label for one keycap token: on Linux and Windows, maps `⌘` -> `Ctrl` and `⌥` -> `Alt`,
 /// strips a trailing `+` from inline modifier prefixes like `Ctrl+`, and uses native Windows key names.
-priv fn view_key_label(linux: bool, k: str) -> str {
+priv fn view_platform_key(linux: bool, k: str) -> str {
     if !linux { return k.clone() }
     let tok = if k.len() > 1 && k.ends_with("+") { k[0..(k.len() - 1)].clone() } else { k.clone() }
     if std.os.windows() {
@@ -451,6 +451,21 @@ priv fn view_key_label(linux: bool, k: str) -> str {
         }
     }
     if tok == "⌘" { "Ctrl" } else if tok == "⌥" { "Alt" } else if tok == "⇧" { "Shift" } else if tok == "⎋" { "Esc" } else { tok }
+}
+
+/// Measure and draw the localized caption without changing the shortcut token.
+priv fn view_key_label(linux: bool, k: str, french: bool = false) -> str {
+    let key = view_platform_key(linux, k)
+    if !french { return key }
+    match key {
+        "Space" => "Espace"
+        "Esc" => "Échap"
+        "Enter" | "Return" => "Entrée"
+        "Backspace" => "Retour"
+        "Delete" => "Suppr"
+        "Shift" => "Maj"
+        _ => key
+    }
 }
 
 /// Standard Windows modifier sort rank (`Win`, `Ctrl`, `Alt`, `Shift`); non-modifiers return 99.
@@ -492,10 +507,10 @@ priv fn view_order_keycaps(linux: bool, keys: Vec<str>) -> Vec<str> {
 priv fn view_emit_mini_keycaps(mut vs: LauncherViewState, right_x: f32, y: f32, label: str, clip: ui.Rect, layer: u32, selected: bool) -> f32 needs { TextMeasure } {
     let keys = view_order_keycaps(vs.linux_keys, shortcut_keycap_labels(label))
     let ov: u8 = if (layer & 4) != 0 { RUN_OV } else { 0 }
-    let left = right_x - mini_keycaps_w_for(label, vs.linux_keys)
+    let left = right_x - mini_keycaps_w_for(label, vs.linux_keys, vs.french)
     let x = left
     for i: u64 in 0..keys.len() {
-        let lbl = view_key_label(vs.linux_keys, keys[i])
+        let lbl = view_key_label(vs.linux_keys, keys[i], vs.french)
         let w = mini_keycap_w(lbl)
         let r = ui.Rect { x, y, w, h: 18.0 }
         let fill = if vs.th.graphite { graphite(if selected { Graphite.SelectedKey } else { Graphite.Key }) }
@@ -518,10 +533,10 @@ priv fn mini_keycap_w(k: str) -> f32 needs { TextMeasure } {
 }
 
 /// The width `view_emit_mini_keycaps` draws `label` at for the active keycap style.
-priv fn mini_keycaps_w_for(label: str, linux: bool) -> f32 needs { TextMeasure } {
+priv fn mini_keycaps_w_for(label: str, linux: bool, french: bool = false) -> f32 needs { TextMeasure } {
     let keys = shortcut_keycap_labels(label)
     let total: f32 = 0.0
-    for k in keys { total = total + mini_keycap_w(view_key_label(linux, k)) }
+    for k in keys { total = total + mini_keycap_w(view_key_label(linux, k, french)) }
     if keys.len() > 1 { total + (keys.len() - 1).to_f32() * MINI_KEYCAP_GAP } else { total }
 }
 

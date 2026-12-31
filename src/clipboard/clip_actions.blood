@@ -13,87 +13,104 @@ priv fn clip_ai_context(e: ClipEntry) -> str {
 }
 
 /// Contextual Cmd+K actions for Clipboard History entries (including Quick Look for images & Open URL for links).
-priv fn build_clipboard_actions(entry: ClipEntry) -> Vec<RowAction> {
-    let pin_lbl = if entry.pinned { "Unpin Entry" } else { "Pin Entry" }
+priv fn build_clipboard_actions_lang(entry: ClipEntry, french: bool) -> Vec<RowAction> {
+    let pin_lbl = if entry.pinned { tr(french, "Unpin Entry", "Désépingler l’extrait") } else { tr(french, "Pin Entry", "Épingler l’extrait") }
     let pin_sym = if entry.pinned { "pin.slash" } else { "pin" }
     let out: Vec<RowAction> = [
-        act_make(RowActionKind.PasteClip, "Paste", "doc.on.clipboard", "↵"),
-        act_make(RowActionKind.CopyResult, "Copy to Clipboard", "doc.on.doc", "⌘C"),
+        act_make(RowActionKind.PasteClip, tr(french, "Paste", "Coller"), "doc.on.clipboard", "↵"),
+        act_make(RowActionKind.CopyResult, tr(french, "Copy to Clipboard", "Copier dans le presse-papiers"), "doc.on.doc", "⌘C"),
     ]
     let g_ctx = out.len()
     if entry.kind is ClipKind.Image {
-        out.push(act_make(RowActionKind.QuickLook, if std.os.windows() { "Preview Image" } else { "Quick Look Image" }, "eye", "⌘Y"))
+        let ql_lbl = if std.os.windows() { tr(french, "Preview Image", "Aperçu de l’image") } else { tr(french, "Quick Look Image", "Aperçu de l’image") }
+        out.push(act_make(RowActionKind.QuickLook, ql_lbl, "eye", "⌘Y"))
         if entry.ocr_text.len() > 0 {
-            out.push(act_make(RowActionKind.CopyOcrText, "Copy Image Text", "text.viewfinder", "⌘⇧C"))
+            out.push(act_make(RowActionKind.CopyOcrText, tr(french, "Copy Image Text", "Copier le texte de l’image"), "text.viewfinder", "⌘⇧C"))
         }
     } else if entry.kind is ClipKind.Link {
-        out.push(act_make(RowActionKind.OpenUrl, "Open in Browser", "globe", "⌘O"))
-        out.push(act_make(RowActionKind.CopyMarkdownLink, "Copy Markdown Link", "link", "⌘⇧M"))
+        out.push(act_make(RowActionKind.OpenUrl, tr(french, "Open in Browser", "Ouvrir dans le navigateur"), "globe", "⌘O"))
+        out.push(act_make(RowActionKind.CopyMarkdownLink, tr(french, "Copy Markdown Link", "Copier le lien Markdown"), "link", "⌘⇧M"))
         if entry.link_meta.body.len() > 0 || entry.link_meta.title.len() > 0 {
-            out.push(act_make(RowActionKind.CopyLinkBody, "Copy Body Text", "doc.text", "⌘⇧C"))
+            out.push(act_make(RowActionKind.CopyLinkBody, tr(french, "Copy Body Text", "Copier le corps du texte"), "doc.text", "⌘⇧C"))
         }
     }
     act_mark_group(mut out, g_ctx)
     out.push(act_with_divider(act_make(RowActionKind.PinClip, pin_lbl, pin_sym, "⌘P")))
-    out.push(act_with_divider(act_make(RowActionKind.DeleteClip, "Delete Entry", "trash", "⌘⌫")))
-    out.push(act_make(RowActionKind.ClearClips, "Clear Unpinned", "xmark.bin", ""))
+    out.push(act_with_divider(act_make(RowActionKind.DeleteClip, tr(french, "Delete Entry", "Supprimer l’extrait"), "trash", "⌘⌫")))
+    out.push(act_make(RowActionKind.ClearClips, tr(french, "Clear Unpinned", "Effacer les non épinglés"), "xmark.bin", ""))
     out
+}
+
+/// English action list, kept for callers that do not know the UI language.
+priv fn build_clipboard_actions(entry: ClipEntry) -> Vec<RowAction> {
+    build_clipboard_actions_lang(entry, false)
 }
 
 /// Full Clipboard Cmd+K actions: Paste as Plain Text and the text transforms, Save as Snippet and Ask
 /// AI About This Clip, then the FIFO Paste Stack.
-priv fn build_clipboard_actions_full(entry: ClipEntry, stack_len: u64) -> Vec<RowAction> {
-    let base = build_clipboard_actions(entry)
+priv fn build_clipboard_actions_full_lang(entry: ClipEntry, stack_len: u64, french: bool) -> Vec<RowAction> {
+    let base = build_clipboard_actions_lang(entry, french)
     let split = base.len() - 3
     let out: Vec<RowAction> = []
     for i: u64 in 0..split { out.push(base[i].clone()) }
     let g_tr = out.len()
     if !(entry.kind is ClipKind.Image) {
-        out.push(RowAction { keywords: "plain text unformatted no formatting rich", ..act_make(RowActionKind.PastePlainClip, "Paste as Plain Text", "doc.plaintext", "⌥⇧↵") })
+        out.push(RowAction { keywords: "plain text unformatted no formatting rich", ..act_make(RowActionKind.PastePlainClip, tr(french, "Paste as Plain Text", "Coller en texte brut"), "doc.plaintext", "⌥⇧↵") })
         if entry.kind is ClipKind.Link && clip_strip_tracking_url(entry.text) is .Some {
-            out.push(act_make(RowActionKind.ClipStripUrl, "Paste Clean URL (Strip Tracking)", "link.badge.plus", ""))
+            out.push(act_make(RowActionKind.ClipStripUrl, tr(french, "Paste Clean URL (Strip Tracking)", "Coller l’URL nettoyée (sans suivi)"), "link.badge.plus", ""))
         }
         if clip_pretty_json(entry.text) is .Some {
-            out.push(act_make(RowActionKind.ClipPrettyJson, "Paste Pretty JSON", "curlybraces", ""))
+            out.push(act_make(RowActionKind.ClipPrettyJson, tr(french, "Paste Pretty JSON", "Coller le JSON formaté"), "curlybraces", ""))
         }
         if entry.line_count > 1 {
-            out.push(act_make(RowActionKind.ClipSingleLine, "Paste as Single Line", "text.line.first.and.arrowtriangle.forward", ""))
+            out.push(act_make(RowActionKind.ClipSingleLine, tr(french, "Paste as Single Line", "Coller sur une seule ligne"), "text.line.first.and.arrowtriangle.forward", ""))
         }
-        out.push(act_make(RowActionKind.ClipTrim, "Paste Trimmed", "scissors", ""))
-        out.push(act_make(RowActionKind.ClipTitleCase, "Paste Title Case", "textformat", ""))
-        out.push(act_make(RowActionKind.ClipUpper, "Paste UPPERCASE", "textformat.size.larger", ""))
-        out.push(act_make(RowActionKind.ClipLower, "Paste lowercase", "textformat.size.smaller", ""))
+        out.push(act_make(RowActionKind.ClipTrim, tr(french, "Paste Trimmed", "Coller sans espaces superflus"), "scissors", ""))
+        out.push(act_make(RowActionKind.ClipTitleCase, tr(french, "Paste Title Case", "Coller en majuscules initiales"), "textformat", ""))
+        out.push(act_make(RowActionKind.ClipUpper, tr(french, "Paste UPPERCASE", "Coller en MAJUSCULES"), "textformat.size.larger", ""))
+        out.push(act_make(RowActionKind.ClipLower, tr(french, "Paste lowercase", "Coller en minuscules"), "textformat.size.smaller", ""))
     }
     if split == 2 { act_mark_group(mut out, g_tr) }
     let g_reuse = out.len()
     if !(entry.kind is ClipKind.Image) {
-        out.push(RowAction { keywords: "snippet template save keyword", ..act_make(RowActionKind.SaveClipSnippet, "Save as Snippet", "text.quote", "⌘S") })
+        out.push(RowAction { keywords: "snippet template save keyword", ..act_make(RowActionKind.SaveClipSnippet, tr(french, "Save as Snippet", "Enregistrer comme extrait"), "text.quote", "⌘S") })
     }
     if clip_ai_context(entry).len() > 0 {
-        out.push(RowAction { keywords: "ask ai chat question opencode explain", ..act_make(RowActionKind.AskAiAboutClip, "Ask AI About This Clip", "bubble.left.and.text.bubble.right", "⌘J") })
+        out.push(RowAction { keywords: "ask ai chat question opencode explain", ..act_make(RowActionKind.AskAiAboutClip, tr(french, "Ask AI About This Clip", "Demander à l’IA à propos de cet extrait"), "bubble.left.and.text.bubble.right", "⌘J") })
     }
     act_mark_group(mut out, g_reuse)
     out.push(base[split].clone())
-    out.push(act_make(RowActionKind.StackEnqueue, "Add to Paste Stack", "square.stack.3d.up", "⌥↵"))
-    out.push(act_make(RowActionKind.DeckOpen, if stack_len > 0 { "Open Paste Deck ($stack_len)" } else { "Open Paste Deck" }, "square.stack.3d.up.fill", "⌘D"))
+    out.push(act_make(RowActionKind.StackEnqueue, tr(french, "Add to Paste Stack", "Ajouter à la file de collage"), "square.stack.3d.up", "⌥↵"))
+    let deck_lbl = if stack_len > 0 { tr(french, "Open Paste Deck ($stack_len)", "Ouvrir la pile de collage ($stack_len)") } else { tr(french, "Open Paste Deck", "Ouvrir la pile de collage") }
+    out.push(act_make(RowActionKind.DeckOpen, deck_lbl, "square.stack.3d.up.fill", "⌘D"))
     if stack_len > 0 {
-        out.push(act_make(RowActionKind.StackPasteNext, "Paste Next from Stack ($stack_len)", "text.insert", "⇧↵"))
-        out.push(act_make(RowActionKind.StackClear, "Clear Paste Stack", "xmark.square", ""))
+        out.push(act_make(RowActionKind.StackPasteNext, tr(french, "Paste Next from Stack ($stack_len)", "Coller le suivant de la file ($stack_len)"), "text.insert", "⇧↵"))
+        out.push(act_make(RowActionKind.StackClear, tr(french, "Clear Paste Stack", "Vider la file de collage"), "xmark.square", ""))
     }
     out.push(base[split + 1].clone())
     out.push(base[split + 2].clone())
     out
 }
 
+/// English full action list, kept for callers that do not know the UI language.
+priv fn build_clipboard_actions_full(entry: ClipEntry, stack_len: u64) -> Vec<RowAction> {
+    build_clipboard_actions_full_lang(entry, stack_len, false)
+}
+
 /// Contextual Cmd+K actions when no Clipboard History entry is visible (Paste Stack controls only).
-priv fn build_clipboard_empty_actions(stack_len: u64) -> Vec<RowAction> {
+priv fn build_clipboard_empty_actions_lang(stack_len: u64, french: bool) -> Vec<RowAction> {
     if stack_len > 0 {
         [
-            act_make(RowActionKind.DeckOpen, "Open Paste Deck ($stack_len)", "square.stack.3d.up.fill", "⌘D"),
-            act_make(RowActionKind.StackPasteNext, "Paste Next from Stack ($stack_len)", "text.insert", "⇧↵"),
-            act_with_divider(act_make(RowActionKind.StackClear, "Clear Paste Stack", "xmark.square", "")),
+            act_make(RowActionKind.DeckOpen, tr(french, "Open Paste Deck ($stack_len)", "Ouvrir la pile de collage ($stack_len)"), "square.stack.3d.up.fill", "⌘D"),
+            act_make(RowActionKind.StackPasteNext, tr(french, "Paste Next from Stack ($stack_len)", "Coller le suivant de la file ($stack_len)"), "text.insert", "⇧↵"),
+            act_with_divider(act_make(RowActionKind.StackClear, tr(french, "Clear Paste Stack", "Vider la file de collage"), "xmark.square", "")),
         ]
     } else {
         []
     }
+}
+
+/// English empty action list, kept for callers that do not know the UI language.
+priv fn build_clipboard_empty_actions(stack_len: u64) -> Vec<RowAction> {
+    build_clipboard_empty_actions_lang(stack_len, false)
 }

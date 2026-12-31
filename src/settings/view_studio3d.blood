@@ -65,7 +65,7 @@ priv fn render_studio3d_view(
     view_emit_back_btn(mut vs, full_clip)
     view_ink_text(
         mut vs, ui.Rect { x: MODE_SEARCH_X, y: 17.0, w: 220.0, h: 22.0 }, full_clip,
-        "App Icon", TYPE_HEADLINE, 1, 0, Ink.Title, State.Selected,
+        vs.pack.ui(vs.french, "App Icon", "Icône de l’app"), TYPE_HEADLINE, 1, 0, Ink.Title, State.Selected,
     )
     view_app_icon_preview(mut vs, all_icon_paths, active_slug, blood_on, studio3d_stage_rect(), full_clip)
 
@@ -109,7 +109,7 @@ priv fn render_studio3d_view(
         FooterHint { label: "Thread", keys: ["B"], primary: true },
         footer_actions_hint_for(options.platform),
     ]
-    view_emit_footer(mut vs, FooterLeft { symbol: "app.badge", label: "App Icon" }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "app.badge", label: vs.pack.ui(vs.french, "App Icon", "Icône de l’app") }, toast, hints, full_clip)
 
     false
 }

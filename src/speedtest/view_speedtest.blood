@@ -22,26 +22,30 @@ priv fn speed_reading_count(m: SpeedMetrics) -> u64 {
     n
 }
 
-priv fn speed_status(s: SpeedTest) -> str {
+priv fn speed_status(s: SpeedTest, french: bool) -> str {
     match s.phase {
-        SpeedPhase.Idle => "Ready to test"
-        SpeedPhase.Running => if speed_reading_count(s.metrics) == 0 { "Waiting for measurements" } else { "Measuring your connection" }
-        SpeedPhase.Complete => "Test complete"
-        SpeedPhase.Partial => "Partial results"
-        SpeedPhase.Failed => "Test failed"
+        SpeedPhase.Idle => tr(french, "Ready to test", "Prêt pour le test")
+        SpeedPhase.Running => if speed_reading_count(s.metrics) == 0 { tr(french, "Waiting for measurements", "En attente des mesures") } else { tr(french, "Measuring your connection", "Mesure du débit en cours") }
+        SpeedPhase.Complete => tr(french, "Test complete", "Test terminé")
+        SpeedPhase.Partial => tr(french, "Partial results", "Résultats partiels")
+        SpeedPhase.Failed => tr(french, "Test failed", "Échec du test")
     }
 }
 
-priv fn speed_detail(s: SpeedTest) -> str {
+priv fn speed_detail(s: SpeedTest, french: bool) -> str {
     match s.phase {
-        SpeedPhase.Idle => "Measure download speed, upload speed and idle latency."
+        SpeedPhase.Idle => tr(french, "Measure download speed, upload speed and idle latency.", "Mesurez les débits descendant et montant et la latence au repos.")
         SpeedPhase.Running => {
             let n = speed_reading_count(s.metrics)
-            if n == 0 { "${s.elapsed_s} s elapsed · This can take up to two minutes." }
+            if french {
+                if n == 0 { "${s.elapsed_s} s · Le test peut prendre deux minutes." }
+                else if n < 3 { "${s.elapsed_s} s · Mesures disponibles : $n sur 3" }
+                else { "${s.elapsed_s} s · Mesures en direct" }
+            } else if n == 0 { "${s.elapsed_s} s elapsed · This can take up to two minutes." }
             else if n < 3 { "${s.elapsed_s} s elapsed · $n of 3 readings available" }
             else { "${s.elapsed_s} s elapsed · Live readings" }
         }
-        SpeedPhase.Complete => "Finished in ${s.elapsed_s} s"
+        SpeedPhase.Complete => tr(french, "Finished in ${s.elapsed_s} s", "Terminé en ${s.elapsed_s} s")
         SpeedPhase.Partial | SpeedPhase.Failed => s.advice.clone()
     }
 }
@@ -55,10 +59,12 @@ priv fn speed_metric_rect(i: u64) -> ui.Rect {
     ui.Rect.new(SPINE_X + w * i.to_f32(), 88.0, w, 140.0)
 }
 
-priv fn speed_metric(m: SpeedMetrics, i: u64) -> (str, str, str, str) {
-    if i == 0 { ("Download", m.down.clone(), "Mbps", "arrow.down.circle.fill") }
-    else if i == 1 { ("Upload", m.up.clone(), "Mbps", "arrow.up.circle.fill") }
-    else { ("Idle latency", m.latency.clone(), "ms", "timer") }
+priv fn speed_metric(m: SpeedMetrics, i: u64, french: bool) -> (str, str, str, str) {
+    let value = if i == 0 { m.down } else if i == 1 { m.up } else { m.latency }
+    let shown = if french { std.text.replace(value, ".", ",") } else { value.clone() }
+    if i == 0 { (tr(french, "Download", "Débit descendant"), shown, tr(french, "Mbps", "Mbit/s"), "arrow.down.circle.fill") }
+    else if i == 1 { (tr(french, "Upload", "Débit montant"), shown, tr(french, "Mbps", "Mbit/s"), "arrow.up.circle.fill") }
+    else { (tr(french, "Idle latency", "Latence au repos"), shown, "ms", "timer") }
 }
 
 priv fn speed_info_rect(i: u64) -> ui.Rect {
@@ -66,28 +72,28 @@ priv fn speed_info_rect(i: u64) -> ui.Rect {
     r.offset(0.0, 172.0).with_h(44.0).inset_xy(10.0, 0.0)
 }
 
-priv fn speed_info(s: SpeedTest, i: u64) -> (str, str) {
+priv fn speed_info(s: SpeedTest, i: u64, french: bool) -> (str, str) {
     let m = s.metrics
-    let missing = if s.phase is SpeedPhase.Running { "—" } else { "Not reported" }
+    let missing = if s.phase is SpeedPhase.Running { "—" } else { tr(french, "Not reported", "Non renseigné") }
     if i == 0 {
-        if m.isp.len() == 0 && m.asn_name.len() > 0 { return ("Network (ASN)", m.asn_name.clone()) }
-        ("ISP", if m.isp.len() > 0 { m.isp.clone() } else { missing })
+        if m.isp.len() == 0 && m.asn_name.len() > 0 { return (tr(french, "Network (ASN)", "Réseau (ASN)"), m.asn_name.clone()) }
+        (tr(french, "ISP", "Fournisseur d’accès"), if m.isp.len() > 0 { m.isp.clone() } else { missing })
     } else if i == 1 {
-        if m.server.len() == 0 && !s.fallback && !std.os.windows() { return ("Test provider", "Apple") }
-        ("Test server", if m.server.len() > 0 { m.server.clone() } else { missing })
+        if m.server.len() == 0 && !s.fallback && !std.os.windows() { return (tr(french, "Test provider", "Service de test"), "Apple") }
+        (tr(french, "Test server", "Serveur de test"), if m.server.len() > 0 { m.server.clone() } else { missing })
     } else {
-        ("Server location", if m.location.len() > 0 { m.location.clone() } else { missing })
+        (tr(french, "Server location", "Emplacement du serveur"), if m.location.len() > 0 { m.location.clone() } else { missing })
     }
 }
 
-priv fn speed_missing(s: SpeedTest) -> str {
-    if s.phase is SpeedPhase.Running { "Pending" } else { "Unavailable" }
+priv fn speed_missing(s: SpeedTest, french: bool) -> str {
+    if s.phase is SpeedPhase.Running { tr(french, "Pending", "En attente") } else { tr(french, "Unavailable", "Indisponible") }
 }
 
 priv fn speed_emit_metrics(mut vs: LauncherViewState, s: SpeedTest, clip: ui.Rect) needs { TextMeasure } {
     for i: u64 in 0..3 {
         let r = speed_metric_rect(i)
-        let (label, value, unit, icon) = speed_metric(s.metrics, i)
+        let (label, value, unit, icon) = speed_metric(s.metrics, i, vs.french)
         let has = value.len() > 0
         let tint = if !has { Ink.Faint } else if i == 0 { Ink.Accent } else if i == 1 { Ink.Ok } else { Ink.Quiet }
         if i > 0 { view_rule(mut vs, r.inset_xy(0.0, 14.0).with_w(RULE_W), clip, view_glass_themed(vs.th, GlassTone.Hairline)) }
@@ -95,18 +101,18 @@ priv fn speed_emit_metrics(mut vs: LauncherViewState, s: SpeedTest, clip: ui.Rec
         view_text(mut vs, r.offset(0.0, 34.0).with_h(20.0), clip, label, size: TYPE_HEADLINE, align: 1, weight: 1, ink: Ink.Text)
         view_text(mut vs, r.offset(0.0, 60.0).with_h(58.0), clip, if has { value } else { "—" },
             size: if value.len() > 7 { 36.0 } else { 44.0 }, weight: WEIGHT_TABULAR_LIGHT, align: 1, ink: if has { Ink.Title } else { Ink.Faint })
-        view_text(mut vs, r.offset(0.0, 120.0).with_h(20.0), clip, if has { unit } else { speed_missing(s) }, size: TYPE_LABEL, align: 1, ink: Ink.Quiet)
+        view_text(mut vs, r.offset(0.0, 120.0).with_h(20.0), clip, if has { unit } else { speed_missing(s, vs.french) }, size: TYPE_LABEL, align: 1, ink: Ink.Quiet)
         let info = speed_info_rect(i)
-        let (key, text) = speed_info(s, i)
+        let (key, text) = speed_info(s, i, vs.french)
         view_text(mut vs, info.with_h(20.0), clip, key, size: TYPE_LABEL, align: 1, ink: Ink.Quiet)
         view_text(mut vs, info.offset(0.0, 22.0).with_h(22.0), clip, view_fit_text(text, info.w, TYPE_HEADLINE, 1),
-            size: TYPE_HEADLINE, weight: 1, align: 1, ink: if text == "—" || text == "Not reported" { Ink.Faint } else { Ink.Text })
+            size: TYPE_HEADLINE, weight: 1, align: 1, ink: if text == "—" || text == vs.pack.ui(vs.french, "Not reported", "Non renseigné") { Ink.Faint } else { Ink.Text })
     }
 }
 
 priv fn render_speedtest_view(mut vs: LauncherViewState, s: SpeedTest, toast: str, clip: ui.Rect) needs { TextMeasure } {
     view_emit_back_btn(mut vs, clip)
-    view_text(mut vs, ui.Rect.new(MODE_SEARCH_X, 17.0, 240.0, 22.0), clip, "Speed Test", size: TYPE_HEADLINE, weight: 1, ink: Ink.Title)
+    view_text(mut vs, ui.Rect.new(MODE_SEARCH_X, 17.0, 240.0, 22.0), clip, vs.pack.ui(vs.french, "Speed Test", "Test de débit"), size: TYPE_HEADLINE, weight: 1, ink: Ink.Title)
     let r = speed_status_rect(s)
     let has = speed_show_metrics(s)
     let tint = match s.phase {
@@ -121,30 +127,30 @@ priv fn render_speedtest_view(mut vs: LauncherViewState, s: SpeedTest, toast: st
         view_emit_icon(mut vs, ui.Rect.new((PANEL_W - 44.0) * 0.5, r.y, 44.0, 44.0), clip, icon, ICON_SF_SYMBOL, 1, 38.0, IconTint.Role { ink: tint, state: State.Rest })
     }
     let title = r.offset(0.0, if has { 0.0 } else { 58.0 }).with_h(24.0)
-    view_text(mut vs, title, clip, speed_status(s), size: if has { TYPE_HEADLINE } else { TYPE_SEARCH }, weight: 1, align: 1, ink: if has { tint } else { Ink.Title })
-    view_text(mut vs, title.offset(0.0, if has { 24.0 } else { 30.0 }), clip, speed_detail(s), size: TYPE_LABEL, align: 1, ink: Ink.Quiet)
+    view_text(mut vs, title, clip, speed_status(s, vs.french), size: if has { TYPE_HEADLINE } else { TYPE_SEARCH }, weight: 1, align: 1, ink: if has { tint } else { Ink.Title })
+    view_text(mut vs, title.offset(0.0, if has { 24.0 } else { 30.0 }), clip, speed_detail(s, vs.french), size: TYPE_LABEL, align: 1, ink: Ink.Quiet)
     let hints: Vec<FooterHint> = []
     if s.has_results() { hints.push(FooterHint { label: "Copy", keys: ["⌘", "C"] }) }
     if !(s.phase is SpeedPhase.Running) { hints.push(FooterHint { label: speedtest_run_label(s), keys: ["↵"], primary: true }) }
     hints.push(footer_actions_hint())
-    view_emit_footer(mut vs, FooterLeft { symbol: "network", label: "Network" }, toast, hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "network", label: vs.pack.ui(vs.french, "Network", "Réseau") }, toast, hints, clip)
 }
 
 priv fn ui_emit_speedtest(s: SpeedTest, vs: LauncherViewState, actions_open: bool, mut els: Vec<UiElement>) {
     let no_hit: Option<bool> = .Some(false)
-    els.push(UiElement { ref_id: "speedtest:status", role: UiRole.Widget, label: speed_status(s), value: speed_detail(s), rect: speed_status_rect(s), interactive_override: no_hit })
+    els.push(UiElement { ref_id: "speedtest:status", role: UiRole.Widget, label: speed_status(s, vs.french), value: speed_detail(s, vs.french), rect: speed_status_rect(s), interactive_override: no_hit })
     if speed_show_metrics(s) {
         for i: u64 in 0..3 {
-            let (label, value, unit, _) = speed_metric(s.metrics, i)
-            els.push(UiElement { ref_id: "speedtest:metric:$i", role: UiRole.Widget, label, value: if value.len() > 0 { "$value $unit" } else { speed_missing(s) }, rect: speed_metric_rect(i), interactive_override: no_hit })
-            let (key, text) = speed_info(s, i)
+            let (label, value, unit, _) = speed_metric(s.metrics, i, vs.french)
+            els.push(UiElement { ref_id: "speedtest:metric:$i", role: UiRole.Widget, label, value: if value.len() > 0 { "$value $unit" } else { speed_missing(s, vs.french) }, rect: speed_metric_rect(i), interactive_override: no_hit })
+            let (key, text) = speed_info(s, i, vs.french)
             els.push(UiElement { ref_id: "speedtest:connection:$i", role: UiRole.Widget, label: key, value: text, rect: speed_info_rect(i), interactive_override: no_hit })
         }
     }
     if !actions_open {
         for h in vs.footer_hits {
             let (id, shortcut) = if h.label == "Actions" { ("chrome:actions_btn", "Cmd+K") } else if h.label == "Copy" { ("speedtest:copy", "Cmd+C") } else { ("speedtest:run", "Return") }
-            els.push(UiElement { ref_id: id, role: UiRole.Button, label: h.label.clone(), shortcut, rect: h.rect })
+            els.push(UiElement { ref_id: id, role: UiRole.Button, label: vs.pack.label(footer_caption(vs.french, h.label)), shortcut, rect: h.rect })
         }
     }
 }

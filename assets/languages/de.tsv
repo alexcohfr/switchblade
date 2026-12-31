@@ -1,0 +1,1542 @@
+switchblade-language-v1	de
+Search apps, files, and commands…	Apps, Dateien und Befehle suchen…
+Search files…	Dateien suchen…
+Ask	Fragen
+Actions	Aktionen
+Files	Dateien
+Screenshots	Screenshots
+1 result	1 Ergebnis
+{n} results	{n} Ergebnisse
+No results for “{q}”	Keine Ergebnisse für „{q}“
+Check your spelling or press {key} to ask OpenCode	Schreibweise prüfen oder {key} drücken, um OpenCode zu fragen
+Check your spelling or try a different path	Schreibweise prüfen oder anderen Pfad versuchen
+No matching results	Keine passenden Ergebnisse
+Search for an app, file, or command above	Oben eine App, Datei oder einen Befehl suchen
+Open Switchblade	Switchblade öffnen
+Settings	Einstellungen
+Hide Menu Bar Icon	Menüleisten-Symbol ausblenden
+View	Anzeige
+Enter Full Screen	Vollbild
+Use ⌘Space (Disable Spotlight)	⌘Space verwenden (Spotlight deaktivieren)
+Application	Anwendung
+App	App
+Applications	Programme
+Command	Befehl
+Commands	Befehle
+Search	Suchen
+Open	Öffnen
+Suggestions	Vorschläge
+Recent	Zuletzt verwendet
+Pinned	Angeheftet
+Running	Laufend
+Show in Finder	Im Finder zeigen
+Copy	Kopieren
+Paste	Einfügen
+Back	Zurück
+Continue	Weiter
+Skip for Now	Vorerst überspringen
+Skip	Überspringen
+Done	Fertig
+Delete	Löschen
+Cancel	Abbrechen
+Quit	Beenden
+Edit	Bearbeiten
+Change	Ändern
+Pin	Anheften
+Unpin	Lösen
+Remove	Entfernen
+Save	Speichern
+Close	Schließen
+Start	Starten
+Stop	Stoppen
+Create	Erstellen
+Reset	Zurücksetzen
+Try Again	Erneut versuchen
+Loading…	Wird geladen…
+All	Alle
+Add	Hinzufügen
+Select	Auswählen
+Show	Anzeigen
+Hide	Ausblenden
+On	Ein
+Off	Aus
+System	System
+Light	Hell
+Dark	Dunkel
+Automatic	Automatisch
+Enabled	Aktiviert
+Disabled	Deaktiviert
+Allow	Erlauben
+Granted	Gewährt
+Denied	Verweigert
+Limited	Eingeschränkt
+Restricted	Beschränkt
+Unavailable	Nicht verfügbar
+Required	Erforderlich
+Small	Klein
+Default	Standard
+Large	Groß
+None	Keine
+Always	Immer
+Never	Nie
+Copy Only	Nur kopieren
+Paste to App	In App einfügen
+Server default	Serverstandard
+Filter settings…	Einstellungen filtern…
+No matching settings	Keine passenden Einstellungen
+Try another word, like Clipboard or Accent	Anderes Wort versuchen, z. B. Zwischenablage oder Akzent
+No matching actions	Keine passenden Aktionen
+Filter actions…	Aktionen filtern…
+Search actions…	Aktionen suchen…
+Step {n} of {total}	Schritt {n} von {total}
+All set	Alles bereit
+No instant answer	Keine Sofortantwort
+Try math, a date, a unit, or a feeling	Mathe, Datum, Einheit oder Gefühl versuchen
+A fast, native launcher built in Blood.	Ein schneller nativer Launcher, gebaut in Blood.
+Summon	Aufrufen
+Bind this command to a shortcut	Diesen Befehl an ein Tastenkürzel binden
+in your compositor settings:	in den Einstellungen deines Compositors:
+Summon with	Aufrufen mit
+Space	Leertaste
+Replace Spotlight	Spotlight ersetzen
+Alongside Spotlight	Neben Spotlight
+Alternative launcher shortcut	Alternatives Launcher-Kürzel
+Default on Windows	Standard unter Windows
+Turns off Spotlight’s shortcut	Deaktiviert das Kürzel von Spotlight
+The classic launcher chord	Das klassische Launcher-Kürzel
+Nothing else changes	Sonst ändert sich nichts
+Change it anytime in Settings.	Jederzeit in den Einstellungen änderbar.
+Instant answers, zero wait.	Sofortige Antworten, ohne Wartezeit.
+Math, dates, units and emoji, as you type.	Mathe, Daten, Einheiten und Emoji beim Tippen.
+Type anything…	Beliebiges tippen…
+Paste & expand anywhere.	Überall einfügen & erweitern.
+Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	Bedienungshilfen erlauben Switchblade, Zwischenablageelemente in andere Apps einzufügen und Snippets automatisch zu erweitern.
+Not granted yet	Noch nicht erteilt
+Open Accessibility Settings	Bedienungshilfen öffnen
+Switchblade can paste and expand snippets now.	Switchblade kann jetzt einfügen und Snippets erweitern.
+Optional. You can grant it later in Settings.	Optional. Kann später in den Einstellungen erteilt werden.
+Set your feel.	Gefühl einstellen.
+Every change applies right away.	Jede Änderung wirkt sofort.
+Accent	Akzent
+Size	Größe
+Panel	Panel
+Expanded	Erweitert
+Compact	Kompakt
+App Icon	App-Symbol
+Import from Raycast or Alfred…	Von Raycast oder Alfred importieren…
+Try It	Ausprobieren
+Import from Raycast or Alfred	Von Raycast oder Alfred importieren
+Appearance	Darstellung
+General	Allgemein
+Hotkeys	Tastenkürzel
+Clipboard	Zwischenablage
+Extensions	Erweiterungen
+OpenCode	OpenCode
+Permissions	Berechtigungen
+Updates	Updates
+Labs	Labor
+Interface Size	Oberflächengröße
+Default Panel	Standard-Panel
+Glass	Glas
+Glass Knobs	Glas-Regler
+Widgets	Widgets
+Launch at Login	Beim Anmelden starten
+Show Dock Icon	Dock-Symbol anzeigen
+Show Menu Bar Icon	Menüleisten-Symbol anzeigen
+Meeting Reminders	Meeting-Erinnerungen
+Auto-Expand Snippets	Snippets automatisch erweitern
+Hide from Screen Share	Bei Bildschirmfreigabe ausblenden
+Replace ⌘Tab Switcher	⌘Tab-Wechsler ersetzen
+Hyperkey	Hyperkey
+Window Gaps	Fensterabstände
+Aliases	Aliase
+Fallback Commands	Fallback-Befehle
+Summon Hotkey	Aufruf-Tastenkürzel
+Clipboard History	Zwischenablage-Verlauf
+Retention	Aufbewahrung
+History Size	Verlaufsgröße
+Storage Limit	Speicherlimit
+Return Key	Eingabetaste
+Ignored Apps	Ignorierte Apps
+Ignored Patterns	Ignorierte Muster
+Ignore API Keys & Secrets	API-Schlüssel & Geheimnisse ignorieren
+Link Previews	Linkvorschauen
+Show Clipboard Items in Search	Zwischenablageelemente in der Suche anzeigen
+Show Files in Search	Dateien in der Suche anzeigen
+Default Currency	Standardwährung
+Extensions Folder	Erweiterungsordner
+Server URL	Server-URL
+Server Password	Server-Passwort
+Configure via CLI	Über die CLI konfigurieren
+Default AI Command Model	Standard-KI-Befehlsmodell
+Accessibility	Bedienungshilfen
+Camera	Kamera
+Calendar	Kalender
+Contacts	Kontakte
+Automatic Updates	Automatische Updates
+Check for Updates	Nach Updates suchen
+Send Feedback	Feedback senden
+Expand Motion	Erweiterungsanimation
+Hide Row Types	Zeilentypen ausblenden
+Inline Autocomplete	Inline-Autovervollständigung
+GIF Mode	GIF-Modus
+Search copied text & images	Kopierten Text & kopierte Bilder durchsuchen
+Emoji	Emoji
+Search and copy emoji	Emoji suchen und kopieren
+Preview and snap a photo	Foto in Vorschau anzeigen und aufnehmen
+Processes	Prozesse
+Inspect processes & listening ports	Prozesse & lauschende Ports prüfen
+Weather	Wetter
+Current conditions & 7-day forecast	Aktuelle Bedingungen & 7-Tage-Vorhersage
+Schedule	Termine
+Upcoming calendar events & meetings	Bevorstehende Kalendertermine & Meetings
+Search Files	Dateien suchen
+Browse and fuzzy-search all indexed files	Alle indexierten Dateien durchsuchen und fuzzy filtern
+Ask AI	KI fragen
+Quick read-only answer via OpenCode	Schnelle Antwort im Lesemodus über OpenCode
+Dictionary & Thesaurus	Wörterbuch & Thesaurus
+Definitions, synonyms & word origins	Definitionen, Synonyme & Wortherkunft
+Timers & Countdowns	Timer & Countdowns
+Start countdowns & Pomodoro timers	Countdowns & Pomodoro-Timer starten
+Browser Tabs	Browser-Tabs
+Search & switch open browser tabs	Offene Browser-Tabs suchen und wechseln
+Switch Window	Fenster wechseln
+Search & switch open application windows	Offene App-Fenster suchen und wechseln
+Storage	Speicher
+Explore disk usage by folder and file	Speicherbelegung nach Ordner und Datei erkunden
+Play / Pause Media	Medien abspielen / pausieren
+Toggle playback on Music, Spotify or browser	Wiedergabe in Musik, Spotify oder Browser umschalten
+Toggle playback on Spotify, browser or media player	Wiedergabe in Spotify, Browser oder Mediaplayer umschalten
+Next Track	Nächster Titel
+Skip to next track	Zum nächsten Titel springen
+Previous Track	Vorheriger Titel
+Go back to previous track	Zum vorherigen Titel zurückkehren
+Copy Now Playing	Aktuellen Titel kopieren
+Copy current track title & artist	Aktueller Titel & Interpret der Wiedergabe kopieren
+Pick Color	Farbe aufnehmen
+Sample a color from anywhere on screen	Farbe von beliebiger Stelle auf dem Bildschirm abnehmen
+Glass Settings	Glaseinstellungen
+Tune glass opacity, backdrop, rim, and frost	Glasdeckkraft, Hintergrund, Kante und Frost abstimmen
+Customize Root widgets and follow a stock or crypto price	Root-Widgets anpassen und Aktien- oder Kryptokurs verfolgen
+Sleep Displays	Displays schlafen legen
+Turn off monitors	Monitore ausschalten
+Lock Screen	Bildschirm sperren
+Lock your Mac	Mac sperren
+Lock your session	Sitzung sperren
+Start Screen Saver	Bildschirmschoner starten
+Launch macOS screen saver	macOS-Bildschirmschoner starten
+Toggle Dark Mode	Dunkelmodus umschalten
+Switch macOS appearance	macOS-Erscheinungsbild wechseln
+Empty Trash	Papierkorb leeren
+Permanently empty Finder Trash	Finder-Papierkorb endgültig leeren
+Reindex Apps & Files	Apps & Dateien neu indexieren
+Rescan applications and rebuild file index	Anwendungen neu scannen und Dateiindex neu aufbauen
+Reload Applications	Anwendungen neu laden
+Rescan macOS application bundles	macOS-App-Bundles neu scannen
+Rescan desktop application entries	Desktop-Anwendungseinträge neu scannen
+Reset All Ranking	Gesamtes Ranking zurücksetzen
+Clear all learned frecency & query history	Gelernte Frequenz & Abfrageverlauf löschen
+Unhide Hidden Items	Ausgeblendete Elemente einblenden
+Restore all hidden apps and excluded files	Alle ausgeblendeten Apps & ausgeschlossenen Dateien wiederherstellen
+Audio & Volume	Audio & Lautstärke
+Switch input/output devices & control volume	Ein-/Ausgabegeräte wechseln & Lautstärke regeln
+Bluetooth	Bluetooth
+Connect & disconnect paired Bluetooth devices	Gekoppelte Bluetooth-Geräte verbinden & trennen
+Toggle Mute	Stummschaltung umschalten
+Mute or unmute system audio	Systemaudio stumm schalten oder wieder aktivieren
+Volume Up	Lauter
+Increase system volume by 10%	Systemlautstärke um 10 % erhöhen
+Volume Down	Leiser
+Decrease system volume by 10%	Systemlautstärke um 10 % senken
+Next Output Device	Nächstes Ausgabegerät
+Switch to the next audio output	Zum nächsten Audioausgang wechseln
+Next Input Device	Nächstes Eingabegerät
+Switch to the next audio input	Zum nächsten Audioeingang wechseln
+Screen OCR	Bildschirm-OCR
+Select screen region and copy text	Bildschirmbereich wählen und Text kopieren
+Snippets	Snippets
+Search and paste reusable text templates	Wiederverwendbare Textvorlagen suchen und einfügen
+Create Snippet	Snippet erstellen
+Save a reusable text template	Wiederverwendbare Textvorlage speichern
+Paste Deck	Einfüge-Stapel
+Peel & paste queued clips in FIFO order	Gespeicherte Clips in FIFO-Reihenfolge abarbeiten & einfügen
+Preview snippets and Quicklinks	Snippets und Quicklinks in der Vorschau anzeigen
+Quicklinks	Quicklinks
+Browse, add, and edit quicklinks in Switchblade	Quicklinks in Switchblade durchsuchen, hinzufügen und bearbeiten
+Save Current Page as Quicklink	Aktuelle Seite als Quicklink speichern
+Save the active browser tab as a quicklink	Aktiven Browser-Tab als Quicklink speichern
+Open Scripts Folder	Skripte-Ordner öffnen
+Open ~/.config/switchblade/scripts in Finder	~/.config/switchblade/scripts im Finder öffnen
+Open ~/.config/switchblade/scripts	~/.config/switchblade/scripts öffnen
+Reload Scripts	Skripte neu laden
+Rescan ~/.config/switchblade/scripts	~/.config/switchblade/scripts neu scannen
+Switch Summon Hotkey	Aufruf-Tastenkürzel wechseln
+Toggle between ⌘Space and ⌥Space	Zwischen ⌘Space und ⌥Space wechseln
+Restore Spotlight ⌘Space	Spotlight ⌘Space wiederherstellen
+Re-enable macOS Spotlight on ⌘Space and switch Switchblade to ⌥Space	macOS Spotlight wieder auf ⌘Space aktivieren und Switchblade auf ⌥Space umstellen
+Toggle Dock Icon	Dock-Symbol umschalten
+Show or hide Switchblade in the macOS Dock	Switchblade im macOS-Dock anzeigen oder ausblenden
+Toggle Menu Bar Icon	Menüleisten-Symbol umschalten
+Show or hide Switchblade in the macOS menu bar	Switchblade in der macOS-Menüleiste anzeigen oder ausblenden
+Choose the Vamp or Velvet app icon	App-Symbol Vamp oder Velvet wählen
+Copy Latest Download	Neuesten Download kopieren
+Copy the newest file from ~/Downloads	Neueste Datei aus ~/Downloads kopieren
+Open Latest Download	Neuesten Download öffnen
+Open the newest file in ~/Downloads	Neueste Datei in ~/Downloads öffnen
+Switchblade Settings	Switchblade-Einstellungen
+Accent, glass, privacy and permissions	Akzent, Glas, Datenschutz und Berechtigungen
+Accent, clipboard, updates and labs	Akzent, Zwischenablage, Updates und Labor
+Welcome Tour	Willkommenstour
+Replay the interactive first-run walkthrough	Interaktive Einführung beim ersten Start erneut abspielen
+Confetti	Konfetti
+Flood the screen with blood from the top, then let it drain	Den Bildschirm von oben mit Blut fluten und ablaufen lassen
+Open the GitHub issue form with version details	GitHub-Issue-Formular mit Versionsdetails öffnen
+Quit Switchblade	Switchblade beenden
+Exit Switchblade	Switchblade beenden
+Restart	Neu starten
+Restart your Mac	Mac neu starten
+Restart your computer	Computer neu starten
+Shut Down	Herunterfahren
+Shut down your Mac	Mac herunterfahren
+Power off your computer	Computer ausschalten
+Log Out	Abmelden
+Log out of your current user account	Vom aktuellen Benutzerkonto abmelden
+End your current desktop session	Aktuelle Desktop-Sitzung beenden
+Sleep	Ruhezustand
+Put your Mac to sleep	Mac in Ruhezustand versetzen
+Suspend your computer	Computer in Ruhezustand versetzen
+Eject All Disks	Alle Datenträger auswerfen
+Unmount and eject external drives & disk images	Externe Laufwerke & Disk-Images aushängen und auswerfen
+Toggle Microphone Mute	Mikrofon-Stummschaltung umschalten
+Mute or unmute default microphone	Standardmikrofon stumm schalten oder wieder aktivieren
+Keep Awake	Aktiv halten
+Toggle Hidden Files	Versteckte Dateien umschalten
+Show or hide hidden files in Finder	Versteckte Dateien im Finder anzeigen oder ausblenden
+Show Desktop	Schreibtisch anzeigen
+Reveal desktop via Mission Control	Schreibtisch über Mission Control einblenden
+Hide All Apps Except Frontmost	Alle Apps außer der vordersten ausblenden
+Hide every open app except the current one	Jede offene App außer der aktuellen ausblenden
+Unhide All Apps	Alle Apps wieder einblenden
+Show windows for all hidden applications	Fenster aller ausgeblendeten Anwendungen anzeigen
+Restart Frontmost App	Vorderste App neu starten
+Quit and relaunch the active application	Aktive Anwendung beenden und neu starten
+Dismiss Notifications	Mitteilungen schließen
+Clear active Notification Center banners	Aktive Banner der Mitteilungszentrale leeren
+Open Trash	Papierkorb öffnen
+Open Trash in Finder	Papierkorb im Finder öffnen
+Open Trash folder	Papierkorb-Ordner öffnen
+Search Menu Items	Menüpunkte durchsuchen
+Search & press menu bar items of the frontmost app	Menüleistenpunkte der vordersten App suchen & anklicken
+Join Next Meeting	Nächstem Meeting beitreten
+Open the next calendar video call in Meet, Zoom, Teams or FaceTime	Nächsten Kalender-Videoanruf in Meet, Zoom, Teams oder FaceTime öffnen
+Create Event	Termin erstellen
+Add a calendar event with natural language	Kalendertermin in natürlicher Sprache hinzufügen
+Calculator History	Rechnerverlauf
+Browse, copy and paste recent calculations & conversions	Aktuelle Berechnungen & Umrechnungen durchsuchen, kopieren und einfügen
+Left Half	Linke Hälfte
+Tile frontmost window to left half (cycles ½ → ⅔ → ⅓)	Vorderstes Fenster in die linke Hälfte kacheln (wechselt ½ → ⅔ → ⅓)
+Right Half	Rechte Hälfte
+Tile frontmost window to right half (cycles ½ → ⅔ → ⅓)	Vorderstes Fenster in die rechte Hälfte kacheln (wechselt ½ → ⅔ → ⅓)
+Top Half	Obere Hälfte
+Tile frontmost window to top half (cycles ½ → ⅔ → ⅓)	Vorderstes Fenster in die obere Hälfte kacheln (wechselt ½ → ⅔ → ⅓)
+Bottom Half	Untere Hälfte
+Tile frontmost window to bottom half (cycles ½ → ⅔ → ⅓)	Vorderstes Fenster in die untere Hälfte kacheln (wechselt ½ → ⅔ → ⅓)
+First Third	Erstes Drittel
+Tile frontmost window to leftmost third	Vorderstes Fenster im linken Drittel kacheln
+Center Third	Mittleres Drittel
+Tile frontmost window to middle third	Vorderstes Fenster im mittleren Drittel kacheln
+Last Third	Letztes Drittel
+Tile frontmost window to rightmost third	Vorderstes Fenster im rechten Drittel kacheln
+First Two Thirds	Erste zwei Drittel
+Tile frontmost window across left two thirds	Vorderstes Fenster über die linken zwei Drittel kacheln
+Last Two Thirds	Letzte zwei Drittel
+Tile frontmost window across right two thirds	Vorderstes Fenster über die rechten zwei Drittel kacheln
+Top-Left Quarter	Viertel oben links
+Tile frontmost window to top-left corner	Vorderstes Fenster in die obere linke Ecke kacheln
+Top-Right Quarter	Viertel oben rechts
+Tile frontmost window to top-right corner	Vorderstes Fenster in die obere rechte Ecke kacheln
+Bottom-Left Quarter	Viertel unten links
+Tile frontmost window to bottom-left corner	Vorderstes Fenster in die untere linke Ecke kacheln
+Bottom-Right Quarter	Viertel unten rechts
+Tile frontmost window to bottom-right corner	Vorderstes Fenster in die untere rechte Ecke kacheln
+Maximize	Maximieren
+Fill usable display area with frontmost window	Vorderstes Fenster füllt den nutzbaren Bildschirmbereich
+Almost Maximize	Fast maximieren
+Resize frontmost window to 90% centered	Vorderstes Fenster auf 90 % zentriert skalieren
+Maximize Width	Breite maximieren
+Stretch frontmost window horizontally across display	Vorderstes Fenster horizontal über das Display strecken
+Maximize Height	Höhe maximieren
+Stretch frontmost window vertically across display	Vorderstes Fenster vertikal über das Display strecken
+Center	Zentrieren
+Center frontmost window on its display without resizing	Vorderstes Fenster ohne Größenänderung auf seinem Display zentrieren
+Reasonable Size	Angenehme Größe
+Resize and center frontmost window to comfortable dimensions	Vorderstes Fenster auf angenehme Maße skalieren und zentrieren
+Restore	Wiederherstellen
+Restore frontmost window to its previous frame	Vorderstes Fenster auf vorherige Position und Größe zurücksetzen
+Next Display	Nächstes Display
+Move frontmost window to next display	Vorderstes Fenster zum nächsten Display verschieben
+Previous Display	Vorheriges Display
+Move frontmost window to previous display	Vorderstes Fenster zum vorherigen Display verschieben
+Make Larger	Vergrößern
+Grow frontmost window symmetrically	Vorderstes Fenster symmetrisch vergrößern
+Make Smaller	Verkleinern
+Shrink frontmost window symmetrically	Vorderstes Fenster symmetrisch verkleinern
+Move Up	Nach oben
+Nudge frontmost window upward	Vorderstes Fenster nach oben verschieben
+Move Down	Nach unten
+Nudge frontmost window downward	Vorderstes Fenster nach unten verschieben
+Move Left	Nach links
+Nudge frontmost window left	Vorderstes Fenster nach links verschieben
+Move Right	Nach rechts
+Nudge frontmost window right	Vorderstes Fenster nach rechts verschieben
+Toggle Fullscreen	Vollbild umschalten
+Enter or exit native fullscreen on frontmost window	Natives Vollbild des vordersten Fensters ein- oder ausschalten
+Enter or exit fullscreen on frontmost window	Vollbild des vordersten Fensters ein- oder ausschalten
+Search contacts, birthdays & quick actions	Kontakte, Geburtstage & Schnellaktionen durchsuchen
+System Monitor	Systemmonitor
+CPU, memory, disk, battery & network	CPU, Speicher, Datenträger, Akku & Netzwerk
+Translate	Übersetzen
+Translate text side by side	Text nebeneinander übersetzen
+Set Default AI Command Model	Standard-KI-Befehlsmodell festlegen
+Edit or reset the default in OpenCode settings	Standard in den OpenCode-Einstellungen bearbeiten oder zurücksetzen
+GIF	GIF
+Search your GIFs or turn a link into one	GIFs durchsuchen oder einen Link in eines umwandeln
+Search Screenshots	Screenshots suchen
+Find screenshots on disk by name or text	Screenshots auf dem Datenträger nach Name oder Text finden
+Quit All Apps	Alle Apps beenden
+Gracefully quit all open applications	Alle offenen Anwendungen ordnungsgemäß beenden
+Quit All Apps Except Frontmost	Alle Apps außer der vordersten beenden
+Gracefully quit every app except the current one	Jede App außer der aktuellen ordnungsgemäß beenden
+Start with Windows	Bei Windows starten
+Show Tray Icon	Taskleistensymbol anzeigen
+Replace Alt+Tab Switcher	Alt+Tab-Wechsler ersetzen
+Enter Key	Eingabetaste
+Backdrop	Hintergrund
+Search for a city…	Stadt suchen…
+Search City	Stadt suchen
+Select City	Stadt auswählen
+Fetching forecast…	Vorhersage wird geladen…
+Weather unavailable	Wetter nicht verfügbar
+Checking current conditions and hourly outlook	Aktuelle Bedingungen und Stundenverlauf werden geprüft
+Current Location	Aktueller Standort
+Feels like	Gefühlt wie
+Precipitation	Niederschlag
+Humidity	Luftfeuchtigkeit
+Wind	Wind
+Sunny	Sonnig
+Clear	Löschen
+Mostly Sunny	Überwiegend sonnig
+Mostly Clear	Überwiegend klar
+Partly Cloudy	Teilweise bewölkt
+Overcast	Bedeckt
+Fog	Nebel
+Drizzle	Nieselregen
+Freezing Rain	Gefrierender Regen
+Rain	Regen
+Snow	Schnee
+Showers	Schauer
+Thunderstorm	Gewitter
+Today	Heute
+Tomorrow	Morgen
+Yesterday	Gestern
+Now	Jetzt
+Mon	Mo
+Tue	Di
+Wed	Mi
+Thu	Do
+Fri	Fr
+Sat	Sa
+Sun	So
+Color	Farbe
+Quicklink	Quicklink
+Search Web	Web durchsuchen
+Process	Prozess
+Calculator	Rechner
+Convert	Umrechnen
+Currency	Währung
+Date	Datum
+Time	Uhrzeit
+Timestamp	Zeitstempel
+Duration	Dauer
+Time Zone	Zeitzone
+World Clock	Weltuhr
+Timer	Timer
+New Event	Neuer Termin
+App Setting	App-Einstellung
+Setting	Einstellung
+Snippet	Snippet
+Script	Skript
+Extension	Erweiterung
+Transform	Umwandeln
+Font	Schriftart
+Screenshot	Screenshot
+Text match	Texttreffer
+Password	Passwort
+Folder	Ordner
+File	Datei
+Text	Text
+Log	Protokoll
+Executable	Ausführbare Datei
+Installer	Installationsprogramm
+Shortcut	Verknüpfung
+Library	Bibliothek
+Archive	Archiv
+Registry	Registry
+Config	Konfiguration
+Undo	Rückgängig
+Change Hotkey	Tastenkürzel ändern
+Choose	Wählen
+Choose App	App wählen
+Complete	Abschließen
+Confirm	Bestätigen
+Connect	Verbinden
+Continue in Chat	Im Chat fortsetzen
+Copy All	Alle kopieren
+Copy Def	Def. kopieren
+Copy Email	E-Mail kopieren
+Copy Field	Feld kopieren
+Copy GIF	GIF kopieren
+Copy Origin	Ursprung kopieren
+Copy Phone	Telefonnummer kopieren
+Copy URL	URL kopieren
+Deck	Stapel
+Define	Nachschlagen
+Delete Alias	Alias löschen
+Delete Hotkey	Tastenkürzel löschen
+Dictionary	Wörterbuch
+Disconnect	Trennen
+Dismiss	Verwerfen
+Drop	Ablegen
+Edit Alias	Alias bearbeiten
+Enter Password	Passwort eingeben
+Etymology	Etymologie
+Explore	Erkunden
+Finish	Fertigstellen
+Focus	Fokus
+Follow	Folgen
+Force Quit	Sofort beenden
+Get OpenCode	OpenCode holen
+Inspect	Prüfen
+Join	Beitreten
+List	Liste
+Look Up	Nachschlagen
+Make a Combo…	Kombination erstellen…
+Mark	Markieren
+Minimize	Minimieren
+Move	Verschieben
+Move to Trash	In den Papierkorb legen
+Move to Recycle Bin	In den Papierkorb verschieben
+New Line	Neue Zeile
+Next	Weiter
+Next Field	Nächstes Feld
+Open Settings	Einstellungen öffnen
+Open OpenCode	OpenCode öffnen
+Open in OpenCode	In OpenCode öffnen
+Paste Next	Nächstes einfügen
+Play	Abspielen
+Play / Pause	Abspielen / Pause
+Presets	Voreinstellungen
+Press	Drücken
+Preview	Vorschau
+Quick Look	Schnellansicht
+Queue 1 Match	1 Treffer einreihen
+Quit & Deep Clean	Beenden & gründlich bereinigen
+Quit & Move to Trash	Beenden & in den Papierkorb legen
+Quit & Move to Recycle Bin	Beenden & in den Papierkorb verschieben
+Quit & Uninstall Cask	Beenden & Cask deinstallieren
+Release to Switch	Zum Wechseln loslassen
+Reload	Neu laden
+Remove Last	Letztes entfernen
+Reorder	Neu anordnen
+Resume	Fortsetzen
+Retry	Erneut versuchen
+Reveal	Aufdecken
+Review Event	Termin prüfen
+Run	Ausführen
+Run Again	Erneut ausführen
+Run Test	Test ausführen
+Save…	Speichern…
+Save Combo	Kombination speichern
+Save Event	Termin speichern
+Scan Again	Erneut scannen
+Send	Senden
+Sink	Ans Ende
+Sort by CPU	Nach CPU sortieren
+Sort by Memory	Nach Speicher sortieren
+Stack	Stapel
+Start OpenCode	OpenCode starten
+Start Preset	Voreinstellung starten
+Start Timer	Timer starten
+Steer	Lenken
+Swap	Tauschen
+Switch	Wechseln
+Tab	Tab
+Thesaurus	Thesaurus
+Thread	Thread
+Toggle	Umschalten
+Turn Off	Ausschalten
+Turn On	Einschalten
+Uninstall	Deinstallieren
+Uninstall Cask	Cask deinstallieren
+Uninstall & Deep Clean	Deinstallieren & gründlich bereinigen
+Unmark	Markierung entfernen
+Audio	Audio
+Emoji Combo	Emoji-Kombination
+Open With	Öffnen mit
+Network	Netzwerk
+Tabs	Tabs
+Root Widgets	Root-Widgets
+Window Layout	Fensterlayout
+Search audio devices…	Audiogeräte suchen…
+Search calculator history…	Rechnerverlauf suchen…
+Ask anything…	Beliebiges fragen…
+Ask a follow-up…	Rückfrage stellen…
+Working…	Arbeite…
+Search contacts…	Kontakte suchen…
+Look up a word…	Wort nachschlagen…
+Search GIFs or paste a link…	GIFs suchen oder Link einfügen…
+Search screenshots…	Screenshots suchen…
+Search menu items…	Menüpunkte suchen…
+Search…	Suchen…
+Search applications…	Anwendungen suchen…
+Search quicklinks…	Quicklinks suchen…
+Search currencies…	Währungen suchen…
+Search snippets…	Snippets suchen…
+Filter files and folders…	Dateien und Ordner filtern…
+Search Bluetooth devices…	Bluetooth-Geräte suchen…
+Search open browser tabs…	Offene Browser-Tabs suchen…
+Translating…	Wird übersetzt…
+Filter apps…	Apps filtern…
+Checking for updates…	Nach Updates suchen…
+Filter processes or :port…	Prozesse oder :port filtern…
+Search emoji…	Emoji suchen…
+Filter upcoming events…	Bevorstehende Termine filtern…
+Search open windows…	Offene Fenster suchen…
+Search clipboard…	Zwischenablage durchsuchen…
+No results	Keine Ergebnisse
+No items	Keine Elemente
+No matching clips	Keine passenden Clips
+No matching contacts	Keine passenden Kontakte
+No matching applications	Keine passenden Anwendungen
+No matching quicklinks	Keine passenden Quicklinks
+No matching snippets	Keine passenden Snippets
+No matching tabs	Keine passenden Tabs
+No matching emoji	Keine passenden Emojis
+No matching events	Keine passenden Termine
+No matching windows	Keine passenden Fenster
+No active timers	Keine aktiven Timer
+No matching calculations	Keine passenden Berechnungen
+No calculations yet	Noch keine Berechnungen
+No matching processes	Keine passenden Prozesse
+No matching devices	Keine passenden Geräte
+No upcoming events	Keine bevorstehenden Termine
+No entry found	Kein Eintrag gefunden
+No custom hotkeys	Keine eigenen Tastenkürzel
+No clipboard text available	Kein Text in der Zwischenablage
+No screenshots found	Keine Screenshots gefunden
+Results	Ergebnisse
+Answer	Antwort
+Answers	Antworten
+Clear sky	Klar
+Search {name} for "{q}"	„{q}“ auf {name} suchen
+@weather	wetter in *|wetter für *|wetter *
+@to	in|nach
+@convert	umrechnen
+@decimal	,
+@m	meter|metern
+@km	kilometer|kilometern
+@mi	meile|meilen
+@ft	fuß|fuss
+@in	zoll
+@lb	pfund
+@hr	stunde|stunden
+@min	minute|minuten
+@s	sekunde|sekunden
+Couldn’t copy to clipboard	Kopieren in die Zwischenablage fehlgeschlagen
+Pasted image	Bild eingefügt
+Copied image	Bild kopiert
+Show in File Explorer	Im Datei-Explorer anzeigen
+Show in Folder	Im Ordner anzeigen
+Switch Output & Input	Ausgabe & Eingabe tauschen
+Customize Root Widgets	Root-Widgets anpassen
+Refresh Menu Items	Menüelemente aktualisieren
+Downloads unavailable in preview	Downloads in der Vorschau nicht verfügbar
+Nothing playing	Keine Wiedergabe
+No files in Downloads	Keine Dateien in Downloads
+Unavailable on Linux	Unter Linux nicht verfügbar
+Finish editing before importing	Bearbeitung vor dem Import abschließen
+Color picker disabled in demo	Pipette in der Demo deaktiviert
+Color picker unavailable	Pipette nicht verfügbar
+Reloading apps…	Apps werden neu geladen…
+Reset all learned ranking	Gesamtes gelerntes Ranking zurückgesetzt
+Press ↵ again to reset all ranking	↵ erneut drücken, um das gesamte Ranking zurückzusetzen
+No hidden items	Keine ausgeblendeten Elemente
+Open In… is unavailable on Linux	„Öffnen mit…“ ist unter Linux nicht verfügbar
+Reset timer	Timer zurückgesetzt
+Removed timer	Timer entfernt
+Cleared finished timers	Abgelaufene Timer gelöscht
+Browser does not expose this action	Der Browser stellt diese Aktion nicht bereit
+Tab unavailable · Refresh the list	Tab nicht verfügbar · Liste aktualisieren
+Closed tab	Tab geschlossen
+Copied tab URL	Tab-URL kopiert
+Cleared unpinned	Nicht angeheftete Elemente gelöscht
+plain text	Nur Text
+clip	Clip
+Image file missing	Bilddatei fehlt
+Copied clip	Clip kopiert
+Copied image text	Bildtext kopiert
+No text found in image	Kein Text im Bild gefunden
+Copied Markdown link	Markdown-Link kopiert
+Copied preview text	Vorschautext kopiert
+Unpinned	Gelöst
+Deleted	Gelöscht
+transform	Umwandeln
+Nothing to transform	Nichts zum Umwandeln
+Protected system process	Geschützter Systemprozess
+Refresh Processes	Prozesse aktualisieren
+Camera disabled in demo	Kamera in der Demo deaktiviert
+Photo saved & copied	Foto gespeichert & kopiert
+Photo copied	Foto kopiert
+Waiting for frame…	Warte auf Frame…
+Opened scanned URL	Gescannte URL geöffnet
+Switched camera	Kamera gewechselt
+Switched to °F	Auf °F umgestellt
+Switched to °C	Auf °C umgestellt
+Using current location…	Aktueller Standort wird verwendet…
+Refreshing forecast…	Vorhersage wird aktualisiert…
+Copied weather summary	Wetterübersicht kopiert
+Couldn't open calendar	Kalender konnte nicht geöffnet werden
+Copied meeting link	Meeting-Link kopiert
+Copied message	Nachricht kopiert
+Copied event details	Termindetails kopiert
+Refreshing schedule…	Kalender wird aktualisiert…
+App changed — select it again	App geändert – bitte erneut auswählen
+Force quit	Sofort beenden
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	Passwort konnte nicht sicher kopiert werden (erfordert wl-clipboard 2.3+ unter Wayland)
+Couldn't copy password safely	Passwort konnte nicht sicher kopiert werden
+Quicklinks changed. Choose a link again.	Quicklinks geändert. Bitte erneut einen Link auswählen.
+Run as Administrator (demo)	Als Administrator ausführen (Demo)
+Quick Look disabled in demo	Schnellansicht in der Demo deaktiviert
+Quick Look unavailable	Schnellansicht nicht verfügbar
+Packaged apps can't be shown in File Explorer	Verpackte Apps können nicht im Datei-Explorer angezeigt werden
+Couldn't open terminal	Terminal konnte nicht geöffnet werden
+Type a search query first	Zuerst einen Suchbegriff eingeben
+Copied URL	URL kopiert
+Copied path	Pfad kopiert
+Copied password	Passwort kopiert
+Demo prices are fixed	Preise in der Demo sind fest
+Price refresh unavailable	Kursaktualisierung nicht verfügbar
+password	Passwort
+answer	Antwort
+Could not change Keep Awake	„Aktiv halten“ konnte nicht geändert werden
+Could not change hidden files	Ausgeblendete Dateien konnten nicht umgeschaltet werden
+Explorer	Explorer
+Finder	Finder
+No microphone volume control	Keine Lautstärkeregelung für das Mikrofon
+Microphone muted	Mikrofon stummgeschaltet
+Microphone unmuted	Mikrofon wieder aktiviert
+No frontmost app detected	Keine vorderste App erkannt
+Couldn't open Recycle Bin	Papierkorb konnte nicht geöffnet werden
+Windows couldn't complete that action	Windows konnte diese Aktion nicht abschließen
+Copied system summary	Systemübersicht kopiert
+Refreshed	Aktualisiert
+This output has no volume control	Für diese Ausgabe gibt es keine Lautstärkeregelung
+Muted	Stummgeschaltet
+Unmuted	Ton wieder an
+Refreshed audio devices	Audiogeräte aktualisiert
+Screen OCR ready	Bildschirm-OCR bereit
+Screen OCR is already running	Bildschirm-OCR läuft bereits
+Screen capture or text recognition failed	Bildschirmaufnahme oder Texterkennung fehlgeschlagen
+No text found in selection	Kein Text in der Auswahl gefunden
+Audio device unavailable	Audiogerät nicht verfügbar
+No input devices	Keine Eingabegeräte
+No output devices	Keine Ausgabegeräte
+Fixed	Festgelegt
+Loading audio devices…	Audiogeräte werden geladen…
+Waiting for system audio	Warte auf Systemaudio
+No audio devices	Keine Audiogeräte
+Connect speakers, headphones, or a microphone	Lautsprecher, Kopfhörer oder Mikrofon verbinden
+Try another device name or clear your filter	Anderen Gerätenamen versuchen oder Filter zurücksetzen
+Couldn't schedule meeting reminders	Meeting-Erinnerungen konnten nicht geplant werden
+Checking Calendar…	Kalender wird geprüft…
+Meetings overlap · Choose one to join	Meetings überschneiden sich · Eines zum Beitreten wählen
+No upcoming meetings with a link	Keine bevorstehenden Meetings mit Link
+Copy Event Details	Termindetails kopieren
+Couldn't create event	Termin konnte nicht erstellt werden
+Allow Calendar access in Settings to save the event	Kalenderzugriff in den Einstellungen erlauben, um den Termin zu speichern
+No writable default calendar	Kein beschreibbarer Standardkalender
+Check the event date and local time	Termindatum und Ortszeit prüfen
+Meeting reminders on	Meeting-Erinnerungen aktiviert
+Meeting reminders off	Meeting-Erinnerungen deaktiviert
+Saving event	Termin wird gespeichert
+Tab to edit details	Tab zum Bearbeiten der Details
+Event draft	Terminentwurf
+Can't start selection capture — reopen Switchblade	Auswahlaufnahme kann nicht gestartet werden – Switchblade neu öffnen
+Focus changed — select the text again	Fokus geändert – Text erneut auswählen
+Allow Accessibility to read the selection	Bedienungshilfen erlauben, um die Auswahl zu lesen
+Secure field excluded	Geschütztes Feld ausgeschlossen
+App didn't respond — wait until it's ready	App hat nicht reagiert – warten, bis sie bereit ist
+Couldn't confirm the editor — nothing was sent	Editor konnte nicht bestätigt werden – nichts wurde gesendet
+Selection unavailable — use another editor	Auswahl nicht verfügbar – anderen Editor verwenden
+Selection changed — select the text again	Auswahl geändert – Text erneut auswählen
+Incomplete selection — select one block of text	Unvollständige Auswahl – einen Textblock auswählen
+Selection too large — select less text	Auswahl zu groß – weniger Text auswählen
+Select some text first	Zuerst Text auswählen
+Can't paste into this app	In diese App kann nicht eingefügt werden
+OpenCode server isn't reachable	OpenCode-Server ist nicht erreichbar
+Continued in Chat	Im Chat fortgesetzt
+Wait for answer to finish	Warten, bis die Antwort fertig ist
+No answer to paste	Keine Antwort zum Einfügen
+No answer from OpenCode	Keine Antwort von OpenCode
+OpenCode request failed	OpenCode-Anfrage fehlgeschlagen
+Default changed via CLI. Save to replace it or press Esc to keep it.	Standard wurde per CLI geändert. Zum Ersetzen speichern oder Esc drücken, um ihn zu behalten.
+AI command model reset to server default	KI-Befehlsmodell auf Serverstandard zurückgesetzt
+Default AI command model saved	Standard-KI-Befehlsmodell gespeichert
+Copied model	Modell kopiert
+OpenCode URL reset to auto-discovery	OpenCode-URL auf automatische Erkennung zurückgesetzt
+Use Server Password instead of user:pass@ in URL	Server-Passwort anstelle von user:pass@ in der URL verwenden
+Enter a valid http:// or https:// URL without query or fragment	Gültige URL mit http:// oder https:// ohne Query oder Fragment eingeben
+Free	Kostenlos
+Detached clipboard	Zwischenablage gelöst
+Attached clipboard	Zwischenablage angehängt
+Copied answer	Antwort kopiert
+No answer to copy	Keine Antwort zum Kopieren
+Couldn't open session in OpenCode	Sitzung konnte nicht in OpenCode geöffnet werden
+Send a message first to open in OpenCode	Zuerst eine Nachricht senden, um sie in OpenCode zu öffnen
+No OpenCode session to open yet	Noch keine OpenCode-Sitzung zum Öffnen
+Starting OpenCode…	OpenCode wird gestartet…
+Opening OpenCode…	OpenCode wird geöffnet…
+Approved permission	Berechtigung genehmigt
+Denied permission	Berechtigung abgelehnt
+New thread	Neuer Thread
+Interrupted session	Sitzung unterbrochen
+Steer session…	Sitzung lenken…
+Steer follow-up…	Nachfrage lenken…
+Copied	Kopiert
+Press ↵ to retry	↵ drücken, um es erneut zu versuchen
+Enter	Eingabetaste
+No models available	Keine Modelle verfügbar
+Open OpenCode to add a provider or enable a model	OpenCode öffnen, um einen Anbieter hinzuzufügen oder ein Modell zu aktivieren
+Password required	Passwort erforderlich
+Enter your OpenCode server password in Settings	OpenCode-Server-Passwort in den Einstellungen eingeben
+OpenCode isn’t running	OpenCode läuft nicht
+Start OpenCode to chat and run AI commands	OpenCode starten, um zu chatten und KI-Befehle auszuführen
+Free models included, no account needed · ⌘, for a remote server	Kostenlose Modelle inklusive, kein Konto nötig · ⌘, für einen Remote-Server
+Ask OpenCode	OpenCode fragen
+Filter models or variants…	Modelle oder Varianten filtern…
+No matching models	Keine passenden Modelle
+Loading models from OpenCode…	Modelle werden von OpenCode geladen…
+↓ Latest	↓ Neueste
+No text to save as a snippet	Kein Text zum Speichern als Snippet
+No text to ask about	Kein Text für eine Frage
+Attached the clip · ask anything	Clip angehängt · alles fragen
+last card	letzte Karte
+Clip no longer in history	Clip nicht mehr im Verlauf
+Paste Deck empty	Einfüge-Deck leer
+Cycled card to bottom	Karte nach unten durchgeschaltet
+Cleared Paste Deck	Einfüge-Deck geleert
+Paste Deck is empty	Einfüge-Deck ist leer
+Paste interrupted · Queue kept	Einfügen unterbrochen · Warteschlange erhalten
+Partial paste · Check the text before retrying · Queue kept	Teilweise eingefügt · Text vor dem erneuten Versuch prüfen · Warteschlange erhalten
+Partial paste · Check the text before retrying	Teilweise eingefügt · Text vor dem erneuten Versuch prüfen
+Pasted stack	Stapel eingefügt
+Cleared Paste Stack	Einfüge-Stapel geleert
+Search Screenshots is macOS-only	Screenshots suchen ist nur unter macOS verfügbar
+Refreshed screenshots	Screenshots aktualisiert
+0 queued	0 eingereiht
+Link	Link
++1 more line	+1 weitere Zeile
+Paste Together	Zusammen einfügen
+Newlines	Zeilenumbrüche
+Markdown list	Markdown-Liste
+Tab to switch	Tab zum Wechseln
+Drop non-text clips to combine. Queue stays unchanged.	Nicht-Text-Clips zum Kombinieren ablegen. Warteschlange bleibt unverändert.
+Queue stays kept if paste fails	Warteschlange bleibt erhalten, wenn das Einfügen fehlschlägt
+Copied email	E-Mail kopiert
+Copied phone number	Telefonnummer kopiert
+Couldn't open contact	Kontakt konnte nicht geöffnet werden
+Refreshing contacts…	Kontakte werden aktualisiert…
+Birthday	Geburtstag
+Email	E-Mail
+Phone	Telefon
+Address	Adresse
+No Windows Contacts folder	Kein Windows-Kontakte-Ordner
+Contacts unavailable	Kontakte nicht verfügbar
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	.vcf- oder .contact-Karten zum Windows-Kontakte-Ordner hinzufügen, um sie hier zu durchsuchen
+Contacts integration is not supported on this platform	Kontakte-Integration wird auf dieser Plattform nicht unterstützt
+Loading contacts…	Kontakte werden geladen…
+Reading your Windows Contacts folder	Windows-Kontakte-Ordner wird gelesen
+Reading cards from Contacts	Karten werden aus Kontakte gelesen
+Allow Contacts Access	Kontaktzugriff erlauben
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade durchsucht Ihre Kontakte und zeigt bevorstehende Geburtstage lokal an.
+Contacts Access Denied	Kontaktzugriff verweigert
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Windows konnte Ihren Kontakte-Ordner nicht lesen. Zugriff prüfen und dann aktualisieren.
+Enable Switchblade in Privacy & Security → Contacts, then return here.	Switchblade unter Datenschutz & Sicherheit → Kontakte aktivieren und hierher zurückkehren.
+Contacts Access Restricted	Kontaktzugriff eingeschränkt
+Check Screen Time restrictions or ask your administrator to allow access.	Bildschirmzeit-Einschränkungen prüfen oder den Administrator bitten, den Zugriff zu erlauben.
+Couldn’t Load Contacts	Kontakte konnten nicht geladen werden
+Check that you can open your Contacts folder in File Explorer.	Prüfen, ob sich der Kontakte-Ordner im Datei-Explorer öffnen lässt.
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	Zugriff von Switchblade unter Systemeinstellungen › Datenschutz & Sicherheit › Kontakte prüfen.
+Try another name, company, email or phone	Anderen Namen, anderes Unternehmen, andere E-Mail oder Telefonnummer versuchen
+No shared contacts	Keine geteilten Kontakte
+Only contacts you share with Switchblade appear here	Hier werden nur Kontakte angezeigt, die Sie mit Switchblade teilen
+No contacts	Keine Kontakte
+Your Windows Contacts folder is empty	Ihr Windows-Kontakte-Ordner ist leer
+Your contacts will appear here	Ihre Kontakte werden hier angezeigt
+Contacts · Limited Access	Kontakte · Eingeschränkter Zugriff
+OpenCode password saved	OpenCode-Passwort gespeichert
+OpenCode password cleared	OpenCode-Passwort gelöscht
+Open Dictionary	Wörterbuch öffnen
+Copy Answer	Antwort kopieren
+Look Up Selected Word	Ausgewähltes Wort nachschlagen
+Copy Selected Synonym	Ausgewähltes Synonym kopieren
+Copy Definition	Definition kopieren
+Copy Etymology	Etymologie kopieren
+Copy Headword	Stichwort kopieren
+Looking up…	Wird nachgeschlagen…
+Copied definition	Definition kopiert
+Copied etymology	Etymologie kopiert
+Definitions, synonyms, and word origins	Definitionen, Synonyme und Wortursprünge
+Look up any word	Beliebiges Wort nachschlagen
+Searching definitions and thesaurus	Definitionen und Thesaurus werden durchsucht
+No exact match	Keine genaue Übereinstimmung
+DERIVATIVES	ABLEITUNGEN
+No synonyms found	Keine Synonyme gefunden
+synonyms	Synonyme
+ANTONYMS	GEGENTEILE
+No origin recorded	Kein Ursprung vermerkt
+ORIGIN	URSPRUNG
+Add to Combo	Zur Kombination hinzufügen
+Save Combo…	Kombination speichern…
+Remove Last Emoji	Letztes Emoji entfernen
+Cancel Combo	Kombination abbrechen
+Rename Combo…	Kombination umbenennen…
+Remove Combo	Kombination entfernen
+Unpin Favorite	Favorit lösen
+Pin to Favorites	An Favoriten anheften
+Save Emoji Combo…	Emoji-Kombination speichern…
+Pick at least one emoji first	Zuerst mindestens ein Emoji auswählen
+Paste or copy a few emoji first	Zuerst ein paar Emojis einfügen oder kopieren
+Couldn’t remove combo. Check emoji-combos.tsv.	Kombination konnte nicht entfernt werden. emoji-combos.tsv prüfen.
+Couldn’t save. Check emoji-combos.tsv for changes.	Speichern fehlgeschlagen. emoji-combos.tsv auf Änderungen prüfen.
+Give the combo a name first	Zuerst eine Bezeichnung für die Kombination eingeben
+Couldn’t save. Check emoji-favorites.tsv.	Speichern fehlgeschlagen. emoji-favorites.tsv prüfen.
+Rename Combo	Kombination umbenennen
+Save Emoji Combo	Emoji-Kombination speichern
+New combo	Neue Kombination
+Name, e.g. always has been	Name, z. B. always has been
+Search the name in Emoji to paste the whole combo	Namen in Emoji suchen, um die ganze Kombination einzufügen
+Pick emoji to build a combo	Emojis auswählen, um eine Kombination zu erstellen
+an argument	ein Argument
+Editing disabled in demo	Bearbeiten in der Demo deaktiviert
+Bundled extension has no local manifest file	Gebündelte Erweiterung hat keine lokale Manifestdatei
+Extensions folder disabled in demo	Erweiterungsordner in der Demo deaktiviert
+Couldn't open extensions folder	Erweiterungsordner konnte nicht geöffnet werden
+Still converting the last one…	Das letzte wird noch umgewandelt…
+Couldn’t create a scratch folder	Temporärer Ordner konnte nicht erstellt werden
+Copy Path	Pfad kopieren
+Copy Source Link	Quelllink kopieren
+Reload Library	Bibliothek neu laden
+Edit GIF Settings	GIF-Einstellungen bearbeiten
+Copied source link	Quelllink kopiert
+Couldn’t open the folder	Ordner konnte nicht geöffnet werden
+Couldn't start OpenCode	OpenCode konnte nicht gestartet werden
+Approve Permission	Berechtigung genehmigen
+Deny Permission	Berechtigung ablehnen
+Paste Answer	Antwort einfügen
+Switch Model	Modell wechseln
+Copy Session ID	Sitzungs-ID kopieren
+Interrupt Session	Sitzung unterbrechen
+New Thread	Neuer Thread
+Quick-Steer in Chat	Schnell lenken im Chat
+Use Current Location	Aktuellen Standort verwenden
+Switch to Celsius (°C)	Auf Celsius (°C) umschalten
+Switch to Fahrenheit (°F)	Auf Fahrenheit (°F) umschalten
+Refresh Forecast	Vorhersage aktualisieren
+Copy Weather Summary	Wetterübersicht kopieren
+Paste Snippet	Snippet einfügen
+Copy Expanded	Erweitert kopieren
+Edit Snippet	Snippet bearbeiten
+Enter Argument	Argument eingeben
+Run on Selection & Paste Back	Auf Auswahl ausführen & zurück einfügen
+Run on Clipboard & Copy	Auf Zwischenablage ausführen & kopieren
+Open in Editor	Im Editor öffnen
+Open Manifest in Editor	Manifest im Editor öffnen
+Copy Command Title	Befehlstitel kopieren
+New from Clipboard	Neu aus Zwischenablage
+Delete Snippet	Snippet löschen
+Save Current Browser Tab	Aktiven Browser-Tab speichern
+Open Quicklink	Quicklink öffnen
+Edit Quicklink	Quicklink bearbeiten
+New Quicklink	Neuer Quicklink
+Edit quicklinks.tsv	quicklinks.tsv bearbeiten
+Delete Quicklink	Quicklink löschen
+Copy Meeting Link	Meeting-Link kopieren
+Copy Running Late Message	Verspätungsnachricht kopieren
+Refresh Schedule	Kalender aktualisieren
+Uninstall App	App deinstallieren
+Run as Administrator	Als Administrator ausführen
+Copy Name	Namen kopieren
+Open Folder	Ordner öffnen
+Open In…	Öffnen mit…
+Open in Terminal	Im Terminal öffnen
+Copy File	Datei kopieren
+Copy Result	Ergebnis kopieren
+Copy Contrast Ratio	Kontrastverhältnis kopieren
+Copy HEX	HEX kopieren
+Copy RGB	RGB kopieren
+Copy HSL	HSL kopieren
+Copy OKLCH	OKLCH kopieren
+Focus Search	Suche fokussieren
+Open in Browser	Im Browser öffnen
+Quit Process (SIGTERM)	Prozess beenden (SIGTERM)
+Force Kill (SIGKILL)	Erzwungen beenden (SIGKILL)
+Copy PID	PID kopieren
+Open Setting	Einstellung öffnen
+Copy Settings URL	Einstellungs-URL kopieren
+Paste Back	Zurück einfügen
+Copy Transformed	Umgewandelt kopieren
+Paste Emoji	Emoji einfügen
+Copy Emoji	Emoji kopieren
+Copy Emoji Name	Emoji-Namen kopieren
+Run Command	Befehl ausführen
+Open Scanned URL	Gescannte URL öffnen
+Copy Scanned URL	Gescannte URL kopieren
+Copy Photo	Foto kopieren
+Save Photo	Foto speichern
+Couldn’t save shortcuts	Tastenkürzel konnten nicht gespeichert werden
+Already your summon shortcut	Bereits Ihr Aufruf-Tastenkürzel
+Reserved for Summon Switchblade	Für „Switchblade aufrufen“ reserviert
+Shortcuts changed. Press the keys again.	Tastenkürzel geändert. Bitte die Tasten erneut drücken.
+Multiple owners. Remove duplicates in Hotkeys.	Mehrfach belegt. Duplikate unter Tastenkürzel entfernen.
+Shortcut changed. Press the keys again.	Tastenkürzel geändert. Bitte die Tasten erneut drücken.
+Enable or reinstall this item first	Dieses Element zuerst aktivieren oder neu installieren
+Already using default shortcut	Standard-Tastenkürzel wird bereits verwendet
+No shortcut to remove	Kein Tastenkürzel zum Entfernen
+Unsupported key for a shortcut	Nicht unterstützte Taste für ein Tastenkürzel
+Restoring your previous keyboard mapping	Vorherige Tastaturbelegung wird wiederhergestellt
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	Tastaturbelegung konnte nicht wiederhergestellt werden. ⌘R zum erneuten Versuch drücken.
+Copied query	Abfrage kopiert
+Refreshed processes	Prozesse aktualisiert
+Stopped	Gestoppt
+Stopped steering	Lenken gestoppt
+Copied code	Code kopiert
+Copied glass values	Glaswerte kopiert
+Move Up in Favorites	In Favoriten nach oben verschieben
+Move Down in Favorites	In Favoriten nach unten verschieben
+None (unavailable)	Keine (nicht verfügbar)
+Turn off Spotlight’s ⌘Space shortcut in System Settings	Spotlight-Tastenkürzel ⌘Space in den Systemeinstellungen deaktivieren
+Record Hotkey	Tastenkürzel aufnehmen
+Use Alt+Space	Alt+Leertaste verwenden
+Use Ctrl+Space	Strg+Leertaste verwenden
+Use ⌥Space	⌥Space verwenden
+Use ⌃Space	⌃Space verwenden
+Reset to Default	Auf Standard zurücksetzen
+Cut	Ausschneiden
+Enter argument…	Argument eingeben…
+Describe your event	Termin beschreiben
+Couldn't read menu items	Menüelemente konnten nicht gelesen werden
+Menu access unavailable	Kein Zugriff auf Menüs
+Menu item unavailable	Menüelement nicht verfügbar
+Import Snippets…	Snippets importieren…
+Import Quicklinks…	Quicklinks importieren…
+Undo Last Import	Letzten Import rückgängig machen
+Import undone	Import rückgängig gemacht
+Couldn't read this export. Check its format and size.	Dieser Export konnte nicht gelesen werden. Format und Größe prüfen.
+Choose a Raycast JSON export or an Alfred collection	Raycast-JSON-Export oder Alfred-Sammlung wählen
+Choose a Raycast snippet JSON or an Alfred collection	Raycast-Snippet-JSON oder Alfred-Sammlung wählen
+Choose a Raycast Quicklinks JSON export	Raycast-Quicklinks-JSON-Export wählen
+snippet	Snippet
+snippets	Snippets
+quicklink	Quicklink
+quicklinks	Quicklinks
+Plugin pack not found	Plugin-Paket nicht gefunden
+Plugin has no resolved .wasm module path	Plugin hat keinen aufgelösten .wasm-Modulpfad
+Could not read plugin module (missing, symlink, or over 16 MiB)	Plugin-Modul konnte nicht gelesen werden (fehlt, Symlink oder über 16 MiB)
+Copied secret	Geheimnis kopiert
+plugin text	Plugin-Text
+No plugin module to reload	Kein Plugin-Modul zum Neuladen
+Could not read plugin module	Plugin-Modul konnte nicht gelesen werden
+Plugin data cleared	Plugin-Daten gelöscht
+Plugin error	Plugin-Fehler
+Waiting for plugin results	Warte auf Plugin-Ergebnisse
+Try a different search	Andere Suche versuchen
+Nothing to show	Nichts anzuzeigen
+Plugin	Plugin
+Form	Formular
+Plugin stopped	Plugin gestoppt
+Couldn't load plugin	Plugin konnte nicht geladen werden
+Submit	Absenden
+No plugin open	Kein Plugin geöffnet
+Run a plugin command from Search.	Plugin-Befehl aus der Suche ausführen.
+Detail	Detail
+Finish editing this Quicklink first	Zuerst die Bearbeitung dieses Quicklinks abschließen
+No active browser tab found	Kein aktiver Browser-Tab gefunden
+This tab has no supported URL	Dieser Tab hat keine unterstützte URL
+Quicklink not found	Quicklink nicht gefunden
+Couldn't save. Check quicklinks.tsv	Speichern fehlgeschlagen. quicklinks.tsv prüfen
+No quicklink selected	Kein Quicklink ausgewählt
+This link changed elsewhere. Reopen it to edit the latest version.	Dieser Link wurde anderswo geändert. Neu öffnen, um die neueste Version zu bearbeiten.
+Couldn't save. Check for changes to quicklinks.tsv	Speichern fehlgeschlagen. quicklinks.tsv auf Änderungen prüfen
+Not installed	Nicht installiert
+System Default	Systemstandard
+Try another name or clear the search	Anderen Namen versuchen oder Suche leeren
+Search ({query})	Suchen ({query})
+Direct URL	Direkte URL
+Built-in	Integriert
+Custom	Benutzerdefiniert
+Trigger	Auslöser
+Opens In	Öffnet in
+Keyword	Schlüsselwort
+Name	Name
+Switchblade docs	Switchblade-Doku
+https://example.com or …?q={query}	https://example.com oder …?q={query}
+Add {query} to the link to create a search shortcut.	{query} zum Link hinzufügen, um eine Suchverknüpfung zu erstellen.
+Try another keyword or name	Anderes Schlüsselwort oder anderen Namen versuchen
+No quicklinks yet	Noch keine Quicklinks
+Save search URLs or active browser tabs for instant launch	Such-URLs oder aktive Browser-Tabs zum sofortigen Starten speichern
+New quicklink	Neuer Quicklink
+Couldn’t save aliases	Aliase konnten nicht gespeichert werden
+Type an alias first	Zuerst einen Alias eingeben
+Analyze Storage	Speicher analysieren
+Reset Ranking	Ranking zurücksetzen
+Bluetooth Device	Bluetooth-Gerät
+Type a bundle ID or app name	Bundle-ID oder App-Namen eingeben
+Type a pattern to ignore	Muster zum Ignorieren eingeben
+Already ignored, or not a valid ID	Bereits ignoriert oder keine gültige ID
+Already ignored, or empty pattern	Bereits ignoriert oder leeres Muster
+Couldn't clear the password	Passwort konnte nicht gelöscht werden
+Couldn't save that password	Dieses Passwort konnte nicht gespeichert werden
+Type a password first	Zuerst ein Passwort eingeben
+No matching currencies	Keine passenden Währungen
+Try a code or a name, like IDR or Rupiah	Code oder Namen versuchen, z. B. IDR oder Rupiah
+Accessibility enabled	Bedienungshilfen aktiviert
+Import disabled in demo	Import in der Demo deaktiviert
+Tray icon	Taskleistensymbol
+Menu bar icon	Menüleistensymbol
+Clipboard History on	Zwischenablage-Verlauf an
+Clipboard History off	Zwischenablage-Verlauf aus
+Clipboard items shown in search	Zwischenablageelemente in der Suche angezeigt
+Clipboard items hidden from search	Zwischenablageelemente in der Suche ausgeblendet
+Files shown in search	Dateien in der Suche angezeigt
+Files hidden from search	Dateien in der Suche ausgeblendet
+Ignore API Keys & Secrets on	API-Schlüssel & Geheimnisse ignorieren an
+Ignore API Keys & Secrets off	API-Schlüssel & Geheimnisse ignorieren aus
+Link Previews on	Linkvorschauen an
+Link Previews off	Linkvorschauen aus
+Hidden from screen share	Bei Bildschirmfreigabe ausgeblendet
+Visible in screen share	Bei Bildschirmfreigabe sichtbar
+Panel starts compact	Panel startet kompakt
+Panel starts expanded	Panel startet erweitert
+Alt+Tab window switcher on	Alt+Tab-Fensterwechsler an
+Alt+Tab switcher on (shortcut hook unavailable)	Alt+Tab-Wechsler an (Shortcut-Hook nicht verfügbar)
+⌘Tab window switcher on	⌘Tab-Fensterwechsler an
+⌘Tab switcher on (grant Accessibility in Permissions)	⌘Tab-Wechsler an (Bedienungshilfen unter Berechtigungen erteilen)
+Alt+Tab window switcher off	Alt+Tab-Fensterwechsler aus
+⌘Tab window switcher off	⌘Tab-Fensterwechsler aus
+Copied CLI command	CLI-Befehl kopiert
+Row types hidden	Zeilentypen ausgeblendet
+Row types shown	Zeilentypen angezeigt
+Inline autocomplete on	Inline-Autovervollständigung an
+Inline autocomplete off	Inline-Autovervollständigung aus
+GIF Mode on: search GIF in Root	GIF-Modus an: GIF in Root suchen
+GIF Mode off	GIF-Modus aus
+Reading Windows Contacts…	Windows-Kontakte werden gelesen…
+Check Screen Time or ask your administrator	Bildschirmzeit prüfen oder den Administrator fragen
+Can’t verify access. Check Privacy & Security › Contacts.	Zugriff kann nicht überprüft werden. Datenschutz & Sicherheit › Kontakte prüfen.
+Restored Spotlight ⌘Space (⌥Space unavailable)	Spotlight ⌘Space wiederhergestellt (⌥Space nicht verfügbar)
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space nicht verfügbar – Spotlight in den Systemeinstellungen wieder aktivieren
+Dock icon shown	Dock-Symbol angezeigt
+Dock icon hidden	Dock-Symbol ausgeblendet
+Start with Windows enabled	Mit Windows starten aktiviert
+Launch at login enabled	Bei der Anmeldung starten aktiviert
+Start with Windows disabled	Mit Windows starten deaktiviert
+Launch at login disabled	Bei der Anmeldung starten deaktiviert
+Approve Switchblade in System Settings › Login Items	Switchblade unter Systemeinstellungen › Anmeldeobjekte genehmigen
+Couldn't update startup setting	Starteinstellung konnte nicht aktualisiert werden
+Couldn't update login item — install in Applications first	Anmeldeobjekt konnte nicht aktualisiert werden – zuerst in Programme installieren
+Feedback link disabled in demo	Feedback-Link in der Demo deaktiviert
+Couldn't open feedback page	Feedback-Seite konnte nicht geöffnet werden
+1 match	1 Treffer
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	Nutzt X11 oder GlobalShortcuts; andernfalls switchblade --show binden.
+Add from an item	Aus einem Element hinzufügen
+Hidden	Ausgeblendet
+Try another name or an alias	Anderen Namen oder Alias versuchen
+No applications yet	Noch keine Anwendungen
+They appear here once Switchblade has found them	Sie erscheinen hier, sobald Switchblade sie gefunden hat
+Custom URL	Benutzerdefinierte URL
+Auto-discovery	Automatische Erkennung
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374 (leer lassen für automatisch)
+Leave empty to auto-discover via service.json (49374, fallback 4096).	Leer lassen, um über service.json automatisch zu erkennen (49374, Fallback 4096).
+Remote servers	Remote-Server
+Enter an http:// or https:// base URL. Put credentials in Server Password.	Basis-URL mit http:// oder https:// eingeben. Zugangsdaten im Server-Passwort hinterlegen.
+Custom default	Benutzerdefinierter Standard
+Filter models or type provider/model#variant	Modelle filtern oder provider/model#variant eingeben
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	Wird für KI fragen und KI-Befehle verwendet. ↑↓ zum Auswählen, ↵ zum Speichern.
+The variant is optional. For example: provider/model#variant	Die Variante ist optional. Zum Beispiel: provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	Keine passenden Modelle. ↵ drücken, um ein benutzerdefiniertes provider/model zu speichern.
+How Switchblade chooses a model	Wie Switchblade ein Modell wählt
+A command’s own model takes priority. Otherwise it uses this default.	Das eigene Modell eines Befehls hat Vorrang. Andernfalls wird dieser Standard verwendet.
+Without a default	Ohne Standard
+Ask AI and AI commands use the OpenCode server’s default model.	KI fragen und KI-Befehle verwenden das Standardmodell des OpenCode-Servers.
+A password is stored for OpenCode	Für OpenCode ist ein Passwort gespeichert
+No password is stored	Kein Passwort gespeichert
+Server password	Server-Passwort
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	Wird als HTTP-Basic-Auth gesendet (user: opencode). Lokal gespeichert, nur für Ihr Konto lesbar.
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	Wird als HTTP-Basic-Auth gesendet (user: opencode). Lokal gespeichert (0600).
+Nothing is ignored yet	Noch nichts ignoriert
+No ignored apps	Keine ignorierten Apps
+1 app skipped while recording	1 App beim Aufzeichnen übersprungen
+apps	Apps
+Clips copied from the apps you add here are never recorded	Clips, die aus den hier hinzugefügten Apps kopiert werden, werden nie aufgezeichnet
+App name or .exe	App-Name oder .exe
+App ID or window class	App-ID oder Fensterklasse
+Bundle ID or app name	Bundle-ID oder App-Name
+Matches active app on X11, Hyprland, and Sway	Gleicht die aktive App unter X11, Hyprland und Sway ab
+Ignore clips copied from an app	Aus einer App kopierte Clips ignorieren
+No patterns are ignored yet	Noch keine Muster ignoriert
+No ignored patterns	Keine ignorierten Muster
+1 pattern skipped while recording	1 Muster beim Aufzeichnen übersprungen
+patterns	Muster
+Clips matching the patterns you add here are never recorded	Clips, die den hier hinzugefügten Mustern entsprechen, werden nie aufgezeichnet
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	*-Platzhalter verwenden, z. B. sk-*, ghp_*, Bearer *
+This snippet changed. Reopen it before editing.	Dieses Snippet wurde geändert. Vor dem Bearbeiten neu öffnen.
+Couldn't save. Check whether snippets.tsv changed or is read-only.	Speichern fehlgeschlagen. Prüfen, ob snippets.tsv geändert oder schreibgeschützt ist.
+Snippet auto-expand on	Automatisches Erweitern von Snippets an
+Snippet auto-expand off	Automatisches Erweitern von Snippets aus
+Clipboard trimmed to 256 KB	Zwischenablage auf 256 KB gekürzt
+Copy some text first	Zuerst etwas Text kopieren
+Couldn't save snippets.tsv	snippets.tsv konnte nicht gespeichert werden
+No selection captured	Keine Auswahl erfasst
+Scripts folder disabled in demo	Skriptordner in der Demo deaktiviert
+Couldn't open scripts folder	Skriptordner konnte nicht geöffnet werden
+Loaded 1 script	1 Skript geladen
+Template changed. Open it again.	Vorlage geändert. Erneut öffnen.
+URL must start with https:// or http://	URL muss mit https:// oder http:// beginnen
+Save as Snippet	Als Snippet speichern
+Standup update	Standup-Update
+Optional, e.g. ;standup	Optional, z. B. ;standup
+Type your snippet or insert a placeholder below	Snippet eingeben oder unten einen Platzhalter einfügen
+Symbol	Symbol
+Optional, e.g. text.quote	Optional, z. B. text.quote
+Tokens	Token
+Length	Länge
+1 char	1 Zeichen
+Try another keyword or phrase	Anderes Schlüsselwort oder anderen Ausdruck versuchen
+No snippets yet	Noch keine Snippets
+Save reusable text with {date}, {time}, or {clipboard} placeholders	Wiederverwendbaren Text mit den Platzhaltern {date}, {time} oder {clipboard} speichern
+Optional	Optional
+Only the first 3 named fields are editable; extras stay as written.	Nur die ersten 3 benannten Felder sind bearbeitbar; weitere bleiben wie geschrieben.
+Tab moves between fields. Esc cancels.	Tab wechselt zwischen Feldern. Esc bricht ab.
+Press Return to continue, or Esc to cancel.	Eingabetaste drücken zum Fortfahren oder Esc zum Abbrechen.
+PREVIEW	VORSCHAU
+Empty output	Leere Ausgabe
+Field	Feld
+Speedtest is off. Turn it on in Settings › Extensions.	Speedtest ist aus. In Einstellungen › Erweiterungen einschalten.
+Copy Results	Ergebnisse kopieren
+Back to Search	Zurück zur Suche
+Results copied	Ergebnisse kopiert
+Not reported	Nicht gemeldet
+Speed Test	Geschwindigkeitstest
+Explore Folder	Ordner erkunden
+Reveal in Finder	Im Finder zeigen
+Mark for Trash	Für Papierkorb markieren
+Review Marked Items	Markierte Elemente prüfen
+Rescan	Erneut scannen
+Scan Home Folder	Persönlichen Ordner scannen
+Scan Data Volume	Datenträger scannen
+Path copied	Pfad kopiert
+Item no longer available	Element nicht mehr verfügbar
+Wait for the scan to finish	Warten, bis der Scan abgeschlossen ist
+This item is protected	Dieses Element ist geschützt
+Mark an item with ⌘D first	Zuerst ein Element mit ⌘D markieren
+Can’t start the move. Rescan and try again.	Verschieben kann nicht gestartet werden. Erneut scannen und wiederholen.
+Press ⌘↵ to move the marked items to Trash	⌘↵ drücken, um die markierten Elemente in den Papierkorb zu verschieben
+This app can’t be uninstalled here	Diese App kann hier nicht deinstalliert werden
+An uninstall is already in progress	Eine Deinstallation läuft bereits
+Couldn’t start the scan.	Scan konnte nicht gestartet werden.
+Demo · No changes made	Demo · Keine Änderungen vorgenommen
+Couldn’t start uninstall	Deinstallation konnte nicht gestartet werden
+Couldn’t open Login Items	Anmeldeobjekte konnten nicht geöffnet werden
+Go back	Zurück
+Home	Persönlicher Ordner
+Disk	Datenträger
+Moving to Trash…	Wird in den Papierkorb verschoben…
+Couldn’t move these items	Diese Elemente konnten nicht verschoben werden
+Review marked items	Markierte Elemente prüfen
+Check permissions or rescan changed items	Berechtigungen prüfen oder geänderte Elemente neu scannen
+Space is freed when you empty Trash	Speicher wird frei, wenn Sie den Papierkorb leeren
+Manage Bluetooth devices in Settings	Bluetooth-Geräte in den Einstellungen verwalten
+Bluetooth Settings	Bluetooth-Einstellungen
+Battery	Akku
+Start a timer, e.g. 12m pasta	Timer starten, z. B. 12m Nudeln
+New Timer	Neuer Timer
+Timers	Timer
+1 timer	1 Timer
+Translate prefs unreadable · OpenCode only	Übersetzungsvoreinstellungen nicht lesbar · Nur OpenCode
+Press Return to translate · OpenCode only	Eingabetaste zum Übersetzen · Nur OpenCode
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode konnte dies nicht übersetzen. Die Übersetzungsvoreinstellungen sind nicht lesbar, daher ist der Google-Translate-Fallback aus. Eingabetaste zum erneuten Versuch.
+OpenCode isn't reachable, so Google Translate opened in the browser	OpenCode ist nicht erreichbar, daher wurde Google Translate im Browser geöffnet
+Translation unavailable. Press Return to retry.	Übersetzung nicht verfügbar. Eingabetaste zum erneuten Versuch.
+Couldn’t save · Applies until you quit	Speichern fehlgeschlagen · Gilt bis zum Beenden
+OpenCode only	Nur OpenCode
+Google Translate fallback enabled	Google-Translate-Fallback aktiviert
+Copied translation	Übersetzung kopiert
+Nothing to copy yet	Noch nichts zum Kopieren
+Nothing to paste yet	Noch nichts zum Einfügen
+Type or paste text	Text eingeben oder einfügen
+Translates when you pause	Übersetzt nach einer Pause
+Translation	Übersetzung
+Google Translate	Google Translate
+OpenCode · Google Translate fallback	OpenCode · Google-Translate-Fallback
+Scope	Umfang
+Event description	Terminbeschreibung
+Glass Preset	Glas-Voreinstellung
+Search applications	Anwendungen suchen
+Price symbol	Kurssymbol
+Search for a city	Stadt suchen
+Scrollbar	Scrollleiste
+Press a shortcut	Tastenkürzel drücken
+Filter actions	Aktionen filtern
+Accessibility Required	Bedienungshilfen erforderlich
+Not Now	Später
+Combo draft	Kombinationsentwurf
+Bundle ID	Bundle-ID
+Pattern	Muster
+Use Hyperkey	Hyperkey verwenden
+Type a duration above, or start a quick preset	Oben eine Dauer eingeben oder eine Schnellvoreinstellung starten
+Minimized	Minimiert
+Open Bluetooth Settings	Bluetooth-Einstellungen öffnen
+Open Privacy Settings	Datenschutzeinstellungen öffnen
+Allow Bluetooth	Bluetooth erlauben
+Weather hero	Wetterübersicht
+Units	Einheiten
+City suggestions	Städtevorschläge
+Allow Calendar	Kalender erlauben
+Allow Camera	Kamera erlauben
+Snap	Aufnahme
+Dismiss Context	Kontext entfernen
+Latest	Neueste
+Copy Code	Code kopieren
+Item	Element
+Root	Root
+Scan failed	Scan fehlgeschlagen
+Partial scan	Teilweiser Scan
+Restart Switchblade to install update	Switchblade neu starten, um das Update zu installieren
+Automatic updates on	Automatische Updates an
+Automatic updates off	Automatische Updates aus
+Try another port or open Processes to inspect live sockets	Anderen Port versuchen oder Prozesse öffnen, um aktive Sockets zu prüfen
+Set Alias	Alias festlegen
+No aliases yet	Noch keine Aliase
+· Needed to paste into other apps	· Erforderlich zum Einfügen in andere Apps
+Copied · Enable Switchblade in Privacy → Accessibility	Kopiert · Switchblade unter Datenschutz → Bedienungshilfen aktivieren
+No matching apps	Keine passenden Apps
+Allow Accessibility for Windows	Bedienungshilfen für Fenster erlauben
+Allow Accessibility to Paste	Bedienungshilfen zum Einfügen erlauben
+Enable Switchblade in Privacy → Accessibility	Switchblade unter Datenschutz → Bedienungshilfen aktivieren
+Try a different app name or PID	Anderen App-Namen oder andere PID versuchen
+Add emoji…	Emoji hinzufügen…
+Add these emoji to your combo	Diese Emojis zur Kombination hinzufügen
+Press ↵ to append them to the draft above	↵ drücken, um sie dem Entwurf oben hinzuzufügen
+Save these emoji as a combo	Diese Emojis als Kombination speichern
+Press ↵ to name it, then search the name to paste it whole	↵ drücken, um sie zu benennen, dann den Namen suchen, um sie als Ganzes einzufügen
+Try another keyword or clear your filter	Anderes Schlüsselwort versuchen oder Filter zurücksetzen
+Follow a stock or crypto symbol, like AAPL or BTC	Aktien- oder Kryptosymbol verfolgen, z. B. AAPL oder BTC
+Up to 3 on Root	Bis zu 3 auf Root
+No widgets on Root	Keine Widgets auf Root
+Enter a ticker symbol	Tickersymbol eingeben
+Try AAPL for Apple or BTC for Bitcoin.	Z. B. AAPL für Apple oder BTC für Bitcoin.
+… +1 more line	… +1 weitere Zeile
+Loading Calendar events…	Kalendertermine werden geladen…
+Reading upcoming meetings from Calendar	Bevorstehende Meetings werden aus Kalender gelesen
+Try another title or calendar name	Anderen Titel oder Kalendernamen versuchen
+Looking further ahead…	Es wird weiter vorausgeschaut…
+Scanning upcoming calendar events	Bevorstehende Kalendertermine werden durchsucht
+Clear schedule	Keine Termine
+Refreshing price	Kurs wird aktualisiert
+Copy Price	Kurs kopieren
+Open on Yahoo Finance	Auf Yahoo Finance öffnen
+Quote unavailable	Kurs nicht verfügbar
+Loading chart…	Diagramm wird geladen…
+DAY RANGE	TAGESSPANNE
+PREV CLOSE	VORHERIGER SCHLUSS
+52W RANGE	52-WOCHEN-SPANNE
+Save Window Layout…	Fensterlayout speichern…
+Refresh Windows	Fenster aktualisieren
+Couldn't read saved layouts	Gespeicherte Layouts konnten nicht gelesen werden
+Couldn't read open window frames	Offene Fensterrahmen konnten nicht gelesen werden
+Skipped ambiguous windows; nothing to save	Mehrdeutige Fenster übersprungen; nichts zu speichern
+No resizable windows on this desktop	Keine skalierbaren Fenster auf diesem Desktop
+Couldn't save. Reopen layouts to refresh.	Speichern fehlgeschlagen. Layouts neu öffnen, um zu aktualisieren.
+Give the layout a name first	Zuerst einen Namen für das Layout eingeben
+Couldn't save layout	Layout konnte nicht gespeichert werden
+Couldn't focus window	Fenster konnte nicht fokussiert werden
+Couldn’t read the window list. Try Restore again.	Fensterliste konnte nicht gelesen werden. Erneut „Wiederherstellen“ versuchen.
+Couldn’t verify both windows. Try Restore again.	Beide Fenster konnten nicht überprüft werden. Erneut „Wiederherstellen“ versuchen.
+Window: Restored pair	Fenster: Paar wiederhergestellt
+Switch to Window	Zum Fenster wechseln
+Pair with Current	Mit aktuellem paaren
+Restore Window	Fenster wiederherstellen
+Minimize Window	Fenster minimieren
+Close Window	Fenster schließen
+Couldn't close window	Fenster konnte nicht geschlossen werden
+Closed window	Fenster geschlossen
+Couldn't update window	Fenster konnte nicht aktualisiert werden
+Restored window	Fenster wiederhergestellt
+Minimized window	Fenster minimiert
+No active window to resize	Kein aktives Fenster zum Skalieren
+No previous frame to restore	Kein vorheriger Rahmen zum Wiederherstellen
+Couldn't move window	Fenster konnte nicht verschoben werden
+Use in Open Dialog	Im Öffnen-Dialog verwenden
+Copy for Open Dialog	Für Öffnen-Dialog kopieren
+Reference rate	Referenzkurs
+Rate	Kurs
+Review text and languages before translating	Text und Sprachen vor dem Übersetzen prüfen
+Open Browser Tabs	Browser-Tabs öffnen
+Switch to Tab	Zum Tab wechseln
+Close Tab	Tab schließen
+Copy Tab URL	Tab-URL kopieren
+Save as Quicklink	Als Quicklink speichern
+Refresh Tabs	Tabs aktualisieren
+Open Processes	Prozesse öffnen
+Copy Summary	Zusammenfassung kopieren
+Refresh	Aktualisieren
+Set as Default Input	Als Standardeingabe festlegen
+Set as Default Output	Als Standardausgabe festlegen
+Set as Default Output & Input	Als Standardausgabe & Standardeingabe festlegen
+Unpin from Favorites	Aus Favoriten entfernen
+Add to Favorites	Zu Favoriten hinzufügen
+Unmute	Ton an
+Mute	Ton aus
+Bluetooth Devices	Bluetooth-Geräte
+Refresh Devices	Geräte aktualisieren
+Copy Expression & Answer	Ausdruck & Antwort kopieren
+Delete Entry	Eintrag löschen
+Clear Calculator History	Rechnerverlauf löschen
+Paste Result	Ergebnis einfügen
+Paste Together (Newlines)	Zusammen einfügen (Zeilenumbrüche)
+Paste Together (Markdown List)	Zusammen einfügen (Markdown-Liste)
+Unpin Entry	Eintrag lösen
+Pin Entry	Eintrag anheften
+Copy to Clipboard	In die Zwischenablage kopieren
+Preview Image	Bildvorschau
+Quick Look Image	Schnellansicht
+Copy Image Text	Bildtext kopieren
+Copy Markdown Link	Markdown-Link kopieren
+Copy Body Text	Fließtext kopieren
+Clear Unpinned	Nicht angeheftete löschen
+Paste as Plain Text	Als Klartext einfügen
+Paste Clean URL (Strip Tracking)	Bereinigte URL einfügen (Tracking entfernen)
+Paste Pretty JSON	Formatiertes JSON einfügen
+Paste as Single Line	Als einzelne Zeile einfügen
+Paste Trimmed	Ohne überflüssige Leerzeichen einfügen
+Paste Title Case	In Titelschreibweise einfügen
+Paste UPPERCASE	In Großbuchstaben einfügen
+Paste lowercase	In Kleinbuchstaben einfügen
+Ask AI About This Clip	KI zu diesem Clip fragen
+Add to Paste Stack	Zum Einfüge-Stapel hinzufügen
+Open Paste Deck	Einfüge-Deck öffnen
+Clear Paste Stack	Einfüge-Stapel leeren
+Paste Combined Text	Kombinierten Text einfügen
+Switch to Markdown List	Zur Markdown-Liste wechseln
+Switch to Newlines	Zu Zeilenumbrüchen wechseln
+Cancel Preview	Vorschau abbrechen
+Return to Clipboard List	Zurück zur Zwischenablage-Liste
+Paste Top Card	Oberste Karte einfügen
+Sink Card to Bottom	Karte nach unten verschieben
+Drop Top Card from Deck	Oberste Karte aus dem Deck entfernen
+Clear Paste Deck	Einfüge-Deck leeren
+Show Contact	Kontakt anzeigen
+Open Contact	Kontakt öffnen
+Open in Contacts	In Kontakte öffnen
+Compose Email	E-Mail verfassen
+FaceTime Video	FaceTime-Video
+FaceTime Audio	FaceTime-Audio
+Refresh Contacts	Kontakte aktualisieren
+JSON Web Token	JSON Web Token
+Text replacement	Textersetzung
+Reload Plugin	Plugin neu laden
+Reset Plugin Data	Plugin-Daten zurücksetzen
+Browse open browser tabs	Offene Browser-Tabs durchsuchen
+Refresh Price	Kurs aktualisieren
+Press ↵ again to restart	Zum Neustart erneut ↵ drücken
+Press ↵ again to shut down	Zum Herunterfahren erneut ↵ drücken
+Press ↵ again to sign out	Zum Abmelden erneut ↵ drücken
+Press ↵ again to log out	Zum Abmelden erneut ↵ drücken
+Press ↵ again to empty Recycle Bin	Zum Leeren des Papierkorbs erneut ↵ drücken
+Press ↵ again to empty trash	Zum Leeren des Papierkorbs erneut ↵ drücken
+Press ↵ again to confirm	Zur Bestätigung erneut ↵ drücken
+Allow Sleep	Ruhezustand erlauben
+Prevent Sleep	Ruhezustand verhindern
+Your PC stays awake when idle	Ihr PC bleibt bei Inaktivität wach
+Your Mac stays awake when idle	Ihr Mac bleibt bei Inaktivität wach
+Showing hidden files in Finder	Versteckte Dateien im Finder angezeigt
+Showing hidden files in Explorer	Versteckte Dateien im Explorer angezeigt
+Show or hide hidden files in Explorer	Versteckte Dateien im Explorer anzeigen oder ausblenden
+Muted · Default microphone is muted	Stummgeschaltet · Standardmikrofon stummgeschaltet
+Unmuted · Mute or unmute default microphone	Ton wieder an · Standardmikrofon stumm schalten oder wieder aktivieren
+No other apps to hide	Keine anderen Apps auszublenden
+Hid 1 other app	1 weitere App ausgeblendet
+No open apps to unhide	Keine offenen Apps einzublenden
+Unhid 1 app	1 App eingeblendet
+No ejectable disks	Keine auswerfbaren Datenträger
+Ejecting 1 disk…	1 Datenträger wird ausgeworfen…
+Grant Accessibility to dismiss notifications	Bedienungshilfen erlauben, um Mitteilungen zu schließen
+No notifications to dismiss	Keine Mitteilungen zu schließen
+Dismissed 1 notification	1 Mitteilung geschlossen
+Toggle Selected Item	Ausgewähltes Element umschalten
+Toggle App and Files	App und Dateien umschalten
+Review Login Items in System Settings	Anmeldeobjekte in den Systemeinstellungen prüfen
+Memory	Arbeitsspeicher
+Disk Available	Speicherplatz frei
+Retry Translation	Übersetzung erneut versuchen
+Translate Now	Jetzt übersetzen
+Copy Translation	Übersetzung kopieren
+Paste Translation	Übersetzung einfügen
+Swap Languages	Sprachen tauschen
+Change Target Language	Zielsprache ändern
+Change Source Language	Ausgangssprache ändern
+Allow Google Translate Fallback	Google-Translate-Fallback aktivieren
+Use OpenCode Only	Nur OpenCode verwenden
+Change Price Symbol	Kurssymbol ändern
+Set Price Symbol	Kurssymbol festlegen
+No summon hotkey active · select to retry	Kein Aufruf-Tastenkürzel aktiv · zum erneuten Versuch auswählen
+Currently ⌘Space · switch to ⌥Space	Aktuell ⌘Space · zu ⌥Space wechseln
+Currently {key} · switch to ⌘Space	Aktuell {key} · zu ⌘Space wechseln
+Disable macOS Spotlight ⌘Space and switch from {key}	macOS Spotlight ⌘Space deaktivieren und von {key} wechseln
+{n} matches	{n} Treffer
+Local	Mein Standort
+Type	Typ
+Source	Quelle
+Alias	Alias
+Search {name}...	{name} suchen…
+Switch to {name}	Zu {name} wechseln
+Fetching USD price	USD-Kurs wird geladen
+USD price unavailable	USD-Kurs nicht verfügbar
+Refreshing	Aktualisierung
+Open Calendar Settings  ↵	Kalendereinstellungen öffnen  ↵
+Continue  ↵	Weiter  ↵
+Section	Bereich
+H	Max.
+L	Min.
+@kg	kilo|kilogramm
+@g	gramm
+@l	liter
+Check Again	Erneut prüfen
+Checking Accessibility…	Bedienungshilfen werden geprüft…
+Checking automatically while you enable it.	Beim Aktivieren wird automatisch geprüft.
+Next Meeting	Nächster Termin
+Live Weather	Aktuelles Wetter
+Latest Clip	Letzte Kopie
+Live Timer	Aktiver Timer
+Now Playing	Aktuelle Wiedergabe
+Price	Kurs
+Your next event in the coming 30 minutes, with Join	Dem nächsten Termin innerhalb von 30 Minuten beitreten
+Open Weather to set a location · Updates every 15 minutes on Root	Ort unter Wetter festlegen · Aktualisierung alle 15 Minuten auf der Startseite
+The last thing you copied	Das zuletzt kopierte Element
+Your latest OpenCode chat	Dein letzter OpenCode-Chat
+Active countdown with one-click Pause	Laufenden Countdown mit einem Klick pausieren
+Current track with Play / Pause	Aktueller Titel mit Wiedergabe und Pause
+Type a stock or crypto symbol above to change it	Zum Wechseln oben ein Aktien- oder Kryptokürzel eingeben
+Live card from an installed plugin	Live-Karte eines installierten Plugins
+Data volume	Datenvolume

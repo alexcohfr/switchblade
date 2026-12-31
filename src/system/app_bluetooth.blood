@@ -18,7 +18,7 @@ priv fn bt_device_cmds_match(cmds: Vec<SystemCmd>, desired: Vec<SystemCmd>) -> b
 }
 
 priv fn app_sync_bluetooth_cmds(mut st: LauncherState) {
-    let desired: Vec<SystemCmd> = if st.platform.supports_bluetooth_control() { bluetooth_device_commands(st.live.bt) } else { [] }
+    let desired: Vec<SystemCmd> = if st.platform.supports_bluetooth_control() { bluetooth_device_commands(st.live.bt, st.french) } else { [] }
     if bt_device_cmds_match(st.catalog.cmds, desired) { return () }
     st.catalog.cmds.retain(|c: SystemCmd| -> bool { !(c.bt_target is .Some) })
     for c in desired { st.catalog.cmds.push(c.clone()) }
@@ -91,7 +91,7 @@ priv fn app_bluetooth_on_ready(mut st: LauncherState, host: HostHandle, now_s: i
         } else if st.selected >= st.live.bt.filtered.len() {
             st.selected = 0
         }
-        let lv = bluetooth_viewport(st.live.bt, st.query)
+        let lv = bluetooth_viewport(st.live.bt, st.query, st.french)
         st.scroll_y = lv.reveal(st.scroll_y, st.selected)
         st.dirty = true
     } else if st.mode is ViewMode.Root {
@@ -99,17 +99,17 @@ priv fn app_bluetooth_on_ready(mut st: LauncherState, host: HostHandle, now_s: i
     }
 }
 
-priv fn bluetooth_connect_toast(connect: bool, name: str) -> str {
-    if name.len() == 0 { "" } else if connect { "Connected $name" } else { "Disconnected $name" }
+priv fn bluetooth_connect_toast(connect: bool, name: str, french: bool = false) -> str {
+    if name.len() == 0 { "" } else if connect { tr(french, "Connected $name", "Connecté : $name") } else { tr(french, "Disconnected $name", "Déconnecté : $name") }
 }
 
-priv fn bluetooth_progress_toast(connect: bool, name: str) -> str {
-    if name.len() == 0 { "" } else if connect { "Connecting $name…" } else { "Disconnecting $name…" }
+priv fn bluetooth_progress_toast(connect: bool, name: str, french: bool = false) -> str {
+    if name.len() == 0 { "" } else if connect { tr(french, "Connecting $name…", "Connexion à $name…") } else { tr(french, "Disconnecting $name…", "Déconnexion de $name…") }
 }
 
 /// A refused host queue, never a claim that the device changed state.
-priv fn bluetooth_failure_toast(connect: bool, name: str) -> str {
-    if name.len() == 0 { "Bluetooth device unavailable" } else if connect { "Couldn't connect $name" } else { "Couldn't disconnect $name" }
+priv fn bluetooth_failure_toast(connect: bool, name: str, french: bool = false) -> str {
+    if name.len() == 0 { tr(french, "Bluetooth device unavailable", "Appareil Bluetooth indisponible") } else if connect { tr(french, "Couldn't connect $name", "Impossible de connecter $name") } else { tr(french, "Couldn't disconnect $name", "Impossible de déconnecter $name") }
 }
 
 /// Connect or disconnect device `addr48`. Only macOS has transient in-app control; Windows and
@@ -117,11 +117,11 @@ priv fn bluetooth_failure_toast(connect: bool, name: str) -> str {
 /// memory; live macOS runs mark in-flight, haptic, and queue the host action with a progress toast.
 priv fn app_bluetooth_set_connected(mut st: LauncherState, host: HostHandle, addr48: u64, connect: bool, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !st.platform.supports_bluetooth() {
-        app_notify_hud(mut st, host, st.platform.unavailable(), AUDIO_TOAST_TTL_MS, now_ns)
+        app_notify_hud(mut st, host, st.platform.unavailable(st.french), AUDIO_TOAST_TTL_MS, now_ns)
         return ()
     }
     if !st.platform.supports_bluetooth_control() {
-        app_notify_hud(mut st, host, "Manage Bluetooth devices in Settings", AUDIO_TOAST_TTL_MS, now_ns)
+        app_notify_hud(mut st, host, st.pack.ui(st.french, "Manage Bluetooth devices in Settings", "Gérez les appareils Bluetooth dans les réglages"), AUDIO_TOAST_TTL_MS, now_ns)
         return ()
     }
     let name: str = for i in 0..st.live.bt.devices.len() {
@@ -147,10 +147,10 @@ priv fn app_bluetooth_set_connected(mut st: LauncherState, host: HostHandle, add
             } else if st.selected >= st.live.bt.filtered.len() {
                 st.selected = 0
             }
-            let lv = bluetooth_viewport(st.live.bt, st.query)
+            let lv = bluetooth_viewport(st.live.bt, st.query, st.french)
             st.scroll_y = lv.reveal(st.scroll_y, st.selected)
         }
-        app_notify_hud(mut st, host, bluetooth_connect_toast(connect, name), AUDIO_TOAST_TTL_MS, now_ns)
+        app_notify_hud(mut st, host, bluetooth_connect_toast(connect, name, st.french), AUDIO_TOAST_TTL_MS, now_ns)
         st.dirty = true
         return ()
     }
@@ -160,12 +160,12 @@ priv fn app_bluetooth_set_connected(mut st: LauncherState, host: HostHandle, add
     let queued = if connect { host_bluetooth_connect(host, addr48) } else { host_bluetooth_disconnect(host, addr48) }
     if queued {
         host_haptic(host, HapticKind.Alignment)
-        app_notify_hud(mut st, host, bluetooth_progress_toast(connect, name), AUDIO_TOAST_TTL_MS, now_ns)
+        app_notify_hud(mut st, host, bluetooth_progress_toast(connect, name, st.french), AUDIO_TOAST_TTL_MS, now_ns)
     } else {
         for d in mut st.live.bt.devices {
             if d.addr48 == addr48 { d.in_flight = false; break () }
         }
-        app_notify_hud(mut st, host, bluetooth_failure_toast(connect, name), AUDIO_TOAST_TTL_MS, now_ns)
+        app_notify_hud(mut st, host, bluetooth_failure_toast(connect, name, st.french), AUDIO_TOAST_TTL_MS, now_ns)
     }
     st.dirty = true
 }
@@ -196,31 +196,32 @@ priv fn app_run_bluetooth_hotkey(mut st: LauncherState, host: HostHandle, key: s
 /// Open the platform's Bluetooth settings; demo/headless runs surface the destination as a toast.
 priv fn app_bluetooth_open_settings(mut st: LauncherState, now_ns: u64) needs { Shell } {
     if !st.platform.supports_bluetooth() {
-        app_set_toast(mut st, st.platform.unavailable(), now_ns)
+        app_set_toast(mut st, st.platform.unavailable(st.french), now_ns)
     } else if st.is_live() {
         open_url(bluetooth_settings_url(st.platform))
     } else {
-        app_set_toast(mut st, "Bluetooth Settings", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Bluetooth Settings", "Réglages Bluetooth"), now_ns)
     }
 }
 
 /// The Bluetooth view's ⌘K actions: macOS offers transient Connect / Disconnect, Windows never
 /// toggles services and offers Open Bluetooth Settings instead.
-priv fn build_bluetooth_actions(bt: BluetoothState, sel: u64, platform: Platform) -> Vec<RowAction> {
+priv fn build_bluetooth_actions(bt: BluetoothState, sel: u64, platform: Platform, french: bool = false) -> Vec<RowAction> {
     let out: Vec<RowAction> = []
+    let open_lbl = tr(french, "Open Bluetooth Settings", "Ouvrir les réglages Bluetooth")
     if platform.is_windows() {
-        out.push(act_make(RowActionKind.BluetoothOpenSettings, "Open Bluetooth Settings", "gearshape", ""))
+        out.push(act_make(RowActionKind.BluetoothOpenSettings, open_lbl, "gearshape", ""))
     } else if sel < bt.filtered.len() {
         let conn = bt.devices[bt.filtered[sel]].connected
         if conn {
-            out.push(act_make(RowActionKind.BluetoothToggle, "Disconnect", "bolt.slash", "↵"))
+            out.push(act_make(RowActionKind.BluetoothToggle, tr(french, "Disconnect", "Déconnecter"), "bolt.slash", "↵"))
         } else {
-            out.push(act_make(RowActionKind.BluetoothToggle, "Connect", "bolt.fill", "↵"))
+            out.push(act_make(RowActionKind.BluetoothToggle, tr(french, "Connect", "Connecter"), "bolt.fill", "↵"))
         }
     }
-    act_push_refresh(mut out, RowActionKind.BluetoothRefresh, "Refresh Devices")
+    act_push_refresh(mut out, RowActionKind.BluetoothRefresh, tr(french, "Refresh Devices", "Actualiser les appareils"))
     if platform.is_macos() {
-        out.push(act_make(RowActionKind.BluetoothOpenSettings, "Open Bluetooth Settings", "gearshape", ""))
+        out.push(act_make(RowActionKind.BluetoothOpenSettings, open_lbl, "gearshape", ""))
     }
     out
 }
@@ -252,7 +253,7 @@ priv fn app_bluetooth_handle_key(mut st: LauncherState, mut vs: LauncherViewStat
             app_bluetooth_toggle_row(mut st, host, st.selected, now_ns)
         }
     } else {
-        app_step_list(mut st, mut vs, bluetooth_viewport(st.live.bt, st.query), key, mods, now_ns)
+        app_step_list(mut st, mut vs, bluetooth_viewport(st.live.bt, st.query, st.french), key, mods, now_ns)
     }
 }
 

@@ -1,0 +1,120 @@
+/// French timers: query keywords, unit words, toasts, action titles and view copy; English kept.
+namespace switchblade
+
+test "timers: French keywords and duration words parse like English" {
+    let a = timer_parse_query("minuteur 12m pâtes")
+    assert timers_test_secs(a) == 720 && timers_test_label(a) == "pâtes"
+    let b = timer_parse_query("minuteur 2 heures")
+    assert timers_test_secs(b) == 7200
+    let c = timer_parse_query("minuteur 1 heure 30 minutes")
+    assert timers_test_secs(c) == 5400
+    let d = timer_parse_query("minuteur 45 secondes")
+    assert timers_test_secs(d) == 45
+    let e = timer_parse_query("minuteur de 5 minutes thé")
+    assert timers_test_secs(e) == 300 && timers_test_label(e) == "thé"
+    let f = timer_parse_query("compte à rebours 10m café")
+    assert timers_test_secs(f) == 600 && timers_test_label(f) == "café"
+    let g = timer_parse_query("chronomètre 90s")
+    assert timers_test_secs(g) == 90
+    assert timer_parse_query("minuteur") is .None
+    assert timer_parse_query("minuteur 0s") is .None
+    assert timer_parse_query("minuteur 25h") is .None
+    assert timer_parse_query("5 minutes") is .None
+    // English stays untouched.
+    let en = timer_parse_query("timer 12m pasta")
+    assert timers_test_secs(en) == 720 && timers_test_label(en) == "pasta"
+    let bare = timer_parse_bare_spec("5 minutes thé")
+    assert timers_test_secs(bare) == 300 && timers_test_label(bare) == "thé"
+    assert timers_test_secs(timer_parse_bare_spec("20 secondes")) == 20
+    assert timers_test_secs(timer_parse_bare_spec("1h30")) == 5400
+    assert timers_test_secs(timer_parse_bare_spec("minuteur 5m")) == 300
+    assert timers_test_secs(timer_parse_bare_spec("compte à rebours 2m")) == 120
+}
+
+test "timers: French toasts, preset names and default labels" {
+    let st = TimersState.new()
+    let (started, toast) = timers_handle_enter_lang(mut st, "minuteur 12 minutes pâtes", 1000, true)
+    assert started && st.items[0].label == "pâtes" && toast == "Lancé 12m · pâtes"
+    let (_, ptoast) = timers_handle_enter_lang(mut st, "", 1010, true)
+    assert ptoast == "pâtes en pause" && st.items[0].run is TimerRun.Paused
+    let (_, rtoast) = timers_handle_enter_lang(mut st, "", 1020, true)
+    assert rtoast == "pâtes repris" && st.items[0].run is TimerRun.Running
+    let _ = TimersState.tick(mut st, 5000)
+    st.selected = 0
+    let (_, sttoast) = timers_handle_enter_lang(mut st, "", 5010, true)
+    assert sttoast == "pâtes redémarré"
+
+    let blank = TimersState.new()
+    let (bstarted, btoast) = timers_handle_enter_lang(mut blank, "minuteur 5m", 1000, true)
+    assert bstarted && blank.items[0].label == "Minuteur" && btoast == "Lancé 5m"
+
+    let presets = TimersState.new()
+    presets.selected = 0
+    let (pstarted, ptoast) = timers_handle_enter_lang(mut presets, "x", 1000, true)
+    assert pstarted && presets.items[0].label == "Rapide" && presets.items[0].total_s == 300
+    assert ptoast == "Lancé 5m · Rapide"
+    let tea = TimersState.new()
+    tea.selected = 2
+    let (tstarted, ttoast) = timers_handle_enter_lang(mut tea, "x", 1000, true)
+    assert tstarted && tea.items[0].label == "Thé" && ttoast == "Lancé 15m · Thé"
+
+    // English path is unchanged.
+    let en = TimersState.new()
+    let (_, etoast) = timers_handle_enter_lang(mut en, "timer 12m pasta", 1000, false)
+    assert en.items[0].label == "pasta" && etoast == "Started 12m · pasta"
+}
+
+test "timers: French action titles and Root preview subtitle keep ids and commands stable" {
+    let st = TimersState.new()
+    let id = TimersState.start(mut st, 300, "Tea", 1000)
+    let acts = timers_build_actions_lang(st, true)
+    assert acts[0].id == id && acts[0].kind is TimerActionKind.Pause && acts[0].title == "Mettre Tea en pause"
+    assert acts[1].kind is TimerActionKind.AddMinute && acts[1].title == "Ajouter 1 minute à Tea"
+    assert acts[2].kind is TimerActionKind.Reset && acts[2].title == "Réinitialiser Tea"
+    assert acts[3].kind is TimerActionKind.Remove && acts[3].title == "Retirer Tea"
+    assert timers_build_actions(st)[0].title == "Pause Tea"
+    let dflt = TimersState.new()
+    let _ = TimersState.start(mut dflt, 10, "Timer", 1000)
+    assert timers_build_actions_lang(dflt, true)[0].title == "Mettre Minuteur en pause"
+
+    let spec = TimerSpec { secs: 720, label: "pâtes" }
+    let en = timer_build_root_row(spec)
+    let fr = timer_build_root_row_lang(spec, true)
+    assert fr.title == en.title && fr.copy_text == en.copy_text
+    assert en.subtitle == "Chimes and notifies when done"
+    assert fr.subtitle == "Sonne et prévient à la fin"
+    assert timer_format_wall_clock_lang(16 * 3600 + 43 * 60, 0, true) == "16:43"
+    assert timer_format_wall_clock_lang(16 * 3600 + 43 * 60, 0, false) == "4:43 PM"
+}
+
+test "timers view renders French copy and keeps English by default" {
+    let full = ui.Rect { x: 0.0, y: 0.0, w: PANEL_W, h: PANEL_H }
+    let opts = FrameOptions { mode: ViewMode.Timers }
+    let vs_fr = LauncherViewState.new()
+    vs_fr.french = true
+    let empty = TimersState.new()
+    provide { TextMeasure.Fixed } {
+        render_timers_view(mut vs_fr, GlassConfig {}, empty, "", 0.0, 1000, 0, 0, 0.0, opts, ActionsMenuState {}, "", full)
+    }
+    let txt_fr = bytes_into_str(vs_fr.text)
+    assert std.text.contains(txt_fr, "Aucun minuteur actif")
+    assert std.text.contains(txt_fr, "Minuteurs")
+    assert std.text.contains(txt_fr, "Lancez un minuteur")
+
+    let vs_en = LauncherViewState.new()
+    provide { TextMeasure.Fixed } {
+        render_timers_view(mut vs_en, GlassConfig {}, empty, "", 0.0, 1000, 0, 0, 0.0, opts, ActionsMenuState {}, "", full)
+    }
+    let txt_en = bytes_into_str(vs_en.text)
+    assert std.text.contains(txt_en, "No active timers") && std.text.contains(txt_en, "Timers")
+
+    let demo = TimersState.demo(1000)
+    let vs_demo = LauncherViewState.new()
+    vs_demo.french = true
+    provide { TextMeasure.Fixed } {
+        render_timers_view(mut vs_demo, GlassConfig {}, demo, "", 0.0, 1000, 0, 0, 0.0, opts, ActionsMenuState {}, "", full)
+    }
+    let txt_demo = bytes_into_str(vs_demo.text)
+    assert std.text.contains(txt_demo, "En pause") && std.text.contains(txt_demo, "Raccourcis")
+    assert std.text.contains(txt_demo, "Fin à")
+}

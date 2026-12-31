@@ -19,16 +19,20 @@ priv fn hotkey_row_remove_rect(ry: f32) -> ui.Rect {
 /// The note under the Hotkeys tab's rows: how many chords collide, else how to add a hotkey when there
 /// are none; empty when there's nothing to say.
 priv fn hotkeys_tab_note(rows: Vec<HotkeyListRow>, summon_conflict: str, mod_k: str) -> str {
+    hotkeys_tab_note_for(rows, summon_conflict, mod_k, false)
+}
+
+priv fn hotkeys_tab_note_for(rows: Vec<HotkeyListRow>, summon_conflict: str, mod_k: str, french: bool) -> str {
     let n = hotkey_conflict_count(rows)
     if n == 1 && summon_conflict.len() > 0 {
-        "1 hotkey uses the Summon Hotkey's keys, so only one of them works"
+        tr(french, "1 hotkey uses the Summon Hotkey's keys, so only one of them works", "1 raccourci utilise les touches du raccourci d’ouverture : un seul des deux fonctionne")
     } else if n == 1 {
-        "1 hotkey shares its keys with another, so only one of them works"
+        tr(french, "1 hotkey shares its keys with another, so only one of them works", "1 raccourci partage ses touches avec un autre : un seul des deux fonctionne")
     } else if n > 1 {
         let total = if summon_conflict.len() > 0 { n + 1 } else { n }
-        "$total hotkeys share their keys with another, so only one of each works"
+        tr(french, "$total hotkeys share their keys with another, so only one of each works", "$total raccourcis partagent leurs touches avec un autre : un seul de chaque fonctionne")
     } else if rows.len() == 0 {
-        "Press $mod_k on an app or command and choose Configure Hotkey to add one"
+        tr(french, "Press $mod_k on an app or command and choose Configure Hotkey to add one", "Appuyez sur $mod_k sur une app ou une commande pour ajouter un raccourci")
     } else {
         ""
     }
@@ -41,7 +45,7 @@ priv fn view_emit_summon_hotkey_value(mut vs: LauncherViewState, cy: f32, lbl: s
     let lbl_w = std.num.min(view_text_w(lbl, TYPE_LABEL, 0) + 4.0, 300.0)
     view_ink_text(mut vs, ui.Rect { x: right - lbl_w, y: cy - 10.0, w: lbl_w, h: 20.0 }, clip, lbl, TYPE_LABEL, 0, 2, if is_sel { Ink.Title } else { Ink.Quiet }, state)
     if conflict.len() > 0 {
-        view_emit_hotkey_conflict(mut vs, right - lbl_w - HOTKEY_ROW_GAP * 2.0, cy, hotkey_conflict_note(conflict), clip)
+        view_emit_hotkey_conflict(mut vs, right - lbl_w - HOTKEY_ROW_GAP * 2.0, cy, hotkey_conflict_note_for(conflict, vs.french), clip)
     }
 }
 
@@ -66,14 +70,14 @@ priv fn view_emit_settings_hotkey_row(mut vs: LauncherViewState, row: HotkeyList
     view_emit_icon(mut vs, rm.inset(9.0), clip, "xmark", ICON_SF_SYMBOL, 1, 9.0, IconTint.Role { ink: if hov || is_sel { Ink.Title } else { Ink.Faint }, state: State.Rest })
     let caps_l = view_emit_mini_keycaps(mut vs, rm.x - HOTKEY_ROW_GAP, cy - 9.0, row.label, clip, LAYER_BASE, is_sel)
     let note_l = if row.conflict.len() > 0 {
-        let note = hotkey_conflict_note(row.conflict)
+        let note = hotkey_conflict_note_for(row.conflict, vs.french)
         view_emit_hotkey_conflict(mut vs, caps_l - HOTKEY_ROW_GAP * 1.5, cy, note, clip)
         caps_l - HOTKEY_ROW_GAP * 1.5 - std.num.min(view_text_w(note, TYPE_LABEL, 1) + 4.0, HOTKEY_CONFLICT_W) - 18.0
     } else {
         caps_l
     }
     let avail = std.num.max(note_l - 16.0 - ROW_TEXT_X, 0.0)
-    let kind = row.detail()
+    let kind = row.detail_for(vs.french)
     let reserve = if row.missing { view_text_w(kind, TYPE_LABEL, 0) + 10.0 } else { 0.0 }
     let title_w = std.num.min(view_text_w(row.title, TYPE_ROW, 0) + 4.0, std.num.max(0.0, avail - reserve))
     view_ink_text(mut vs, ui.Rect { x: ROW_TEXT_X, y: cy - 10.5, w: title_w, h: 21.0 }, clip, view_fit_text(row.title, title_w, TYPE_ROW, 0), TYPE_ROW, 0, 0, if is_sel { Ink.Title } else if row.off { Ink.Quiet } else { Ink.Text }, state)
@@ -87,7 +91,7 @@ priv fn view_emit_settings_hotkey_row(mut vs: LauncherViewState, row: HotkeyList
 /// The Hotkeys tab's note, one row's pitch under the last row (`next_ry`), in the warning ink while
 /// chords collide.
 priv fn view_emit_hotkeys_tab_note(mut vs: LauncherViewState, rows: Vec<HotkeyListRow>, summon_conflict: str, next_ry: f32, clip: ui.Rect) {
-    let note = hotkeys_tab_note(rows, summon_conflict, if vs.linux_keys { "Ctrl+K" } else { "⌘K" })
+    let note = hotkeys_tab_note_for(rows, summon_conflict, if vs.linux_keys { "Ctrl+K" } else { "⌘K" }, vs.french)
     if note.len() == 0 { return () }
     let r = ui.Rect { x: ROW_TEXT_X, y: next_ry + (ROW_H - 18.0) * 0.5, w: PANEL_W - SPINE_X - ROW_TEXT_X, h: 18.0 }
     view_text(mut vs, r, clip, note, size: TYPE_UI, ink: if hotkey_conflict_count(rows) > 0 { Ink.Warn } else { Ink.Faint })

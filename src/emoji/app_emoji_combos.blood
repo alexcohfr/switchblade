@@ -35,34 +35,34 @@ priv fn build_emoji_mode_actions(st: LauncherState) -> Vec<RowAction> {
             EmojiDraftState.can_append_run(st.overlay.combo_draft, st.query)
         }
         if can_add {
-            out.push(RowAction { keywords: "combo add append build sequence emoji", ..act_make(RowActionKind.AddToEmojiCombo, "Add to Combo", "plus.circle", "↵") })
+            out.push(RowAction { keywords: "combo add append build sequence emoji", ..act_make(RowActionKind.AddToEmojiCombo, tr(st.french, "Add to Combo", "Ajouter à la combinaison"), "plus.circle", "↵") })
         }
         if EmojiDraftState.can_save(st.overlay.combo_draft) {
-            out.push(RowAction { keywords: "combo save name finish done emoji", ..act_make(RowActionKind.SaveEmojiCombo, "Save Combo…", "checkmark.circle", "⌘↵") })
+            out.push(RowAction { keywords: "combo save name finish done emoji", ..act_make(RowActionKind.SaveEmojiCombo, tr(st.french, "Save Combo…", "Enregistrer la combinaison…"), "checkmark.circle", "⌘↵") })
             let remove_key = if st.query.len() == 0 { "⌫" } else { "" }
-            out.push(RowAction { keywords: "combo remove delete undo pop last emoji", ..act_make(RowActionKind.RemoveEmojiCombo, "Remove Last Emoji", "delete.left", remove_key) })
+            out.push(RowAction { keywords: "combo remove delete undo pop last emoji", ..act_make(RowActionKind.RemoveEmojiCombo, tr(st.french, "Remove Last Emoji", "Retirer le dernier émoji"), "delete.left", remove_key) })
         }
-        out.push(RowAction { keywords: "combo cancel discard clear draft emoji", ..act_make(RowActionKind.CancelEmojiCombo, "Cancel Combo", "xmark.circle", "⎋") })
+        out.push(RowAction { keywords: "combo cancel discard clear draft emoji", ..act_make(RowActionKind.CancelEmojiCombo, tr(st.french, "Cancel Combo", "Annuler la combinaison"), "xmark.circle", "⎋") })
         return out
     }
-    let out: Vec<RowAction> = if has_sel { build_emoji_actions() } else { [] }
+    let out: Vec<RowAction> = if has_sel { build_emoji_actions(st.french) } else { [] }
     let start = out.len()
     if app_selected_emoji_combo(st) is .Some {
-        out.push(act_make(RowActionKind.RenameEmojiCombo, "Rename Combo…", "pencil", ""))
-        out.push(act_make(RowActionKind.RemoveEmojiCombo, "Remove Combo", "trash", ""))
+        out.push(act_make(RowActionKind.RenameEmojiCombo, tr(st.french, "Rename Combo…", "Renommer la combinaison…"), "pencil", ""))
+        out.push(act_make(RowActionKind.RemoveEmojiCombo, tr(st.french, "Remove Combo", "Supprimer la combinaison"), "trash", ""))
     } else if has_sel {
         let glyph = st.catalog.emojis[st.catalog.emoji_hits[st.selected].emoji_idx].glyph
         let pinned = emoji_is_favorite_entry(st.catalog.emoji_favorites, st.catalog.emojis, glyph)
-        let label = if pinned { "Unpin Favorite" } else { "Pin to Favorites" }
+        let label = if pinned { st.pack.ui(st.french, "Unpin Favorite", "Retirer des favoris") } else { st.pack.ui(st.french, "Pin to Favorites", "Épingler aux favoris") }
         let sym = if pinned { "pin.slash" } else { "pin" }
         let kw = if pinned { "unpin unfavorite remove favorite star emoji" } else { "pin favorite star bookmark emoji" }
         out.push(RowAction { keywords: kw, ..act_make(RowActionKind.ToggleFavorite, label, sym, "⌘P") })
     }
     if has_sel && EmojiDraftState.can_append_run(st.overlay.combo_draft, st.catalog.emojis[st.catalog.emoji_hits[st.selected].emoji_idx].glyph) {
-        out.push(RowAction { keywords: "combo add append build sequence emoji", ..act_make(RowActionKind.AddToEmojiCombo, "Add to Combo", "plus.circle", "⌥↵") })
+        out.push(RowAction { keywords: "combo add append build sequence emoji", ..act_make(RowActionKind.AddToEmojiCombo, tr(st.french, "Add to Combo", "Ajouter à la combinaison"), "plus.circle", "⌥↵") })
     }
-    out.push(RowAction { keywords: "combo make build new create sequence emoji", ..act_make(RowActionKind.MakeEmojiCombo, "Make a Combo…", "plus.square", "") })
-    out.push(RowAction { keywords: "combo save sequence group set name emoji", ..act_make(RowActionKind.SaveEmojiCombo, "Save Emoji Combo…", "plus.square.on.square", "") })
+    out.push(RowAction { keywords: "combo make build new create sequence emoji", ..act_make(RowActionKind.MakeEmojiCombo, tr(st.french, "Make a Combo…", "Créer une combinaison…"), "plus.square", "") })
+    out.push(RowAction { keywords: "combo save sequence group set name emoji", ..act_make(RowActionKind.SaveEmojiCombo, tr(st.french, "Save Emoji Combo…", "Enregistrer une combinaison d’émojis…"), "plus.square.on.square", "") })
     act_mark_group(mut out, start)
     out
 }
@@ -72,7 +72,7 @@ priv fn app_start_emoji_draft(mut st: LauncherState) {
     ActionsMenuState.close(mut st.overlay.actions)
     EmojiDraftState.start(mut st.overlay.combo_draft)
     let fav = emoji_fav_section_count(st)
-    let lv = emoji_list_viewport_sectioned(st.catalog.emoji_hits.len(), true, fav)
+    let lv = emoji_list_viewport_sectioned(st.catalog.emoji_hits.len(), true, fav, st.french)
     let (sel_row, _) = emoji_tile_row_col(st.selected, fav)
     st.scroll_y = lv.reveal(st.scroll_y, sel_row)
     app_clear_toast(mut st)
@@ -87,7 +87,7 @@ priv fn app_clear_emoji_draft_view(mut st: LauncherState, host: HostHandle) need
         st.selected = 0
         st.scroll_y = 0.0
     } else if st.mode is ViewMode.Emoji {
-        st.scroll_y = emoji_list_viewport_sectioned(st.catalog.emoji_hits.len(), false, emoji_fav_section_count(st)).clamp(st.scroll_y)
+        st.scroll_y = emoji_list_viewport_sectioned(st.catalog.emoji_hits.len(), false, emoji_fav_section_count(st), st.french).clamp(st.scroll_y)
     }
     app_clear_toast(mut st)
     st.dirty = true
@@ -121,7 +121,7 @@ priv fn app_emoji_draft_backspace(mut st: LauncherState, clear_all: bool) -> boo
 
 priv fn app_open_emoji_draft_editor(mut st: LauncherState, now_ns: u64) {
     if !EmojiDraftState.can_save(st.overlay.combo_draft) {
-        app_set_toast(mut st, "Pick at least one emoji first", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Pick at least one emoji first", "Choisissez d’abord au moins un émoji"), now_ns)
     } else {
         app_open_emoji_combo_editor(mut st, EmojiDraftState.glyphs(st.overlay.combo_draft))
     }
@@ -147,13 +147,13 @@ priv fn app_append_emoji_draft(mut st: LauncherState, host: HostHandle, now_ns: 
                 st.scroll_y = 0.0
             } else if !was_active {
                 let fav = emoji_fav_section_count(st)
-                let lv = emoji_list_viewport_sectioned(st.catalog.emoji_hits.len(), true, fav)
+                let lv = emoji_list_viewport_sectioned(st.catalog.emoji_hits.len(), true, fav, st.french)
                 let (sel_row, _) = emoji_tile_row_col(st.selected, fav)
                 st.scroll_y = lv.reveal(st.scroll_y, sel_row)
             }
             st.dirty = true
         }
-        EmojiDraftAdd.Full => app_set_toast(mut st, "Combo holds up to ${EMOJI_COMBO_MAX_GLYPHS} emoji", now_ns)
+        EmojiDraftAdd.Full => app_set_toast(mut st, tr(st.french, "Combo holds up to ${EMOJI_COMBO_MAX_GLYPHS} emoji", "Une combinaison contient jusqu’à ${EMOJI_COMBO_MAX_GLYPHS} émojis"), now_ns)
         EmojiDraftAdd.Empty => ()
     }
 }
@@ -207,7 +207,7 @@ priv fn app_emoji_mode_key(mut st: LauncherState, mut vs: LauncherViewState, hos
         vs.hover_row = .None
     } else {
         let fav = emoji_fav_section_count(st)
-        let lv = emoji_list_viewport_sectioned(st.catalog.emoji_hits.len(), emoji_draft_active(st), fav)
+        let lv = emoji_list_viewport_sectioned(st.catalog.emoji_hits.len(), emoji_draft_active(st), fav, st.french)
         let next = step_emoji_index_sectioned(st.selected, st.catalog.emoji_hits.len(), fav, lv.first_full_row(st.scroll_y), lv.page_rows(), key, mods)
         let (next_row, _) = emoji_tile_row_col(next, fav)
         app_move_selection(mut st, mut vs, lv, next, next_row, now_ns)
@@ -280,7 +280,7 @@ priv fn app_open_emoji_combo_editor(mut st: LauncherState, glyphs: str) {
 priv fn app_new_emoji_combo(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { Clipboard } {
     let glyphs = app_emoji_combo_source(st, host)
     if glyphs.len() == 0 {
-        app_set_toast(mut st, "Paste or copy a few emoji first", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Paste or copy a few emoji first", "Collez ou copiez d’abord quelques émojis"), now_ns)
     } else {
         app_open_emoji_combo_editor(mut st, glyphs)
     }
@@ -294,7 +294,7 @@ priv fn app_emoji_combo_editor_reset(mut st: LauncherState) {
     if had_ed { st.overlay.combo_ed = EmojiComboEditorState {} }
     if had_draft || st.overlay.combo_draft.items.len() > 0 { st.overlay.combo_draft = EmojiDraftState {} }
     if (had_ed || had_draft) && st.mode is ViewMode.Emoji {
-        st.scroll_y = emoji_list_viewport_sectioned(st.catalog.emoji_hits.len(), false, emoji_fav_section_count(st)).clamp(st.scroll_y)
+        st.scroll_y = emoji_list_viewport_sectioned(st.catalog.emoji_hits.len(), false, emoji_fav_section_count(st), st.french).clamp(st.scroll_y)
     }
 }
 
@@ -346,7 +346,7 @@ priv fn app_remove_emoji_combo(mut st: LauncherState, host: HostHandle, glyphs: 
     let next = st.catalog.emoji_combos.clone()
     let _ = EmojiComboStore.remove(mut next, glyphs)
     if !app_commit_emoji_combos(mut st, move next) {
-        return app_set_toast(mut st, "Couldn’t remove combo. Check emoji-combos.tsv.", now_ns)
+        return app_set_toast(mut st, st.pack.ui(st.french, "Couldn’t remove combo. Check emoji-combos.tsv.", "Impossible de supprimer la combinaison. Vérifiez emoji-combos.tsv."), now_ns)
     }
     if st.overlay.combo_draft.active {
         app_set_query_plain(mut st, "")
@@ -356,7 +356,7 @@ priv fn app_remove_emoji_combo(mut st: LauncherState, host: HostHandle, glyphs: 
     }
     app_emoji_combo_editor_reset(mut st)
     app_after_emoji_combos_changed(mut st, host, "")
-    app_set_toast(mut st, "Removed $name", now_ns)
+    app_set_toast(mut st, tr(st.french, "Removed $name", "Combinaison « $name » supprimée"), now_ns)
 }
 
 /// ↵ in the editor: save the draft as the run's name, or explain why not. A new combo clears the
@@ -371,7 +371,7 @@ priv fn app_emoji_combo_commit(mut st: LauncherState, host: HostHandle, now_ns: 
             let next = st.catalog.emoji_combos.clone()
             EmojiComboStore.put(mut next, glyphs, name)
             if !app_commit_emoji_combos(mut st, move next) {
-                return app_emoji_combo_set_draft(mut st, draft, "Couldn’t save. Check emoji-combos.tsv for changes.")
+                return app_emoji_combo_set_draft(mut st, draft, st.pack.ui(st.french, "Couldn’t save. Check emoji-combos.tsv for changes.", "Impossible d’enregistrer. Vérifiez les modifications dans emoji-combos.tsv."))
             }
             EmojiDraftState.clear(mut st.overlay.combo_draft)
             app_close_emoji_combo_editor(mut st)
@@ -380,16 +380,16 @@ priv fn app_emoji_combo_commit(mut st: LauncherState, host: HostHandle, now_ns: 
                 app_sync_query_metrics(mut st, host)
             }
             app_after_emoji_combos_changed(mut st, host, glyphs)
-            app_set_toast(mut st, "Search \"$name\" to paste $glyphs", now_ns)
+            app_set_toast(mut st, tr(st.french, "Search \"$name\" to paste $glyphs", "Recherchez « $name » pour coller $glyphs"), now_ns)
         }
-        EmojiComboVerdict.NeedName => app_emoji_combo_set_draft(mut st, draft, "Give the combo a name first")
+        EmojiComboVerdict.NeedName => app_emoji_combo_set_draft(mut st, draft, st.pack.ui(st.french, "Give the combo a name first", "Donnez d’abord un nom à la combinaison"))
         EmojiComboVerdict.Unchanged => {
             let had_draft = st.overlay.combo_draft.active
             EmojiDraftState.clear(mut st.overlay.combo_draft)
             app_close_emoji_combo_editor(mut st)
             if had_draft { app_clear_emoji_draft_view(mut st, host) }
         }
-        EmojiComboVerdict.Taken { glyphs: other } => app_emoji_combo_set_draft(mut st, draft, "\"${std.text.trim(draft)}\" already names $other")
+        EmojiComboVerdict.Taken { glyphs: other } => app_emoji_combo_set_draft(mut st, draft, tr(st.french, "\"${std.text.trim(draft)}\" already names $other", "« ${std.text.trim(draft)} » est déjà le nom de $other"))
     }
 }
 

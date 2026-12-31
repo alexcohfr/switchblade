@@ -221,6 +221,7 @@ static void test_host_and_stubs(void) {
     uint8_t loc[32] = {0};
     uint64_t ln = switchblade_mac_weather_locale(loc, sizeof(loc));
     assert(ln >= 2u && (loc[0] == 'C' || loc[0] == 'F' || loc[0] == '-') && loc[1] == '\t');
+    assert(switchblade_mac_number_format() <= 3u);
 
     uint64_t dark = switchblade_mac_system_is_dark();
     assert(dark == 0u || dark == 1u);

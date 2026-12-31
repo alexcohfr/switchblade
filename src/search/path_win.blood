@@ -461,10 +461,10 @@ priv fn win_direct_path_row(hit: DirectPathHit) -> DisplayRow {
     }
 }
 
-priv fn build_direct_path_actions() -> Vec<RowAction> {
+priv fn build_direct_path_actions(french: bool = false) -> Vec<RowAction> {
     [
-        act_make(RowActionKind.RunCommand, "Open", "arrow.up.forward.app", "↵"),
-        act_make(RowActionKind.RevealInFinder, "Show in File Explorer", "folder", ""),
-        act_make(RowActionKind.CopyPath, "Copy Path", "doc.on.doc", "⌘⇧C"),
+        act_bi(french, RowActionKind.RunCommand, ("Open", "Ouvrir"), "arrow.up.forward.app", "↵"),
+        act_bi(french, RowActionKind.RevealInFinder, ("Show in File Explorer", "Afficher dans l’Explorateur"), "folder", ""),
+        act_bi(french, RowActionKind.CopyPath, ("Copy Path", "Copier le chemin"), "doc.on.doc", "⌘⇧C"),
     ]
 }

@@ -231,7 +231,7 @@ priv fn clip_has_root_term(lower: str, term: str) -> bool {
 }
 
 /// Inject up to 2 strong clipboard / Vision OCR matches into Root `rows` at a calm prior below apps/commands.
-priv fn inject_root_clipboard_hits(mut rows: Vec<DisplayRow>, clip_hist: ClipboardHistory, enabled: bool, query: str, now_s: i64, limit: u64) {
+priv fn inject_root_clipboard_hits_lang(mut rows: Vec<DisplayRow>, clip_hist: ClipboardHistory, enabled: bool, query: str, now_s: i64, limit: u64, french: bool) {
     if !enabled { return () }
     let trimmed = std.text.trim(query)
     if trimmed.len() < 3 || clip_hist.items.len() == 0 { return () }
@@ -253,15 +253,15 @@ priv fn inject_root_clipboard_hits(mut rows: Vec<DisplayRow>, clip_hist: Clipboa
         } else {
             c.preview.clone()
         }
-        let age = clip_relative_time(c.copied_at_s, now_s)
+        let age = clip_relative_time_lang(c.copied_at_s, now_s, french)
         let sub = if is_rich_link && c.link_meta.subtitle.len() > 0 {
             "${c.link_meta.subtitle} · $age"
         } else if c.src_name.len() > 0 {
-            "Copied from ${c.src_name} · $age"
+            tr(french, "Copied from ${c.src_name} · $age", "Copié depuis ${c.src_name} · $age")
         } else {
-            "Clipboard · $age"
+            tr(french, "Clipboard · $age", "Presse-papiers · $age")
         }
-        let kind_lbl = if c.kind is ClipKind.Image { "Clip OCR" } else if is_rich_link { "Clip Link" } else { "Clipboard" }
+        let kind_lbl = if c.kind is ClipKind.Image { tr(french, "Clip OCR", "OCR de l’extrait") } else if is_rich_link { tr(french, "Clip Link", "Lien de l’extrait") } else { tr(french, "Clipboard", "Presse-papiers") }
         let post = 820 + (if c.pinned { 100 } else { 0 }) + 600
         let rk = pack_rank_key(3, post, 600, 0, 15000 - std.num.min(i, 15000))
         let rc = RankReceipt { rank_key: rk, stratum: 3, prior_cb: 820, lexical_cb: 600 }
@@ -281,4 +281,9 @@ priv fn inject_root_clipboard_hits(mut rows: Vec<DisplayRow>, clip_hist: Clipboa
         res_insert_ranked(mut rows, row, limit)
         added = added + 1
     }
+}
+
+/// English root clipboard hits, kept for callers that do not know the UI language.
+priv fn inject_root_clipboard_hits(mut rows: Vec<DisplayRow>, clip_hist: ClipboardHistory, enabled: bool, query: str, now_s: i64, limit: u64) {
+    inject_root_clipboard_hits_lang(mut rows, clip_hist, enabled, query, now_s, limit, false)
 }

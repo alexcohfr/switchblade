@@ -23,7 +23,7 @@ priv fn app_win_batch_drive(host: HostHandle, mut tx: WinBatchTxn) needs { Windo
 /// Pair the selected window (`sel`) side by side with the originating window on the originating display.
 priv fn app_windows_pair_with_current(mut st: LauncherState, host: HostHandle, sel: OpenWindow, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !st.platform.is_macos() {
-        app_set_toast(mut st, WinRejectReason.UnsupportedPlatform.message(), now_ns)
+        app_set_toast(mut st, WinRejectReason.UnsupportedPlatform.message(st.french), now_ns)
         return ()
     }
     let gap = st.overrides.window_gaps_pt.to_f32()
@@ -31,7 +31,7 @@ priv fn app_windows_pair_with_current(mut st: LauncherState, host: HostHandle, s
         let plan: WinPairPlan = match win_pair_plan(WinGeometry.demo(), win_metrics_demo_windows(), sel, gap) {
             WinPairPlanResult.Ready { plan: p } => p.clone()
             WinPairPlanResult.Rejected { reason } => {
-                app_set_toast(mut st, reason.message(), now_ns)
+                app_set_toast(mut st, reason.message(st.french), now_ns)
                 return ()
             }
         }
@@ -40,12 +40,12 @@ priv fn app_windows_pair_with_current(mut st: LauncherState, host: HostHandle, s
             members.push(WinGroupMember { id: m.id, before: m.before, applied: m.after })
         }
         win_group_commit(mut st.live.win_layout, members, now_ns)
-        app_set_toast(mut st, win_pair_success_toast(plan.origin_app, plan.selected_app), now_ns)
+        app_set_toast(mut st, win_pair_success_toast(plan.origin_app, plan.selected_app, st.french), now_ns)
         return ()
     }
     if (host_permissions_status() & 3) != 1 {
         st.overlay.card = PanelCard.AxPrimer { copied: "", emoji: false, window_mgmt: true }
-        app_set_toast(mut st, WinRejectReason.NoAccessibility.message(), now_ns)
+        app_set_toast(mut st, WinRejectReason.NoAccessibility.message(st.french), now_ns)
         st.dirty = true
         return ()
     }
@@ -53,7 +53,7 @@ priv fn app_windows_pair_with_current(mut st: LauncherState, host: HostHandle, s
     let geom: WinGeometry = match win_geometry_parse_tsv(raw) {
         .Some(g) => g
         .None => {
-            app_set_toast(mut st, WinRejectReason.NoDisplays.message(), now_ns)
+            app_set_toast(mut st, WinRejectReason.NoDisplays.message(st.french), now_ns)
             return ()
         }
     }
@@ -61,7 +61,7 @@ priv fn app_windows_pair_with_current(mut st: LauncherState, host: HostHandle, s
     let plan: WinPairPlan = match win_pair_plan(geom, wins, sel, gap) {
         WinPairPlanResult.Ready { plan: p } => p
         WinPairPlanResult.Rejected { reason } => {
-            app_set_toast(mut st, reason.message(), now_ns)
+            app_set_toast(mut st, reason.message(st.french), now_ns)
             return ()
         }
     }
@@ -82,7 +82,7 @@ priv fn app_windows_pair_with_current(mut st: LauncherState, host: HostHandle, s
                     st.panel.reset_to_root_on_show = true
                     app_hide(mut st, host)
                 } else {
-                    app_notify_hud(mut st, host, "Couldn't focus window", AUDIO_TOAST_TTL_MS, now_ns)
+                    app_notify_hud(mut st, host, st.pack.ui(st.french, "Couldn't focus window", "Impossible d’activer la fenêtre"), AUDIO_TOAST_TTL_MS, now_ns)
                 }
                 return ()
             }
@@ -92,7 +92,7 @@ priv fn app_windows_pair_with_current(mut st: LauncherState, host: HostHandle, s
             }
         }
     }
-    app_notify_hud(mut st, host, win_batch_error_toast(tx.phase, false), AUDIO_TOAST_TTL_MS, now_ns)
+    app_notify_hud(mut st, host, win_batch_error_toast(tx.phase, false, st.french), AUDIO_TOAST_TTL_MS, now_ns)
 }
 
 priv fn app_win_groups_have_member(groups: Vec<WinLayoutGroup>, id: WinId) -> bool {
@@ -128,7 +128,7 @@ priv fn app_try_restore_window_group(mut st: LauncherState, host: HostHandle, ra
                 wins = win_metrics_parse_windows(scan_raw)
             }
             .None => {
-                app_notify_hud(mut st, host, "Couldn’t read the window list. Try Restore again.", AUDIO_TOAST_TTL_MS, now_ns)
+                app_notify_hud(mut st, host, st.pack.ui(st.french, "Couldn’t read the window list. Try Restore again.", "Impossible de lire la liste des fenêtres. Réessayez Restaurer."), AUDIO_TOAST_TTL_MS, now_ns)
                 return true
             }
         }
@@ -136,7 +136,7 @@ priv fn app_try_restore_window_group(mut st: LauncherState, host: HostHandle, ra
     if incomplete {
         let trial = st.live.win_layout.clone()
         if win_group_plan_restore(mut trial, target_id, displays, wins) is WinGroupRestorePlan.None {
-            app_notify_hud(mut st, host, "Couldn’t verify both windows. Try Restore again.", AUDIO_TOAST_TTL_MS, now_ns)
+            app_notify_hud(mut st, host, st.pack.ui(st.french, "Couldn’t verify both windows. Try Restore again.", "Impossible de vérifier les deux fenêtres. Réessayez Restaurer."), AUDIO_TOAST_TTL_MS, now_ns)
             return true
         }
     }
@@ -154,10 +154,10 @@ priv fn app_try_restore_window_group(mut st: LauncherState, host: HostHandle, ra
                 app_hide(mut st, host)
             }
         }
-        WinBatchPhase.RolledBack => app_notify_hud(mut st, host, win_batch_error_toast(tx.phase, true), AUDIO_TOAST_TTL_MS, now_ns)
+        WinBatchPhase.RolledBack => app_notify_hud(mut st, host, win_batch_error_toast(tx.phase, true, st.french), AUDIO_TOAST_TTL_MS, now_ns)
         _ => {
             win_group_drop_gen(mut st.live.win_layout, gen)
-            app_notify_hud(mut st, host, win_batch_error_toast(tx.phase, true), AUDIO_TOAST_TTL_MS, now_ns)
+            app_notify_hud(mut st, host, win_batch_error_toast(tx.phase, true, st.french), AUDIO_TOAST_TTL_MS, now_ns)
         }
     }
     true
@@ -175,7 +175,7 @@ priv fn app_try_restore_window_group_demo(mut st: LauncherState, now_ns: u64) ->
     match win_group_plan_restore(mut st.live.win_layout, target_id, geom.displays, wins) {
         WinGroupRestorePlan.Unwind { gen, .. } => {
             win_group_finish_restore(mut st.live.win_layout, gen, target_id, now_ns)
-            app_set_toast(mut st, "Window: Restored pair", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Window: Restored pair", "Fenêtre : paire restaurée"), now_ns)
             true
         }
         WinGroupRestorePlan.None => false

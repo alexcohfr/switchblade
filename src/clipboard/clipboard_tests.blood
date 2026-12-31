@@ -298,11 +298,16 @@ test "clip kinds compare, label and symbolize every variant" {
     assert (ClipKind.Image == ClipKind.Image)
     assert (ClipKind.Link != ClipKind.Code)
     assert (ClipKind.Color != ClipKind.Text)
-    assert clip_kind_label(ClipKind.Text) == "Text"
-    assert clip_kind_label(ClipKind.Link) == "Link"
-    assert clip_kind_label(ClipKind.Code) == "Code"
-    assert clip_kind_label(ClipKind.Color) == "Color"
-    assert clip_kind_label(ClipKind.Image) == "Image"
+    assert clip_kind_label(ClipKind.Text, false) == "Text"
+    assert clip_kind_label(ClipKind.Link, false) == "Link"
+    assert clip_kind_label(ClipKind.Code, false) == "Code"
+    assert clip_kind_label(ClipKind.Color, false) == "Color"
+    assert clip_kind_label(ClipKind.Image, false) == "Image"
+    assert clip_kind_label(ClipKind.Text, true) == "Texte"
+    assert clip_kind_label(ClipKind.Link, true) == "Lien"
+    assert clip_kind_label(ClipKind.Color, true) == "Couleur"
+    assert clip_relative_time_lang(1000, 1005, true) == "il y a 5 s"
+    assert clip_relative_time_lang(1000, 1000, true) == "à l’instant"
     assert clip_kind_symbol(ClipKind.Text) == "doc.text"
     assert clip_kind_symbol(ClipKind.Link) == "link"
     assert clip_kind_symbol(ClipKind.Code) == "chevron.left.forwardslash.chevron.right"
@@ -374,11 +379,14 @@ test "recorded clips carry their kind and the demo fixtures classify as expected
 test "clip filters compare, label, cycle and map from tab indices" {
     assert (ClipFilter.All == ClipFilter.All)
     assert (ClipFilter.Links != ClipFilter.Code)
-    assert clip_filter_label(ClipFilter.All) == "All"
-    assert clip_filter_label(ClipFilter.Pinned) == "Pinned"
-    assert clip_filter_label(ClipFilter.Links) == "Links"
-    assert clip_filter_label(ClipFilter.Code) == "Code"
-    assert clip_filter_label(ClipFilter.Images) == "Images"
+    assert clip_filter_label(ClipFilter.All, false) == "All"
+    assert clip_filter_label(ClipFilter.Pinned, false) == "Pinned"
+    assert clip_filter_label(ClipFilter.Links, false) == "Links"
+    assert clip_filter_label(ClipFilter.Code, false) == "Code"
+    assert clip_filter_label(ClipFilter.Images, false) == "Images"
+    assert clip_filter_label(ClipFilter.All, true) == "Tout"
+    assert clip_filter_label(ClipFilter.Pinned, true) == "Épinglés"
+    assert clip_filter_label(ClipFilter.Links, true) == "Liens"
     assert (clip_filter_next(ClipFilter.All) == ClipFilter.Pinned)
     assert (clip_filter_next(ClipFilter.Pinned) == ClipFilter.Links)
     assert (clip_filter_next(ClipFilter.Links) == ClipFilter.Code)

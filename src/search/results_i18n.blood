@@ -1,0 +1,162 @@
+/// Language-aware presentation of `DisplayRow` values produced across the launcher: translates
+/// labels, chrome and known English subtitles while preserving names, identifiers and copied values.
+namespace switchblade
+
+priv fn i18n_row_label(label: str) -> Option<str> {
+    match label {
+        "Command" => .Some("Commande")
+        "Emoji" => .Some("Émoji")
+        "Color" => .Some("Couleur")
+        "Quicklink" => .Some("Lien rapide")
+        "Search Web" => .Some("Recherche web")
+        "Process" => .Some("Processus")
+        "Calculator" => .Some("Calculatrice")
+        "Convert" => .Some("Conversion")
+        "Currency" => .Some("Devise")
+        "Date" => .Some("Date")
+        "Time" => .Some("Heure")
+        "Timestamp" => .Some("Horodatage")
+        "Duration" => .Some("Durée")
+        "Time Zone" => .Some("Fuseau horaire")
+        "World Clock" => .Some("Horloge mondiale")
+        "Timer" => .Some("Minuteur")
+        "Browser Tabs" => .Some("Onglets")
+        "New Event" => .Some("Nouvel événement")
+        "App Setting" => .Some("Réglage d’app")
+        "Setting" => .Some("Réglage")
+        "Snippet" => .Some("Extrait")
+        "Script" => .Some("Script")
+        "Extension" => .Some("Extension")
+        "Transform" => .Some("Transformation")
+        "Font" => .Some("Police")
+        "Clipboard" => .Some("Presse-papiers")
+        "Screenshot" => .Some("Capture d’écran")
+        "Text match" => .Some("Correspondance texte")
+        "Password" => .Some("Mot de passe")
+        "Folder" => .Some("Dossier")
+        "File" => .Some("Fichier")
+        "Text" => .Some("Texte")
+        "Log" => .Some("Journal")
+        "Executable" => .Some("Exécutable")
+        "Installer" => .Some("Installateur")
+        "Shortcut" => .Some("Raccourci")
+        "Library" => .Some("Bibliothèque")
+        "Archive" => .Some("Archive")
+        "Registry" => .Some("Registre")
+        "Config" => .Some("Configuration")
+        _ => .None
+    }
+}
+
+priv fn i18n_relative_amount(a: str) -> str {
+    if a.len() < 2 { return a.clone() }
+    let unit = a.byte(a.len() - 1)
+    let num = a[0..(a.len() - 1)]
+    if unit == 'm' { return "${num} min" }
+    if unit == 'h' { return "${num} h" }
+    if unit == 'd' { return "${num} j" }
+    if unit == 'y' {
+        if num == "1" { return "1 an" }
+        return "${num} ans"
+    }
+    a.clone()
+}
+
+priv fn i18n_relative_phrase(p: str) -> str {
+    if p == "just now" { return "à l’instant" }
+    if std.text.starts_with(p, "in ") && p.len() > 3 {
+        return "dans ${i18n_relative_amount(p[3..p.len()].clone())}"
+    }
+    if std.text.ends_with(p, " ago") && p.len() > 4 {
+        return "il y a ${i18n_relative_amount(p[0..(p.len() - 4)].clone())}"
+    }
+    p.clone()
+}
+
+priv fn i18n_dt_part(part: str) -> str {
+    let p = std.text.trim(part)
+    let rel = i18n_relative_phrase(p)
+    if rel != p { return rel }
+    if p == "Unix timestamp" { return "Horodatage Unix" }
+    if p == "Same day" { return "Même jour" }
+    let q = std.text.replace(p, "ISO week ", "Semaine ISO ")
+    let q = std.text.replace(q, " remaining in ", " restants en ")
+    let q = std.text.replace(q, "Week ", "Semaine ")
+    q
+}
+
+priv fn i18n_dt_subtitle(sub: str) -> str {
+    if !std.text.contains(sub, "  ·  ") { return i18n_dt_part(sub) }
+    let parts = std.text.split(sub, "  ·  ")
+    let out: Vec<str> = Vec.with_capacity(parts.len())
+    for p in parts { out.push(i18n_dt_part(p)) }
+    std.text.join(out, "  ·  ")
+}
+
+/// History and web fallbacks use the original category to decide what to do on Return.
+priv fn row_kind_caption(row: DisplayRow, french: bool, pack: LanguagePack = LanguagePack {}) -> str {
+    if row.kind is DisplayRowKind.PluginInline | DisplayRowKind.Extension | DisplayRowKind.Stock {
+        return row.kind_label.clone()
+    }
+    if french {
+        if i18n_row_label(row.kind_label) is .Some(label) { return label }
+    }
+    pack.label(row.kind_label)
+}
+
+priv fn localize_display_row(mut out: DisplayRow) {
+    match out.kind {
+        DisplayRowKind.Convert => {
+            if out.title == "Fetching USD price" { out.title = "Chargement du cours en USD" }
+            else if out.title == "USD price unavailable" { out.title = "Cours USD indisponible" }
+            if out.subtitle == "Reference rate" { out.subtitle = "Taux de référence" }
+            else if std.text.starts_with(out.subtitle, "Rate · ") {
+                let rate_len = "Rate · ".len()
+                out.subtitle = "Taux · ${out.subtitle[rate_len..out.subtitle.len()]}"
+            }
+            if std.text.contains(out.subtitle, " · Refreshing · ") {
+                out.subtitle = std.text.replace(out.subtitle, " · Refreshing · ", " · Actualisation · ")
+            }
+        }
+        DisplayRowKind.Stock => {
+            out.subtitle = stock_error_message_lang(out.subtitle, true)
+        }
+        DisplayRowKind.Color => {
+            if out.color_contrast {
+                if std.text.ends_with(out.title, "  ·  Fail") {
+                    out.title = "${out.title[0..(out.title.len() - 4)]}Échec"
+                } else if std.text.ends_with(out.title, "  ·  AA Large") {
+                    out.title = "${out.title[0..(out.title.len() - 8)]}AA grand texte"
+                }
+                out.subtitle = std.text.replace(out.subtitle, " on ", " sur ")
+            }
+        }
+        DisplayRowKind.DateTime => {
+            out.subtitle = i18n_dt_subtitle(out.subtitle)
+        }
+        DisplayRowKind.Command => {
+            if out.uri_key == DIRECT_PATH_URI_KEY {
+                if std.text.starts_with(out.title, "Open ") {
+                    out.title = "Ouvrir ${out.title[5..out.title.len()]}"
+                }
+            }
+        }
+        DisplayRowKind.Pane => {
+            if std.text.starts_with(out.subtitle, "Switchblade Settings › ") {
+                let prefix_len = "Switchblade Settings › ".len()
+                out.subtitle = "Réglages Switchblade › ${out.subtitle[prefix_len..out.subtitle.len()]}"
+            } else if out.subtitle == "System Settings" {
+                out.subtitle = "Réglages Système"
+            } else if out.subtitle == "Windows Settings" {
+                out.subtitle = "Paramètres Windows"
+            }
+        }
+        _ => ()
+    }
+}
+
+pub fn localized_display_rows(move rows: Vec<DisplayRow>, french: bool) -> Vec<DisplayRow> {
+    if !french { return rows }
+    for i in 0..rows.len() { localize_display_row(mut rows[i]) }
+    rows
+}

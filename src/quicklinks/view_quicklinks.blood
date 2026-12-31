@@ -93,11 +93,12 @@ priv fn view_emit_ql_detail(mut vs: LauncherViewState, link: Quicklink, choice: 
     let takes_q = quicklink_takes_query(link)
     let trigger = if takes_q { "${link.keyword} <query>" } else { "${link.keyword} ↵" }
     let meta_y = card.y + card.h + 16.0
-    vm_emit_clip_meta_row(mut vs, meta_y, "Type", if takes_q { "Search ({query})" } else { "Direct URL" }, full_clip)
-    vm_emit_clip_meta_row(mut vs, meta_y + 20.0, "Source", if quicklink_is_builtin(link.keyword_lower) { "Built-in" } else { "Custom" }, full_clip)
-    vm_emit_clip_meta_row(mut vs, meta_y + 40.0, "Trigger", trigger, full_clip)
-    let opens_in = if !choice.is_default && choice.app_path.len() == 0 { "${choice.name} · Not installed" } else { choice.name.clone() }
-    vm_emit_clip_meta_row(mut vs, meta_y + 60.0, "Opens In", view_fit_text(opens_in, SPLIT_DETAIL_W - 106.0, TYPE_MICRO, 0), full_clip)
+    vm_emit_clip_meta_row(mut vs, meta_y, vs.pack.label("Type"), if takes_q { vs.pack.ui(vs.french, "Search ({query})", "Recherche ({query})") } else { vs.pack.ui(vs.french, "Direct URL", "URL directe") }, full_clip)
+    vm_emit_clip_meta_row(mut vs, meta_y + 20.0, vs.pack.label("Source"), if quicklink_is_builtin(link.keyword_lower) { vs.pack.ui(vs.french, "Built-in", "Intégré") } else { vs.pack.ui(vs.french, "Custom", "Personnalisé") }, full_clip)
+    vm_emit_clip_meta_row(mut vs, meta_y + 40.0, vs.pack.ui(vs.french, "Trigger", "Déclencheur"), trigger, full_clip)
+    let choice_name = if choice.is_default { vs.pack.ui(vs.french, "System Default", "Par défaut du système") } else { choice.name.clone() }
+    let opens_in = if !choice.is_default && choice.app_path.len() == 0 { "${choice_name} · ${vs.pack.ui(vs.french, "Not installed", "Non installé")}" } else { choice_name }
+    vm_emit_clip_meta_row(mut vs, meta_y + 60.0, vs.pack.ui(vs.french, "Opens In", "Ouvre dans"), view_fit_text(opens_in, SPLIT_DETAIL_W - 106.0, TYPE_MICRO, 0), full_clip)
 }
 
 priv fn view_emit_ql_form_field(
@@ -169,21 +170,21 @@ priv fn render_quicklinks_editor_page(
     toast: str,
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
-    let heading = if ed.is_new { "New Quicklink" } else { "Edit Quicklink" }
-    let source = if ed.source_browser.len() > 0 { "From ${ed.source_browser}" } else { "" }
+    let heading = if ed.is_new { vs.pack.ui(vs.french, "New Quicklink", "Nouveau lien rapide") } else { vs.pack.ui(vs.french, "Edit Quicklink", "Modifier le lien rapide") }
+    let source = if ed.source_browser.len() > 0 { tr(vs.french, "From ${ed.source_browser}", "Depuis ${ed.source_browser}") } else { "" }
     view_emit_settings_page_header(mut vs, heading, source, full_clip)
 
-    view_emit_ql_form_field(mut vs, ed, QuicklinkField.Keyword, "Keyword", "docs, pr, linear", full_clip)
-    view_emit_ql_form_field(mut vs, ed, QuicklinkField.Name, "Name", "Switchblade docs", full_clip)
-    view_emit_ql_form_field(mut vs, ed, QuicklinkField.Url, "Link", "https://example.com or …?q={query}", full_clip)
-    view_emit_ql_form_field(mut vs, ed, QuicklinkField.App, "Open With", "", full_clip)
+    view_emit_ql_form_field(mut vs, ed, QuicklinkField.Keyword, vs.pack.ui(vs.french, "Keyword", "Mot-clé"), "docs, pr, linear", full_clip)
+    view_emit_ql_form_field(mut vs, ed, QuicklinkField.Name, vs.pack.ui(vs.french, "Name", "Nom"), vs.pack.ui(vs.french, "Switchblade docs", "Documentation Switchblade"), full_clip)
+    view_emit_ql_form_field(mut vs, ed, QuicklinkField.Url, vs.pack.ui(vs.french, "Link", "Lien"), vs.pack.ui(vs.french, "https://example.com or …?q={query}", "https://example.com ou …?q={query}"), full_clip)
+    view_emit_ql_form_field(mut vs, ed, QuicklinkField.App, vs.pack.ui(vs.french, "Open With", "Ouvrir avec"), "", full_clip)
     view_ql_app_button(mut vs, choice, full_clip)
 
     let hint_y: f32 = 284.0
     if ed.error.len() > 0 {
         view_ink_text(mut vs, ui.Rect { x: QL_FORM_INPUT_X, y: hint_y, w: QL_FORM_INPUT_W, h: 18.0 }, full_clip, ed.error, TYPE_MICRO, 1, 0, Ink.Danger, State.Rest)
     } else {
-        view_ink_text(mut vs, ui.Rect { x: QL_FORM_INPUT_X, y: hint_y, w: QL_FORM_INPUT_W, h: 18.0 }, full_clip, "Add {query} to the link to create a search shortcut.", TYPE_MICRO, 0, 0, Ink.Faint, State.Rest)
+        view_ink_text(mut vs, ui.Rect { x: QL_FORM_INPUT_X, y: hint_y, w: QL_FORM_INPUT_W, h: 18.0 }, full_clip, vs.pack.ui(vs.french, "Add {query} to the link to create a search shortcut.", "Ajoutez {query} au lien pour créer un raccourci de recherche."), TYPE_MICRO, 0, 0, Ink.Faint, State.Rest)
         let kw = std.text.trim(ed.keyword)
         let url_trim = std.text.trim(ed.url)
         if kw.len() > 0 && url_trim.len() > 0 {
@@ -191,7 +192,7 @@ priv fn render_quicklinks_editor_page(
             if host.len() > 0 {
                 let trig = if std.text.contains(url_trim, "{query}") { "$kw <query>" } else { kw.clone() }
                 let app = if choice.is_default { "" } else { choice.name.clone() }
-                let preview = if app.len() > 0 { "$trig  →  $host in $app" } else { "$trig  →  $host" }
+                let preview = if app.len() > 0 { tr(vs.french, "$trig  →  $host in $app", "$trig  →  $host dans $app") } else { "$trig  →  $host" }
                 view_ink_text(mut vs, ui.Rect { x: QL_FORM_INPUT_X, y: hint_y + 24.0, w: QL_FORM_INPUT_W, h: 18.0 }, full_clip, view_fit_text(preview, QL_FORM_INPUT_W, TYPE_CHIP, 0), TYPE_CHIP, 0, 0, Ink.Quiet, State.Rest)
             }
         }
@@ -217,14 +218,14 @@ priv fn render_quicklinks_view(mut vs: LauncherViewState, st: LauncherState, scr
     } else if ed.editing {
         render_quicklinks_editor_page(mut vs, ed, ql_saved_app(st, ed.app), st.platform, toast, full_clip)
     } else {
-        view_emit_mode_header(mut vs, st.query, st.input.query_w, "Search quicklinks…", 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
+        view_emit_mode_header(mut vs, st.query, st.input.query_w, vs.pack.ui(vs.french, "Search quicklinks…", "Rechercher des liens rapides…"), 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
 
         let cnt = indices.len()
         if cnt == 0 {
             let es = if st.query.len() > 0 {
-                EmptyState { symbol: "link.badge.plus", headline: "No matching quicklinks", message: "Try another keyword or name" }
+                EmptyState { symbol: "link.badge.plus", headline: vs.pack.ui(vs.french, "No matching quicklinks", "Aucun lien rapide correspondant"), message: vs.pack.ui(vs.french, "Try another keyword or name", "Essayez un autre mot-clé ou un autre nom") }
             } else {
-                EmptyState { symbol: "link.badge.plus", headline: "No quicklinks yet", message: "Save search URLs or active browser tabs for instant launch", hint_label: "New quicklink", hint_keys: "⌘N" }
+                EmptyState { symbol: "link.badge.plus", headline: vs.pack.ui(vs.french, "No quicklinks yet", "Aucun lien rapide pour l’instant"), message: vs.pack.ui(vs.french, "Save search URLs or active browser tabs for instant launch", "Enregistrez des URL de recherche ou des onglets actifs pour les ouvrir instantanément"), hint_label: vs.pack.ui(vs.french, "New quicklink", "Nouveau lien rapide"), hint_keys: "⌘N" }
             }
             view_emit_empty_state(mut vs, es, full_clip)
         } else {
@@ -249,6 +250,6 @@ priv fn render_quicklinks_view(mut vs: LauncherViewState, st: LauncherState, scr
                 footer_actions_hint(),
             ]
         }
-        view_emit_footer(mut vs, FooterLeft { symbol: "link.badge.plus", label: "Quicklinks" }, toast, hints, full_clip)
+        view_emit_footer(mut vs, FooterLeft { symbol: "link.badge.plus", label: vs.pack.ui(vs.french, "Quicklinks", "Liens rapides") }, toast, hints, full_clip)
     }
 }

@@ -3,6 +3,7 @@
 // (dictionaryapi.dev + Datamuse ml + en.wiktionary.org extracts for etymology) -> DICT_V1 TSV.
 #define _GNU_SOURCE
 #include "gui2_linux.h"
+#include "../../switchblade_host/dict_fr.h"
 #include <ctype.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -209,6 +210,8 @@ static bool ldict_sanitize_word(const uint8_t *q, uint64_t len, char *out, size_
                 return false;
             }
             if (cp >= 0x00C0u && cp <= 0x00DEu) cp += 0x20u;
+            if (cp == 0x0152u) cp = 0x0153u; // Œ → œ
+            if (cp == 0x0178u) cp = 0x00FFu; // Ÿ → ÿ
             char enc[4];
             size_t en = dict_utf8_encode(cp, enc, sizeof(enc));
             if (en == 0 || o + en >= cap || s + en * 3u >= slug_cap) return false;
@@ -231,10 +234,19 @@ static bool ldict_sanitize_word(const uint8_t *q, uint64_t len, char *out, size_
     return o > 0 && s > 0;
 }
 
+static bool ldict_french(void) {
+    const char *keys[] = {"SWITCHBLADE_LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"};
+    for (size_t i = 0; i < sizeof(keys) / sizeof(*keys); i++) {
+        const char *s = getenv(keys[i]);
+        if (s && *s) return !strncasecmp(s, "fr", 2) && (!s[2] || strchr("-_.@", s[2]));
+    }
+    return false;
+}
+
 static bool ldict_cache_path(const char *slug, char *out, size_t cap) {
     const char *home = getenv("HOME");
     if (!home || !home[0] || !slug || !slug[0]) return false;
-    int w = snprintf(out, cap, "%s/.cache/switchblade/dict/%s.tsv", home, slug);
+    int w = snprintf(out, cap, "%s/.cache/switchblade/dict/%s%s.tsv", home, ldict_french() ? "fr." : "", slug);
     return w > 0 && (size_t)w < cap;
 }
 
@@ -422,7 +434,21 @@ static void *ldict_thread(void *arg) {
     LDictJob *j = (LDictJob *)arg;
     char enc[256]; ldict_urlencode(j->word, enc, sizeof(enc));
 
+    char out[65536];
+    size_t pos = 0;
+    bool publish = false;
     char u_def[512], u_syn[512], u_wik[512];
+    if (ldict_french()) {
+        snprintf(u_wik, sizeof(u_wik), DICT_FR_URL, enc);
+        char extract[96 * 1024 + 1];
+        char *json = ldict_curl_get(u_wik, sizeof(extract) - 1);
+        if (json && dict_json_str_ex(json, "extract", extract, sizeof(extract), true))
+            pos = dict_fr_tsv(j->word, extract, out, sizeof(out));
+        free(json);
+        if (pos) ldict_write_cache(j->slug, out, pos);
+        else pos = ldict_append(out, sizeof(out), 0, DICT_FR_MISS);
+        goto finish;
+    }
     snprintf(u_def, sizeof(u_def), "https://api.dictionaryapi.dev/api/v2/entries/en/%s", enc);
     snprintf(u_syn, sizeof(u_syn), "https://api.datamuse.com/words?ml=%s&max=20", enc);
     snprintf(u_wik, sizeof(u_wik), "https://en.wiktionary.org/w/api.php?action=query&titles=%s&prop=extracts&explaintext=1&format=json", enc);
@@ -431,8 +457,6 @@ static void *ldict_thread(void *arg) {
     char *j_syn = ldict_curl_get(u_syn, 32768);
     char *j_wik = ldict_curl_get(u_wik, 65536);
 
-    char out[65536];
-    size_t pos = 0;
     out[0] = 0;
     int defs = 0;
     bool has_etym = false;
@@ -531,7 +555,7 @@ static void *ldict_thread(void *arg) {
     }
 
     free(j_def); free(j_syn); free(j_wik);
-    bool publish = false;
+finish:
     pthread_mutex_lock(&g_ldict_mu);
     if (j->seq == g_ldict_seq && pos > 0) {
         memcpy(g_ldict_tsv, out, pos + 1);

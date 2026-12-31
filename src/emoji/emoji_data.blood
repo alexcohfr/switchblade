@@ -340,7 +340,7 @@ priv fn emoji_add_unicode(mut out: Vec<EmojiEntry>) {
 
 /// Curated everyday emoji catalog covering all nine categories in display order, with the
 /// monochrome Unicode Symbols block last so color emoji stay first in the grid.
-priv fn builtin_emojis() -> Vec<EmojiEntry> {
+priv fn builtin_emojis(french: bool = false) -> Vec<EmojiEntry> {
     let out: Vec<EmojiEntry> = Vec.with_capacity(2048)
     emoji_add_smileys(mut out)
     emoji_add_gestures(mut out)
@@ -352,6 +352,12 @@ priv fn builtin_emojis() -> Vec<EmojiEntry> {
     emoji_add_symbols(mut out)
     emoji_add_extra_catalog(mut out)
     emoji_add_unicode(mut out)
-    emoji_add_vibes(mut out)
+    let by_glyph: Map<str, u64> = Map.with_capacity(out.len() * 2)
+    for i: u64 in 0..out.len() { by_glyph.insert(out[i].glyph.clone(), i) }
+    emoji_add_vibes(mut out, by_glyph)
+    if french {
+        emoji_apply_vibe_chunk(mut out, by_glyph, EMOJI_FR_NAMES, true)
+        for chunk in EMOJI_FR_EXTRA { emoji_apply_vibe_chunk(mut out, by_glyph, chunk, true) }
+    }
     out
 }

@@ -86,6 +86,18 @@ pub fn ClipRetention.label(r: ClipRetention) -> str {
     }
 }
 
+/// Localized retention label; mirrors `settings_clip_retention_label` for clipboard-domain callers.
+pub fn ClipRetention.label_lang(r: ClipRetention, french: bool) -> str {
+    if !french { return r.label() }
+    match r {
+        ClipRetention.Week => "7 jours",
+        ClipRetention.Month => "30 jours",
+        ClipRetention.Quarter => "3 mois",
+        ClipRetention.Year => "1 an",
+        ClipRetention.Forever => "Toujours",
+    }
+}
+
 @budget(max_heap_allocs: 0)
 pub fn ClipMaxItems.ix(m: ClipMaxItems) -> u64 {
     match m {
@@ -128,6 +140,17 @@ pub fn ClipMaxItems.label(m: ClipMaxItems) -> str {
         ClipMaxItems.TwoThousand => "2,000",
         ClipMaxItems.FiveThousand => "5,000",
         ClipMaxItems.Unlimited => "Unlimited",
+    }
+}
+
+/// Localized unpinned item cap label.
+pub fn ClipMaxItems.label_lang(m: ClipMaxItems, french: bool) -> str {
+    if !french { return m.label() }
+    match m {
+        ClipMaxItems.FiveHundred => "500",
+        ClipMaxItems.TwoThousand => "2 000",
+        ClipMaxItems.FiveThousand => "5 000",
+        ClipMaxItems.Unlimited => "Illimité",
     }
 }
 
@@ -176,6 +199,17 @@ pub fn ClipMaxBytes.label(m: ClipMaxBytes) -> str {
     }
 }
 
+/// Localized total-bytes cap label.
+pub fn ClipMaxBytes.label_lang(m: ClipMaxBytes, french: bool) -> str {
+    if !french { return m.label() }
+    match m {
+        ClipMaxBytes.Mb512 => "512 Mo",
+        ClipMaxBytes.Gb2 => "2 Go",
+        ClipMaxBytes.Gb5 => "5 Go",
+        ClipMaxBytes.Unlimited => "Illimité",
+    }
+}
+
 @budget(max_heap_allocs: 0)
 pub fn ClipEnterAction.ix(a: ClipEnterAction) -> u64 {
     match a {
@@ -199,6 +233,15 @@ pub fn ClipEnterAction.label(a: ClipEnterAction) -> str {
     match a {
         ClipEnterAction.Paste => "Paste to App",
         ClipEnterAction.Copy => "Copy",
+    }
+}
+
+/// Localized Enter-key action label.
+pub fn ClipEnterAction.label_lang(a: ClipEnterAction, french: bool) -> str {
+    if !french { return a.label() }
+    match a {
+        ClipEnterAction.Paste => "Coller dans l’app",
+        ClipEnterAction.Copy => "Copier",
     }
 }
 

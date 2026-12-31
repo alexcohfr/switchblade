@@ -42,11 +42,11 @@ priv fn view_emit_hyperkey_row(mut vs: LauncherViewState, glass: GlassConfig, cf
     view_emit_row_frame(mut vs, glass, ry, clip, row: i, selected: is_sel)
     view_emit_row_symbol_tile(mut vs, row_icon_rect(ry), RowSymbolTile { symbol: row.symbol(), selected: is_sel }, clip, LAYER_BASE)
     let ink = if is_sel { Ink.Title } else if live { Ink.Text } else { Ink.Quiet }
-    view_text(mut vs, ui.Rect { x: ROW_TEXT_X, y: cy - 10.5, w: 320.0, h: 21.0 }, clip, if cancel { "Use Hyperkey" } else { row.title_for(platform) }, size: TYPE_ROW, ink: ink, state: if is_sel { State.Selected } else { State.Rest })
+    view_text(mut vs, ui.Rect { x: ROW_TEXT_X, y: cy - 10.5, w: 320.0, h: 21.0 }, clip, if cancel { vs.pack.ui(vs.french, "Use Hyperkey", "Utiliser Hyperkey") } else { row.title_for(platform, vs.french) }, size: TYPE_ROW, ink: ink, state: if is_sel { State.Selected } else { State.Rest })
     if row.cycles() || cancel {
         let right = PANEL_W - SPINE_X
         let val_ink = if is_sel { Ink.Title } else { Ink.Quiet }
-        view_text(mut vs, ui.Rect { x: right - 300.0, y: cy - 10.0, w: 300.0, h: 20.0 }, clip, hyperkey_display_value(row, cfg, platform, status), size: TYPE_LABEL, align: 2, ink: val_ink, state: if is_sel { State.Selected } else { State.Rest })
+        view_text(mut vs, ui.Rect { x: right - 300.0, y: cy - 10.0, w: 300.0, h: 20.0 }, clip, hyperkey_display_value(row, cfg, platform, status, vs.french), size: TYPE_LABEL, align: 2, ink: val_ink, state: if is_sel { State.Selected } else { State.Rest })
     } else {
         view_emit_widget_switch(mut vs, cy, if row == HyperkeyRow.Enabled { cfg.enabled } else { cfg.shift }, clip)
     }
@@ -55,15 +55,15 @@ priv fn view_emit_hyperkey_row(mut vs: LauncherViewState, glass: GlassConfig, cf
 /// The Hyperkey editor: its header (the key and what it becomes), the four rows, the explanation or
 /// warning line, and footer hints for the selected row.
 priv fn render_settings_hyperkey_page(mut vs: LauncherViewState, glass: GlassConfig, config: HyperkeyConfig, sel: u64, note: str, toast: str, clip: ui.Rect, platform: Platform, status: HyperkeyStatus) needs { TextMeasure } {
-    let label = hyperkey_state_label(config, status)
-    view_emit_settings_page_header(mut vs, "Hyperkey", if label.len() > 0 { label } else { config.header_for(platform) }, clip)
+    let label = hyperkey_state_label(config, status, vs.french)
+    view_emit_settings_page_header(mut vs, "Hyperkey", if label.len() > 0 { label } else { config.header_for(platform, vs.french) }, clip)
     for i: u64 in 0..HYPERKEY_ROW_COUNT {
         view_emit_hyperkey_row(mut vs, glass, config, i, i == sel, clip, platform, status)
     }
     if note.len() > 0 {
         view_text(mut vs, hyperkey_note_rect(), clip, note, size: TYPE_MICRO, weight: 1, ink: if status == HyperkeyStatus.Pending { Ink.Quiet } else { Ink.Warn })
     } else {
-        view_text(mut vs, hyperkey_note_rect(), clip, hyperkey_tip_for(config, platform), size: TYPE_MICRO, ink: Ink.Faint)
+        view_text(mut vs, hyperkey_note_rect(), clip, hyperkey_tip_for(config, platform, vs.french), size: TYPE_MICRO, ink: Ink.Faint)
     }
     let row = HyperkeyRow.from_ix(sel)
     let hints: Vec<FooterHint> = []

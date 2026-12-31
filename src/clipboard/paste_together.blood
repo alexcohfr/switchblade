@@ -18,10 +18,10 @@ pub fn PasteTogetherFormat.toggle(f: PasteTogetherFormat) -> PasteTogetherFormat
 }
 
 /// Short phrase describing `f` in toasts and labels.
-priv fn paste_together_format_toast(f: PasteTogetherFormat) -> str {
+priv fn paste_together_format_toast(f: PasteTogetherFormat, french: bool) -> str {
     match f {
-        PasteTogetherFormat.Newline => "lines"
-        PasteTogetherFormat.MarkdownList => "Markdown list"
+        PasteTogetherFormat.Newline => tr(french, "lines", "lignes")
+        PasteTogetherFormat.MarkdownList => tr(french, "Markdown list", "liste Markdown")
     }
 }
 
@@ -122,41 +122,41 @@ priv fn paste_together_prepare(h: ClipboardHistory, format: PasteTogetherFormat)
 }
 
 /// Privacy-safe explanation when Paste Together refuses a mixed or stale queue (counts only).
-priv fn paste_together_blocked_msg(image_count: u64, missing_count: u64) -> str {
+priv fn paste_together_blocked_msg(image_count: u64, missing_count: u64, french: bool) -> str {
     if image_count > 0 && missing_count > 0 {
         let il = if image_count == 1 { "1 image" } else { "$image_count images" }
-        "Can't paste together: $il and $missing_count missing"
+        tr(french, "Can't paste together: $il and $missing_count missing", "Impossible de coller ensemble : $il et $missing_count manquant(s)")
     } else if image_count > 0 {
-        if image_count == 1 { "Can't paste together: 1 image in queue" }
-        else { "Can't paste together: $image_count images in queue" }
+        if image_count == 1 { tr(french, "Can't paste together: 1 image in queue", "Impossible de coller ensemble : 1 image dans la file") }
+        else { tr(french, "Can't paste together: $image_count images in queue", "Impossible de coller ensemble : $image_count images dans la file") }
     } else {
-        if missing_count == 1 { "Can't paste together: 1 missing clip in queue" }
-        else { "Can't paste together: $missing_count missing clips in queue" }
+        if missing_count == 1 { tr(french, "Can't paste together: 1 missing clip in queue", "Impossible de coller ensemble : 1 extrait manquant dans la file") }
+        else { tr(french, "Can't paste together: $missing_count missing clips in queue", "Impossible de coller ensemble : $missing_count extraits manquants dans la file") }
     }
 }
 
 /// Privacy-safe header summary for a ready Paste Together preview.
-priv fn paste_together_header_meta(count: u64) -> str {
-    if count == 1 { "1 clip · plain text" } else { "$count clips · plain text" }
+priv fn paste_together_header_meta(count: u64, french: bool) -> str {
+    if count == 1 { tr(french, "1 clip · plain text", "1 extrait · texte brut") } else { tr(french, "$count clips · plain text", "$count extraits · texte brut") }
 }
 
 /// Privacy-safe line/character metadata for a ready Paste Together preview.
-priv fn paste_together_size_meta(line_count: u64, char_count: u64) -> str {
-    let ll = if line_count == 1 { "1 line" } else { "$line_count lines" }
-    let cl = if char_count == 1 { "1 char" } else { "$char_count chars" }
+priv fn paste_together_size_meta(line_count: u64, char_count: u64, french: bool) -> str {
+    let ll = if line_count == 1 { tr(french, "1 line", "1 ligne") } else { tr(french, "$line_count lines", "$line_count lignes") }
+    let cl = if char_count == 1 { tr(french, "1 char", "1 caractère") } else { tr(french, "$char_count chars", "$char_count caractères") }
     "$ll · $cl"
 }
 
 /// Privacy-safe toast describing a Paste Together delivery result.
-priv fn paste_together_outcome_toast(format: PasteTogetherFormat, count: u64, outcome: PasteTogetherOutcome) -> str {
-    let cnt_lbl = if count == 1 { "1 clip" } else { "$count clips" }
-    let fmt_lbl = paste_together_format_toast(format)
+priv fn paste_together_outcome_toast(format: PasteTogetherFormat, count: u64, outcome: PasteTogetherOutcome, french: bool) -> str {
+    let cnt_lbl = if count == 1 { tr(french, "1 clip", "1 extrait") } else { tr(french, "$count clips", "$count extraits") }
+    let fmt_lbl = paste_together_format_toast(format, french)
     match outcome {
         PasteTogetherOutcome.Pending { .. } => ""
-        PasteTogetherOutcome.Pasted => "Pasted $cnt_lbl as $fmt_lbl"
-        PasteTogetherOutcome.PrimerOpened => "Accessibility needed — queue kept"
-        PasteTogetherOutcome.CopiedFallback => "Couldn't paste — copied $cnt_lbl (queue kept)"
-        PasteTogetherOutcome.Failed => "Couldn't paste $cnt_lbl (queue kept)"
+        PasteTogetherOutcome.Pasted => tr(french, "Pasted $cnt_lbl as $fmt_lbl", "Collé $cnt_lbl · $fmt_lbl")
+        PasteTogetherOutcome.PrimerOpened => tr(french, "Accessibility needed — queue kept", "Accessibilité requise — file conservée")
+        PasteTogetherOutcome.CopiedFallback => tr(french, "Couldn't paste — copied $cnt_lbl (queue kept)", "Collage impossible — $cnt_lbl copié(s) (file conservée)")
+        PasteTogetherOutcome.Failed => tr(french, "Couldn't paste $cnt_lbl (queue kept)", "Impossible de coller $cnt_lbl (file conservée)")
     }
 }
 
@@ -184,28 +184,28 @@ priv fn paste_deck_render_avail(deck: PasteDeckState, items_len: u64) -> (bool, 
 }
 
 /// Exact empty-deck CTA button label matching the visible bulk-queue scope.
-priv fn paste_deck_queue_btn_label(filtered: bool, avail: u64) -> str {
+priv fn paste_deck_queue_btn_label(filtered: bool, avail: u64, french: bool) -> str {
     let n = std.num.min(avail, 5)
     if filtered {
-        if avail == 1 { "Queue 1 matching clip" }
-        else if avail <= 5 { "Queue $n matching clips" }
-        else { "Queue $n of $avail matches" }
+        if avail == 1 { tr(french, "Queue 1 matching clip", "Ajouter 1 extrait correspondant") }
+        else if avail <= 5 { tr(french, "Queue $n matching clips", "Ajouter $n extraits correspondants") }
+        else { tr(french, "Queue $n of $avail matches", "Ajouter $n sur $avail correspondances") }
     } else {
-        if n == 1 { "Queue top clip into Deck" }
-        else { "Queue top $n clips into Deck" }
+        if n == 1 { tr(french, "Queue top clip into Deck", "Ajouter le premier extrait à la pile") }
+        else { tr(french, "Queue top $n clips into Deck", "Ajouter les $n premiers extraits à la pile") }
     }
 }
 
 /// Exact ⌘K action title matching the visible bulk-queue scope.
-priv fn paste_deck_queue_action_label(filtered: bool, avail: u64) -> str {
+priv fn paste_deck_queue_action_label(filtered: bool, avail: u64, french: bool) -> str {
     let n = std.num.min(avail, 5)
     if filtered {
-        if avail == 1 { "Queue 1 Matching Clip" }
-        else if avail <= 5 { "Queue $n Matching Clips" }
-        else { "Queue $n of $avail Matching Clips" }
+        if avail == 1 { tr(french, "Queue 1 Matching Clip", "Ajouter 1 extrait correspondant") }
+        else if avail <= 5 { tr(french, "Queue $n Matching Clips", "Ajouter $n extraits correspondants") }
+        else { tr(french, "Queue $n of $avail Matching Clips", "Ajouter $n correspondances sur $avail") }
     } else {
-        if n == 1 { "Queue Top Clip into Deck" }
-        else { "Queue Top $n Clips into Deck" }
+        if n == 1 { tr(french, "Queue Top Clip into Deck", "Ajouter le premier extrait à la pile") }
+        else { tr(french, "Queue Top $n Clips into Deck", "Ajouter les $n premiers extraits à la pile") }
     }
 }
 
@@ -221,37 +221,37 @@ priv fn paste_deck_queue_footer_label(filtered: bool, avail: u64) -> str {
 }
 
 /// Empty-deck subtitle reflecting active Clipboard filtering and exact available count (including 0).
-priv fn paste_deck_empty_subtitle(filtered: bool, avail: u64, platform: Platform) -> str {
+priv fn paste_deck_empty_subtitle(filtered: bool, avail: u64, platform: Platform, french: bool) -> str {
     let is_macos = platform.is_macos()
     let add_key = if is_macos { "⌥↵" } else { "Alt+Enter" }
     let back_key = if is_macos { "⌘D" } else { "Ctrl+D" }
     if filtered {
-        if avail == 0 { "0 matching clips · $back_key to change filter" }
-        else if avail == 1 { "1 matching clip · $add_key in Clipboard, or queue below" }
-        else { "$avail matching clips · $add_key in Clipboard, or queue below" }
+        if avail == 0 { tr(french, "0 matching clips · $back_key to change filter", "0 extrait correspondant · $back_key pour changer de filtre") }
+        else if avail == 1 { tr(french, "1 matching clip · $add_key in Clipboard, or queue below", "1 extrait correspondant · $add_key dans Presse-papiers, ou ajoutez ci-dessous") }
+        else { tr(french, "$avail matching clips · $add_key in Clipboard, or queue below", "$avail extraits correspondants · $add_key dans Presse-papiers, ou ajoutez ci-dessous") }
     } else if avail > 0 {
-        "Press $add_key on clips in Clipboard, or load recent copies"
+        tr(french, "Press $add_key on clips in Clipboard, or load recent copies", "Appuyez sur $add_key sur des extraits dans Presse-papiers, ou chargez les copies récentes")
     } else {
-        "Copy text or images first, then press $add_key in Clipboard"
+        tr(french, "Copy text or images first, then press $add_key in Clipboard", "Copiez d’abord du texte ou des images, puis appuyez sur $add_key dans Presse-papiers")
     }
 }
 
 /// Privacy-safe toast after running the bulk-queue action.
-priv fn paste_deck_queue_toast(filtered: bool, added: u64, avail: u64) -> str {
+priv fn paste_deck_queue_toast(filtered: bool, added: u64, avail: u64, french: bool) -> str {
     if added == 0 {
         if avail == 0 {
-            if filtered { "No matching clips to queue" } else { "No clips to queue" }
+            if filtered { tr(french, "No matching clips to queue", "Aucun extrait correspondant à ajouter") } else { tr(french, "No clips to queue", "Aucun extrait à ajouter") }
         } else if filtered {
-            "Matching clips already in Deck"
+            tr(french, "Matching clips already in Deck", "Les extraits correspondants sont déjà dans la pile")
         } else {
-            "Top clips already in Deck"
+            tr(french, "Top clips already in Deck", "Les premiers extraits sont déjà dans la pile")
         }
     } else if filtered {
-        if added == 1 { "Queued 1 matching clip into Deck" }
-        else { "Queued $added matching clips into Deck" }
+        if added == 1 { tr(french, "Queued 1 matching clip into Deck", "1 extrait correspondant ajouté à la pile") }
+        else { tr(french, "Queued $added matching clips into Deck", "$added extraits correspondants ajoutés à la pile") }
     } else {
-        if added == 1 { "Queued 1 clip into Deck" }
-        else { "Queued $added clips into Deck" }
+        if added == 1 { tr(french, "Queued 1 clip into Deck", "1 extrait ajouté à la pile") }
+        else { tr(french, "Queued $added clips into Deck", "$added extraits ajoutés à la pile") }
     }
 }
 

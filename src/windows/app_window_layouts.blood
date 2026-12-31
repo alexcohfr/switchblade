@@ -55,7 +55,8 @@ priv fn app_win_layouts_ensure_loaded(mut st: LauncherState) needs { std.sys.Fs 
 /// Switch Window's ⌘K menu: preserves `build_windows_view_actions`, inserting macOS-only layout
 /// actions before `Refresh Windows`.
 priv fn build_windows_mode_actions(st: LauncherState) -> Vec<RowAction> {
-    let base = build_windows_view_actions(st.live.windows, st.platform)
+    let fr = st.french
+    let base = build_windows_view_actions(st.live.windows, st.platform, fr)
     if !st.platform.is_macos() { return base }
     let out: Vec<RowAction> = []
     let has_refresh = false
@@ -63,17 +64,14 @@ priv fn build_windows_mode_actions(st: LauncherState) -> Vec<RowAction> {
         if a.kind is RowActionKind.WinRefresh { has_refresh = true } else { out.push(a.clone()) }
     }
     let g_save = out.len()
-    out.push(RowAction {
-        keywords: "layout save arrange workspace preset",
-        ..act_make(RowActionKind.WinLayoutSave, "Save Window Layout…", "rectangle.3.group", "⌘S")
-    })
+    out.push(act_bi(fr, RowActionKind.WinLayoutSave, ("Save Window Layout…", "Enregistrer la disposition de fenêtres…"), "rectangle.3.group", "⌘S", "layout save arrange workspace preset"))
     let items = st.live.win_layout.saved.items
     for i: u64 in 0..items.len() {
         let lay = items[i]
         let apps = std.text.lower(win_layout_summary_apps(lay.slots))
         out.push(RowAction {
-            keywords: "layout apply arrange workspace $apps",
-            ..act_make_idx(RowActionKind.WinLayoutApply, "Apply ${lay.name}", "rectangle.split.2x1", "", i)
+            keywords: std.text.lower("layout apply arrange workspace $apps Apply ${lay.name} Appliquer ${lay.name}"),
+            ..act_make_idx(RowActionKind.WinLayoutApply, tr(fr, "Apply ${lay.name}", "Appliquer ${lay.name}"), "rectangle.split.2x1", "", i)
         })
     }
     act_mark_group(mut out, g_save)
@@ -82,13 +80,17 @@ priv fn build_windows_mode_actions(st: LauncherState) -> Vec<RowAction> {
         for i: u64 in 0..items.len() {
             let lay = items[i]
             out.push(RowAction {
-                keywords: "layout delete remove",
-                ..act_make_idx(RowActionKind.WinLayoutDelete, "Delete ${lay.name}", "trash", "", i)
+                keywords: std.text.lower("layout delete remove Delete ${lay.name} Supprimer ${lay.name}"),
+                ..act_make_idx(RowActionKind.WinLayoutDelete, tr(fr, "Delete ${lay.name}", "Supprimer ${lay.name}"), "trash", "", i)
             })
         }
         act_mark_group(mut out, g_del)
     }
-    if has_refresh { act_push_refresh(mut out, RowActionKind.WinRefresh, "Refresh Windows") }
+    if has_refresh {
+        let start = out.len()
+        out.push(act_bi(fr, RowActionKind.WinRefresh, ("Refresh Windows", "Actualiser les fenêtres"), "arrow.clockwise", "⌘R", ""))
+        act_mark_group(mut out, start)
+    }
     out
 }
 
@@ -122,27 +124,27 @@ priv fn app_exec_window_layout_action(mut st: LauncherState, host: HostHandle, a
 
 priv fn app_win_layout_begin_save(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices } {
     if st.live.win_layout.saved.read_failed {
-        app_set_toast(mut st, "Couldn't read saved layouts", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Couldn't read saved layouts", "Impossible de lire les dispositions enregistrées"), now_ns)
         return ()
     }
     if st.live.win_layout.saved.items.len() >= WIN_LAYOUT_MAX_SAVED {
-        app_set_toast(mut st, "Layout limit reached ($WIN_LAYOUT_MAX_SAVED); delete one first", now_ns)
+        app_set_toast(mut st, tr(st.french, "Layout limit reached ($WIN_LAYOUT_MAX_SAVED); delete one first", "Limite de dispositions atteinte ($WIN_LAYOUT_MAX_SAVED) ; supprimez-en d’abord une"), now_ns)
         return ()
     }
     if app_win_layout_needs_ax(mut st) { return () }
     let snap = match app_win_layout_read_snap(st, host) {
         .Some(s) => s
         .None => {
-            app_set_toast(mut st, "Couldn't read open window frames", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Couldn't read open window frames", "Impossible de lire les cadres des fenêtres ouvertes"), now_ns)
             return ()
         }
     }
     let cap = win_layout_capture(snap)
     if cap.slots.len() == 0 {
         let msg = if cap.skipped_ambiguous > 0 {
-            "Skipped ambiguous windows; nothing to save"
+            st.pack.ui(st.french, "Skipped ambiguous windows; nothing to save", "Fenêtres ambiguës ignorées ; rien à enregistrer")
         } else {
-            "No resizable windows on this desktop"
+            st.pack.ui(st.french, "No resizable windows on this desktop", "Aucune fenêtre redimensionnable sur ce bureau")
         }
         app_set_toast(mut st, msg, now_ns)
         return ()
@@ -173,14 +175,18 @@ priv fn app_win_layout_apply_snap(mut st: LauncherState, host: HostHandle, idx: 
     let name = lay.name.clone()
     match win_layout_plan_apply(lay, snap) {
         WinLayoutApplyPlan.DisplayMismatch { saved, current } => {
-            let need = if saved == 1 { "1 display" } else { "$saved displays" }
-            app_set_toast(mut st, "Needs $need ($current connected)", now_ns)
+            let need = if st.french {
+                if saved == 1 { "1 écran" } else { "$saved écrans" }
+            } else {
+                if saved == 1 { "1 display" } else { "$saved displays" }
+            }
+            app_set_toast(mut st, tr(st.french, "Needs $need ($current connected)", "Nécessite $need ($current connecté(s))"), now_ns)
         }
         WinLayoutApplyPlan.Ambiguous { .. } => {
-            app_set_toast(mut st, "Refused \"$name\": ambiguous window match", now_ns)
+            app_set_toast(mut st, tr(st.french, "Refused \"$name\": ambiguous window match", "« $name » refusée : correspondance de fenêtres ambiguë"), now_ns)
         }
         WinLayoutApplyPlan.NothingToApply { missing, fixed } => {
-            app_set_toast(mut st, win_layout_nothing_toast(name, missing, fixed), now_ns)
+            app_set_toast(mut st, win_layout_nothing_toast(name, missing, fixed, st.french), now_ns)
         }
         WinLayoutApplyPlan.Ready { moves, unchanged, missing, fixed } => {
             let applied: u64 = 0
@@ -205,7 +211,7 @@ priv fn app_win_layout_apply_snap(mut st: LauncherState, host: HostHandle, idx: 
                 st.live.win_layout.last_expected = lm.target
                 st.live.win_layout.last_applied_ns = now_ns
             }
-            app_notify_hud(mut st, host, win_layout_applied_toast(name, applied, unchanged, missing, fixed, failed), AUDIO_TOAST_TTL_MS, now_ns)
+            app_notify_hud(mut st, host, win_layout_applied_toast(name, applied, unchanged, missing, fixed, failed, st.french), AUDIO_TOAST_TTL_MS, now_ns)
         }
     }
     st.dirty = true
@@ -216,7 +222,7 @@ priv fn app_win_layout_apply(mut st: LauncherState, host: HostHandle, idx: u64, 
     let snap = match app_win_layout_read_snap(st, host) {
         .Some(s) => s
         .None => {
-            app_set_toast(mut st, "Couldn't read open window frames", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Couldn't read open window frames", "Impossible de lire les cadres des fenêtres ouvertes"), now_ns)
             return ()
         }
     }
@@ -225,18 +231,18 @@ priv fn app_win_layout_apply(mut st: LauncherState, host: HostHandle, idx: u64, 
 
 priv fn app_win_layout_delete(mut st: LauncherState, idx: u64, now_ns: u64) needs { Store, std.sys.Fs } {
     if st.live.win_layout.saved.read_failed {
-        app_set_toast(mut st, "Couldn't read saved layouts", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Couldn't read saved layouts", "Impossible de lire les dispositions enregistrées"), now_ns)
         return ()
     }
     let next = st.live.win_layout.saved.clone()
     let removed = WindowLayoutsStore.remove_at(mut next, idx) ?? return ()
     if st.is_live() && !save_win_layouts_store(st.home, mut next) {
         st.live.win_layout.saved.loaded = false
-        app_set_toast(mut st, "Couldn't save. Reopen layouts to refresh.", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Couldn't save. Reopen layouts to refresh.", "Impossible d’enregistrer. Rouvrez les dispositions pour actualiser."), now_ns)
         return ()
     }
     st.live.win_layout.saved = next
-    app_set_toast(mut st, "Deleted \"$removed\"", now_ns)
+    app_set_toast(mut st, tr(st.french, "Deleted \"$removed\"", "« $removed » supprimée"), now_ns)
     st.dirty = true
 }
 
@@ -250,8 +256,8 @@ priv fn app_win_layout_set_draft(mut st: LauncherState, draft: str, sel_all: boo
 priv fn app_win_layout_commit(mut st: LauncherState, now_ns: u64) needs { Store, std.sys.Fs } {
     let draft = st.live.windows.layout_ed.draft.clone()
     match win_layout_validate_name(st.live.win_layout.saved, draft) {
-        WinLayoutNameVerdict.Empty => app_win_layout_set_draft(mut st, "", false, "Give the layout a name first")
-        WinLayoutNameVerdict.Taken => app_win_layout_set_draft(mut st, draft, false, "\"${std.text.trim(draft)}\" already exists")
+        WinLayoutNameVerdict.Empty => app_win_layout_set_draft(mut st, "", false, st.pack.ui(st.french, "Give the layout a name first", "Donnez d’abord un nom à la disposition"))
+        WinLayoutNameVerdict.Taken => app_win_layout_set_draft(mut st, draft, false, tr(st.french, "\"${std.text.trim(draft)}\" already exists", "« ${std.text.trim(draft)} » existe déjà"))
         WinLayoutNameVerdict.Ok { name } => {
             let slots = st.live.windows.layout_ed.slots.clone()
             let dcnt = st.live.windows.layout_ed.display_count
@@ -259,18 +265,22 @@ priv fn app_win_layout_commit(mut st: LauncherState, now_ns: u64) needs { Store,
             let next = st.live.win_layout.saved.clone()
             let saved_nm = name.clone()
             if !WindowLayoutsStore.put(mut next, SavedWindowLayout { name, display_count: dcnt, slots }) {
-                app_win_layout_set_draft(mut st, draft, false, "Couldn't save layout")
+                app_win_layout_set_draft(mut st, draft, false, st.pack.ui(st.french, "Couldn't save layout", "Impossible d’enregistrer la disposition"))
                 return ()
             }
             if st.is_live() && !save_win_layouts_store(st.home, mut next) {
                 st.live.win_layout.saved.loaded = false
-                app_win_layout_set_draft(mut st, draft, false, "Couldn't save. Reopen layouts to refresh.")
+                app_win_layout_set_draft(mut st, draft, false, st.pack.ui(st.french, "Couldn't save. Reopen layouts to refresh.", "Impossible d’enregistrer. Rouvrez les dispositions pour actualiser."))
                 return ()
             }
             st.live.win_layout.saved = next
             app_close_win_layout_editor(mut st)
-            let noun = if count == 1 { "window" } else { "windows" }
-            app_set_toast(mut st, "Saved \"$saved_nm\" ($count $noun)", now_ns)
+            let noun = if st.french {
+                if count <= 1 { "fenêtre" } else { "fenêtres" }
+            } else {
+                if count == 1 { "window" } else { "windows" }
+            }
+            app_set_toast(mut st, tr(st.french, "Saved \"$saved_nm\" ($count $noun)", "« $saved_nm » enregistrée ($count $noun)"), now_ns)
         }
     }
 }

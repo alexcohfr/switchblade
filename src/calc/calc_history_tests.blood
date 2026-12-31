@@ -11,6 +11,16 @@ priv fn ch_top_action(cmds: Vec<SystemCmd>, query: str) -> Option<SystemAction> 
     }
 }
 
+test "French history searches, copies and restores the displayed values" {
+    let h = CalcHistory.demo(1_795_608_000, true)
+    assert h.items[0].full_text() == "0,5 BTC → 45 567,13 €"
+    assert calc_history_filter(h.items, "devise 231,48") == [1]
+    assert calc_history_filter(h.items, "calculatrice").len() == 2
+    let saved = CalcHistory.decode_tsv(CalcHistory.encode_tsv(h))
+    assert saved.items[4].category == "Convert" && saved.items[4].copy_text == "22,2222"
+    assert calc_history_filter(saved.items, "conversion °C") == [4]
+}
+
 test "history records newest-first, caps at 100, dedupes repeats and filters multi-term" {
     let h = CalcHistory.new()
     for i: u64 in 0..110 {
@@ -233,6 +243,38 @@ test "clicking Calculator History Delete footer hint deletes the selected filter
             assert app_handle_footer_hint_click(mut st, mut vs, host, "Delete", 2000)
             assert st.query == "eth" && st.calc_history.items.len() == 5 && st.calc_history.filtered.len() == 0
         }
+    }
+}
+
+test "French Calculator History displays localized categories and the original saved amounts" {
+    let full_clip = ui.Rect { x: 0.0, y: 0.0, w: PANEL_W, h: PANEL_H }
+    let opts = FrameOptions { mode: ViewMode.CalcHistory, headless: true }
+    provide { TextMeasure.Fixed } {
+        let h = CalcHistory.demo(1_795_608_000, true)
+        let fr = LauncherViewState.new()
+        fr.french = true
+        LauncherViewState.settle_motion(mut fr)
+        render_calc_history_view(mut fr, GlassConfig {}, h, "", 0.0, 0, 0.0, 1_795_608_000, opts, ActionsMenuState {}, "", full_clip)
+        let txt = bytes_into_str(fr.text)
+        assert std.text.contains(txt, "Rechercher dans l’historique des calculs…")
+        assert std.text.contains(txt, "45 567,13 €")
+        assert std.text.contains(txt, "Calculatrice")
+        assert std.text.contains(txt, "Conversion")
+        assert std.text.contains(txt, "Historique des calculs")
+        assert !std.text.contains(txt, "€45,567.13")
+        assert h.items[0].title == "45 567,13 €" && h.items[0].category == "Crypto"
+
+        let miss = LauncherViewState.new()
+        miss.french = true
+        LauncherViewState.settle_motion(mut miss)
+        let hm = CalcHistory.demo(1_795_608_000)
+        hm.filtered = calc_history_filter(hm.items, "zzz")
+        render_calc_history_view(mut miss, GlassConfig {}, hm, "zzz", 21.0, 0, 0.0, 1_795_608_000, opts, ActionsMenuState {}, "", full_clip)
+        let mtxt = bytes_into_str(miss.text)
+        assert std.text.contains(mtxt, "Aucun calcul correspondant") && std.text.contains(mtxt, "Essayez une autre expression ou un autre résultat")
+
+        assert build_calc_history_view_actions(h, 0, true)[0].title == "Copier la réponse"
+        assert build_calc_history_view_actions(h, 0)[0].title == "Copy Answer"
     }
 }
 

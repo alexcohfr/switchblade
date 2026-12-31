@@ -36,11 +36,11 @@ pub fn CalcHistory.new() -> CalcHistory {
     CalcHistory {}
 }
 
-/// Build one history entry, precomputing its lowercase search corpus.
 pub struct CalcHistoryEntry { pub category: str, pub expr: str, pub title: str, pub copy_text: str }
 
+/// Keep persisted categories stable while indexing their French captions too.
 priv fn calc_history_item(at_s: i64, entry: CalcHistoryEntry) -> CalcHistoryItem {
-    let search_lower: str = std.text.lower("${entry.category} ${entry.expr} ${entry.title} ${entry.copy_text}")
+    let search_lower = french_fold("${entry.category} ${calc_history_category_label(entry.category, true)} ${entry.expr} ${entry.title} ${entry.copy_text}")
     CalcHistoryItem { at_s, category: entry.category.clone(), expr: entry.expr.clone(), title: entry.title.clone(), copy_text: entry.copy_text.clone(), search_lower }
 }
 
@@ -75,7 +75,7 @@ pub fn CalcHistory.record(mut h: CalcHistory, at_s: i64, entry: CalcHistoryEntry
 
 /// Indices into items whose search corpus contains every query term (all entries for a blank query).
 priv fn calc_history_filter(items: Vec<CalcHistoryItem>, query: str) -> Vec<u64> {
-    let q_low: str = std.text.lower(std.text.trim(query))
+    let q_low = french_fold(std.text.trim(query))
     if q_low.len() == 0 {
         return [i for i: u64 in 0..items.len()]
     }
@@ -130,22 +130,22 @@ pub fn CalcHistory.decode_tsv(raw: str) -> CalcHistory {
 }
 
 /// Deterministic demo fixture: six synthetic entries anchored relative to now_s.
-pub fn CalcHistory.demo(now_s: i64) -> CalcHistory {
+pub fn CalcHistory.demo(now_s: i64, french: bool = false) -> CalcHistory {
     let h: CalcHistory = CalcHistory {}
-    h.items.push(calc_history_item(now_s, CalcHistoryEntry { category: "Crypto", expr: "0.5 BTC", title: "€45,567.13", copy_text: "45567.13" }))
-    h.items.push(calc_history_item(now_s - 60, CalcHistoryEntry { category: "Currency", expr: "$250", title: "€231.48", copy_text: "231.48" }))
-    h.items.push(calc_history_item(now_s - 120, CalcHistoryEntry { category: "Calculator", expr: "(1920 * 1080) / 1000000", title: "2.0736", copy_text: "2.0736" }))
-    h.items.push(calc_history_item(now_s - 180, CalcHistoryEntry { category: "Calculator", expr: "20% off 149.00", title: "119.2", copy_text: "119.2" }))
-    h.items.push(calc_history_item(now_s - 240, CalcHistoryEntry { category: "Convert", expr: "72 °F", title: "22.2222 °C", copy_text: "22.2222" }))
-    h.items.push(calc_history_item(now_s - 300, CalcHistoryEntry { category: "Crypto", expr: "2.5 ETH", title: "$9,100.00", copy_text: "9100" }))
+    h.items.push(calc_history_item(now_s, CalcHistoryEntry { category: "Crypto", expr: tr(french, "0.5 BTC", "0,5 BTC"), title: tr(french, "€45,567.13", "45 567,13 €"), copy_text: tr(french, "45567.13", "45567,13") }))
+    h.items.push(calc_history_item(now_s - 60, CalcHistoryEntry { category: "Currency", expr: tr(french, "$250", "250 $"), title: tr(french, "€231.48", "231,48 €"), copy_text: tr(french, "231.48", "231,48") }))
+    h.items.push(calc_history_item(now_s - 120, CalcHistoryEntry { category: "Calculator", expr: "(1920 * 1080) / 1000000", title: tr(french, "2.0736", "2,0736"), copy_text: tr(french, "2.0736", "2,0736") }))
+    h.items.push(calc_history_item(now_s - 180, CalcHistoryEntry { category: "Calculator", expr: tr(french, "20% off 149.00", "80 % de 149,00"), title: tr(french, "119.2", "119,2"), copy_text: tr(french, "119.2", "119,2") }))
+    h.items.push(calc_history_item(now_s - 240, CalcHistoryEntry { category: "Convert", expr: "72 °F", title: tr(french, "22.2222 °C", "22,2222 °C"), copy_text: tr(french, "22.2222", "22,2222") }))
+    h.items.push(calc_history_item(now_s - 300, CalcHistoryEntry { category: "Crypto", expr: tr(french, "2.5 ETH", "2,5 ETH"), title: tr(french, "$9,100.00", "9 100,00 $"), copy_text: "9100" }))
     h.filtered = calc_history_filter(h.items, "")
     h
 }
 
 /// The Copy / Paste pair every calc and convert Root row offers.
-priv fn build_calc_root_actions() -> Vec<RowAction> {
+priv fn build_calc_root_actions(french: bool = false) -> Vec<RowAction> {
     [
-        act_make(RowActionKind.CopyResult, "Copy Result", "doc.on.doc", "↵"),
-        act_make(RowActionKind.PasteClip, "Paste Result", "doc.on.clipboard", "⌘↵"),
+        act_make(RowActionKind.CopyResult, tr(french, "Copy Result", "Copier le résultat"), "doc.on.doc", "↵"),
+        act_make(RowActionKind.PasteClip, tr(french, "Paste Result", "Coller le résultat"), "doc.on.clipboard", "⌘↵"),
     ]
 }

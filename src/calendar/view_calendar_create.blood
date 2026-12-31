@@ -2,15 +2,15 @@
 /// detail selects its original clause. Drawing, inspection and clicks share fields.
 namespace switchblade
 
-priv fn calendar_empty(p: CalendarPreview) -> EmptyState {
+priv fn calendar_empty(p: CalendarPreview, french: bool) -> EmptyState {
     if p.invalid_date {
-        EmptyState { symbol: "calendar.badge.exclamationmark", headline: "Check the date", message: "Enter a valid date, like 31 December or December 31." }
+        EmptyState { symbol: "calendar.badge.exclamationmark", headline: tr(french, "Check the date", "Vérifiez la date"), message: tr(french, "Enter a valid date, like 31 December or December 31.", "Saisissez une date valide, par exemple 31 décembre ou 31/12.") }
     } else if p.invalid_time {
-        EmptyState { symbol: "clock.badge.exclamationmark", headline: "Check the time", message: "The end time must be after the start time." }
+        EmptyState { symbol: "clock.badge.exclamationmark", headline: tr(french, "Check the time", "Vérifiez l’heure"), message: tr(french, "The end time must be after the start time.", "L’heure de fin doit être après l’heure de début.") }
     } else if p.source.len() > 0 {
-        EmptyState { symbol: "clock", headline: "Include a title and time", message: "Try “Standup every weekday at 10am” or “Offsite tomorrow all day”." }
+        EmptyState { symbol: "clock", headline: tr(french, "Include a title and time", "Indiquez un titre et une heure"), message: tr(french, "Try “Standup every weekday at 10am” or “Offsite tomorrow all day”.", "Essayez « Réunion en semaine à 10h » ou « Séminaire demain toute la journée ».") }
     } else {
-        EmptyState { symbol: "calendar.badge.plus", headline: "What’s on your calendar?", message: "Try “Lunch with Ana on 31 December 1pm for 1h”." }
+        EmptyState { symbol: "calendar.badge.plus", headline: tr(french, "What’s on your calendar?", "Qu’avez-vous au calendrier ?"), message: tr(french, "Try “Lunch with Ana on 31 December 1pm for 1h”.", "Essayez « Déjeuner avec Ana le 31 décembre à 13h pour 1h ».") }
     }
 }
 
@@ -60,7 +60,7 @@ priv fn view_emit_calendar_preview(mut vs: LauncherViewState, p: CalendarPreview
     let hints: Vec<FooterHint> = []
     if !st.live.creating_event { hints.push(FooterHint { label: "Cancel", keys: ["Esc"] }) }
     if p.fields.len() == 0 {
-        view_emit_empty_state(mut vs, calendar_empty(p), clip)
+        view_emit_empty_state(mut vs, calendar_empty(p, vs.french), clip)
     } else {
         for i: u64 in 0..p.fields.len() {
             calendar_draw_field(mut vs, p.fields[i], i, calendar_field_selected(st, p.fields[i].span), clip)
@@ -70,13 +70,13 @@ priv fn view_emit_calendar_preview(mut vs: LauncherViewState, p: CalendarPreview
             hints.push(footer_actions_hint_for(st.platform))
         }
     }
-    let label = if st.live.creating_event { "Saving event" } else if p.fields.len() > 0 { "Tab to edit details" } else { "Event draft" }
+    let label = if st.live.creating_event { vs.pack.ui(vs.french, "Saving event", "Enregistrement…") } else if p.fields.len() > 0 { vs.pack.ui(vs.french, "Tab to edit details", "Tabulation pour modifier les détails") } else { vs.pack.ui(vs.french, "Event draft", "Brouillon d’événement") }
     view_emit_footer(mut vs, FooterLeft { symbol: "pencil", label }, st.overlay.toast, hints, clip)
 }
 
 priv fn ui_emit_calendar_preview(p: CalendarPreview, st: LauncherState, redact_clip: bool, vs: LauncherViewState, mut els: Vec<UiElement>) {
     if p.fields.len() == 0 {
-        let es = calendar_empty(p)
+        let es = calendar_empty(p, vs.french)
         els.push(UiElement { ref_id: "event:empty", role: UiRole.EmptyState, label: es.headline, subtitle: es.message,
             rect: ui.Rect.new(0.0, LIST_TOP, PANEL_W, PANEL_H - FOOTER_H - LIST_TOP) })
     }

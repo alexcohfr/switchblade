@@ -1,0 +1,264 @@
+/// Targeted French datetime tests: dates, relative shifts, calendar info, times, durations, zones,
+/// and preservation of English answers for English queries.
+namespace switchblade
+
+priv const DTF_NOW: i64 = 1795608000
+priv const DTF_PST: i64 = -28800
+priv const DTF_SUMMER: i64 = 1782907200
+
+priv fn dtf_at(query: str, now_s: i64, offset_s: i64) -> DateTimeAnswer {
+    let result: Option<DateTimeAnswer> = eval_datetime(query, now_s, offset_s)
+    if result is .Some(ans) {
+        return ans
+    }
+    DateTimeAnswer { title: "none", subtitle: "none", copy_text: "none", category: "none" }
+}
+
+priv fn dtf(query: str) -> DateTimeAnswer {
+    dtf_at(query, DTF_NOW, DTF_PST)
+}
+
+priv fn dtf_rejects(query: str) -> bool {
+    eval_datetime(query, DTF_NOW, DTF_PST) is .None
+}
+
+test "French dates, relative days, months and weekdays" {
+    let today = dtf("aujourd'hui")
+    assert today.title == "mercredi 25 novembre 2026"
+    assert today.subtitle == "2026-11-25  ·  aujourd'hui"
+    assert today.copy_text == "mercredi 25 novembre 2026"
+    assert today.category == "Date"
+
+    let demain = dtf("demain")
+    assert demain.title == "jeudi 26 novembre 2026"
+    assert demain.subtitle == "2026-11-26  ·  demain"
+
+    let apres = dtf("après-demain")
+    assert apres.title == "vendredi 27 novembre 2026"
+    assert apres.subtitle == "2026-11-27  ·  dans 2 jours"
+
+    assert dtf("hier").title == "mardi 24 novembre 2026"
+    assert dtf("hier").subtitle == "2026-11-24  ·  hier"
+    assert dtf("avant-hier").title == "lundi 23 novembre 2026"
+    assert dtf("avant-hier").subtitle == "2026-11-23  ·  il y a 2 jours"
+
+    let dans = dtf("dans 2 jours")
+    assert dans.title == "vendredi 27 novembre 2026"
+    assert dans.subtitle == "dans 2 jours  ·  2026-11-27"
+    assert dans.copy_text == "2026-11-27"
+    assert dans.category == "Date"
+
+    assert dtf("dans deux semaines").title == "mercredi 9 décembre 2026"
+    assert dtf("dans deux semaines").subtitle == "dans 2 semaines  ·  2026-12-09"
+    assert dtf("il y a 3 jours").title == "dimanche 22 novembre 2026"
+    assert dtf("il y a 3 jours").subtitle == "il y a 3 jours  ·  2026-11-22"
+    assert dtf("dans 1 mois").title == "vendredi 25 décembre 2026"
+    assert dtf("dans 1 mois").subtitle == "dans 1 mois  ·  2026-12-25"
+    assert dtf("dans 2 ans").title == "samedi 25 novembre 2028"
+    assert dtf("il y a 1 an").title == "mardi 25 novembre 2025"
+    assert dtf("dans 2 jours ouvrés").subtitle == "dans 2 jours ouvrés  ·  2026-11-27"
+
+    assert dtf("aujourd'hui + 14 jours").title == "mercredi 9 décembre 2026"
+    assert dtf("aujourd'hui + 14 jours").subtitle == "aujourd'hui + 14 jours  ·  2026-12-09"
+    assert dtf("14 jours à partir de maintenant").copy_text == "2026-12-09"
+    assert dtf("demain - 2 jours").title == "mardi 24 novembre 2026"
+    assert dtf("31 janvier 2026 + 1 mois").copy_text == "2026-02-28"
+    assert dtf("2 jours avant Noël").title == "mercredi 23 décembre 2026"
+    assert dtf("2 jours avant Noël").copy_text == "2026-12-23"
+
+    assert dtf("25 décembre 2026").title == "vendredi 25 décembre 2026"
+    assert dtf("25 décembre 2026").subtitle == "2026-12-25  ·  dans 30 jours"
+    assert dtf("1er janvier 2027").title == "vendredi 1er janvier 2027"
+    assert dtf("noël").title == "vendredi 25 décembre 2026"
+    assert dtf("fin du mois").title == "lundi 30 novembre 2026"
+    assert dtf("début de l'année").title == "jeudi 1er janvier 2026"
+
+    assert dtf("lundi prochain").title == "lundi 30 novembre 2026"
+    assert dtf("lundi prochain").subtitle == "2026-11-30  ·  dans 5 jours"
+    assert dtf("lundi dernier").title == "lundi 23 novembre 2026"
+    assert dtf("lundi dernier").subtitle == "2026-11-23  ·  il y a 2 jours"
+    assert dtf("ce vendredi").title == "vendredi 27 novembre 2026"
+    assert dtf("ce lundi").title == "lundi 23 novembre 2026"
+    assert dtf("vendredi").title == "vendredi 27 novembre 2026"
+}
+
+test "French differences, countdowns and calendar info queries" {
+    let until = dtf("jours jusqu'à noël")
+    assert until.title == "30 jours"
+    assert until.subtitle == "jusqu'au vendredi 25 décembre 2026  ·  2026-12-25"
+    assert until.copy_text == "30"
+    assert until.category == "Date"
+    assert dtf("combien de jours avant noël").title == "30 jours"
+    assert dtf("semaines jusqu'à noël").title == "4 semaines, 2 jours"
+    assert dtf("jours depuis le 1er janvier 2026").title == "328 jours"
+
+    let entre = dtf("combien de jours entre le 1er novembre et le 25 novembre")
+    assert entre.title == "24 jours"
+    assert entre.subtitle == "2026-11-01 → 2026-11-25"
+    assert entre.copy_text == "24 jours"
+
+    let diff = dtf("différence entre le 1er décembre 2026 et le 25 décembre 2026")
+    assert diff.title == "24 jours"
+    assert diff.subtitle == "24 jours  ·  2026-12-01 → 2026-12-25"
+    assert dtf("25 décembre 2026 - aujourd'hui").title == "1 mois"
+    assert dtf("25 décembre 2026 - aujourd'hui").subtitle == "30 jours  ·  4 semaines, 2 jours  ·  2026-11-25 → 2026-12-25"
+    assert dtf("2026-12-09 en semaines").title == "2 semaines"
+
+    let leap = dtf("est-ce que 2028 est une année bissextile ?")
+    assert leap.title == "Oui"
+    assert leap.subtitle == "2028 est une année bissextile  ·  366 jours (29 février)"
+    assert leap.copy_text == "Oui"
+    let nleap = dtf("2026 est-elle une année bissextile")
+    assert nleap.title == "Non"
+    assert nleap.subtitle == "2026 n'est pas une année bissextile  ·  365 jours"
+
+    let wk = dtf("numéro de semaine")
+    assert wk.title == "Semaine 48"
+    assert wk.subtitle == "Semaine ISO 48 de 2026  ·  2026-11-23 → 2026-11-29"
+    let wk2 = dtf("numéro de semaine du 25 décembre 2026")
+    assert wk2.title == "Semaine 52"
+    assert wk2.subtitle == "vendredi 25 décembre 2026  ·  Semaine ISO 52 de 2026"
+
+    let doy = dtf("jour de l'année")
+    assert doy.title == "Jour 329 sur 365"
+    assert doy.subtitle == "mercredi 25 novembre 2026  ·  36 jours restants en 2026"
+    assert dtf("jour de l'année 2026-12-25").title == "Jour 359 sur 365"
+    assert dtf("jour de l'année 2026-12-25").subtitle == "vendredi 25 décembre 2026  ·  6 jours restants en 2026"
+
+    let dow = dtf("quel jour est le 25 décembre 2026")
+    assert dow.title == "vendredi"
+    assert dow.subtitle == "25 décembre 2026  ·  Semaine 52"
+    assert dow.copy_text == "vendredi"
+    assert dtf("quel jour de la semaine était le 1er novembre 2026").title == "dimanche"
+}
+
+test "French times, durations and relative hours" {
+    let d2h = dtf("dans 2 heures")
+    assert d2h.title == "mercredi 25 novembre 2026 06:00"
+    assert d2h.subtitle == "dans 2 heures  ·  2026-11-25 06:00"
+    assert d2h.copy_text == "2026-11-25 06:00"
+    assert d2h.category == "Date"
+
+    let y5h = dtf("il y a 5 heures")
+    assert y5h.title == "mardi 24 novembre 2026 23:00"
+    assert y5h.subtitle == "il y a 5 heures  ·  2026-11-24 23:00"
+    assert dtf("dans 30 minutes").subtitle == "dans 30 minutes  ·  2026-11-25 04:30"
+    assert dtf("dans 1h30").subtitle == "dans 1 h 30  ·  2026-11-25 05:30"
+    assert dtf("dans une heure et demie").copy_text == "2026-11-25 05:30"
+    assert dtf("dans deux heures").copy_text == "2026-11-25 06:00"
+
+    let clock = dtf("15h")
+    assert clock.title == "15:00"
+    assert clock.subtitle == "15 h"
+    assert clock.copy_text == "15:00"
+    assert clock.category == "Time"
+    assert dtf("15h30").title == "15:30"
+    assert dtf("15h30").subtitle == "15 h 30"
+    assert dtf("9 h 05").title == "09:05"
+    assert dtf("9 h 05").subtitle == "9 h 05"
+    assert dtf("midi").title == "12:00"
+    assert dtf("midi").subtitle == "midi"
+    assert dtf("minuit").title == "00:00"
+    assert dtf("minuit").subtitle == "minuit"
+
+    let span = dtf("combien d'heures entre 14h et 17h30")
+    assert span.title == "3 h 30"
+    assert span.subtitle == "14:00 → 17:30  ·  3 h 30"
+    assert span.copy_text == "3 h 30"
+    assert span.category == "Duration"
+    assert dtf("durée entre 9h et 12h30").subtitle == "09:00 → 12:30  ·  3 h 30"
+    assert dtf("de 14h à 17h").title == "3 h"
+    assert dtf("entre 22h et 2h").subtitle == "22:00 → 02:00  ·  4 h"
+}
+
+test "French world clocks and time zone conversions" {
+    let paris = dtf("heure à Paris")
+    assert paris.title == "13:00  ·  mer. 25 nov."
+    assert paris.subtitle == "Paris (UTC+1)  ·  9 h d'avance"
+    assert paris.copy_text == "13:00, mer. 25 nov. 2026"
+    assert paris.category == "World Clock"
+
+    let tokyo = dtf("quelle heure est-il à Tokyo ?")
+    assert tokyo.title == "21:00  ·  mer. 25 nov."
+    assert tokyo.subtitle == "Tokyo (UTC+9)  ·  17 h d'avance"
+    let ny = dtf("l'heure à New York")
+    assert ny.title == "07:00  ·  mer. 25 nov."
+    assert ny.subtitle == "New York (UTC-5)  ·  3 h d'avance"
+    assert dtf("heure à Londres").subtitle == "Londres (UTC+0)  ·  8 h d'avance"
+    let summer = dtf_at("heure à Paris", DTF_SUMMER, 0)
+    assert summer.title == "14:00  ·  mer. 1er juil."
+    assert summer.subtitle == "Paris (UTC+2)  ·  2 h d'avance"
+
+    let conv = dtf("15h heure de Paris à New York")
+    assert conv.title == "09:00 New York"
+    assert conv.subtitle == "15:00 Paris  →  New York (-6 h)"
+    assert conv.copy_text == "09:00 New York"
+    assert conv.category == "Time Zone"
+    let arrow = dtf("15h Paris -> New York")
+    assert arrow.title == "09:00 New York"
+    let back = dtf("15h heure de New York à Paris")
+    assert back.title == "21:00 Paris"
+    assert back.subtitle == "15:00 New York  →  Paris (+6 h)"
+    let ldn = dtf("15h heure de Paris à Londres")
+    assert ldn.title == "14:00 Londres"
+    assert ldn.subtitle == "15:00 Paris  →  Londres (-1 h)"
+    let local = dtf("15h à Paris")
+    assert local.title == "00:00 Paris +1j"
+    assert local.subtitle == "15:00 Heure locale  →  Paris (+9 h)"
+}
+
+test "French evaluator does not alter English answers and rejects near misses" {
+    assert dtf_at("2026-11-27", DTF_NOW, DTF_PST).title == "Fri Nov 27, 2026"
+    assert dtf_at("time in tokyo", DTF_NOW, DTF_PST).title == "9:00 PM  ·  Wed Nov 25"
+    assert dtf_at("3pm pst in est", DTF_NOW, DTF_PST).title == "6:00 PM EST"
+    assert dtf_at("today + 14 days", DTF_NOW, DTF_PST).title == "Wed Dec 9, 2026"
+    assert eval_datetime_with_target("demain", DTF_NOW, DTF_PST, .None, true) is .Some(DateTimeAnswer { title: "jeudi 26 novembre 2026", .. })
+
+    assert dtf_rejects("bonjour")
+    assert dtf_rejects("heure à Narnia")
+    assert dtf_rejects("dans 2 parsecs")
+    assert dtf_rejects("mars")
+    assert dtf_rejects("3pm")
+    assert dtf("heure à Londres").subtitle == "Londres (UTC+0)  ·  8 h d'avance"
+    assert dtf("quelle heure est-il à Londres ?").subtitle == "Londres (UTC+0)  ·  8 h d'avance"
+    assert dtf("après-demain").subtitle == "2026-11-27  ·  dans 2 jours"
+}
+
+test "French date with clock, bare heure, and date behind the French-UI flag" {
+    let rdv = dtf("demain à 14h30")
+    assert rdv.title == "jeudi 26 novembre 2026 à 14:30"
+    assert rdv.subtitle == "demain à 14 h 30  ·  2026-11-26 14:30"
+    assert rdv.copy_text == "2026-11-26 14:30"
+    assert rdv.category == "Date"
+    assert dtf("demain a 14h30").copy_text == "2026-11-26 14:30"
+    assert dtf("aujourd'hui à 9h").title == "mercredi 25 novembre 2026 à 09:00"
+    assert dtf("25 décembre 2026 à 14h30").copy_text == "2026-12-25 14:30"
+    assert dtf("demain à midi").title == "jeudi 26 novembre 2026 à 12:00"
+
+    let h = dtf("heure")
+    assert h.title == "04:00  ·  mer. 25 nov."
+    assert h.subtitle == "Heure locale (UTC-8)"
+    assert h.copy_text == "04:00, mer. 25 nov. 2026"
+    assert h.category == "World Clock"
+    assert dtf("quelle heure est-il ?").title == "04:00  ·  mer. 25 nov."
+    assert dtf("heure actuelle").subtitle == "Heure locale (UTC-8)"
+    assert dtf("heure à Paris").subtitle == "Paris (UTC+1)  ·  9 h d'avance"
+
+    assert dtf_rejects("date")
+    assert eval_datetime("date", DTF_NOW, DTF_PST) is .None
+    assert eval_datetime_with_target("date", DTF_NOW, DTF_PST, .None, false) is .None
+    assert eval_datetime_with_target("date", DTF_NOW, DTF_PST, .None, true) is .Some(DateTimeAnswer { title: "mercredi 25 novembre 2026", subtitle: "2026-11-25  ·  aujourd'hui", copy_text: "mercredi 25 novembre 2026", category: "Date", .. })
+    assert eval_datetime_with_target("1700000000", DTF_NOW, 0, .None, true) is .Some(t) && t.title == "mar. 14 nov. 2023 22:13:20" && t.copy_text == "2023-11-14T22:13:20Z"
+    let dj = dtf("date du jour")
+    assert dj.title == "mercredi 25 novembre 2026"
+    assert dj.subtitle == "2026-11-25  ·  aujourd'hui"
+    assert dtf("quelle date").title == "mercredi 25 novembre 2026"
+}
+
+test "French accent folding accepts unaccented and uppercase queries" {
+    assert dtf("HEURE A PARIS").subtitle == "Paris (UTC+1)  ·  9 h d'avance"
+    assert dtf("Demain").title == "jeudi 26 novembre 2026"
+    assert dtf("25 decembre 2026").title == "vendredi 25 décembre 2026"
+    assert dtf("dans 2 jours ouvres").copy_text == "2026-11-27"
+    assert dtf("DANS 2 HEURES").copy_text == "2026-11-25 06:00"
+}

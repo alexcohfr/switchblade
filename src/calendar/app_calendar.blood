@@ -4,8 +4,8 @@
 namespace switchblade
 
 /// Inline answers open the editor; only the staged Save action writes.
-priv fn build_calendar_create_root_actions() -> Vec<RowAction> {
-    [act_make(RowActionKind.Open, "Review Event", "calendar.badge.plus", "↵")]
+priv fn build_calendar_create_root_actions_lang(french: bool) -> Vec<RowAction> {
+    [act_make(RowActionKind.Open, tr(french, "Review Event", "Vérifier l’événement"), "calendar.badge.plus", "↵")]
 }
 
 /// Push the next link-bearing meeting's title/clock to the menu bar status item (or clear it) and
@@ -25,6 +25,7 @@ priv fn app_sync_menu_bar_meeting(mut st: LauncherState, host: HostHandle, now_s
 /// Plan, deduplicate, and post actionable meeting notifications (Join banners fire one minute
 /// before a link-bearing meeting), remembering which keys were already queued this refresh window.
 priv fn app_sync_meeting_notices(mut st: LauncherState, host: HostHandle, now_s: i64) needs { Notify } {
+    st.live.schedule.french = st.french
     if !st.overrides.meeting_notifications_on(st.platform) {
         // Turning reminders off cancels any plan the host already holds. Clearing the dedupe keys
         // lets a later opt-in plan the next meeting again.
@@ -52,7 +53,7 @@ priv fn app_sync_meeting_notices(mut st: LauncherState, host: HostHandle, now_s:
             }
             if !host_notify_meetings_sync(host, tsv) && notices.len() > 0 {
                 host_log(mut st.logs, "switchblade: couldn't schedule meeting reminders")
-                app_set_toast(mut st, "Couldn't schedule meeting reminders", (now_s * 1_000_000_000).to_u64())
+                app_set_toast(mut st, st.pack.ui(st.french, "Couldn't schedule meeting reminders", "Impossible de planifier les rappels de réunion"), (now_s * 1_000_000_000).to_u64())
             }
         }
     }
@@ -62,7 +63,7 @@ priv fn app_sync_meeting_notices(mut st: LauncherState, host: HostHandle, now_s:
 /// schedule is seeded so the command always has meetings to choose from.
 priv fn app_join_next_meeting(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if st.platform.is_linux() {
-        app_set_toast(mut st, st.platform.unavailable(), now_ns)
+        app_set_toast(mut st, st.platform.unavailable(st.french), now_ns)
         return ()
     }
     if !st.is_live() && !(st.live.schedule.status is ScheduleStatus.Ready) {
@@ -73,13 +74,13 @@ priv fn app_join_next_meeting(mut st: LauncherState, mut vs: LauncherViewState, 
         return ()
     }
     if st.live.schedule.status is ScheduleStatus.Unavailable {
-        app_set_toast(mut st, sched_unavailable_toast(st.platform), now_ns)
+        app_set_toast(mut st, sched_unavailable_toast_lang(st.platform, st.french), now_ns)
         return ()
     }
     if !(st.live.schedule.status is ScheduleStatus.Ready) {
         st.live.pending_join_next = true
         app_request_schedule(mut st, host, ScheduleRequestOptions { ask_perm: true, allow_launch: true })
-        app_set_toast(mut st, "Checking Calendar…", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Checking Calendar…", "Vérification du calendrier…"), now_ns)
         return ()
     }
     let now_s = now_epoch_s()
@@ -99,17 +100,17 @@ priv fn app_join_next_meeting(mut st: LauncherState, mut vs: LauncherViewState, 
                         break ()
                     }
                 }
-                return app_set_toast(mut st, "Meetings overlap · Choose one to join", now_ns)
+                return app_set_toast(mut st, st.pack.ui(st.french, "Meetings overlap · Choose one to join", "Réunions en double · Choisissez laquelle rejoindre"), now_ns)
             }
             if st.is_live() {
                 st.panel.reset_to_root_on_show = true
                 app_hide(mut st, host)
                 open_url(ev.video_url)
             } else {
-                app_set_toast(mut st, "${video_provider_join_label(ev.video_provider)} · ${ev.title}", now_ns)
+                app_set_toast(mut st, "${video_provider_join_label_lang(ev.video_provider, st.french)} · ${ev.title}", now_ns)
             }
         }
-        .None => app_set_toast(mut st, "No upcoming meetings with a link", now_ns),
+        .None => app_set_toast(mut st, st.pack.ui(st.french, "No upcoming meetings with a link", "Aucune réunion à venir avec un lien"), now_ns),
     }
 }
 
@@ -123,11 +124,11 @@ pub struct SchedulePosition {
 /// Stage natural-language Create Event in Root's scope pill.
 priv fn app_stage_create_event(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if st.platform.is_linux() {
-        app_set_toast(mut st, st.platform.unavailable(), now_ns)
+        app_set_toast(mut st, st.platform.unavailable(st.french), now_ns)
         return ()
     }
     if st.is_live() && st.platform.is_windows() && st.live.schedule.status is ScheduleStatus.Unavailable {
-        app_set_toast(mut st, sched_unavailable_toast(st.platform), now_ns)
+        app_set_toast(mut st, sched_unavailable_toast_lang(st.platform, st.french), now_ns)
         return ()
     }
     let origin: Option<SchedulePosition> = if st.mode is ViewMode.Schedule {
@@ -178,26 +179,34 @@ pub struct CalendarPreview {
     pub invalid_time: bool = false
 }
 
-priv fn calendar_time_label(d: CalendarDraft) -> str {
-    if d.all_day { return "All day" }
+priv fn calendar_time_label(d: CalendarDraft, french: bool) -> str {
+    if d.all_day { return tr(french, "All day", "Toute la journée") }
     let start = (d.hour * 60 + d.minute).to_i64()
     let end = start + d.duration_min.to_i64()
     let range = "${dt_hm24(start * 60)}–${dt_hm24((end % 1440) * 60)}"
-    if end >= 1440 { "$range (+1 day)" } else { range }
+    if end >= 1440 { tr(french, "$range (+1 day)", "$range (+1 jour)") } else { range }
 }
 
-priv fn calendar_fields(d: CalendarDraft, spans: CalSpans, platform: Platform) -> Vec<CalendarField> {
+priv fn calendar_fields(d: CalendarDraft, spans: CalSpans, platform: Platform, french: bool) -> Vec<CalendarField> {
     let z = days_from_civil(d.year, d.month, d.day)
-    let date = "${weekday_long_name(z)}, ${month_long_name(d.month)} ${d.day}, ${d.year}"
-    let duration = if d.all_day { "1 day" } else { cal_fmt_dur(d.duration_min) }
-    let calendar = if platform.is_windows() { "Default Outlook calendar" } else { "Default calendar" }
+    let date = if french {
+        "${cal_fr_weekday_long(z)} ${d.day} ${cal_fr_month_long(d.month)} ${d.year}"
+    } else {
+        "${weekday_long_name(z)}, ${month_long_name(d.month)} ${d.day}, ${d.year}"
+    }
+    let duration = if d.all_day { tr(french, "1 day", "1 jour") } else { cal_fmt_dur_lang(d.duration_min, french) }
+    let calendar = if platform.is_windows() {
+        tr(french, "Default Outlook calendar", "Calendrier Outlook par défaut")
+    } else {
+        tr(french, "Default calendar", "Calendrier par défaut")
+    }
     [
-        CalendarField { id: "title", label: "Title", symbol: "calendar.badge.plus", value: d.title.clone(), span: spans.title },
-        CalendarField { id: "date", label: "Date", symbol: "calendar", value: date, span: spans.date },
-        CalendarField { id: "time", label: "Local time", symbol: "clock", value: calendar_time_label(d), span: spans.time },
-        CalendarField { id: "duration", label: "Duration", symbol: "hourglass", value: duration, span: spans.duration },
-        CalendarField { id: "repeat", label: "Repeat", symbol: "repeat", value: d.repeat_label(), span: spans.repeats },
-        CalendarField { id: "calendar", label: "Calendar", symbol: "calendar.circle", value: calendar },
+        CalendarField { id: "title", label: tr(french, "Title", "Titre"), symbol: "calendar.badge.plus", value: d.title.clone(), span: spans.title },
+        CalendarField { id: "date", label: tr(french, "Date", "Date"), symbol: "calendar", value: date, span: spans.date },
+        CalendarField { id: "time", label: tr(french, "Local time", "Heure locale"), symbol: "clock", value: calendar_time_label(d, french), span: spans.time },
+        CalendarField { id: "duration", label: tr(french, "Duration", "Durée"), symbol: "hourglass", value: duration, span: spans.duration },
+        CalendarField { id: "repeat", label: tr(french, "Repeat", "Répétition"), symbol: "repeat", value: CalendarDraft.repeat_label_lang(d, french), span: spans.repeats },
+        CalendarField { id: "calendar", label: tr(french, "Calendar", "Calendrier"), symbol: "calendar.circle", value: calendar },
     ]
 }
 
@@ -216,8 +225,8 @@ priv fn app_rebuild_calendar_preview(mut st: LauncherState, now_s: i64) {
     let fields: Vec<CalendarField> = []
     st.rows = []
     if draft is .Some(d) {
-        fields = calendar_fields(d, spans, st.platform)
-        st.rows = [calendar_draft_row(d, now_s, st.rt.tz_offset_s, true)]
+        fields = calendar_fields(d, spans, st.platform, st.french)
+        st.rows = [calendar_draft_row_lang(d, now_s, st.rt.tz_offset_s, true, st.french)]
     }
     let preview = CalendarPreview { source: st.query.clone(), draft, fields, invalid_date: spans.invalid_date, invalid_time: spans.invalid_time }
     st.input.active_arg = .Some(StagedRootArg.CreateEvent { origin: saved, preview })
@@ -226,8 +235,8 @@ priv fn app_rebuild_calendar_preview(mut st: LauncherState, now_s: i64) {
 priv fn calendar_preview_actions(st: LauncherState) -> Vec<RowAction> {
     if st.rows.len() == 0 || st.live.creating_event { return [] }
     [
-        act_make(RowActionKind.Open, "Save Event", "calendar.badge.plus", "↵"),
-        act_make(RowActionKind.CopyResult, "Copy Event Details", "doc.on.doc", "${st.platform.mod_symbol()}C"),
+        act_make(RowActionKind.Open, tr(st.french, "Save Event", "Enregistrer l’événement"), "calendar.badge.plus", "↵"),
+        act_make(RowActionKind.CopyResult, tr(st.french, "Copy Event Details", "Copier les détails de l’événement"), "doc.on.doc", "${st.platform.mod_symbol()}C"),
     ]
 }
 
@@ -297,7 +306,7 @@ priv fn calendar_demo_event(d: CalendarDraft, tz_offset_s: i64) -> ScheduleEvent
 /// The demo schedule plus every event Create Event added this session, in start order and with
 /// rows built, so reseeding the demo (entering Schedule, refreshing) never drops a created event.
 priv fn app_demo_schedule(st: LauncherState, now_s: i64) -> ScheduleState {
-    let sc = ScheduleState.demo(now_s, st.rt.tz_offset_s)
+    let sc = ScheduleState.demo(now_s, st.rt.tz_offset_s, st.french)
     for ev in st.live.demo_created.clone() { ScheduleState.insert_event(mut sc, ev.clone()) }
     ScheduleState.rebuild_rows(mut sc, "", now_s, st.rt.tz_offset_s)
     sc
@@ -321,7 +330,7 @@ priv fn app_refresh_stale_schedule(mut st: LauncherState, host: HostHandle, now_
 priv fn app_submit_create_event(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if st.live.creating_event { return () }
     if st.is_live() && st.platform.is_windows() && st.live.schedule.status is ScheduleStatus.Unavailable {
-        app_set_toast(mut st, sched_unavailable_toast(st.platform), now_ns)
+        app_set_toast(mut st, sched_unavailable_toast_lang(st.platform, st.french), now_ns)
         return ()
     }
     let now_s = now_epoch_s()
@@ -344,9 +353,9 @@ priv fn app_submit_create_event(mut st: LauncherState, mut vs: LauncherViewState
         if !host_schedule_create(host, draft) {
             st.live.creating_event_source = ""
             st.live.creating_event = false
-            app_set_toast(mut st, "Couldn't create event", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Couldn't create event", "Impossible de créer l’événement"), now_ns)
         } else {
-            app_set_toast(mut st, "Creating “${draft.title}”…", now_ns)
+            app_set_toast(mut st, tr(st.french, "Creating “${draft.title}”…", "Création de « ${draft.title} »…"), now_ns)
         }
     }
 }
@@ -368,18 +377,18 @@ priv fn app_on_schedule_create_done(mut st: LauncherState, mut vs: LauncherViewS
             app_set_query_plain(mut st, "")
             app_refresh_results(mut st, mut vs, host)
         }
-        app_set_toast(mut st, "Created “${title}”", now_ns)
+        app_set_toast(mut st, tr(st.french, "Created “${title}”", "« ${title} » créé"), now_ns)
         host_haptic(host, HapticKind.Alignment)
     } else if code == 1 {
-        app_set_toast(mut st, "Allow Calendar access in Settings to save the event", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Allow Calendar access in Settings to save the event", "Autorisez l’accès au calendrier dans Réglages pour enregistrer l’événement"), now_ns)
     } else if code == 2 {
-        app_set_toast(mut st, "No writable default calendar", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "No writable default calendar", "Aucun calendrier par défaut modifiable"), now_ns)
     } else if code == 3 {
-        app_set_toast(mut st, "Check the event date and local time", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Check the event date and local time", "Vérifiez la date et l’heure locale de l’événement"), now_ns)
     } else if code == 5 {
-        app_set_toast(mut st, sched_unavailable_toast(st.platform), now_ns)
+        app_set_toast(mut st, sched_unavailable_toast_lang(st.platform, st.french), now_ns)
     } else {
-        app_set_toast(mut st, "Couldn't save “${title}”", now_ns)
+        app_set_toast(mut st, tr(st.french, "Couldn't save “${title}”", "Impossible d’enregistrer « ${title} »"), now_ns)
     }
 }
 
@@ -393,7 +402,7 @@ priv fn app_toggle_meeting_notifications(mut st: LauncherState, host: HostHandle
         st.live.schedule.last_notices_tsv = ""
         st.live.schedule.scheduled_notice_keys = []
     }
-    app_commit_override_toggle(mut st, host, next, "Meeting reminders on", "Meeting reminders off", now_ns)
+    app_commit_override_toggle(mut st, host, next, st.pack.ui(st.french, "Meeting reminders on", "Rappels de réunion activés"), st.pack.ui(st.french, "Meeting reminders off", "Rappels de réunion désactivés"), now_ns)
     if next && st.is_live() && !st.live.asked_notify {
         st.live.asked_notify = true
         host_notify_ask(host)

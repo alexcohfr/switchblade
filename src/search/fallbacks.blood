@@ -90,9 +90,9 @@ priv fn fallback_parse_list(raw: str) -> Vec<str> {
 }
 
 /// The row `key` names, or None when it names nothing there is (a removed quicklink).
-priv fn fallback_item_for(links: Vec<Quicklink>, key: str, on: bool) -> Option<FallbackItem> {
+priv fn fallback_item_for(links: Vec<Quicklink>, key: str, on: bool, french: bool = false) -> Option<FallbackItem> {
     if key == fallback_ask_ai_key() {
-        return .Some(FallbackItem { key: key.clone(), title: FALLBACK_ASK_AI_TITLE, detail: "OpenCode", symbol: FALLBACK_ASK_AI_SYMBOL, on })
+        return .Some(FallbackItem { key: key.clone(), title: tr(french, FALLBACK_ASK_AI_TITLE, "Demander à l’IA"), detail: "OpenCode", symbol: FALLBACK_ASK_AI_SYMBOL, on })
     }
     for l in links {
         if quicklink_key(l) == key {
@@ -104,19 +104,19 @@ priv fn fallback_item_for(links: Vec<Quicklink>, key: str, on: bool) -> Option<F
 
 /// Every fallback Settings offers: the chosen ones first in their order, then Ask AI and each other
 /// quicklink in the Quicklinks list's order.
-priv fn fallback_items(links: Vec<Quicklink>, keys: Vec<str>) -> Vec<FallbackItem> {
+priv fn fallback_items(links: Vec<Quicklink>, keys: Vec<str>, french: bool = false) -> Vec<FallbackItem> {
     let out: Vec<FallbackItem> = []
     for k in keys {
-        if fallback_item_for(links, k, true) is .Some(it) { out.push(it) }
+        if fallback_item_for(links, k, true, french) is .Some(it) { out.push(it) }
     }
     let ask = fallback_ask_ai_key()
     if !fallback_has(keys, ask) {
-        if fallback_item_for(links, ask, false) is .Some(it) { out.push(it) }
+        if fallback_item_for(links, ask, false, french) is .Some(it) { out.push(it) }
     }
     for l in links {
         let k = quicklink_key(l)
         if !fallback_has(keys, k) {
-            if fallback_item_for(links, k, false) is .Some(it) { out.push(it) }
+            if fallback_item_for(links, k, false, french) is .Some(it) { out.push(it) }
         }
     }
     out
@@ -177,23 +177,23 @@ priv fn fallback_on_count(items: Vec<FallbackItem>) -> u64 {
 }
 
 /// The Settings row's value: the first two chosen fallbacks, then how many more, or "None".
-priv fn fallback_summary(items: Vec<FallbackItem>) -> str {
+priv fn fallback_summary(items: Vec<FallbackItem>, french: bool = false) -> str {
     let names: Vec<str> = []
     for it in items {
         if it.on { names.push(it.title.clone()) }
     }
     let n = names.len()
-    if n == 0 { "None" } else if n == 1 { names[0].clone() } else if n == 2 { "${names[0]}, ${names[1]}" } else { "${names[0]}, ${names[1]} +${n - 2}" }
+    if n == 0 { tr(french, "None", "Aucun") } else if n == 1 { names[0].clone() } else if n == 2 { "${names[0]}, ${names[1]}" } else { "${names[0]}, ${names[1]} +${n - 2}" }
 }
 
 /// Root's Ask AI fallback row: asks the query itself (↵ opens Ask AI and sends it).
-priv fn fallback_ask_ai_row(cmds: Vec<SystemCmd>, q: str) -> Option<DisplayRow> {
+priv fn fallback_ask_ai_row(cmds: Vec<SystemCmd>, q: str, french: bool = false) -> Option<DisplayRow> {
     let ask = fallback_ask_ai_key()
     for i: u64 in 0..cmds.len() {
         if cmds[i].slug == ask {
             let rc = RankReceipt { rank_key: pack_rank_key(1, 10000, 10000, 0, 0), stratum: 1 }
             let row = row_from_cmd_rc(cmds, CmdId { raw: i.to_u32() }, false, rc)
-            return .Some(DisplayRow { title: "Ask AI \"$q\"", subtitle: "OpenCode", kind_label: FALLBACK_ASK_AI_TITLE, copy_text: q.clone(), uri_key: "", ask_prompt: q.clone(), ..row })
+            return .Some(DisplayRow { title: tr(french, "Ask AI \"$q\"", "Demander à l’IA « $q »"), subtitle: "OpenCode", kind_label: tr(french, FALLBACK_ASK_AI_TITLE, "Demander à l’IA"), copy_text: q.clone(), uri_key: "", ask_prompt: q.clone(), ..row })
         }
     }
     .None
@@ -201,22 +201,22 @@ priv fn fallback_ask_ai_row(cmds: Vec<SystemCmd>, q: str) -> Option<DisplayRow> 
 
 /// Root's fallback rows for `query` in the chosen order: a quicklink searches it (or opens, when its
 /// URL takes no query) and Ask AI asks it. A blank or multi-line query gets none.
-priv fn fallback_rows(links: Vec<Quicklink>, cmds: Vec<SystemCmd>, keys: Vec<str>, query: str) -> Vec<DisplayRow> {
+priv fn fallback_rows(links: Vec<Quicklink>, cmds: Vec<SystemCmd>, keys: Vec<str>, query: str, french: bool = false, pack: LanguagePack = LanguagePack {}) -> Vec<DisplayRow> {
     let out: Vec<DisplayRow> = []
     let q = std.text.trim(query)
     if q.len() == 0 || std.text.contains(query, "\n") || std.text.contains(query, "\r") { return out }
     let ask = fallback_ask_ai_key()
     for k in keys {
         if k == ask {
-            if fallback_ask_ai_row(cmds, q) is .Some(row) { out.push(row) }
+            if fallback_ask_ai_row(cmds, q, french) is .Some(row) { out.push(row) }
         } else if k.starts_with("ql:") {
-            if quicklink_fallback_match(links, k[3..k.len()].clone(), q) is .Some(m) { out.push(row_from_quicklink_match(m, 1)) }
+            if quicklink_fallback_match(links, k[3..k.len()].clone(), q) is .Some(m) { out.push(row_from_quicklink_match(m, 1, french, pack)) }
         }
     }
     out
 }
 
 /// ⌘K on Root's Ask AI fallback row.
-priv fn build_ask_ai_fallback_actions() -> Vec<RowAction> {
-    [act_make(RowActionKind.RunCommand, "Ask AI", FALLBACK_ASK_AI_SYMBOL, "↵")]
+priv fn build_ask_ai_fallback_actions(french: bool = false) -> Vec<RowAction> {
+    [act_bi(french, RowActionKind.RunCommand, ("Ask AI", "Demander à l’IA"), FALLBACK_ASK_AI_SYMBOL, "↵")]
 }

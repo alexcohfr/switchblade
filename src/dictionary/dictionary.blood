@@ -104,19 +104,19 @@ pub fn DictState.new() -> DictState {
     DictState {}
 }
 
-priv fn dict_tab_label(t: DictTab) -> str {
+priv fn dict_tab_label(t: DictTab, french: bool = false) -> str {
     match t {
-        DictTab.Definitions => "Definitions",
-        DictTab.Thesaurus => "Thesaurus",
-        DictTab.Etymology => "Etymology",
+        DictTab.Definitions => tr(french, "Definitions", "Définitions"),
+        DictTab.Thesaurus => tr(french, "Thesaurus", "Synonymes"),
+        DictTab.Etymology => tr(french, "Etymology", "Étymologie"),
     }
 }
 
-priv fn dict_tab_root_label(t: DictTab) -> str {
+priv fn dict_tab_root_label(t: DictTab, french: bool = false) -> str {
     match t {
-        DictTab.Definitions => "Dictionary",
-        DictTab.Thesaurus => "Thesaurus",
-        DictTab.Etymology => "Etymology",
+        DictTab.Definitions => tr(french, "Dictionary", "Dictionnaire"),
+        DictTab.Thesaurus => tr(french, "Thesaurus", "Synonymes"),
+        DictTab.Etymology => tr(french, "Etymology", "Étymologie"),
     }
 }
 
@@ -147,26 +147,28 @@ priv fn dict_tab_from_idx(idx: u64) -> DictTab {
 /// Match a bare single-word Root keyword (`def`, `syn`, `etym`, etc.) for `⇥` Dictionary entry.
 priv fn dict_parse_tab_keyword(query: str) -> Option<DictTab> {
     let trimmed = std.text.trim(query)
-    if trimmed.len() < 3 || trimmed.len() > 10 { return Option<DictTab>.None }
-    let kw = std.text.lower(trimmed)
-    if kw == "def" || kw == "define" || kw == "dict" || kw == "dictionary" {
+    if trimmed.len() < 3 || trimmed.len() > 12 { return Option<DictTab>.None }
+    let kw = french_fold(trimmed)
+    if kw == "def" || kw == "define" || kw == "dict" || kw == "dictionary" || kw == "definir" || kw == "definition" || kw == "dictionnaire" {
         Option<DictTab>.Some(DictTab.Definitions)
-    } else if kw == "syn" || kw == "syns" || kw == "synonyms" || kw == "thes" || kw == "thesaurus" {
+    } else if kw == "syn" || kw == "syns" || kw == "synonyms" || kw == "thes" || kw == "thesaurus" || kw == "synonyme" || kw == "synonymes" {
         Option<DictTab>.Some(DictTab.Thesaurus)
-    } else if kw == "etym" || kw == "etymology" || kw == "origin" {
+    } else if kw == "etym" || kw == "etymology" || kw == "origin" || kw == "etymologie" || kw == "origine" {
         Option<DictTab>.Some(DictTab.Etymology)
     } else {
         Option<DictTab>.None
     }
 }
 
-/// Clean single-word English candidate (`3..=40` ASCII letters, excluding bare dictionary tab keywords)
+/// Single-word candidate (3–40 letters, excluding bare dictionary tab keywords)
 /// for the quiet `Define "<word>"` Root fallback row.
 priv fn dict_fallback_word(query: str) -> Option<str> {
     let trimmed = std.text.trim(query)
-    if trimmed.len() < 3 || trimmed.len() > 40 { return Option<str>.None }
-    for i: u64 in 0..trimmed.len() {
-        if !std.text.is_ascii_alpha(trimmed.byte(i)) { return Option<str>.None }
+    if trimmed.len() < 3 || trimmed.len() > 80 { return .None }
+    let folded = french_fold(trimmed)
+    if folded.len() < 3 || folded.len() > 40 { return .None }
+    for i: u64 in 0..folded.len() {
+        if !std.text.is_ascii_alpha(folded.byte(i)) { return .None }
     }
     if dict_parse_tab_keyword(trimmed) is .Some {
         Option<str>.None
@@ -176,14 +178,14 @@ priv fn dict_fallback_word(query: str) -> Option<str> {
 }
 
 /// Build the quiet `Define "<word>"` fallback row (stratum 1, ahead of Google/GitHub fallbacks).
-priv fn dict_fallback_row(word: str) -> DisplayRow {
+priv fn dict_fallback_row(word: str, french: bool = false) -> DisplayRow {
     let rk = pack_rank_key(1, 10100, 10100, 0, 0)
     let rc = RankReceipt { rank_key: rk, stratum: 1, prior_cb: 10100, lexical_cb: 10100 }
     DisplayRow {
         kind: DisplayRowKind.Dictionary,
-        title: "Define \"$word\"",
-        subtitle: "Dictionary & Thesaurus",
-        kind_label: "Dictionary",
+        title: tr(french, "Define \"$word\"", "Définir « $word »"),
+        subtitle: tr(french, "Dictionary & Thesaurus", "Dictionnaire et synonymes"),
+        kind_label: tr(french, "Dictionary", "Dictionnaire"),
         answer_from: "",
         copy_text: word.clone(),
         uri_key: "dict:${std.text.lower(word)}",
@@ -198,18 +200,16 @@ priv fn dict_parse_root_trigger(query: str) -> Option<DictTrigger> {
     let trimmed = std.text.trim(query)
     if trimmed.len() < 4 || trimmed.len() > 96 { return Option<DictTrigger>.None }
     let si = lp_find_byte_from(trimmed, ' ', 0) ?? return Option<DictTrigger>.None
-    let head = std.text.lower(trimmed[0..si])
+    let tab = dict_parse_tab_keyword(trimmed[0..si]) ?? return .None
     let word = std.text.trim(trimmed[(si + 1)..trimmed.len()].clone())
-    if word.len() < 2 || word.len() > 64 { return Option<DictTrigger>.None }
-    if head == "define" || head == "def" || head == "dict" {
-        Option<DictTrigger>.Some(DictTrigger { tab: DictTab.Definitions, word })
-    } else if head == "syn" || head == "syns" || head == "synonyms" || head == "thesaurus" || head == "thes" {
-        Option<DictTrigger>.Some(DictTrigger { tab: DictTab.Thesaurus, word })
-    } else if head == "etym" || head == "etymology" || head == "origin" {
-        Option<DictTrigger>.Some(DictTrigger { tab: DictTab.Etymology, word })
-    } else {
-        Option<DictTrigger>.None
+    if word.starts_with("de ") {
+        match french_fold(trimmed[0..si]) {
+            "definition" | "synonyme" | "synonymes" | "etymologie" | "origine" => word = std.text.trim(word[3..word.len()].clone())
+            _ => ()
+        }
     }
+    if word.len() < 2 || word.len() > 64 { return Option<DictTrigger>.None }
+    .Some(DictTrigger { tab, word })
 }
 
 /// Parse a DICT_V1 TSV payload emitted by macOS dict_mac.m, Linux dict_linux.c or Windows dict_win.c.
@@ -441,57 +441,57 @@ priv fn dict_selected_pill_word(st: DictState) -> str {
 }
 
 /// The word's external page: Apple's Dictionary app on macOS, Wiktionary everywhere else.
-priv fn dict_open_url_for(word: str, platform: Platform) -> str {
+priv fn dict_open_url_for(word: str, platform: Platform, french: bool = false) -> str {
     let enc = quicklink_percent_encode(std.text.trim(word))
-    if platform.is_macos() { "dict://$enc" } else { "https://en.wiktionary.org/wiki/$enc" }
+    if platform.is_macos() { "dict://$enc" } else if french { "https://fr.wiktionary.org/wiki/$enc" } else { "https://en.wiktionary.org/wiki/$enc" }
 }
 
 /// The footer/action label for opening the current word on the platform's dictionary page.
-priv fn dict_open_action_label(platform: Platform) -> str {
-    if platform.is_macos() { "Open in Dictionary.app" } else { "Open on Wiktionary" }
+priv fn dict_open_action_label(platform: Platform, french: bool = false) -> str {
+    if platform.is_macos() { tr(french, "Open in Dictionary.app", "Ouvrir dans Dictionnaire") } else { tr(french, "Open on Wiktionary", "Ouvrir dans le Wiktionnaire") }
 }
 
 /// Build an instant Root Answer DisplayRow for define/syn/etym queries.
-priv fn dict_build_root_row(trig: DictTrigger, e: DictEntry, loading: bool) -> DisplayRow {
+priv fn dict_build_root_row(trig: DictTrigger, e: DictEntry, loading: bool, french: bool = false) -> DisplayRow {
     let hw = if e.headword.len() > 0 { e.headword.clone() } else { trig.word.clone() }
-    let kind_lbl = dict_tab_root_label(trig.tab)
+    let kind_lbl = dict_tab_root_label(trig.tab, french)
     let from_tag = match trig.tab {
         DictTab.Definitions => {
             let p = dict_primary_pos(e)
             if p.len() > 0 { "$hw · $p" } else { hw.clone() }
         }
         DictTab.Thesaurus => "$hw · syn",
-        DictTab.Etymology => if e.etym_era.len() > 0 { "$hw · ${e.etym_era}" } else { "$hw · origin" },
+        DictTab.Etymology => if e.etym_era.len() > 0 { "$hw · ${e.etym_era}" } else { tr(french, "$hw · origin", "$hw · origine") },
     }
-    let enter = if std.os.windows() { "Enter" } else { "↵" }
+    let enter = if std.os.windows() { tr(french, "Enter", "Entrée") } else { "↵" }
     let ans = if loading {
-        "Looking up $hw…"
+        tr(french, "Looking up $hw…", "Recherche de $hw…")
     } else if e.status is DictStatus.Idle {
-        "Press $enter to look up '$hw'"
+        tr(french, "Press $enter to look up '$hw'", "Appuyez sur $enter pour rechercher « $hw »")
     } else if !(e.status is DictStatus.Ready) {
-        "No entry found for '$hw' — press $enter to search"
+        tr(french, "No entry found for '$hw' — press $enter to search", "Aucune entrée pour « $hw » — appuyez sur $enter pour rechercher")
     } else {
         match trig.tab {
             DictTab.Definitions => {
                 let d = dict_primary_def(e)
-                if d.len() > 0 { d } else { "Open full dictionary entry" }
+                if d.len() > 0 { d } else { tr(french, "Open full dictionary entry", "Ouvrir l’entrée complète du dictionnaire") }
             }
             DictTab.Thesaurus => {
                 let s = dict_syn_summary(e, 6)
-                if s.len() > 0 { s } else { "No synonyms found — press $enter for definitions" }
+                if s.len() > 0 { s } else { tr(french, "No synonyms found — press $enter for definitions", "Aucun synonyme trouvé — appuyez sur $enter pour les définitions") }
             }
             DictTab.Etymology => {
-                if e.etym_text.len() > 0 { e.etym_text.clone() } else { "No etymology recorded — press $enter for definitions" }
+                if e.etym_text.len() > 0 { e.etym_text.clone() } else { tr(french, "No etymology recorded — press $enter for definitions", "Aucune étymologie enregistrée — appuyez sur $enter pour les définitions") }
             }
         }
     }
     let sc = dict_syn_total(e)
     let sub = if e.pronunciation.len() > 0 && sc > 0 {
-        "/${e.pronunciation}/ · $sc syn"
+        tr(french, "/${e.pronunciation}/ · $sc syn", "/${e.pronunciation}/ · $sc syn")
     } else if e.pronunciation.len() > 0 {
         "/${e.pronunciation}/"
     } else if sc > 0 {
-        "$sc synonyms"
+        tr(french, "$sc synonyms", "$sc synonymes")
     } else {
         ""
     }

@@ -21,35 +21,35 @@ priv fn plist_has_entity_decl(text: str) -> bool {
 
 /// Validate size, NUL-freedom, binary-plist magic, and XML prolog, returning `(body, cursor)`
 /// positioned at the root value element inside `<plist>`.
-priv fn plist_open_root(raw: str) -> Result<(str, u64), str> {
+priv fn plist_open_root(raw: str, french: bool = false) -> Result<(str, u64), str> {
     if raw.len() > MIGRATION_MAX_RAW_BYTES {
-        return .Err("Choose an export file up to 1 MiB")
+        return .Err(tr(french, "Choose an export file up to 1 MiB", "Choisissez un fichier d’export jusqu’à 1 MiB"))
     }
     if std.text.find_byte_in(raw, 0, raw.len(), 0) < raw.len() {
-        return .Err("Invalid XML plist: contains NUL byte")
+        return .Err(tr(french, "Invalid XML plist: contains NUL byte", "Plist XML invalide : contient un octet NUL"))
     }
     let text = mig_strip_bom(raw)
     if text.starts_with("bplist00") {
         return .Err(PLIST_BINARY_ISSUE)
     }
     if plist_has_entity_decl(text) {
-        return .Err("Invalid XML plist: entity declarations are not allowed")
+        return .Err(tr(french, "Invalid XML plist: entity declarations are not allowed", "Plist XML invalide : les déclarations d’entités sont interdites"))
     }
     let at: u64 = 0
-    if !li_xml_skip_ws_comments(text, mut at) { return .Err("Malformed XML plist") }
+    if !li_xml_skip_ws_comments(text, mut at) { return .Err(tr(french, "Malformed XML plist", "Plist XML mal formé")) }
     while at < text.len() && std.text.matches_at(text, at, "<?") {
-        let end = std.text.find_sub_in(text, at + 2, text.len(), "?>") ?? return .Err("Malformed XML plist")
+        let end = std.text.find_sub_in(text, at + 2, text.len(), "?>") ?? return .Err(tr(french, "Malformed XML plist", "Plist XML mal formé"))
         at = end + 2
-        if !li_xml_skip_ws_comments(text, mut at) { return .Err("Malformed XML plist") }
+        if !li_xml_skip_ws_comments(text, mut at) { return .Err(tr(french, "Malformed XML plist", "Plist XML mal formé")) }
     }
     if std.text.matches_at(text, at, "<!DOCTYPE") {
         if !li_xml_skip_doctype(text, mut at) || !li_xml_skip_ws_comments(text, mut at) {
-            return .Err("Malformed or unsafe XML plist DOCTYPE")
+            return .Err(tr(french, "Malformed or unsafe XML plist DOCTYPE", "DOCTYPE de plist XML mal formé ou dangereux"))
         }
     }
-    let (root_tag, root_sc) = li_xml_read_open_tag(text, mut at) ?? return .Err("Malformed XML plist")
+    let (root_tag, root_sc) = li_xml_read_open_tag(text, mut at) ?? return .Err(tr(french, "Malformed XML plist", "Plist XML mal formé"))
     if root_tag != "plist" || root_sc || !li_xml_skip_ws_comments(text, mut at) {
-        return .Err("Expected a <plist> root element")
+        return .Err(tr(french, "Expected a <plist> root element", "Élément racine <plist> attendu"))
     }
     .Ok((text, at))
 }
@@ -75,23 +75,24 @@ priv fn plist_read_bool_or_int_flag(text: str, mut at: u64) -> Option<bool> {
     if t == "0" { .Some(false) } else if t == "1" { .Some(true) } else { .None }
 }
 
-priv fn plist_push_replacement(shortcut: str, phrase: str, has_sc: bool, has_ph: bool, enabled: bool, mut batch: MigrationBatch) {
-    let label = if std.text.trim(shortcut).len() > 0 { import_line(shortcut) } else { "Text replacement" }
+priv fn plist_push_replacement(shortcut: str, phrase: str, has_sc: bool, has_ph: bool, enabled: bool, mut batch: MigrationBatch, french: bool = false) {
+    let label = if std.text.trim(shortcut).len() > 0 { import_line(shortcut) } else { tr(french, "Text replacement", "Remplacement de texte") }
+    let skip_lead = tr(french, "Skip", "Ignorer")
     if !enabled {
         batch.rejected += 1
-        batch.skips.push("Skip   $label   ·   Disabled replacement")
+        batch.skips.push("$skip_lead   $label   ·   ${tr(french, "Disabled replacement", "Remplacement désactivé")}")
         return ()
     }
     if !has_sc || !has_ph {
         batch.rejected += 1
-        batch.skips.push("Skip   $label   ·   Missing shortcut or phrase")
+        batch.skips.push("$skip_lead   $label   ·   ${tr(french, "Missing shortcut or phrase", "Raccourci ou phrase manquant")}")
         return ()
     }
     let kw = match mig_clean_keyword(MigOptStr.Present { value: shortcut.clone() }) {
         .Some(k) => k
         .None => {
             batch.rejected += 1
-            batch.skips.push("Skip   $label   ·   Invalid snippet keyword")
+            batch.skips.push("$skip_lead   $label   ·   ${tr(french, "Invalid snippet keyword", "Mot-clé d’extrait invalide")}")
             return ()
         }
     }
@@ -101,34 +102,34 @@ priv fn plist_push_replacement(shortcut: str, phrase: str, has_sc: bool, has_ph:
         .Some(n) => n
         .None => {
             batch.rejected += 1
-            batch.skips.push("Skip   $label   ·   Missing or invalid snippet name")
+            batch.skips.push("$skip_lead   $label   ·   ${tr(french, "Missing or invalid snippet name", "Nom d’extrait manquant ou invalide")}")
             return ()
         }
     }
-    match mig_build_snippet(name, kw, norm) {
+    match mig_build_snippet(name, kw, norm, french) {
         .Some(item) => batch.items.push(item)
         .None => {
             batch.rejected += 1
-            batch.skips.push("Skip   $label   ·   Missing or invalid snippet fields")
+            batch.skips.push("$skip_lead   $label   ·   ${tr(french, "Missing or invalid snippet fields", "Champs d’extrait manquants ou invalides")}")
         }
     }
 }
 
-priv fn plist_read_macos_array(text: str, mut at: u64, mut batch: MigrationBatch) -> Result<(), str> {
-    let (tag, sc) = li_xml_read_open_tag(text, mut at) ?? return .Err("Malformed XML plist array")
-    if tag != "array" { return .Err("Expected <array> of text replacements") }
+priv fn plist_read_macos_array(text: str, mut at: u64, mut batch: MigrationBatch, french: bool = false) -> Result<(), str> {
+    let (tag, sc) = li_xml_read_open_tag(text, mut at) ?? return .Err(tr(french, "Malformed XML plist array", "Tableau de plist XML mal formé"))
+    if tag != "array" { return .Err(tr(french, "Expected <array> of text replacements", "Liste <array> de remplacements attendue")) }
     if sc { return .Ok(()) }
     while true {
-        if !li_xml_skip_ws_comments(text, mut at) { return .Err("Malformed XML plist") }
+        if !li_xml_skip_ws_comments(text, mut at) { return .Err(tr(french, "Malformed XML plist", "Plist XML mal formé")) }
         if std.text.matches_at(text, at, "</") {
-            if !li_xml_read_close_tag(text, mut at, "array") { return .Err("Malformed XML plist array") }
+            if !li_xml_read_close_tag(text, mut at, "array") { return .Err(tr(french, "Malformed XML plist array", "Tableau de plist XML mal formé")) }
             return .Ok(())
         }
         if batch.items.len() + batch.rejected >= MIGRATION_MAX_ITEMS {
-            return .Err("Choose at most 2,000 entries")
+            return .Err(tr(french, "Choose at most 2,000 entries", "Choisissez au maximum 2 000 entrées"))
         }
-        let (dtag, dsc) = li_xml_read_open_tag(text, mut at) ?? return .Err("Malformed XML plist entry")
-        if dtag != "dict" { return .Err("Expected <dict> inside text replacements array") }
+        let (dtag, dsc) = li_xml_read_open_tag(text, mut at) ?? return .Err(tr(french, "Malformed XML plist entry", "Entrée de plist XML mal formée"))
+        if dtag != "dict" { return .Err(tr(french, "Expected <dict> inside text replacements array", "Élément <dict> attendu dans le tableau de remplacements")) }
         let shortcut = ""
         let phrase = ""
         let has_sc = false
@@ -137,29 +138,29 @@ priv fn plist_read_macos_array(text: str, mut at: u64, mut batch: MigrationBatch
         let keys_seen: u64 = 0
         if !dsc {
             while true {
-                if !li_xml_skip_ws_comments(text, mut at) { return .Err("Malformed XML plist dict") }
+                if !li_xml_skip_ws_comments(text, mut at) { return .Err(tr(french, "Malformed XML plist dict", "Dictionnaire de plist XML mal formé")) }
                 if std.text.matches_at(text, at, "</") {
-                    if !li_xml_read_close_tag(text, mut at, "dict") { return .Err("Malformed XML plist dict") }
+                    if !li_xml_read_close_tag(text, mut at, "dict") { return .Err(tr(french, "Malformed XML plist dict", "Dictionnaire de plist XML mal formé")) }
                     break ()
                 }
                 keys_seen += 1
-                if keys_seen > MIGRATION_MAX_OBJECT_KEYS { return .Err("XML plist dict has too many keys") }
-                let key = li_xml_read_elem_text(text, mut at, "key") ?? return .Err("Malformed XML plist key")
-                if !li_xml_skip_ws_comments(text, mut at) { return .Err("Malformed XML plist value") }
+                if keys_seen > MIGRATION_MAX_OBJECT_KEYS { return .Err(tr(french, "XML plist dict has too many keys", "Le dictionnaire du plist XML a trop de clés")) }
+                let key = li_xml_read_elem_text(text, mut at, "key") ?? return .Err(tr(french, "Malformed XML plist key", "Clé de plist XML mal formée"))
+                if !li_xml_skip_ws_comments(text, mut at) { return .Err(tr(french, "Malformed XML plist value", "Valeur de plist XML mal formée")) }
                 if key == "shortcut" || key == "replace" {
-                    shortcut = li_xml_read_elem_text(text, mut at, "string") ?? return .Err("Expected string for $key")
+                    shortcut = li_xml_read_elem_text(text, mut at, "string") ?? return .Err(tr(french, "Expected string for $key", "Chaîne attendue pour $key"))
                     has_sc = true
                 } else if key == "phrase" || key == "with" {
-                    phrase = li_xml_read_elem_text(text, mut at, "string") ?? return .Err("Expected string for $key")
+                    phrase = li_xml_read_elem_text(text, mut at, "string") ?? return .Err(tr(french, "Expected string for $key", "Chaîne attendue pour $key"))
                     has_ph = true
                 } else if key == "on" {
-                    enabled = plist_read_bool_or_int_flag(text, mut at) ?? return .Err("Invalid 'on' flag in plist")
+                    enabled = plist_read_bool_or_int_flag(text, mut at) ?? return .Err(tr(french, "Invalid 'on' flag in plist", "Indicateur « on » invalide dans le plist"))
                 } else if !li_xml_skip_value(text, mut at) {
-                    return .Err("Malformed XML plist value")
+                    return .Err(tr(french, "Malformed XML plist value", "Valeur de plist XML mal formée"))
                 }
             }
         }
-        plist_push_replacement(shortcut, phrase, has_sc, has_ph, enabled, mut batch)
+        plist_push_replacement(shortcut, phrase, has_sc, has_ph, enabled, mut batch, french)
     }
     .Ok(())
 }
@@ -183,9 +184,9 @@ priv fn import_looks_like_macos_json(trimmed: str) -> bool {
     }
 }
 
-priv fn plist_decode_macos_json(trimmed: str) -> MigrationBatch {
-    if !mig_raw_container_ok(trimmed) { return MigrationBatch { issue: "Malformed JSON" } }
-    let root = json_parse(trimmed) ?? return MigrationBatch { issue: "Malformed JSON" }
+priv fn plist_decode_macos_json(trimmed: str, french: bool = false) -> MigrationBatch {
+    if !mig_raw_container_ok(trimmed) { return MigrationBatch { issue: tr(french, "Malformed JSON", "JSON mal formé") } }
+    let root = json_parse(trimmed) ?? return MigrationBatch { issue: tr(french, "Malformed JSON", "JSON mal formé") }
     let list_val = match root {
         std.json.Value.List { .. } => root
         std.json.Value.Object { .. } => {
@@ -200,7 +201,7 @@ priv fn plist_decode_macos_json(trimmed: str) -> MigrationBatch {
     let batch = MigrationBatch {}
     if list_val is std.json.Value.List { items } {
         if items.len() > MIGRATION_MAX_ITEMS {
-            return MigrationBatch { issue: "Choose at most 2,000 entries" }
+            return MigrationBatch { issue: tr(french, "Choose at most 2,000 entries", "Choisissez au maximum 2 000 entrées") }
         }
         for i: u64 in 0..items.len() {
             let obj = items[i]
@@ -218,9 +219,9 @@ priv fn plist_decode_macos_json(trimmed: str) -> MigrationBatch {
             }
             match (sc_opt, ph_opt) {
                 (MigOptStr.Present { value: sc }, MigOptStr.Present { value: ph }) => {
-                    plist_push_replacement(sc, ph, true, true, enabled, mut batch)
+                    plist_push_replacement(sc, ph, true, true, enabled, mut batch, french)
                 }
-                _ => plist_push_replacement("", "", false, false, enabled, mut batch)
+                _ => plist_push_replacement("", "", false, false, enabled, mut batch, french)
             }
         }
     }
@@ -238,61 +239,61 @@ priv fn plist_json_number_is_zero(text: str) -> bool {
 
 /// Decode macOS Text Replacements from XML `.plist` (drag-out array or `NSUserReplacementItems` /
 /// `NSUserDictionaryReplacementItems` dict) or matching JSON.
-priv fn import_macos_plist_decode(raw: str) -> MigrationBatch {
+priv fn import_macos_plist_decode(raw: str, french: bool = false) -> MigrationBatch {
     if raw.len() > MIGRATION_MAX_RAW_BYTES {
-        return MigrationBatch { issue: "Choose an export file up to 1 MiB" }
+        return MigrationBatch { issue: tr(french, "Choose an export file up to 1 MiB", "Choisissez un fichier d’export jusqu’à 1 MiB") }
     }
     let trimmed = std.text.trim(mig_strip_bom(raw))
     if trimmed.len() > 0 && (trimmed.byte(0) == '{' || trimmed.byte(0) == '[') {
-        return plist_decode_macos_json(trimmed)
+        return plist_decode_macos_json(trimmed, french)
     }
-    let (text, at) = match plist_open_root(raw) {
+    let (text, at) = match plist_open_root(raw, french) {
         .Ok(pair) => pair
         .Err(msg) => return MigrationBatch { issue: msg }
     }
     let batch = MigrationBatch {}
     if std.text.matches_at(text, at, "<array") {
-        if plist_read_macos_array(text, mut at, mut batch) is .Err(msg) {
+        if plist_read_macos_array(text, mut at, mut batch, french) is .Err(msg) {
             return MigrationBatch { issue: msg }
         }
     } else if std.text.matches_at(text, at, "<dict") {
-        let (dtag, dsc) = li_xml_read_open_tag(text, mut at) ?? return MigrationBatch { issue: "Malformed XML plist" }
-        if dtag != "dict" { return MigrationBatch { issue: "Malformed XML plist" } }
+        let (dtag, dsc) = li_xml_read_open_tag(text, mut at) ?? return MigrationBatch { issue: tr(french, "Malformed XML plist", "Plist XML mal formé") }
+        if dtag != "dict" { return MigrationBatch { issue: tr(french, "Malformed XML plist", "Plist XML mal formé") } }
         let found = false
         if !dsc {
             while true {
-                if !li_xml_skip_ws_comments(text, mut at) { return MigrationBatch { issue: "Malformed XML plist" } }
+                if !li_xml_skip_ws_comments(text, mut at) { return MigrationBatch { issue: tr(french, "Malformed XML plist", "Plist XML mal formé") } }
                 if std.text.matches_at(text, at, "</") {
-                    if !li_xml_read_close_tag(text, mut at, "dict") { return MigrationBatch { issue: "Malformed XML plist" } }
+                    if !li_xml_read_close_tag(text, mut at, "dict") { return MigrationBatch { issue: tr(french, "Malformed XML plist", "Plist XML mal formé") } }
                     break ()
                 }
-                let key = li_xml_read_elem_text(text, mut at, "key") ?? return MigrationBatch { issue: "Malformed XML plist key" }
-                if !li_xml_skip_ws_comments(text, mut at) { return MigrationBatch { issue: "Malformed XML plist value" } }
+                let key = li_xml_read_elem_text(text, mut at, "key") ?? return MigrationBatch { issue: tr(french, "Malformed XML plist key", "Clé de plist XML mal formée") }
+                if !li_xml_skip_ws_comments(text, mut at) { return MigrationBatch { issue: tr(french, "Malformed XML plist value", "Valeur de plist XML mal formée") } }
                 if !found && (key == "NSUserReplacementItems" || key == "NSUserDictionaryReplacementItems") {
                     found = true
-                    if plist_read_macos_array(text, mut at, mut batch) is .Err(msg) {
+                    if plist_read_macos_array(text, mut at, mut batch, french) is .Err(msg) {
                         return MigrationBatch { issue: msg }
                     }
                 } else if !li_xml_skip_value(text, mut at) {
-                    return MigrationBatch { issue: "Malformed XML plist value" }
+                    return MigrationBatch { issue: tr(french, "Malformed XML plist value", "Valeur de plist XML mal formée") }
                 }
             }
         }
         if !found {
-            return MigrationBatch { issue: "No macOS text replacements found in plist" }
+            return MigrationBatch { issue: tr(french, "No macOS text replacements found in plist", "Aucun remplacement de texte macOS trouvé dans le plist") }
         }
     } else {
-        return MigrationBatch { issue: "Expected <array> or <dict> in macOS text replacements plist" }
+        return MigrationBatch { issue: tr(french, "Expected <array> or <dict> in macOS text replacements plist", "Élément <array> ou <dict> attendu dans le plist de remplacements macOS") }
     }
     if !plist_finish_root(text, mut at) {
-        return MigrationBatch { issue: "Malformed XML plist: trailing content or missing </plist>" }
+        return MigrationBatch { issue: tr(french, "Malformed XML plist: trailing content or missing </plist>", "Plist XML mal formé : contenu excédentaire ou </plist> manquant") }
     }
     batch
 }
 
 /// Rewrite safe TextExpander plain-text macros (`%%` -> `%`, `%|` -> `{cursor}`,
 /// `%clipboard` -> `{clipboard}`). Returns `.Err` on unsupported fill-in, nested-snippet, or key macros.
-priv fn te_rewrite_plain(raw: str) -> Result<str, str> {
+priv fn te_rewrite_plain(raw: str, french: bool = false) -> Result<str, str> {
     let norm = if raw.contains("\r\n") { std.text.replace(raw, "\r\n", "\n") } else { raw.clone() }
     let buf = std.bytes.Bytes.with_capacity(norm.len())
     let i: u64 = 0
@@ -321,7 +322,7 @@ priv fn te_rewrite_plain(raw: str) -> Result<str, str> {
                 || std.text.matches_at(norm, i, "%snippet:")
                 || std.text.matches_at(norm, i, "%key:")
                 || std.text.matches_at(norm, i, "%script:") {
-                return .Err("uses unsupported TextExpander macro")
+                return .Err(tr(french, "uses unsupported TextExpander macro", "utilise une macro TextExpander non prise en charge"))
             }
         }
         buf.push_byte(norm.byte(i))
@@ -330,21 +331,21 @@ priv fn te_rewrite_plain(raw: str) -> Result<str, str> {
     .Ok(bytes_into_str(buf))
 }
 
-priv fn te_read_snippets_array(text: str, mut at: u64, mut batch: MigrationBatch, mut skipped_special: u64) -> Result<(), str> {
-    let (tag, sc) = li_xml_read_open_tag(text, mut at) ?? return .Err("Malformed TextExpander snippet array")
-    if tag != "array" { return .Err("Expected <array> for TextExpander snippets") }
+priv fn te_read_snippets_array(text: str, mut at: u64, mut batch: MigrationBatch, mut skipped_special: u64, french: bool = false) -> Result<(), str> {
+    let (tag, sc) = li_xml_read_open_tag(text, mut at) ?? return .Err(tr(french, "Malformed TextExpander snippet array", "Tableau de snippets TextExpander mal formé"))
+    if tag != "array" { return .Err(tr(french, "Expected <array> for TextExpander snippets", "Élément <array> attendu pour les snippets TextExpander")) }
     if sc { return .Ok(()) }
     while true {
-        if !li_xml_skip_ws_comments(text, mut at) { return .Err("Malformed TextExpander plist") }
+        if !li_xml_skip_ws_comments(text, mut at) { return .Err(tr(french, "Malformed TextExpander plist", "Plist TextExpander mal formé")) }
         if std.text.matches_at(text, at, "</") {
-            if !li_xml_read_close_tag(text, mut at, "array") { return .Err("Malformed TextExpander snippet array") }
+            if !li_xml_read_close_tag(text, mut at, "array") { return .Err(tr(french, "Malformed TextExpander snippet array", "Tableau de snippets TextExpander mal formé")) }
             return .Ok(())
         }
         if batch.items.len() + batch.rejected >= MIGRATION_MAX_ITEMS {
-            return .Err("Choose at most 2,000 entries")
+            return .Err(tr(french, "Choose at most 2,000 entries", "Choisissez au maximum 2 000 entrées"))
         }
-        let (dtag, dsc) = li_xml_read_open_tag(text, mut at) ?? return .Err("Malformed TextExpander snippet")
-        if dtag != "dict" { return .Err("Expected <dict> for TextExpander snippet") }
+        let (dtag, dsc) = li_xml_read_open_tag(text, mut at) ?? return .Err(tr(french, "Malformed TextExpander snippet", "Snippet TextExpander mal formé"))
+        if dtag != "dict" { return .Err(tr(french, "Expected <dict> for TextExpander snippet", "Élément <dict> attendu pour le snippet TextExpander")) }
         let abbr = ""
         let label = ""
         let plain = ""
@@ -354,30 +355,30 @@ priv fn te_read_snippets_array(text: str, mut at: u64, mut batch: MigrationBatch
         let keys_seen: u64 = 0
         if !dsc {
             while true {
-                if !li_xml_skip_ws_comments(text, mut at) { return .Err("Malformed TextExpander dict") }
+                if !li_xml_skip_ws_comments(text, mut at) { return .Err(tr(french, "Malformed TextExpander dict", "Dictionnaire TextExpander mal formé")) }
                 if std.text.matches_at(text, at, "</") {
-                    if !li_xml_read_close_tag(text, mut at, "dict") { return .Err("Malformed TextExpander dict") }
+                    if !li_xml_read_close_tag(text, mut at, "dict") { return .Err(tr(french, "Malformed TextExpander dict", "Dictionnaire TextExpander mal formé")) }
                     break ()
                 }
                 keys_seen += 1
-                if keys_seen > MIGRATION_MAX_OBJECT_KEYS { return .Err("TextExpander dict has too many keys") }
-                let key = li_xml_read_elem_text(text, mut at, "key") ?? return .Err("Malformed TextExpander key")
-                if !li_xml_skip_ws_comments(text, mut at) { return .Err("Malformed TextExpander value") }
+                if keys_seen > MIGRATION_MAX_OBJECT_KEYS { return .Err(tr(french, "TextExpander dict has too many keys", "Le dictionnaire TextExpander a trop de clés")) }
+                let key = li_xml_read_elem_text(text, mut at, "key") ?? return .Err(tr(french, "Malformed TextExpander key", "Clé TextExpander mal formée"))
+                if !li_xml_skip_ws_comments(text, mut at) { return .Err(tr(french, "Malformed TextExpander value", "Valeur TextExpander mal formée")) }
                 if key == "abbreviation" {
-                    abbr = li_xml_read_elem_text(text, mut at, "string") ?? return .Err("Expected string for abbreviation")
+                    abbr = li_xml_read_elem_text(text, mut at, "string") ?? return .Err(tr(french, "Expected string for abbreviation", "Chaîne attendue pour abbreviation"))
                 } else if key == "label" {
-                    label = li_xml_read_elem_text(text, mut at, "string") ?? return .Err("Expected string for label")
+                    label = li_xml_read_elem_text(text, mut at, "string") ?? return .Err(tr(french, "Expected string for label", "Chaîne attendue pour label"))
                 } else if key == "plainText" {
-                    plain = li_xml_read_elem_text(text, mut at, "string") ?? return .Err("Expected string for plainText")
+                    plain = li_xml_read_elem_text(text, mut at, "string") ?? return .Err(tr(french, "Expected string for plainText", "Chaîne attendue pour plainText"))
                     has_plain = true
                 } else if key == "snippetType" {
-                    let raw_t = std.text.trim(li_xml_read_elem_text(text, mut at, "integer") ?? return .Err("Expected integer for snippetType"))
+                    let raw_t = std.text.trim(li_xml_read_elem_text(text, mut at, "integer") ?? return .Err(tr(french, "Expected integer for snippetType", "Entier attendu pour snippetType")))
                     match parse_u64(raw_t) {
                         .Some(v) => snip_type = v
                         .None => bad_type = true
                     }
                 } else if !li_xml_skip_value(text, mut at) {
-                    return .Err("Malformed TextExpander value")
+                    return .Err(tr(french, "Malformed TextExpander value", "Valeur TextExpander mal formée"))
                 }
             }
         }
@@ -391,20 +392,20 @@ priv fn te_read_snippets_array(text: str, mut at: u64, mut batch: MigrationBatch
         if bad_type || snip_type != 0 {
             skipped_special += 1
             batch.rejected += 1
-            batch.skips.push("Skip   $disp   ·   Non-plain-text or script snippet")
+            batch.skips.push("${tr(french, "Skip", "Ignorer")}   $disp   ·   ${tr(french, "Non-plain-text or script snippet", "Snippet non textuel ou script")}")
             continue
         }
         if !has_plain {
             batch.rejected += 1
-            batch.skips.push("Skip   $disp   ·   Missing plainText")
+            batch.skips.push("${tr(french, "Skip", "Ignorer")}   $disp   ·   ${tr(french, "Missing plainText", "plainText manquant")}")
             continue
         }
-        let rewritten = match te_rewrite_plain(plain) {
+        let rewritten = match te_rewrite_plain(plain, french) {
             .Ok(v) => v
             .Err(reason) => {
                 skipped_special += 1
                 batch.rejected += 1
-                batch.skips.push("Skip   $disp   ·   $reason")
+                batch.skips.push("${tr(french, "Skip", "Ignorer")}   $disp   ·   $reason")
                 continue
             }
         }
@@ -413,7 +414,7 @@ priv fn te_read_snippets_array(text: str, mut at: u64, mut batch: MigrationBatch
             .Some(k) => k
             .None => {
                 batch.rejected += 1
-                batch.skips.push("Skip   $disp   ·   Invalid snippet keyword")
+                batch.skips.push("${tr(french, "Skip", "Ignorer")}   $disp   ·   ${tr(french, "Invalid snippet keyword", "Mot-clé d’extrait invalide")}")
                 continue
             }
         }
@@ -422,15 +423,15 @@ priv fn te_read_snippets_array(text: str, mut at: u64, mut batch: MigrationBatch
             .Some(n) => n
             .None => {
                 batch.rejected += 1
-                batch.skips.push("Skip   $disp   ·   Missing or invalid snippet name")
+                batch.skips.push("${tr(french, "Skip", "Ignorer")}   $disp   ·   ${tr(french, "Missing or invalid snippet name", "Nom d’extrait manquant ou invalide")}")
                 continue
             }
         }
-        match mig_build_snippet(name, kw, rewritten) {
+        match mig_build_snippet(name, kw, rewritten, french) {
             .Some(item) => batch.items.push(item)
             .None => {
                 batch.rejected += 1
-                batch.skips.push("Skip   $disp   ·   Missing or invalid snippet fields")
+                batch.skips.push("${tr(french, "Skip", "Ignorer")}   $disp   ·   ${tr(french, "Missing or invalid snippet fields", "Champs d’extrait manquants ou invalides")}")
             }
         }
     }
@@ -438,44 +439,43 @@ priv fn te_read_snippets_array(text: str, mut at: u64, mut batch: MigrationBatch
 }
 
 /// Decode a TextExpander `.textexpander` XML plist (`snippetPlists` or legacy `snippetsTE2`).
-priv fn import_textexpander_decode(raw: str) -> MigrationBatch {
-    let (text, at) = match plist_open_root(raw) {
+priv fn import_textexpander_decode(raw: str, french: bool = false) -> MigrationBatch {
+    let (text, at) = match plist_open_root(raw, french) {
         .Ok(pair) => pair
         .Err(msg) => return MigrationBatch { issue: msg }
     }
-    let (dtag, dsc) = li_xml_read_open_tag(text, mut at) ?? return MigrationBatch { issue: "Malformed TextExpander plist" }
-    if dtag != "dict" { return MigrationBatch { issue: "Expected <dict> root in TextExpander plist" } }
+    let (dtag, dsc) = li_xml_read_open_tag(text, mut at) ?? return MigrationBatch { issue: tr(french, "Malformed TextExpander plist", "Plist TextExpander mal formé") }
+    if dtag != "dict" { return MigrationBatch { issue: tr(french, "Expected <dict> root in TextExpander plist", "Élément racine <dict> attendu dans le plist TextExpander") } }
     let batch = MigrationBatch {}
     let skipped_special: u64 = 0
     let found = false
     if !dsc {
         while true {
-            if !li_xml_skip_ws_comments(text, mut at) { return MigrationBatch { issue: "Malformed TextExpander plist" } }
+            if !li_xml_skip_ws_comments(text, mut at) { return MigrationBatch { issue: tr(french, "Malformed TextExpander plist", "Plist TextExpander mal formé") } }
             if std.text.matches_at(text, at, "</") {
-                if !li_xml_read_close_tag(text, mut at, "dict") { return MigrationBatch { issue: "Malformed TextExpander plist" } }
+                if !li_xml_read_close_tag(text, mut at, "dict") { return MigrationBatch { issue: tr(french, "Malformed TextExpander plist", "Plist TextExpander mal formé") } }
                 break ()
             }
-            let key = li_xml_read_elem_text(text, mut at, "key") ?? return MigrationBatch { issue: "Malformed TextExpander key" }
-            if !li_xml_skip_ws_comments(text, mut at) { return MigrationBatch { issue: "Malformed TextExpander value" } }
+            let key = li_xml_read_elem_text(text, mut at, "key") ?? return MigrationBatch { issue: tr(french, "Malformed TextExpander key", "Clé TextExpander mal formée") }
+            if !li_xml_skip_ws_comments(text, mut at) { return MigrationBatch { issue: tr(french, "Malformed TextExpander value", "Valeur TextExpander mal formée") } }
             if !found && (key == "snippetPlists" || key == "snippetsTE2") {
                 found = true
-                if te_read_snippets_array(text, mut at, mut batch, mut skipped_special) is .Err(msg) {
+                if te_read_snippets_array(text, mut at, mut batch, mut skipped_special, french) is .Err(msg) {
                     return MigrationBatch { issue: msg }
                 }
             } else if !li_xml_skip_value(text, mut at) {
-                return MigrationBatch { issue: "Malformed TextExpander value" }
+                return MigrationBatch { issue: tr(french, "Malformed TextExpander value", "Valeur TextExpander mal formée") }
             }
         }
     }
     if !found {
-        return MigrationBatch { issue: "No snippetPlists or snippetsTE2 array found in TextExpander plist" }
+        return MigrationBatch { issue: tr(french, "No snippetPlists or snippetsTE2 array found in TextExpander plist", "Aucun tableau snippetPlists ou snippetsTE2 trouvé dans le plist TextExpander") }
     }
     if !plist_finish_root(text, mut at) {
-        return MigrationBatch { issue: "Malformed TextExpander plist: trailing content or missing </plist>" }
+        return MigrationBatch { issue: tr(french, "Malformed TextExpander plist: trailing content or missing </plist>", "Plist TextExpander mal formé : contenu excédentaire ou </plist> manquant") }
     }
     if skipped_special > 0 {
-        let noun = if skipped_special == 1 { "snippet" } else { "snippets" }
-        batch.warnings.push("Skipped $skipped_special TextExpander $noun (script, rich text, or unsupported macro)")
+        batch.warnings.push(tr(french, "Skipped $skipped_special TextExpander snippets (script, rich text, or unsupported macro)", "$skipped_special snippets TextExpander ignorés (script, texte enrichi ou macro non prise en charge)"))
     }
     batch
 }

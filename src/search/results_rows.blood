@@ -58,11 +58,11 @@ priv fn row_from_cmd_rc(cmds: Vec<SystemCmd>, id: CmdId, pinned: bool, rc: RankR
     }
 }
 
-priv fn row_from_emoji(e: EmojiEntry) -> DisplayRow {
+priv fn row_from_emoji(e: EmojiEntry, french: bool = false) -> DisplayRow {
     DisplayRow {
         kind: DisplayRowKind.Emoji,
         title: e.name.clone(),
-        subtitle: emoji_category_name(e.category),
+        subtitle: emoji_category_name(e.category, french),
         kind_label: "Emoji",
         copy_text: e.glyph.clone(),
         uri_key: emoji_usage_key(e.glyph),
@@ -125,11 +125,11 @@ priv fn row_from_quicklink_rc(link: Quicklink, pinned: bool, rc: RankReceipt) ->
     }
 }
 
-priv fn row_from_quicklink_match(m: QuicklinkMatch, stratum: u64) -> DisplayRow {
+priv fn row_from_quicklink_match(m: QuicklinkMatch, stratum: u64, french: bool = false, pack: LanguagePack = LanguagePack {}) -> DisplayRow {
     let rk = pack_rank_key(stratum, 10000, 10000, 0, 0)
     DisplayRow {
         kind: DisplayRowKind.Quicklink,
-        title: m.title.clone(),
+        title: if (french || pack.words.len() > 0) && m.arg.len() > 0 { language_search_title(pack, french, m.subtitle, m.arg) } else { m.title.clone() },
         subtitle: m.subtitle.clone(),
         kind_label: if m.is_fallback && m.arg.len() > 0 { "Search Web" } else { "Quicklink" },
         copy_text: m.url.clone(),

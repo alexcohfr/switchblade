@@ -62,6 +62,7 @@ pub struct CliOptions {
     pub proof_camera_scan: str = ""
     /// `--weather-units c|f`: show the demo forecast in °C or °F (demo or headless proofs only).
     pub proof_weather_units: WeatherUnits = WeatherUnits.Imperial
+    pub proof_units_set: bool = false
     pub proof_weather: str = ""
     /// `--headless-confetti MS`: draw Confetti's Flood frozen MS milliseconds in (demo or headless proofs only).
     pub proof_confetti_ms: Option<u32> = Option<u32>.None
@@ -164,7 +165,7 @@ proofs (synthetic data only):
   --fallbacks KEY,...          use these fallback commands in order: ai (Ask AI) or a quicklink
                                keyword such as g, gh, wiki; none turns them all off
   --headless-weather 0..7|week select a forecast hour or the five-day view in a Weather proof
-  --weather-units c|f          show the demo weather in °C or °F (default °F)
+  --weather-units c|f          show the demo weather in °C or °F (default °F in English, °C otherwise)
   --accent NAME                draw with an accent: sapphire, monochrome, copper, teal
   --icon FINISH                App icon: vamp, velvet
   --blood                      enable the Thread icon variant in demo/headless proofs
@@ -348,6 +349,7 @@ pub fn parse_cli(args: Vec<str>) -> CliOptions {
         }
         else if a == "--weather-units" {
             let u = std.text.lower(args[i + 1])
+            opts.proof_units_set = true
             opts.proof_weather_units = if u.starts_with("c") || u == "metric" { WeatherUnits.Metric } else { WeatherUnits.Imperial }
             i = i + 1
         }

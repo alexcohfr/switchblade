@@ -1,0 +1,306 @@
+/// Bilingual query parser: French decimal commas and thousands spaces, accented words,
+/// multi-word units, currency symbols on either side, and `to`/`in`/`en`/`vers`/`à`.
+namespace switchblade
+
+priv fn conv_bi_digit_at(s: str, i: u64) -> bool {
+    i < s.len() && std.text.is_ascii_digit(s.byte(i))
+}
+
+/// Byte length of a thousands-separator space at `i`: ASCII space, NBSP, thin or narrow NBSP.
+priv fn conv_bi_space_len(s: str, i: u64) -> u64 {
+    if i >= s.len() { return 0 }
+    let b = s.byte(i)
+    if b == ' ' { return 1 }
+    if b == 0xC2 && i + 1 < s.len() && s.byte(i + 1) == 0xA0 { return 2 }
+    if b == 0xE2 && i + 2 < s.len() && s.byte(i + 1) == 0x80 {
+        let c = s.byte(i + 2)
+        if c == 0xAF || c == 0x89 || c == 0x87 { return 3 }
+    }
+    0
+}
+
+/// Skip ASCII whitespace and French typographic spaces (NBSP, thin/narrow NBSP).
+priv fn conv_bi_skip_blanks(s: str, at: u64) -> u64 {
+    let i: u64 = at
+    while i < s.len() {
+        if std.text.is_ascii_space(s.byte(i)) {
+            i = i + 1
+        } else {
+            let sl = conv_bi_space_len(s, i)
+            if sl > 0 { i = i + sl } else { break () }
+        }
+    }
+    i
+}
+
+/// Three-digit group at `i` not followed by a fourth digit (English/French thousands group).
+priv fn conv_bi_three_at(s: str, i: u64) -> bool {
+    i + 2 < s.len()
+        && std.text.is_ascii_digit(s.byte(i))
+        && std.text.is_ascii_digit(s.byte(i + 1))
+        && std.text.is_ascii_digit(s.byte(i + 2))
+        && (i + 3 >= s.len() || !std.text.is_ascii_digit(s.byte(i + 3)))
+}
+
+priv fn conv_bi_three_val(s: str, i: u64) -> f64 {
+    (s.byte(i) - '0').to_f64() * 100.0 + (s.byte(i + 1) - '0').to_f64() * 10.0 + (s.byte(i + 2) - '0').to_f64()
+}
+
+/// Number parser shared by English and French: English `1,000`/`1 000` thousands groups win,
+/// otherwise a comma before digits is the French decimal mark (`1,5` = 1.5, `1,23` = 1.23).
+priv fn conv_bi_parse_number(s: str, at: u64) -> Option<ConvNumber> {
+    let i: u64 = at
+    let negative: bool = false
+    if i < s.len() && s.byte(i) == '-' {
+        negative = true
+        i = i + 1
+    } else if i < s.len() && s.byte(i) == '+' {
+        i = i + 1
+    }
+    let whole: f64 = 0.0
+    let digits: u64 = 0
+    while i < s.len() && std.text.is_ascii_digit(s.byte(i)) {
+        whole = whole * 10.0 + (s.byte(i) - '0').to_f64()
+        digits = digits + 1
+        i = i + 1
+    }
+    while digits > 0 && i < s.len() {
+        if s.byte(i) == ',' && conv_bi_three_at(s, i + 1) {
+            whole = whole * 1000.0 + conv_bi_three_val(s, i + 1)
+            digits = digits + 3
+            i = i + 4
+        } else {
+            let sl = conv_bi_space_len(s, i)
+            if sl > 0 && conv_bi_three_at(s, i + sl) {
+                whole = whole * 1000.0 + conv_bi_three_val(s, i + sl)
+                digits = digits + 3
+                i = i + sl + 3
+            } else {
+                break ()
+            }
+        }
+    }
+    if i < s.len() && s.byte(i) == '.' {
+        i = i + 1
+        let frac: f64 = 0.0
+        let scale: f64 = 1.0
+        while i < s.len() && std.text.is_ascii_digit(s.byte(i)) {
+            frac = frac * 10.0 + (s.byte(i) - '0').to_f64()
+            scale = scale * 10.0
+            digits = digits + 1
+            i = i + 1
+        }
+        whole = whole + frac / scale
+    } else if i < s.len() && s.byte(i) == ',' && conv_bi_digit_at(s, i + 1) {
+        i = i + 1
+        let frac: f64 = 0.0
+        let scale: f64 = 1.0
+        while i < s.len() && std.text.is_ascii_digit(s.byte(i)) {
+            frac = frac * 10.0 + (s.byte(i) - '0').to_f64()
+            scale = scale * 10.0
+            digits = digits + 1
+            i = i + 1
+        }
+        whole = whole + frac / scale
+    }
+    if digits == 0 {
+        return Option<ConvNumber>.None
+    }
+    let value: f64 = if negative { -whole } else { whole }
+    Option<ConvNumber>.Some(ConvNumber { value, end: i })
+}
+
+/// One unit token: optional leading degree sign, ASCII or French UTF-8 letters, and `a/b` forms.
+priv fn conv_bi_parse_token(s: str, at: u64) -> Option<ConvToken> {
+    let start: u64 = at
+    if start + 1 < s.len() && s.byte(start) == 194 && s.byte(start + 1) == 176 {
+        start = start + 2
+    }
+    let i: u64 = start
+    while i < s.len() {
+        let b = s.byte(i)
+        if std.text.is_ascii_alpha(b) {
+            i = i + 1
+        } else if b == '/' && i > start && i + 1 < s.len() && std.text.is_ascii_alpha(s.byte(i + 1)) {
+            i = i + 1
+        } else if (b == 0xC3 || b == 0xC4 || b == 0xC5) && i + 1 < s.len()
+            && s.byte(i + 1) >= 0x80 && s.byte(i + 1) < 0xC0 {
+            i = i + 2
+        } else {
+            break ()
+        }
+    }
+    if i == start {
+        return Option<ConvToken>.None
+    }
+    Option<ConvToken>.Some(ConvToken { text: s[start..i].clone(), end: i })
+}
+
+/// Separator before the target unit: `to`, `in`, `as`, `into`, `en`, `vers`, `à`/`a`, `aux`,
+/// `=`, `->` and `→`.
+priv fn conv_bi_sep_end(s: str, at: u64) -> Option<u64> {
+    if at >= s.len() {
+        return Option<u64>.None
+    }
+    let b: u8 = s.byte(at)
+    if b == '=' {
+        return Option<u64>.Some(at + 1)
+    }
+    if b == '-' && at + 1 < s.len() && s.byte(at + 1) == '>' {
+        return Option<u64>.Some(at + 2)
+    }
+    if b == 0xE2 && at + 2 < s.len() && s.byte(at + 1) == 0x86 && s.byte(at + 2) == 0x92 {
+        return Option<u64>.Some(at + 3)
+    }
+    let token = conv_bi_parse_token(s, at) ?? return Option<u64>.None
+    let word = french_fold(token.text)
+    match word {
+        "to" | "in" | "as" | "into" | "en" | "vers" | "a" | "aux" => Option<u64>.Some(token.end)
+        _ => Option<u64>.None
+    }
+}
+
+/// Trailing connector still being typed (English or French), with optional trailing spaces.
+priv fn conv_bi_is_partial_sep(tail: str) -> bool {
+    let end: u64 = tail.len()
+    while end > 0 {
+        if std.text.is_ascii_space(tail.byte(end - 1)) {
+            end = end - 1
+        } else if end >= 2 && tail.byte(end - 2) == 0xC2 && tail.byte(end - 1) == 0xA0 {
+            end = end - 2
+        } else if end >= 3 && tail.byte(end - 3) == 0xE2 && tail.byte(end - 2) == 0x80
+            && (tail.byte(end - 1) == 0xAF || tail.byte(end - 1) == 0x89 || tail.byte(end - 1) == 0x87) {
+            end = end - 3
+        } else {
+            break ()
+        }
+    }
+    if end == 0 { return false }
+    let word = french_fold(tail[0..end].clone())
+    match word {
+        "i" | "in" | "int" | "into" | "t" | "to" | "a" | "as" | "-" | "->" | "=" | "→"
+        | "e" | "en" | "v" | "ve" | "ver" | "vers" | "au" | "aux" => true
+        _ => false
+    }
+}
+
+/// Currency symbol at `at`, accepted before or after the amount (`$100`, `100 €`, `100 € en $`).
+priv fn conv_bi_symbol_at(s: str, at: u64) -> Option<(str, u64)> {
+    if at >= s.len() { return Option<(str, u64)>.None }
+    let b: u8 = s.byte(at)
+    if b == '$' {
+        return Option<(str, u64)>.Some(("usd", at + 1))
+    }
+    if b == 0xE2 && at + 2 < s.len() && s.byte(at + 1) == 0x82 {
+        if s.byte(at + 2) == 0xAC { return Option<(str, u64)>.Some(("eur", at + 3)) }
+        if s.byte(at + 2) == 0xA9 { return Option<(str, u64)>.Some(("krw", at + 3)) }
+        if s.byte(at + 2) == 0xB9 { return Option<(str, u64)>.Some(("inr", at + 3)) }
+    }
+    if b == 0xC2 && at + 1 < s.len() {
+        if s.byte(at + 1) == 0xA3 { return Option<(str, u64)>.Some(("gbp", at + 2)) }
+        if s.byte(at + 1) == 0xA5 { return Option<(str, u64)>.Some(("jpy", at + 2)) }
+    }
+    Option<(str, u64)>.None
+}
+
+/// Case-sensitive French data abbreviations (`Mo`, `Go`, `Ko`, `To`) that collide with English
+/// lowercase words (`mo` is month, `to` is a separator). Lowercase `ko`/`go` are unambiguous.
+priv fn conv_bi_case_key(tok: str) -> Option<str> {
+    match tok {
+        "Ko" | "KO" | "ko" => Option<str>.Some("kb")
+        "Mo" | "MO" => Option<str>.Some("mb")
+        "Go" | "GO" | "go" => Option<str>.Some("gb")
+        "To" | "TO" => Option<str>.Some("tb")
+        "Kio" | "KIO" | "kio" => Option<str>.Some("kib")
+        "Mio" | "MIO" | "mio" => Option<str>.Some("mib")
+        "Gio" | "GIO" | "gio" => Option<str>.Some("gib")
+        "Tio" | "TIO" | "tio" => Option<str>.Some("tib")
+        _ => Option<str>.None
+    }
+}
+
+priv fn conv_bi_case_unit(raw: str, at: u64, rates: RateTable) -> Option<(ConvUnit, u64)> {
+    let tk = conv_bi_parse_token(raw, at) ?? return Option<(ConvUnit, u64)>.None
+    let key = conv_bi_case_key(tk.text) ?? return Option<(ConvUnit, u64)>.None
+    let unit = conv_match_with(key, rates) ?? return Option<(ConvUnit, u64)>.None
+    Option<(ConvUnit, u64)>.Some((unit, tk.end))
+}
+
+priv fn conv_bi_kinds_fit(from_unit: ConvUnit, to_unit: ConvUnit) -> bool {
+    if from_unit.kind == to_unit.kind { return true }
+    let from_money = from_unit.kind is ConvKind.Money || from_unit.kind is ConvKind.Crypto
+    let to_money = to_unit.kind is ConvKind.Money || to_unit.kind is ConvKind.Crypto
+    from_money && to_money
+}
+
+/// Source unit at `at`: raw-case data abbreviations, then words/phrases, then a money suffix symbol.
+priv fn conv_bi_source_unit_at(raw: str, lower: str, at: u64, rates: RateTable) -> Option<(ConvUnit, u64)> {
+    if conv_bi_case_unit(raw, at, rates) is .Some(hit) {
+        return Option<(ConvUnit, u64)>.Some(hit)
+    }
+    if conv_bi_unit_at(lower, at, rates) is .Some(hit) {
+        return Option<(ConvUnit, u64)>.Some(hit)
+    }
+    if conv_bi_symbol_at(lower, at) is .Some((code, end)) {
+        if conv_match_with(code, rates) is .Some(unit) {
+            return Option<(ConvUnit, u64)>.Some((unit, end))
+        }
+    }
+    Option<(ConvUnit, u64)>.None
+}
+
+/// Target unit at `at`, checking phrases, symbols and the original compatibility/prefix rules.
+priv fn conv_bi_target_at(raw: str, lower: str, at: u64, from_unit: ConvUnit, rates: RateTable, allow_prefix: bool) -> Option<(ConvUnit, u64)> {
+    if conv_bi_case_unit(raw, at, rates) is .Some((unit, end)) {
+        if conv_bi_kinds_fit(from_unit, unit) { return Option<(ConvUnit, u64)>.Some((unit, end)) }
+        return Option<(ConvUnit, u64)>.None
+    }
+    if conv_fr_phrase_unit(lower, at, rates) is .Some((unit, end)) {
+        if conv_bi_kinds_fit(from_unit, unit) { return Option<(ConvUnit, u64)>.Some((unit, end)) }
+        return Option<(ConvUnit, u64)>.None
+    }
+    if conv_bi_symbol_at(lower, at) is .Some((code, end)) {
+        let unit = conv_match_with(code, rates) ?? return Option<(ConvUnit, u64)>.None
+        if conv_bi_kinds_fit(from_unit, unit) { return Option<(ConvUnit, u64)>.Some((unit, end)) }
+        return Option<(ConvUnit, u64)>.None
+    }
+    let tk = conv_bi_parse_token(lower, at) ?? return Option<(ConvUnit, u64)>.None
+    let unit = conv_resolve_target(from_unit, tk.text, rates, allow_prefix) ?? return Option<(ConvUnit, u64)>.None
+    Option<(ConvUnit, u64)>.Some((unit, tk.end))
+}
+
+/// Rest of the query after `<number> <unit>`: bare/half-typed tail takes the counterpart, otherwise
+/// a separator and target unit must consume the whole string.
+priv fn conv_bi_tail_query(raw: str, lower: str, num: ConvNumber, from_unit: ConvUnit, after: u64, rates: RateTable, default_currency: str, need_explicit: bool) -> Option<ConvQuery> {
+    let tail: str = lower[after..lower.len()].clone()
+    if after == lower.len() || conv_bi_is_partial_sep(tail) {
+        if need_explicit { return Option<ConvQuery>.None }
+        let to_unit = conv_counterpart(from_unit, num.value, rates, default_currency) ?? return Option<ConvQuery>.None
+        return conv_query(num.value, from_unit, to_unit, true)
+    }
+    let after_sep = conv_bi_sep_end(lower, after) ?? return Option<ConvQuery>.None
+    let after_sep_sp = conv_bi_skip_blanks(lower, after_sep)
+    if after_sep_sp == lower.len() {
+        if need_explicit { return Option<ConvQuery>.None }
+        let to_unit = conv_counterpart(from_unit, num.value, rates, default_currency) ?? return Option<ConvQuery>.None
+        return conv_query(num.value, from_unit, to_unit, true)
+    }
+    let (to_unit, end) = conv_bi_target_at(raw, lower, after_sep_sp, from_unit, rates, !need_explicit) ?? return Option<ConvQuery>.None
+    if conv_bi_skip_blanks(lower, end) != lower.len() { return Option<ConvQuery>.None }
+    conv_query(num.value, from_unit, to_unit, false)
+}
+
+/// Parse `<number> <source unit> [separator <target unit>]` in English or French.
+priv fn conv_bi_parse_query(raw: str, lower: str, rates: RateTable, default_currency: str) -> Option<ConvQuery> {
+    if conv_currency_prefix(lower) is .Some((code, start_at)) {
+        let num = conv_bi_parse_number(lower, conv_bi_skip_blanks(lower, start_at)) ?? return Option<ConvQuery>.None
+        let from_unit = conv_match_with(code, rates) ?? return Option<ConvQuery>.None
+        return conv_bi_tail_query(raw, lower, num, from_unit, conv_bi_skip_blanks(lower, num.end), rates, default_currency, false)
+    }
+    let num = conv_bi_parse_number(lower, 0) ?? return Option<ConvQuery>.None
+    let src_at = conv_bi_skip_blanks(lower, num.end)
+    let (from_unit, src_end) = conv_bi_source_unit_at(raw, lower, src_at, rates) ?? return Option<ConvQuery>.None
+    let raw_src = if conv_bi_parse_token(raw, src_at) is .Some(t) { t.text } else { "" }
+    let need_explicit = conv_fx_source_needs_explicit_target(from_unit, raw_src)
+    conv_bi_tail_query(raw, lower, num, from_unit, conv_bi_skip_blanks(lower, src_end), rates, default_currency, need_explicit)
+}

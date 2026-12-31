@@ -1,14 +1,15 @@
 // Focused Linux unit/integration tests for dictionary (#154, #155, #157),
 // System Monitor disk sampling (#151), and HTTP 4xx/5xx status/body delivery (#150).
 //
-// Build and run (no display or internet required):
-//   clang -std=c11 -O2 -Wall -Wextra -Werror \
-//     -Ilibs/gui2/linux -Ilibs/ui/mac -Ilibs/switchblade_host/mac \
-//     tests/dict_linux_test.c \
-//     libs/gui2/linux/os_linux.c libs/gui2/linux/dict_linux.c \
-//     libs/gui2/linux/os_linux_sysmon.c \
-//     libs/gui2/linux/os_linux_http_curl.c libs/gui2/linux/os_linux_http_parse.c \
-//     -lpthread -o .build/dict_linux_test && .build/dict_linux_test
+/* Build and run (no display or internet required):
+   clang -std=c11 -O2 -Wall -Wextra -Werror \
+     -Ilibs/gui2/linux -Ilibs/ui/mac -Ilibs/switchblade_host/mac \
+     tests/dict_linux_test.c \
+     libs/gui2/linux/os_linux.c libs/gui2/linux/dict_linux.c \
+     libs/gui2/linux/os_linux_sysmon.c \
+     libs/gui2/linux/os_linux_http_curl.c libs/gui2/linux/os_linux_http_parse.c \
+     -lpthread -o .build/dict_linux_test && .build/dict_linux_test
+*/
 #define _GNU_SOURCE
 #include "os_linux_http.h"
 #include <arpa/inet.h>
@@ -34,6 +35,9 @@ static int             g_dict_ready = 0;
 
 // Stubs for unrelated shell/http symbols.
 bool gui2_linux_shell_is_headless(uint64_t host) { (void)host; return true; }
+uint64_t gui2_linux_shell_set_panel_height(uint64_t host, uint64_t height, bool sync_tx) {
+    (void)host; (void)height; (void)sync_tx; return 0;
+}
 void gui2_linux_shell_post_menu(uint64_t host, int32_t menu_id, int32_t val) {
     (void)host; (void)val;
     if (menu_id == GUI2_MENU_DICT_READY) {
@@ -140,7 +144,7 @@ static void rm_rf(const char *path) {
 static void test_dictionary(void) {
     char tmp[] = "/tmp/sb-dict-test-XXXXXX";
     CHECK(mkdtemp(tmp) != NULL);
-    char bin[512], home[512], curl_p[512], log_p[512], mode_p[512];
+    char bin[512], home[512], curl_p[sizeof(bin) + 5], log_p[512], mode_p[512];
     snprintf(bin, sizeof(bin), "%s/bin", tmp);
     snprintf(home, sizeof(home), "%s/home", tmp);
     snprintf(curl_p, sizeof(curl_p), "%s/curl", bin);
@@ -149,12 +153,15 @@ static void test_dictionary(void) {
     CHECK(mkdir(bin, 0700) == 0);
     CHECK(mkdir(home, 0700) == 0);
 
-    char script[4096];
+    char script[5120];
     snprintf(script, sizeof(script),
         "#!/bin/sh\n"
         "for last; do :; done\n"
         "printf '%%s\\n' \"$last\" >> '%s'\n"
         "case \"$last\" in\n"
+        "  https://fr.wiktionary.org/*titles=caf%%C3%%A9*)\n"
+        "    printf '%%s' '{\"extract\":\"== Français ==\\n=== Étymologie ===\\nDe l’italien.\\n=== Nom commun ===\\ncafé \\\\ka.fe\\\\ masculin\\n\\nBoisson chaude.\\nUn exemple.\\n==== Synonymes ====\\nexpresso (Familier)\\n== Anglais ==\\n=== Nom commun ===\\ncoffee \\\\xx\\\\\\nOther meaning.\"}'\n"
+        "    ;;\n"
         "  *dictionaryapi.dev*/ephemeral)\n"
         "    [ -f '%s' ] && exit 22\n"
         "    printf '[{\"word\":\"ephemeral\",\"phonetic\":\"/x/\",\"meanings\":[{\"partOfSpeech\":\"adjective\",\"definitions\":[{\"definition\":\"Lasting for a very short time.\"}]}]}]'\n"
@@ -208,6 +215,7 @@ static void test_dictionary(void) {
     snprintf(new_path, sizeof(new_path), "%s:%s", bin, saved_path);
     CHECK(setenv("PATH", new_path, 1) == 0);
     CHECK(setenv("HOME", home, 1) == 0);
+    CHECK(setenv("SWITCHBLADE_LANGUAGE", "en", 1) == 0);
 
     char out[65536];
     char cached[65536];
@@ -261,6 +269,23 @@ static void test_dictionary(void) {
     dict_req_and_read(cafe_up, out, sizeof(out));
     CHECK(strstr(out, "HEAD\tcaf\xC3\xA9\t") != NULL);
     CHECK(strstr(out, "A coffee shop.") != NULL);
+
+    // The local preview must not reuse an English entry when French is selected.
+    CHECK(setenv("SWITCHBLADE_LANGUAGE", "fr-CA", 1) == 0);
+    CHECK(switchblade_mac_dict_lookup((const uint8_t *)cafe_up, strlen(cafe_up), (uint8_t *)cached, sizeof(cached)) == 0);
+    dict_req_and_read(cafe_up, out, sizeof(out));
+    CHECK(strstr(out, "DICT_V1\tOK\tWiktionnaire\n") != NULL);
+    CHECK(strstr(out, "DEF\t1\t0\t\tBoisson chaude.\t") != NULL);
+    CHECK(strstr(out, "ETYM\t\tDe l’italien.\n") != NULL);
+    CHECK(strstr(out, "SYN\t0\t1\t\texpresso\n") != NULL);
+    CHECK(!strstr(out, "Other meaning") && !strstr(out, "Un exemple"));
+    CHECK(switchblade_mac_dict_lookup((const uint8_t *)cafe_up, strlen(cafe_up), (uint8_t *)cached, sizeof(cached)) > 0);
+    CHECK(!strcmp(cached, out));
+    dict_req_and_read("fronly", out, sizeof(out));
+    CHECK(strstr(out, "DICT_V1\tMISS\tWiktionnaire\n") != NULL);
+    CHECK(setenv("SWITCHBLADE_LANGUAGE", "en", 1) == 0);
+    CHECK(switchblade_mac_dict_lookup((const uint8_t *)cafe_up, strlen(cafe_up), (uint8_t *)cached, sizeof(cached)) > 0);
+    CHECK(strstr(cached, "A coffee shop.") != NULL);
 
     // #157: invalid UTF-8 and path separators are refused AND invalidate an in-flight request.
     int prev = dict_ready_count();

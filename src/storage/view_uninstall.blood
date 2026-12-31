@@ -24,22 +24,28 @@ priv fn uninstall_hit(u: UninstallState, px: f32, py: f32, sy: f32) -> Option<u6
     if hit_test_rect(uninstall_rect(lv, sy, i), 0.0, px, py) { .Some(i) } else { .None }
 }
 
-priv fn uninstall_summary(u: UninstallState) -> str {
+priv fn uninstall_summary(u: UninstallState, french: bool = false) -> str {
     let (n, bytes) = u.checked_stats()
-    if n == 0 { "" } else if u.zap { "≈ ${uninstall_format_bytes(bytes)} + data" } else { "≈ ${uninstall_format_bytes(bytes)}" }
+    if n == 0 { "" }
+    else if u.zap { tr(french, "≈ ${uninstall_format_bytes(bytes)} + data", "≈ ${uninstall_format_bytes(bytes, true)} + données") }
+    else { tr(french, "≈ ${uninstall_format_bytes(bytes)}", "≈ ${uninstall_format_bytes(bytes, true)}") }
 }
 
-priv fn uninstall_detail(u: UninstallState) -> str {
+priv fn uninstall_detail(u: UninstallState, french: bool = false) -> str {
     if u.status is UninstallStatus.Working {
-        if u.is_running { "Save any unsaved work in the app. Removal starts only after it quits." }
-        else { "Removing selected items. Going back won’t cancel removal." }
+        if u.is_running { tr(french, "Save any unsaved work in the app. Removal starts only after it quits.", "Enregistrez votre travail dans l’app. La suppression commence seulement après sa fermeture.") }
+        else { tr(french, "Removing selected items. Going back won’t cancel removal.", "Suppression des éléments sélectionnés. Revenir en arrière n’annule pas la suppression.") }
     } else if u.zap {
-        "Homebrew --zap permanently removes the cask and may delete data outside this list. This can’t be undone."
+        tr(french, "Homebrew --zap permanently removes the cask and may delete data outside this list. This can’t be undone.", "Homebrew --zap supprime définitivement le cask et peut effacer des données hors de cette liste. C’est irréversible.")
     } else if u.uses_brew() {
-        let extra = if u.shared { "Shared files aren’t listed." } else { "Other checked items go to Trash." }
-        "Homebrew permanently removes the cask and may run uninstall steps. $extra"
+        let extra = if u.shared {
+            tr(french, "Shared files aren’t listed.", "Les fichiers partagés ne sont pas listés.")
+        } else {
+            tr(french, "Other checked items go to Trash.", "Les autres éléments cochés vont à la corbeille.")
+        }
+        tr(french, "Homebrew permanently removes the cask and may run uninstall steps. $extra", "Homebrew supprime définitivement le cask et peut exécuter des étapes de désinstallation. $extra")
     } else if u.shared {
-        "Another copy is installed. Shared files aren’t listed."
+        tr(french, "Another copy is installed. Shared files aren’t listed.", "Une autre copie est installée. Les fichiers partagés ne sont pas listés.")
     } else { "" }
 }
 
@@ -55,28 +61,43 @@ priv fn uninstall_commit_label(u: UninstallState) -> str {
     uninstall_commit_label_for(u, Platform.MacOS)
 }
 
-priv fn uninstall_row_label(u: UninstallState, i: u64, item: UninstallItem) -> str {
+priv fn uninstall_row_label(u: UninstallState, i: u64, item: UninstallItem, french: bool = false) -> str {
     if i == 0 && u.cask.len() > 0 { return "${item.display_path}  ·  ${u.cask}" }
-    if item.agent { std.text.replace(item.display_path, "~/Library/LaunchAgents/", "Disable at next sign-in  ·  ") }
-    else { item.display_path.clone() }
+    if item.kind == "Homebrew" && item.display_path.starts_with("Deep Clean") {
+        return tr(french, "Deep Clean  ·  Permanently delete cask data", "Nettoyage à fond  ·  Supprimer définitivement les données du cask")
+    }
+    if item.agent {
+        std.text.replace(item.display_path, "~/Library/LaunchAgents/", tr(french, "Disable at next sign-in  ·  ", "Désactiver à la prochaine connexion  ·  "))
+    } else { item.display_path.clone() }
 }
 
-priv fn uninstall_row_kind(u: UninstallState, i: u64, item: UninstallItem, platform: Platform) -> str {
-    if i == 0 && u.cask.len() > 0 { return "Homebrew cask" }
-    if platform.is_windows() {
-        return match item.kind {
+priv fn uninstall_row_kind(u: UninstallState, i: u64, item: UninstallItem, platform: Platform, french: bool = false) -> str {
+    if i == 0 && u.cask.len() > 0 { return tr(french, "Homebrew cask", "Cask Homebrew") }
+    let kind = if platform.is_windows() {
+        match item.kind {
             "App Support" => "App data"
             "Preferences" => "Settings"
             "Login item" => "Startup app"
             "Background item" => "Background task"
             _ => item.kind.clone()
         }
+    } else { item.kind.clone() }
+    match kind {
+        "App Support" | "App data" => tr(french, kind, "Données de l’app")
+        "Preferences" | "Settings" => tr(french, kind, "Réglages")
+        "Login item" | "Startup app" => tr(french, kind, "Élément d’ouverture")
+        "Background item" | "Background task" => tr(french, kind, "Tâche d’arrière-plan")
+        _ => kind.clone()
     }
-    item.kind.clone()
 }
 
-priv fn uninstall_row_size(u: UninstallState, i: u64, item: UninstallItem) -> str {
-    if u.can_zap && i == 1 { "Optional" } else { uninstall_format_bytes(item.size_bytes) }
+priv fn uninstall_row_size(u: UninstallState, i: u64, item: UninstallItem, french: bool = false) -> str {
+    if u.can_zap && i == 1 { tr(french, "Optional", "Facultatif") } else { uninstall_format_bytes(item.size_bytes, french) }
+}
+
+priv fn uninstall_note(u: UninstallState, french: bool) -> str {
+    if u.note == "Scan again with ⌘R or go back to Search." { return tr(french, u.note, "Relancez avec ⌘R ou revenez à la recherche.") }
+    u.note.clone()
 }
 
 priv fn uninstall_draw_row(mut vs: LauncherViewState, st: LauncherState, r: ui.Rect, i: u64, clip: ui.Rect) needs { TextMeasure } {
@@ -97,11 +118,11 @@ priv fn uninstall_draw_row(mut vs: LauncherViewState, st: LauncherState, r: ui.R
     let type_r = size_r.offset(-126.0, 0.0).with_w(126.0 - PAD_INNER)
     let path_r = ui.Rect.new(ROW_TEXT_X, ty, type_r.x - ROW_TEXT_X - PAD_INNER, 20.0)
     let weight: u8 = if i == 0 || deep { 1 } else { 0 }
-    let label = view_fit_text(uninstall_row_label(u, i, item), path_r.w, TYPE_LABEL, weight.to_u64())
+    let label = view_fit_text(uninstall_row_label(u, i, item, vs.french), path_r.w, TYPE_LABEL, weight.to_u64())
     view_text(mut vs, path_r, clip, label, size: TYPE_LABEL, weight: weight,
         ink: if deep && u.zap { Ink.Danger } else if selected { Ink.Title } else { Ink.Text })
-    view_text(mut vs, type_r, clip, uninstall_row_kind(u, i, item, st.platform), size: TYPE_LABEL, ink: Ink.Quiet)
-    let size = uninstall_row_size(u, i, item)
+    view_text(mut vs, type_r, clip, uninstall_row_kind(u, i, item, st.platform, vs.french), size: TYPE_LABEL, ink: Ink.Quiet)
+    let size = uninstall_row_size(u, i, item, vs.french)
     let width = std.num.min(size_r.w, view_text_w(size, TYPE_LABEL, WEIGHT_TABULAR.to_u64()).ceil() + 1.0)
     view_text(mut vs, size_r.offset(size_r.w - width, 0.0).with_w(width), clip, size, size: TYPE_LABEL, weight: WEIGHT_TABULAR, ink: Ink.Quiet)
 }
@@ -110,20 +131,23 @@ priv fn uninstall_detail_rect() -> ui.Rect {
     ui.Rect.new(SPINE_X, LIST_BOTTOM - ROW_H, PANEL_W - SPINE_X * 2.0, 22.0)
 }
 
-priv fn uninstall_empty_title(u: UninstallState) -> str {
-    if u.status is UninstallStatus.Scanning { "Scanning for related files" } else if u.status is UninstallStatus.Failed { "Review needed" } else { "No removable items" }
+priv fn uninstall_empty_title(u: UninstallState, french: bool = false) -> str {
+    if u.status is UninstallStatus.Scanning { tr(french, "Scanning for related files", "Recherche des fichiers associés") }
+    else if u.status is UninstallStatus.Failed { tr(french, "Review needed", "Vérification requise") }
+    else { tr(french, "No removable items", "Aucun élément supprimable") }
 }
 
 priv fn render_uninstall_view(mut vs: LauncherViewState, st: LauncherState, sy: f32, clip: ui.Rect) needs { TextMeasure } {
     let u = st.live.uninstall
     view_emit_back_btn(mut vs, clip)
-    let title = view_fit_text("Uninstall ${u.app_name}", UNINSTALL_HEADER.w - 150.0, TYPE_HEADLINE, 1)
+    let title_text = tr(vs.french, "Uninstall ${u.app_name}", "Désinstaller ${u.app_name}")
+    let title = view_fit_text(title_text, UNINSTALL_HEADER.w - 150.0, TYPE_HEADLINE, 1)
     view_text(mut vs, UNINSTALL_HEADER.with_w(UNINSTALL_HEADER.w - 150.0), clip, title, size: TYPE_HEADLINE, weight: 1, ink: Ink.Title)
     let hints: Vec<FooterHint> = []
     if u.items.len() == 0 {
-        view_emit_empty_state(mut vs, EmptyState { symbol: if u.status is UninstallStatus.Scanning { "magnifyingglass" } else { "exclamationmark.triangle" }, headline: uninstall_empty_title(u), message: u.note.clone() }, clip)
+        view_emit_empty_state(mut vs, EmptyState { symbol: if u.status is UninstallStatus.Scanning { "magnifyingglass" } else { "exclamationmark.triangle" }, headline: uninstall_empty_title(u, vs.french), message: uninstall_note(u, vs.french) }, clip)
     } else {
-        view_text(mut vs, UNINSTALL_HEADER, clip, uninstall_summary(u), size: TYPE_UI, weight: WEIGHT_TABULAR, align: 2, ink: Ink.Quiet)
+        view_text(mut vs, UNINSTALL_HEADER, clip, uninstall_summary(u, vs.french), size: TYPE_UI, weight: WEIGHT_TABULAR, align: 2, ink: Ink.Quiet)
         let lv = uninstall_viewport(u)
         let list_clip = lv.clip(sy, 0.0, PANEL_W)
         for i: u64 in lv.first_row(sy)..lv.end_row(sy) {
@@ -131,7 +155,7 @@ priv fn render_uninstall_view(mut vs: LauncherViewState, st: LauncherState, sy: 
         }
         view_emit_list_scrollbar(mut vs, lv, PANEL_W - SCROLLBAR_X_INSET, sy, vs.sb_alpha, clip)
         if uninstall_has_detail(u) {
-            view_text(mut vs, uninstall_detail_rect(), clip, uninstall_detail(u), size: TYPE_UI, ink: if u.uses_brew() { Ink.Danger } else { Ink.Quiet })
+            view_text(mut vs, uninstall_detail_rect(), clip, uninstall_detail(u, vs.french), size: TYPE_UI, ink: if u.uses_brew() { Ink.Danger } else { Ink.Quiet })
         }
         if u.status is UninstallStatus.Ready {
             hints.push(FooterHint { label: "Toggle", keys: ["Space"] })
@@ -142,7 +166,7 @@ priv fn render_uninstall_view(mut vs: LauncherViewState, st: LauncherState, sy: 
         hints.push(FooterHint { label: "Scan Again", keys: ["⌘", "R"], primary: true })
     }
     hints.push(footer_actions_hint())
-    view_emit_footer(mut vs, FooterLeft { symbol: "trash", label: "Uninstall" }, st.overlay.toast, hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "trash", label: vs.pack.ui(vs.french, "Uninstall", "Désinstaller") }, st.overlay.toast, hints, clip)
 }
 
 priv fn ui_emit_uninstall(st: LauncherState, vs: LauncherViewState, crisp: ui.Rect, mut els: Vec<UiElement>) {
@@ -150,21 +174,21 @@ priv fn ui_emit_uninstall(st: LauncherState, vs: LauncherViewState, crisp: ui.Re
     let lv = uninstall_viewport(u)
     for i: u64 in 0..lv.count {
         let item = u.row(i)
-        let row = UiElement.list_row(i, uninstall_row_label(u, i, item), uninstall_rect(lv, st.scroll_y, i), crisp, i == st.selected, vs.hover_row,
-            role: UiRole.Switch, subtitle: uninstall_row_kind(u, i, item, st.platform), value: uninstall_row_size(u, i, item), checked: .Some(item.checked))
+        let row = UiElement.list_row(i, uninstall_row_label(u, i, item, st.french), uninstall_rect(lv, st.scroll_y, i), crisp, i == st.selected, vs.hover_row,
+            role: UiRole.Switch, subtitle: uninstall_row_kind(u, i, item, st.platform, st.french), value: uninstall_row_size(u, i, item, st.french), checked: .Some(item.checked))
         row.disabled = !(u.status is UninstallStatus.Ready)
         els.push(row)
     }
     let no_hit: Option<bool> = .Some(false)
-    els.push(UiElement { ref_id: "uninstall:title", role: UiRole.Widget, label: "Uninstall ${u.app_name}", value: uninstall_summary(u), rect: UNINSTALL_HEADER, interactive_override: no_hit })
+    els.push(UiElement { ref_id: "uninstall:title", role: UiRole.Widget, label: tr(st.french, "Uninstall ${u.app_name}", "Désinstaller ${u.app_name}"), value: uninstall_summary(u, st.french), rect: UNINSTALL_HEADER, interactive_override: no_hit })
     if lv.count > 0 && uninstall_has_detail(u) {
-        els.push(UiElement { ref_id: "uninstall:detail", role: UiRole.Widget, label: uninstall_detail(u), rect: uninstall_detail_rect(), interactive_override: no_hit })
+        els.push(UiElement { ref_id: "uninstall:detail", role: UiRole.Widget, label: uninstall_detail(u, st.french), rect: uninstall_detail_rect(), interactive_override: no_hit })
     }
     if lv.count == 0 {
-        els.push(UiElement { ref_id: "uninstall:status", role: UiRole.EmptyState, label: uninstall_empty_title(u), subtitle: u.note.clone(), rect: ui.Rect.new(SPINE_X, lv.top, PANEL_W - SPINE_X * 2.0, lv.h) })
+        els.push(UiElement { ref_id: "uninstall:status", role: UiRole.EmptyState, label: uninstall_empty_title(u, st.french), subtitle: uninstall_note(u, st.french), rect: ui.Rect.new(SPINE_X, lv.top, PANEL_W - SPINE_X * 2.0, lv.h) })
     }
     if !st.overlay.actions.open {
-        els.push(UiElement { ref_id: "chrome:back", role: UiRole.Button, label: "Back", shortcut: "Escape", rect: BACK_BTN_RECT.inset(-6.0) })
+        els.push(UiElement { ref_id: "chrome:back", role: UiRole.Button, label: st.pack.ui(st.french, "Back", "Retour"), shortcut: "Escape", rect: BACK_BTN_RECT.inset(-6.0) })
         for h in vs.footer_hits {
             let (id, shortcut) = match h.label {
                 "Actions" => ("chrome:actions_btn", "Cmd+K")
@@ -172,7 +196,7 @@ priv fn ui_emit_uninstall(st: LauncherState, vs: LauncherViewState, crisp: ui.Re
                 "Scan Again" => ("uninstall:scan", "Cmd+R")
                 _ => ("uninstall:confirm", "Cmd+Enter")
             }
-            els.push(UiElement { ref_id: id, role: UiRole.Button, label: h.label.clone(), shortcut, rect: h.rect })
+            els.push(UiElement { ref_id: id, role: UiRole.Button, label: st.pack.label(footer_caption(st.french, h.label)), shortcut, rect: h.rect })
         }
     }
 }

@@ -5,6 +5,11 @@ namespace switchblade
 priv const SCREENSHOT_ENTRY_SENTINEL: u32 = 0xffff_ffffu32
 priv const SCREENSHOTS_PILL_TITLE: str = "Screenshots"
 priv const SCREENSHOTS_PILL_SYMBOL: str = "photo.on.rectangle"
+
+/// Localized scope pill title; the constant stays the internal identifier.
+priv fn screenshots_pill_title(french: bool) -> str {
+    tr(french, SCREENSHOTS_PILL_TITLE, "Captures d’écran")
+}
 priv const SCREENSHOTS_DEBOUNCE_NS: u64 = 150_000_000
 priv const SCREENSHOTS_POLL_WAIT_MS: u64 = 100
 priv const SCREENSHOTS_MIN_REMOTE_LEN: u64 = 2
@@ -103,39 +108,29 @@ priv fn ss_shorten_dir(path: str, home: str) -> str {
     }
 }
 
-priv fn ss_format_age(mtime_s: u64, now_s: i64) -> str {
+priv fn ss_format_age(mtime_s: u64, now_s: i64, french: bool) -> str {
     if mtime_s == 0 || now_s <= 0 { return "" }
     let now_u = now_s.to_u64()
-    if mtime_s >= now_u { return "Just now" }
+    if mtime_s >= now_u { return tr(french, "Just now", "À l’instant") }
     let diff = now_u - mtime_s
-    if diff < 60 { "Just now" }
-    else if diff < 3600 { "${diff / 60}m ago" }
-    else if diff < 86400 { "${diff / 3600}h ago" }
-    else if diff < 86400 * 30 { "${diff / 86400}d ago" }
-    else { "${diff / (86400 * 30)}mo ago" }
-}
-
-priv fn ss_format_bytes(sz: u64) -> str {
-    if sz == 0 { "" }
-    else if sz < 1024 { "${sz} B" }
-    else if sz < 1024 * 1024 { "${(sz + 512) / 1024} KB" }
-    else {
-        let tenths = (sz * 10 + 524288) / (1024 * 1024)
-        "${tenths / 10}.${tenths % 10} MB"
-    }
+    if diff < 60 { tr(french, "Just now", "À l’instant") }
+    else if diff < 3600 { tr(french, "${diff / 60}m ago", "il y a ${diff / 60} min") }
+    else if diff < 86400 { tr(french, "${diff / 3600}h ago", "il y a ${diff / 3600} h") }
+    else if diff < 86400 * 30 { tr(french, "${diff / 86400}d ago", "il y a ${diff / 86400} j") }
+    else { tr(french, "${diff / (86400 * 30)}mo ago", "il y a ${diff / (86400 * 30)} mois") }
 }
 
 /// Format a compact subtitle: `~/Desktop · 12m ago · 2560×1440` (omits missing fields).
-priv fn screenshot_subtitle(item: ScreenshotItem, home: str, now_s: i64) -> str {
+priv fn screenshot_subtitle(item: ScreenshotItem, home: str, now_s: i64, french: bool) -> str {
     let parts: Vec<str> = []
     let dir = ss_shorten_dir(item.path, home)
     if dir.len() > 0 { parts.push(dir) }
-    let age = ss_format_age(item.mtime_s, now_s)
+    let age = ss_format_age(item.mtime_s, now_s, french)
     if age.len() > 0 { parts.push(age) }
     if item.width > 0 && item.height > 0 {
         parts.push("${item.width}×${item.height}")
     } else {
-        let sz = ss_format_bytes(item.size_bytes)
+        let sz = if item.size_bytes == 0 { "" } else { file_size_label(item.size_bytes, french) }
         if sz.len() > 0 { parts.push(sz) }
     }
     std.text.join(parts, " · ")
@@ -244,12 +239,12 @@ priv fn screenshots_demo_items(now_s: i64) -> Vec<ScreenshotItem> {
     ]
 }
 
-priv fn ss_row_from_item(item: ScreenshotItem, home: str, now_s: i64, hl: u64, is_text_match: bool) -> DisplayRow {
+priv fn ss_row_from_item(item: ScreenshotItem, home: str, now_s: i64, hl: u64, is_text_match: bool, french: bool) -> DisplayRow {
     DisplayRow {
         kind: DisplayRowKind.Entry,
         title: item.name.clone(),
-        subtitle: screenshot_subtitle(item, home, now_s),
-        kind_label: if is_text_match { "Text match" } else { "Screenshot" },
+        subtitle: screenshot_subtitle(item, home, now_s, french),
+        kind_label: if is_text_match { tr(french, "Text match", "Correspondance texte") } else { tr(french, "Screenshot", "Capture d’écran") },
         copy_text: item.path.clone(),
         uri_key: "",
         hl_mask64: hl,
@@ -279,13 +274,13 @@ priv fn ss_score_item(item: ScreenshotItem, terms: Vec<str>, allow_demo_text: bo
 
 /// Build display rows for the Screenshots scope: recent first when empty, or ranked name matches
 /// followed by deduplicated Spotlight metadata hits tagged `Text match`.
-priv fn screenshots_build_rows(s: ScreenshotsState, query: str, home: str, now_s: i64, limit: u64, allow_demo_text: bool) -> Vec<DisplayRow> {
+priv fn screenshots_build_rows(s: ScreenshotsState, query: str, home: str, now_s: i64, limit: u64, allow_demo_text: bool, french: bool) -> Vec<DisplayRow> {
     let q_trim = std.text.trim(query)
     let out: Vec<DisplayRow> = []
     if q_trim.len() == 0 {
         let n = std.num.min(s.recent.len(), limit)
         for i: u64 in 0..n {
-            out.push(ss_row_from_item(s.recent[i], home, now_s, 0, false))
+            out.push(ss_row_from_item(s.recent[i], home, now_s, 0, false, french))
         }
         return out
     }
@@ -305,7 +300,7 @@ priv fn screenshots_build_rows(s: ScreenshotsState, query: str, home: str, now_s
         if out.len() >= limit { return out }
         let it = s.recent[hit.item_idx]
         seen.insert(it.path.clone(), true)
-        out.push(ss_row_from_item(it, home, now_s, hit.hl_mask64, hit.is_text_match))
+        out.push(ss_row_from_item(it, home, now_s, hit.hl_mask64, hit.is_text_match, french))
     }
     if std.text.lower(q_trim) == std.text.lower(s.remote_query) {
         for it in s.remote {
@@ -313,24 +308,24 @@ priv fn screenshots_build_rows(s: ScreenshotsState, query: str, home: str, now_s
             if seen.contains_str(it.path) { continue }
             seen.insert(it.path.clone(), true)
             let is_txt = ss_score_item(it, terms, false) is .None
-            out.push(ss_row_from_item(it, home, now_s, 0, is_txt))
+            out.push(ss_row_from_item(it, home, now_s, 0, is_txt, french))
         }
     }
     out
 }
 
 /// Honest empty-state copy for loading, unavailable Spotlight, empty query, or no matches.
-priv fn screenshots_empty_state(s: ScreenshotsState, query: str) -> EmptyState {
+priv fn screenshots_empty_state_lang(s: ScreenshotsState, query: str, french: bool) -> EmptyState {
     let q_trim = std.text.trim(query)
     if s.in_flight && s.recent.len() == 0 && !s.loaded_recent {
-        EmptyState { symbol: SCREENSHOTS_PILL_SYMBOL, headline: "Searching screenshots…", message: "Reading recent captures from Spotlight" }
+        EmptyState { symbol: SCREENSHOTS_PILL_SYMBOL, headline: tr(french, "Searching screenshots…", "Recherche de captures d’écran…"), message: tr(french, "Reading recent captures from Spotlight", "Lecture des captures récentes depuis Spotlight") }
     } else if s.unavailable && s.recent.len() == 0 {
-        EmptyState { symbol: "exclamationmark.magnifyingglass", headline: "Spotlight unavailable", message: "Enable Spotlight indexing to search screenshots on disk" }
+        EmptyState { symbol: "exclamationmark.magnifyingglass", headline: tr(french, "Spotlight unavailable", "Spotlight indisponible"), message: tr(french, "Enable Spotlight indexing to search screenshots on disk", "Activez l’indexation Spotlight pour rechercher les captures sur le disque") }
     } else if q_trim.len() > 0 {
         let q_disp = if q_trim.len() <= 36 { q_trim } else { "${q_trim[0..utf8_floor(q_trim, 35)]}…" }
-        let msg = if s.in_flight || s.due_ns > 0 { "Searching Spotlight text and filenames…" } else { "Try another filename or visible word (⌘R to refresh)" }
-        EmptyState { symbol: "magnifyingglass", headline: "No screenshots for “$q_disp”", message: msg }
+        let msg = if s.in_flight || s.due_ns > 0 { tr(french, "Searching Spotlight text and filenames…", "Recherche dans le texte Spotlight et les noms de fichiers…") } else { tr(french, "Try another filename or visible word (⌘R to refresh)", "Essayez un autre nom de fichier ou un mot visible (⌘R pour actualiser)") }
+        EmptyState { symbol: "magnifyingglass", headline: tr(french, "No screenshots for “$q_disp”", "Aucune capture pour « $q_disp »"), message: msg }
     } else {
-        EmptyState { symbol: SCREENSHOTS_PILL_SYMBOL, headline: "No screenshots found", message: "macOS screenshots indexed by Spotlight appear here" }
+        EmptyState { symbol: SCREENSHOTS_PILL_SYMBOL, headline: tr(french, "No screenshots found", "Aucune capture d’écran trouvée"), message: tr(french, "macOS screenshots indexed by Spotlight appear here", "Les captures macOS indexées par Spotlight apparaissent ici") }
     }
 }

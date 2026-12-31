@@ -43,7 +43,7 @@ priv fn weather_header_reserved_w(custom_city: bool) -> f32 {
 
 priv fn weather_header(mut vs: LauncherViewState, w: WeatherState, clip: ui.Rect, query: str, query_w: f32, input: SearchInputOptions) {
     let custom_city = w.query_city.len() > 0
-    view_emit_mode_header(mut vs, query, query_w, "Search for a city…", weather_header_reserved_w(custom_city), input, clip)
+    view_emit_mode_header(mut vs, query, query_w, vs.pack.ui(vs.french, "Search for a city…", "Rechercher une ville…"), weather_header_reserved_w(custom_city), input, clip)
     if custom_city && !vs.actions_open && !vs.card_open {
         let r = weather_location_btn_rect()
         let hov = view_track_hover(mut vs, r)
@@ -68,24 +68,25 @@ priv fn weather_details(mut vs: LauncherViewState, w: WeatherState, r: WeatherRe
         let n = weather_round_x10(v)
         vs.weather_rolls.apparent.update(n.abs().to_u64(), now, snap, .Reading)
         let roll = vs.weather_rolls.apparent
-        weather_fact(mut vs, 0, "Feels like", n, roll, "°", now, clip)
+        weather_fact(mut vs, 0, vs.pack.ui(vs.french, "Feels like", "Ressenti"), n, roll, "°", now, clip)
     } else {
         let n = r.precip.to_i64()
         vs.weather_rolls.apparent.update(n.to_u64(), now, snap, .Reading)
         let roll = vs.weather_rolls.apparent
-        weather_fact(mut vs, 0, "Precipitation", n, roll, "%", now, clip)
+        weather_fact(mut vs, 0, vs.pack.ui(vs.french, "Precipitation", "Précipitations"), n, roll, tr(vs.french, "%", " %"), now, clip)
     }
     if r.humidity is .Some(v) {
         vs.weather_rolls.humidity.update(v.to_u64(), now, snap, .Reading)
         let roll = vs.weather_rolls.humidity
-        weather_fact(mut vs, 1, "Humidity", v.to_i64(), roll, "%", now, clip)
+        weather_fact(mut vs, 1, vs.pack.ui(vs.french, "Humidity", "Humidité"), v.to_i64(), roll, tr(vs.french, "%", " %"), now, clip)
     }
     if r.wind is .Some(v) {
         let speed = weather_round_x10(v)
         let units = if w.units is WeatherUnits.Imperial { "mph" } else { "km/h" }
         vs.weather_rolls.wind.update(speed.abs().to_u64(), now, snap, .Reading)
         let roll = vs.weather_rolls.wind
-        weather_fact(mut vs, 2, "Wind", speed, roll, " $units ${weather_wind_cardinal(r.direction)}", now, clip)
+        let card = weather_wind_cardinal_lang(r.direction, vs.french)
+        weather_fact(mut vs, 2, vs.pack.ui(vs.french, "Wind", "Vent"), speed, roll, " $units $card", now, clip)
     }
 }
 
@@ -152,7 +153,7 @@ priv fn view_landscape(mut vs: LauncherViewState, w: WeatherState, s: WeatherSce
         view_emit_icon(mut vs, ui.Rect.new(mid_x + cw + 5.0, WX_ROW_A_Y + 4.5, 10.5, 10.5), clip, "location.fill", ICON_SF_SYMBOL, 1, 9.5, IconTint.Role { ink: Ink.Quiet, state: State.Rest })
     }
 
-    let (desc, _, _) = weather_cond_info(r.code, r.day)
+    let (desc, _, _) = weather_cond_info_lang(r.code, r.day, vs.french, vs.pack)
     let caption = ui.Rect.new(mid_x, WX_ROW_A_Y + WX_ROW_PITCH, mid_w, 18.0)
     let fade = vs.fade
     let opacity: f32 = 1.0
@@ -160,7 +161,7 @@ priv fn view_landscape(mut vs: LauncherViewState, w: WeatherState, s: WeatherSce
         let alpha = vs.weather_rolls.focus[i]
         if i == hour || alpha == 0.0 { continue }
         let old = weather_reading(w, i)
-        let (prior, _, _) = weather_cond_info(old.code, old.day)
+        let (prior, _, _) = weather_cond_info_lang(old.code, old.day, vs.french, vs.pack)
         if prior == desc { continue }
         vs.fade = fade * alpha
         view_text(mut vs, caption, clip, prior, size: TYPE_LABEL, ink: Ink.Text, state: State.Rest)
@@ -173,7 +174,9 @@ priv fn view_landscape(mut vs: LauncherViewState, w: WeatherState, s: WeatherSce
     if w.daily.len() > 0 {
         let hi = weather_fmt_deg(weather_round_x10(w.daily[0].hi_x10))
         let lo = weather_fmt_deg(weather_round_x10(w.daily[0].lo_x10))
-        view_text(mut vs, ui.Rect.new(mid_x, WX_ROW_A_Y + WX_ROW_PITCH * 2.0, mid_w, 18.0), clip, "H $hi  L $lo", size: TYPE_LABEL, weight: WEIGHT_TABULAR, ink: Ink.Quiet)
+        let hi_k = vs.pack.ui(vs.french, "H", "Max")
+        let lo_k = vs.pack.ui(vs.french, "L", "Min")
+        view_text(mut vs, ui.Rect.new(mid_x, WX_ROW_A_Y + WX_ROW_PITCH * 2.0, mid_w, 18.0), clip, "$hi_k $hi  $lo_k $lo", size: TYPE_LABEL, weight: WEIGHT_TABULAR, ink: Ink.Quiet)
     }
 
     weather_details(mut vs, w, r, clip, now, snap)

@@ -354,3 +354,38 @@ test "Windows self-protection, renamed explorer.lnk Quit All guard, and uninstal
         assert !(r.app_lifecycle is .Some(AppLifecycleVerb.Uninstall))
     }
 }
+
+test "French quit feedback localizes pending, absent, refusal, timeout and verified exit" {
+    provide { std.sys.Host, AppTest } {
+        let host = HostHandle { raw: 0 }
+        let vs = LauncherViewState.new()
+        let pending = quit_fixture()
+        pending.french = true
+        let prow = pending.rows[0].clone()
+        app_request_quit(mut pending, mut vs, host, prow, AppLifecycleVerb.Quit, 0)
+        app_quit_tick(mut pending, mut vs, host, QUIT_PENDING_NS)
+        assert pending.overlay.toast == "Fermeture de Safari…"
+        for status in [QuitStatus.Refused, QuitStatus.Failed, QuitStatus.Running] {
+            let st = quit_fixture()
+            st.french = true
+            let row = st.rows[0].clone()
+            app_request_quit(mut st, mut vs, host, row, AppLifecycleVerb.Quit, 0)
+            app_observe_quit(mut st, mut vs, host, status, QUIT_TIMEOUT_NS)
+            if status is QuitStatus.Refused { assert st.overlay.toast == "Demande « Quitter » pour Safari refusée" }
+            if status is QuitStatus.Failed { assert st.overlay.toast == "Impossible de vérifier la fermeture de Safari" }
+            if status is QuitStatus.Running { assert st.overlay.toast == "Délai dépassé pour « Quitter » — Safari est toujours en cours d’exécution" }
+        }
+        let absent = quit_fixture()
+        absent.french = true
+        let arow = absent.rows[0].clone()
+        app_request_quit(mut absent, mut vs, host, arow, AppLifecycleVerb.Quit, 0)
+        app_observe_quit(mut absent, mut vs, host, QuitStatus.Absent, 0)
+        assert absent.overlay.toast == "Safari n’est pas en cours d’exécution"
+        let exited = quit_fixture()
+        exited.french = true
+        let erow = exited.rows[0].clone()
+        app_request_quit(mut exited, mut vs, host, erow, AppLifecycleVerb.Quit, 0)
+        app_observe_quit(mut exited, mut vs, host, QuitStatus.Exited, 0)
+        assert exited.overlay.toast == "Safari fermée"
+    }
+}

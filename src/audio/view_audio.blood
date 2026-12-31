@@ -36,8 +36,8 @@ priv fn audio_volume_fraction(px: f32) -> f32 {
 
 /// The device list under the volume strip as the view draws, hit-tests, scrolls and steps it:
 /// sectioned by direction at rest, flat while `query` filters it.
-priv fn audio_viewport(a: AudioState, query: str) -> ListViewport {
-    ListViewport { top: AUDIO_LIST_TOP, h: LIST_BOTTOM - AUDIO_LIST_TOP, row_h: ROW_H, count: a.filtered.len(), sections: AudioState.sections(a, query) }
+priv fn audio_viewport(a: AudioState, query: str, french: bool = false) -> ListViewport {
+    ListViewport { top: AUDIO_LIST_TOP, h: LIST_BOTTOM - AUDIO_LIST_TOP, row_h: ROW_H, count: a.filtered.len(), sections: AudioState.sections(a, query, french) }
 }
 
 /// Reset the Audio volume spring when leaving Audio so the next entry snaps cleanly to live OS volume.
@@ -72,19 +72,19 @@ priv fn view_emit_audio_volume(mut vs: LauncherViewState, a: AudioState, f: f32,
     let cy = AUDIO_VOL_Y + AUDIO_VOL_H * 0.5
     let quiet = a.muted || !a.has_volume
     view_emit_icon(mut vs, ui.Rect { x: SPINE_X, y: cy - 9.0, w: 20.0, h: 18.0 }, clip, audio_volume_symbol(a.volume_pct, a.muted), ICON_SF_SYMBOL, 1, 14.0, IconTint.Role { ink: if quiet { Ink.Faint } else { Ink.Text }, state: State.Rest })
-    let tr = audio_volume_track_rect()
-    view_fill(mut vs, tr, clip, AUDIO_TRACK_H * 0.5, view_glass_themed(vs.th, GlassTone.Track))
-    let fill_w = tr.w * clamp_unit(f)
+    let track = audio_volume_track_rect()
+    view_fill(mut vs, track, clip, AUDIO_TRACK_H * 0.5, view_glass_themed(vs.th, GlassTone.Track))
+    let fill_w = track.w * clamp_unit(f)
     if fill_w > 0.5 {
-        view_fill(mut vs, tr.with_w(fill_w), clip, AUDIO_TRACK_H * 0.5, if quiet { view_glass_themed(vs.th, GlassTone.ChipRim) } else { vs.th.ink_color(Ink.Text, State.Rest, 0.72) })
+        view_fill(mut vs, track.with_w(fill_w), clip, AUDIO_TRACK_H * 0.5, if quiet { view_glass_themed(vs.th, GlassTone.ChipRim) } else { vs.th.ink_color(Ink.Text, State.Rest, 0.72) })
     }
     if a.has_volume {
         let hovered = view_track_hover(mut vs, audio_volume_hit_rect())
         let size = if hovered || vs.audio_scrub is .Some { AUDIO_THUMB + 2.0 } else { AUDIO_THUMB }
-        let thumb = ui.Rect.new(tr.x + fill_w - size * 0.5, cy - size * 0.5, size, size)
+        let thumb = ui.Rect.new(track.x + fill_w - size * 0.5, cy - size * 0.5, size, size)
         encode_quad(mut vs.buffers, thumb, clip, 0, 0, size * 0.5, RULE_W, vs.th.ink_color(if quiet { Ink.Quiet } else { Ink.Title }, State.Selected, 1.0), view_glass_themed(vs.th, GlassTone.ChipRim), 0.0, 0.0, 0.0, vs.fade)
     }
-    let label = if a.has_volume || a.muted { AudioState.volume_label(a) } else { "Fixed" }
+    let label = if a.has_volume || a.muted { AudioState.volume_label(a, vs.french) } else { vs.pack.ui(vs.french, "Fixed", "Fixe") }
     view_ink_text(mut vs, ui.Rect { x: PANEL_W - SPINE_X - AUDIO_PCT_W, y: cy - 10.0, w: AUDIO_PCT_W, h: 20.0 }, clip, label, TYPE_LABEL, WEIGHT_TABULAR_MEDIUM, 2, if quiet { Ink.Quiet } else { Ink.Title }, State.Selected)
 }
 
@@ -134,7 +134,7 @@ priv fn render_audio_view(
     t_s: f64,
     full_clip: ui.Rect,
 ) -> bool needs { TextMeasure } {
-    view_emit_mode_header(mut vs, query, query_w_pt, "Search audio devices…", 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
+    view_emit_mode_header(mut vs, query, query_w_pt, vs.pack.ui(vs.french, "Search audio devices…", "Rechercher des périphériques audio…"), 0.0, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
     if !a.has_volume { view_reset_audio_volume(mut vs) }
     let (vol_f, vol_moving) = view_drive_audio_volume(mut vs, a.volume_pct, options, t_s)
     view_emit_audio_volume(mut vs, a, vol_f, full_clip)
@@ -142,15 +142,15 @@ priv fn render_audio_view(
     let cnt = a.filtered.len()
     if cnt == 0 {
         let es = if !a.loaded {
-            EmptyState { symbol: "speaker.wave.2", headline: "Loading audio devices…", message: "Waiting for system audio" }
+            EmptyState { symbol: "speaker.wave.2", headline: vs.pack.ui(vs.french, "Loading audio devices…", "Chargement des périphériques audio…"), message: vs.pack.ui(vs.french, "Waiting for system audio", "En attente de l’audio système") }
         } else if a.devices.len() == 0 {
-            EmptyState { symbol: "speaker.wave.2", headline: "No audio devices", message: "Connect speakers, headphones, or a microphone" }
+            EmptyState { symbol: "speaker.wave.2", headline: vs.pack.ui(vs.french, "No audio devices", "Aucun périphérique audio"), message: vs.pack.ui(vs.french, "Connect speakers, headphones, or a microphone", "Connectez des haut-parleurs, un casque ou un microphone") }
         } else {
-            EmptyState { symbol: "speaker.wave.2", headline: "No matching devices", message: "Try another device name or clear your filter" }
+            EmptyState { symbol: "speaker.wave.2", headline: vs.pack.ui(vs.french, "No matching devices", "Aucun périphérique correspondant"), message: vs.pack.ui(vs.french, "Try another device name or clear your filter", "Essayez un autre nom ou effacez le filtre") }
         }
         view_emit_empty_state(mut vs, es, full_clip)
     } else {
-        let lv = audio_viewport(a, query)
+        let lv = audio_viewport(a, query, vs.french)
         let list_clip = lv.clip(scroll_y, 0.0, PANEL_W)
         view_emit_list_sections(mut vs, lv, scroll_y, list_clip)
         for row_i: u64 in lv.first_row(scroll_y)..lv.end_row(scroll_y) {

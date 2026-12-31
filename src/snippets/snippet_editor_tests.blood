@@ -73,21 +73,21 @@ test "saving needs a name and text, and a one-word keyword no other snippet expa
     let store = SnippetStore.demo()
     let ed = SnippetEditorState {}
     SnippetEditorState.open_from_text(mut ed, store, "ship it")
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Save { keyword: ";ship", name: "ship it", symbol: "", content: "ship it" }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Save { keyword: ";ship", name: "ship it", symbol: "", content: "ship it" }
     ed.name = SnipEdField { text: "  " }
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Refused { field: SnippetField.Name, note: "Give the snippet a name" }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Refused { field: SnippetField.Name, note: "Give the snippet a name" }
     ed.name = SnipEdField { text: "Ship" }
     ed.content = SnipEdField { text: " \n " }
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Refused { field: SnippetField.Content, note: "The snippet has no text" }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Refused { field: SnippetField.Content, note: "The snippet has no text" }
     ed.content = SnipEdField { text: "ship it" }
     ed.keyword = SnipEdField { text: ";ship it" }
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: "A keyword is one word, without spaces" }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: "A keyword is one word, without spaces" }
     ed.keyword = SnipEdField { text: ";DATE" }
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: "\";DATE\" already expands Today's Date" }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: "\";DATE\" already expands Today's Date" }
     ed.keyword = SnipEdField { text: "#comment" }
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Refused { field: SnippetField.Keyword, .. }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Refused { field: SnippetField.Keyword, .. }
     ed.keyword = SnipEdField { text: "" }
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Save { keyword: "", .. }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Save { keyword: "", .. }
 }
 
 test "snippet_edit_verdict trims Unicode whitespace and detects padded keyword collisions" {
@@ -99,21 +99,21 @@ test "snippet_edit_verdict trims Unicode whitespace and detects padded keyword c
         keyword: SnipEdField { text: ";new" },
         content: SnipEdField { text: "Body" },
     }
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Refused { field: SnippetField.Name, note: "Give the snippet a name" }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Refused { field: SnippetField.Name, note: "Give the snippet a name" }
     ed.name = SnipEdField { text: "\u{00a0}#note" }
     ed.keyword = SnipEdField { text: "\u{00a0}" }
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Refused { field: SnippetField.Keyword, .. }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Refused { field: SnippetField.Keyword, .. }
     ed.name = SnipEdField { text: "\u{00a0}Fresh\u{00a0}" }
     ed.keyword = SnipEdField { text: "\u{00a0};HI\u{00a0}" }
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: "\";HI\" already expands Greeting" }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: "\";HI\" already expands Greeting" }
     ed.keyword = SnipEdField { text: ";old" }
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: "\";old\" already expands Legacy" }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Refused { field: SnippetField.Keyword, note: "\";old\" already expands Legacy" }
     // Editing the padded row itself is allowed and trims its keyword.
     ed.editing = Option<Snippet>.Some(store.items[1].clone())
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Save { keyword: ";old", name: "Fresh", .. }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Save { keyword: ";old", name: "Fresh", .. }
     ed.editing = Option<Snippet>.None
     ed.keyword = SnipEdField { text: "\u{00a0};hey\u{00a0}" }
-    assert snippet_edit_verdict(store, ed) is SnippetEditVerdict.Save { keyword: ";hey", name: "Fresh", .. }
+    assert snippet_edit_verdict(store, ed, false) is SnippetEditVerdict.Save { keyword: ";hey", name: "Fresh", .. }
 }
 
 test "the Content well finds the caret's line and scrolls only once it passes the last visible line" {
@@ -354,29 +354,29 @@ test "multiline clicks and arrow keys preserve scalar boundaries and selection" 
 }
 
 test "placeholder preview uses sample values and masks clipboard and selection" {
-    let line = snippet_editor_preview_line("Hi {clipboard} / {selection} / {date} {time} {day} {date format=\"EEE, MMM d\" offset=+1w}")
+    let line = snippet_editor_preview_line("Hi {clipboard} / {selection} / {date} {time} {day} {date format=\"EEE, MMM d\" offset=+1w}", false)
     assert line == "Preview: Hi [clipboard] / [selection] / 2026-01-15 14:05 Thursday Thu, Jan 22"
-    assert snippet_editor_preview_line("<{clipboard | trim}> / <{clipboard|trim}>") == "Preview: <[clipboard]> / <[clipboard]>"
+    assert snippet_editor_preview_line("<{clipboard | trim}> / <{clipboard|trim}>", false) == "Preview: <[clipboard]> / <[clipboard]>"
     let ed = SnippetEditorState {}
     SnippetEditorState.open_from_text(mut ed, SnippetStore.new(), "<{clipboard | trim}>")
     assert ed.preview_valid && ed.preview_issue == "" && ed.preview_line == "Preview: <[clipboard]>"
-    assert snippet_editor_preview_line("a\nb {cursor}").contains("a ↵ b")
-    assert snippet_editor_token_help(0).contains("offset=+1w")
-    assert snippet_editor_token_help(4).contains("selected text")
+    assert snippet_editor_preview_line("a\nb {cursor}", false).contains("a ↵ b")
+    assert snippet_editor_token_help(0, false).contains("offset=+1w")
+    assert snippet_editor_token_help(4, false).contains("selected text")
 }
 
 test "malformed known placeholders get a hint while literal braces and named placeholders stay quiet" {
-    assert snippet_editor_placeholder_issue("plain {not a placeholder} and {argument name=\"Title\"}") == ""
-    assert snippet_editor_placeholder_issue("{date} {clipboard} {clipboard | trim} {clipboard|trim} {selection} {cursor}") == ""
-    assert snippet_editor_placeholder_issue("{dateformat=\"x\"} {database}") == ""
-    assert snippet_editor_preview_line("Hi {argument name=\"First\"}, see you {argument name=\"When\" default=\"soon\"}") == "Preview: Hi [First], see you soon"
-    assert snippet_editor_placeholder_issue("{argument}").contains("name=")
-    let issue = snippet_editor_placeholder_issue("Due {date format=EEE} at {time}")
+    assert snippet_editor_placeholder_issue("plain {not a placeholder} and {argument name=\"Title\"}", false) == ""
+    assert snippet_editor_placeholder_issue("{date} {clipboard} {clipboard | trim} {clipboard|trim} {selection} {cursor}", false) == ""
+    assert snippet_editor_placeholder_issue("{dateformat=\"x\"} {database}", false) == ""
+    assert snippet_editor_preview_line("Hi {argument name=\"First\"}, see you {argument name=\"When\" default=\"soon\"}", false) == "Preview: Hi [First], see you soon"
+    assert snippet_editor_placeholder_issue("{argument}", false).contains("name=")
+    let issue = snippet_editor_placeholder_issue("Due {date format=EEE} at {time}", false)
     assert issue.contains("{date format=EEE}") && issue.contains("format=") && issue.contains("offset=")
-    let clip_issue = snippet_editor_placeholder_issue("Use {clipboard extra}")
+    let clip_issue = snippet_editor_placeholder_issue("Use {clipboard extra}", false)
     assert clip_issue.contains("{clipboard extra}") && clip_issue.contains("Write {clipboard} or {clipboard | trim}.")
-    assert snippet_editor_placeholder_issue("<{clipboard | unknown}>").contains("won't expand")
-    assert snippet_editor_placeholder_issue("<{clipboard|unknown}>").contains("won't expand")
+    assert snippet_editor_placeholder_issue("<{clipboard | unknown}>", false).contains("won't expand")
+    assert snippet_editor_placeholder_issue("<{clipboard|unknown}>", false).contains("won't expand")
 }
 
 test "the editor shows an inline preview, token hover help and a malformed placeholder hint" {
@@ -405,7 +405,7 @@ test "the editor shows an inline preview, token hover help and a malformed place
         se_type(mut st, mut vs, host, " {date format=EEE}")
         let snap = se_snapshot(mut vs, st)
         assert snap.audit_warnings.len() == 0
-        assert vt_find_run(vs, snippet_editor_placeholder_issue(st.overlay.snip_ed.content.text)) is Option.Some
+        assert vt_find_run(vs, snippet_editor_placeholder_issue(st.overlay.snip_ed.content.text, false)) is Option.Some
         let sub = ""
         if se_find(snap, "snip_ed:text") is .Some(el) { sub = el.subtitle.clone() }
         assert sub.contains("won't expand")

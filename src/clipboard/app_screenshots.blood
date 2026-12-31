@@ -57,7 +57,7 @@ priv fn app_leave_screenshots(mut st: LauncherState, host: HostHandle) needs { L
 /// Enter the Search Screenshots scope from an explicit user command.
 priv fn app_enter_screenshots(mut st: LauncherState, mut vs: LauncherViewState, host: HostHandle, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if !st.platform.is_macos() {
-        app_set_toast(mut st, "Search Screenshots is macOS-only", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Search Screenshots is macOS-only", "La recherche de captures d’écran est réservée à macOS"), now_ns)
         return ()
     }
     app_enter_mode(mut st, mut vs, host, ViewMode.Root)
@@ -86,7 +86,7 @@ priv fn app_refresh_screenshots(mut st: LauncherState, mut vs: LauncherViewState
         st.screenshots.remote = []
         st.screenshots.remote_query = ""
         app_refresh_results(mut st, mut vs, host)
-        app_set_toast(mut st, "Refreshed screenshots", now_ns)
+        app_set_toast(mut st, st.pack.ui(st.french, "Refreshed screenshots", "Captures d’écran actualisées"), now_ns)
         return ()
     }
     let q_trim = std.text.trim(st.query).clone()
@@ -129,7 +129,7 @@ priv fn app_rebuild_screenshot_rows(mut st: LauncherState, host: HostHandle, now
             }
         }
     }
-    st.rows = screenshots_build_rows(st.screenshots, st.query, st_user_home(st), now_s, MAX_RESULTS, !st.is_live())
+    st.rows = screenshots_build_rows(st.screenshots, st.query, st_user_home(st), now_s, MAX_RESULTS, !st.is_live(), st.french)
 }
 
 /// Fire a due debounced Spotlight query and consume any completed result payload.
@@ -151,7 +151,7 @@ priv fn app_screenshots_tick(mut st: LauncherState, host: HostHandle, now_s: i64
     if st.screenshots.in_flight {
         let raw = host_screenshots_read(host)
         if raw.len() > 0 && ScreenshotsState.apply_response(mut st.screenshots, screenshots_parse_tsv(raw)) {
-            st.rows = screenshots_build_rows(st.screenshots, st.query, st_user_home(st), now_s, MAX_RESULTS, false)
+            st.rows = screenshots_build_rows(st.screenshots, st.query, st_user_home(st), now_s, MAX_RESULTS, false, st.french)
             if st.rows.len() == 0 {
                 st.selected = 0
                 st.scroll_y = 0.0

@@ -1,0 +1,143 @@
+/// Match a whole prefix or suffix. Preserve the original city, including case and accents.
+namespace switchblade
+
+priv fn language_weather_city(pack: LanguagePack, query: str) -> Option<str> {
+    if pack.weather.len() > 0 && pack.tag != "fr" {
+        let q = std.text.trim(query)
+        let low = std.text.lower(q)
+        if low == std.text.lower(pack.label("Weather")) { return .Some("") }
+        for pattern in pack.weather {
+            if pattern.ends_with("*") {
+                let prefix = pattern[0..pattern.len() - 1]
+                if low.starts_with(prefix) && ti_clamp(q, prefix.len()) == prefix.len() {
+                    return .Some(std.text.trim(q[prefix.len()..q.len()]))
+                }
+            } else if pattern.starts_with("*") {
+                let suffix = pattern[1..pattern.len()]
+                if low.ends_with(suffix) && q.len() >= suffix.len() {
+                    let end = q.len() - suffix.len()
+                    if ti_clamp(q, end) == end { return .Some(std.text.trim(q[0..end])) }
+                }
+            }
+        }
+    }
+    weather_phrase_city(query)
+}
+
+priv fn language_unit(pack: LanguagePack, raw: str) -> str {
+    let unit = std.text.trim(raw)
+    (try pack.units.get(std.text.lower(unit))).ok() ?? unit.clone()
+}
+
+/// A valid dot group takes precedence in regions like Spain and Germany. Keep
+/// decimal dots in 0.125, 1.5 and English 1,000.125, and never strip partial groups.
+priv fn language_ungroup_dots(text: str) -> str {
+    let out = std.bytes.Bytes.with_capacity(text.len())
+    let i: u64 = 0
+    while i < text.len() {
+        if !std.text.is_ascii_digit(text.byte(i)) {
+            out.push_byte(text.byte(i))
+            i += 1
+            continue
+        }
+        let start = i
+        while i < text.len() && (std.text.is_ascii_digit(text.byte(i)) || text.byte(i) == '.') { i += 1 }
+        let token = text[start..i]
+        if token.contains(".") && text.byte(start) != '0' && (start == 0 || text.byte(start - 1) != ',')
+            && calc_groups_ok(token, '.', 0) {
+            for j: u64 in start..i {
+                if text.byte(j) != '.' { out.push_byte(text.byte(j)) }
+            }
+        } else {
+            out.push_str(token)
+        }
+    }
+    bytes_into_str(out)
+}
+
+priv fn language_calc_answer(query: str, french: bool, format: NumberFormat) -> Option<CalcAnswer> {
+    if format is .CommaDotGroups && query.contains(".") && has_calc_op(query) {
+        let answer = eval_calc(language_ungroup_dots(query), true) ?? return .None
+        answer.expr = std.text.trim(query)
+        return .Some(answer)
+    }
+    eval_calc(query, french || format.comma())
+}
+
+/// Normalize grouping before finding the unit boundary. Preserve case-sensitive symbols.
+priv fn language_conversion(pack: LanguagePack, query: str) -> str {
+    let text = std.text.trim(query)
+    if pack.numbers is .CommaDotGroups && text.contains(".") { text = language_ungroup_dots(text) }
+    if pack.units.len() == 0 || pack.tag == "fr" || text.len() == 0 { return text }
+    if !conv_number_start(text.byte(0)) && text.byte(0) != ',' {
+        let pair = (try std.text.split_once(text, " ")).ok() ?? return text
+        let first = std.text.lower(pair.before)
+        let matched = for verb in std.text.split(pack.label("@convert"), "|") {
+            if first == verb { break true }
+        } else { false }
+        if !matched { return text }
+        text = std.text.trim(pair.after)
+    }
+    let num = conv_bi_parse_number(text, 0) ?? return text
+    let tail = std.text.trim(text[num.end..text.len()])
+    if tail.len() == 0 { return text }
+    let value = text[0..num.end]
+    let joined = pack.tag == "ja" || pack.tag == "ko" || pack.tag.starts_with("zh-")
+    for sep in std.text.split(pack.label("@to"), "|") {
+        let token = if joined { sep.clone() } else { " $sep " }
+        if (try std.text.split_once(tail, token)).ok() is .Some(parts) {
+            let from = language_unit(pack, parts.before)
+            let to = std.text.trim(parts.after)
+            if pack.tag == "ja" || pack.tag == "ko" {
+                for ending in ["に", "へ", "으로", "로"] {
+                    if to.ends_with(ending) { to = to[0..to.len() - ending.len()].clone(); break () }
+                }
+            }
+            if from.len() > 0 && to.len() > 0 { return "$value $from to ${language_unit(pack, to)}" }
+        }
+    }
+    let terms = split_query_terms(tail)
+    if terms.len() == 3 && (terms[1] == "to" || terms[1] == "in" || terms[1] == "->") {
+        return "$value ${language_unit(pack, terms[0])} to ${language_unit(pack, terms[2])}"
+    }
+    if terms.len() == 2 && pack.units.contains_str(std.text.lower(terms[0])) {
+        return "$value ${language_unit(pack, terms[0])} to ${language_unit(pack, terms[1])}"
+    }
+    text
+}
+
+priv fn language_convert_answer(query: str, rates: RateTable, default_currency: str, french: bool, pack: LanguagePack) -> Option<ConvertAnswer> {
+    if french || (pack.words.len() == 0 && !pack.numbers.comma()) { return eval_convert_with(query, rates, default_currency, french) }
+    let input = conv_input(language_conversion(pack, query), pack.numbers.comma()) ?? return .None
+    let answer = conv_evaluate(input, rates, default_currency) ?? return .None
+    if pack.numbers.comma() {
+        answer.title = language_decimal_comma(answer.title, pack.numbers)
+        answer.subtitle = language_decimal_comma(answer.subtitle, pack.numbers)
+        answer.copy_text = std.text.replace(answer.copy_text, ".", ",")
+    }
+    if answer.note.starts_with("Rate · ") {
+        answer.note = std.text.replace(answer.note, "Rate · ", "${pack.label("Rate")} · ")
+    } else if answer.note == "Reference rate" {
+        answer.note = pack.label(answer.note)
+    }
+    .Some(answer)
+}
+
+priv fn language_decimal_comma(value: str, format: NumberFormat) -> str {
+    let group: u8 = if format is .CommaDotGroups { '.' } else { ' ' }
+    let out = std.bytes.Bytes.with_capacity(value.len())
+    for i: u64 in 0..value.len() {
+        let c = value.byte(i)
+        out.push_byte(if c == ',' { group } else if c == '.' { ',' } else { c })
+    }
+    bytes_into_str(out)
+}
+
+/// Substitute each field once, even if a quicklink name or query contains template syntax.
+priv fn language_search_title(pack: LanguagePack, french: bool, name: str, q: str) -> str {
+    let fmt = pack.ui(french, "Search {name} for \"{q}\"", "Rechercher « {q} » sur {name}")
+    let parts = (try std.text.split_once(fmt, "{q}")).ok() ?? return "Search $name for \"$q\""
+    let before = std.text.replace(parts.before, "{name}", name)
+    let after = std.text.replace(parts.after, "{name}", name)
+    "$before$q$after"
+}

@@ -10,22 +10,22 @@ priv fn app_sync_system_cmds(mut st: LauncherState) {
         if act is SystemAction.KeepAwake {
             let c = st.catalog.cmds[i].clone()
             st.catalog.cmds[i] = SystemCmd {
-                subtitle: keep_awake_subtitle(st.platform, s.keep_awake),
-                run_label: keep_awake_action(s.keep_awake),
+                subtitle: st.pack.label(keep_awake_subtitle(st.platform, s.keep_awake, st.french)),
+                run_label: keep_awake_action(s.keep_awake, st.french),
                 symbol: if s.keep_awake { "cup.and.saucer.fill" } else { "cup.and.saucer" },
                 ..c
             }
         } else if act is SystemAction.ToggleHiddenFiles {
             let c = st.catalog.cmds[i].clone()
             st.catalog.cmds[i] = SystemCmd {
-                subtitle: if st.platform.is_windows() { windows_hidden_files_subtitle(s.hidden_files) } else { hidden_files_subtitle(s.hidden_files) },
+                subtitle: st.pack.label(if st.platform.is_windows() { windows_hidden_files_subtitle(s.hidden_files, st.french) } else { hidden_files_subtitle(s.hidden_files, st.french) }),
                 symbol: if s.hidden_files { "eye.fill" } else { "eye.slash.fill" },
                 ..c
             }
         } else if act is SystemAction.ToggleMicMute {
             let c = st.catalog.cmds[i].clone()
             st.catalog.cmds[i] = SystemCmd {
-                subtitle: mic_mute_subtitle(s),
+                subtitle: st.pack.label(mic_mute_subtitle(s, st.french)),
                 symbol: if s.mic_muted { "mic.slash.fill" } else { "mic.fill" },
                 ..c
             }
@@ -125,7 +125,7 @@ priv fn app_try_arm_system_confirm(mut st: LauncherState, act: SystemAction, now
     }
     st.overlay.confirm_action = Option<SystemAction>.Some(act)
     st.overlay.confirm_until_ns = now_ns + CONFIRM_ARM_TTL_NS
-    app_set_toast(mut st, cmd_confirm_toast(act, st.platform), now_ns)
+    app_set_toast(mut st, st.pack.label(cmd_confirm_toast(act, st.platform, st.french)), now_ns)
     true
 }
 
@@ -158,7 +158,7 @@ priv fn app_run_desktop_system_cmd(
 ) needs { AppServices, std.sys.Clock } {
     let _ = vs
     if !cmd_support(act).supports(st.platform) {
-        app_set_toast(mut st, st.platform.unavailable(), now_ns)
+        app_set_toast(mut st, st.platform.unavailable(st.french), now_ns)
         return ()
     }
     let live_io = st.is_live()
@@ -167,7 +167,7 @@ priv fn app_run_desktop_system_cmd(
             match host_system_toggle_keep_awake() {
                 .Some(on) => on
                 .None => {
-                    app_set_toast(mut st, "Could not change Keep Awake", now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Could not change Keep Awake", "Impossible de modifier le maintien en éveil"), now_ns)
                     return ()
                 }
             }
@@ -175,13 +175,13 @@ priv fn app_run_desktop_system_cmd(
         st.live.sys_cmds.keep_awake = next
         app_sync_system_cmds(mut st)
         if st.mode is ViewMode.Root { app_rebuild_rows(mut st, host) }
-        app_set_toast(mut st, keep_awake_toast(st.platform, next), now_ns)
+        app_set_toast(mut st, keep_awake_toast(st.platform, next, st.french), now_ns)
     } else if act is SystemAction.ToggleHiddenFiles {
         let next = if live_io {
             match host_system_toggle_hidden_files() {
                 .Some(on) => on
                 .None => {
-                    app_set_toast(mut st, "Could not change hidden files", now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Could not change hidden files", "Impossible de modifier les fichiers cachés"), now_ns)
                     return ()
                 }
             }
@@ -189,8 +189,8 @@ priv fn app_run_desktop_system_cmd(
         st.live.sys_cmds.hidden_files = next
         app_sync_system_cmds(mut st)
         if st.mode is ViewMode.Root { app_rebuild_rows(mut st, host) }
-        let manager = if st.platform.is_windows() { "Explorer" } else { "Finder" }
-        app_set_toast(mut st, if next { "Showing hidden files in $manager" } else { "Hiding hidden files in $manager" }, now_ns)
+        let manager = if st.platform.is_windows() { st.pack.ui(st.french, "Explorer", "l’Explorateur") } else { st.pack.ui(st.french, "Finder", "le Finder") }
+        app_set_toast(mut st, if next { tr(st.french, "Showing hidden files in $manager", "Fichiers cachés affichés dans $manager") } else { tr(st.french, "Hiding hidden files in $manager", "Fichiers cachés masqués dans $manager") }, now_ns)
     } else if act is SystemAction.ToggleMicMute {
         let next_opt: Option<bool> = Option<bool>.None
         if live_io {
@@ -202,7 +202,7 @@ priv fn app_run_desktop_system_cmd(
             next_opt = Option<bool>.Some(flipped)
         }
         if next_opt is .None {
-            app_set_toast(mut st, if st.platform.is_linux() { "Unavailable on Linux" } else { "No microphone volume control" }, now_ns)
+            app_set_toast(mut st, if st.platform.is_linux() { st.pack.ui(st.french, "Unavailable on Linux", "Indisponible sous Linux") } else { st.pack.ui(st.french, "No microphone volume control", "Aucun réglage du volume du microphone") }, now_ns)
             return ()
         }
         let muted = next_opt ?? false
@@ -210,7 +210,7 @@ priv fn app_run_desktop_system_cmd(
         st.live.sys_cmds.mic_known = true
         app_sync_system_cmds(mut st)
         if st.mode is ViewMode.Root { app_rebuild_rows(mut st, host) }
-        app_set_toast(mut st, if muted { "Microphone muted" } else { "Microphone unmuted" }, now_ns)
+        app_set_toast(mut st, if muted { st.pack.ui(st.french, "Microphone muted", "Microphone coupé") } else { st.pack.ui(st.french, "Microphone unmuted", "Microphone rétabli") }, now_ns)
     } else if act is SystemAction.EjectAllDisks {
         let count: u64 = 0
         if live_io {
@@ -219,7 +219,7 @@ priv fn app_run_desktop_system_cmd(
             count = st.live.sys_cmds.demo_ejectable_disks
             st.live.sys_cmds.demo_ejectable_disks = 0
         }
-        app_set_toast(mut st, eject_disks_toast(count), now_ns)
+        app_set_toast(mut st, st.pack.label(eject_disks_toast(count, st.french)), now_ns)
     } else if act is SystemAction.DismissNotifications {
         let out = if live_io {
             host_system_dismiss_notifications()
@@ -228,13 +228,13 @@ priv fn app_run_desktop_system_cmd(
             st.live.sys_cmds.demo_notifications = 0
             DismissNotifOutcome.Dismissed { count: n }
         }
-        app_set_toast(mut st, dismiss_notifications_toast(out, st.platform), now_ns)
+        app_set_toast(mut st, st.pack.label(dismiss_notifications_toast(out, st.platform, st.french)), now_ns)
     } else if act is SystemAction.HideOtherApps {
         if live_io && !st.rt.synthetic_catalog { host_refresh_running_apps(mut st.catalog.cat) }
         let (front_bid, front_name) = app_resolve_frontmost_app(st, host)
         let plan = plan_quit_all_apps(st.catalog.cat.apps, QuitAppsScope.ExceptFrontmost, front_bid, front_name)
         if plan.missing_frontmost || plan.indices.len() == 0 {
-            app_set_toast(mut st, hide_other_apps_toast(0, plan.missing_frontmost), now_ns)
+            app_set_toast(mut st, st.pack.label(hide_other_apps_toast(0, plan.missing_frontmost, st.french)), now_ns)
             return ()
         }
         let acted: u64 = 0
@@ -246,7 +246,7 @@ priv fn app_run_desktop_system_cmd(
                 acted = acted + 1
             }
         }
-        app_set_toast(mut st, hide_other_apps_toast(acted, false), now_ns)
+        app_set_toast(mut st, st.pack.label(hide_other_apps_toast(acted, false, st.french)), now_ns)
         app_rebuild_rows(mut st, host)
     } else if act is SystemAction.UnhideAllApps {
         if live_io && !st.rt.synthetic_catalog { host_refresh_running_apps(mut st.catalog.cat) }
@@ -261,13 +261,13 @@ priv fn app_run_desktop_system_cmd(
                 acted = acted + 1
             }
         }
-        app_set_toast(mut st, unhide_all_apps_toast(acted), now_ns)
+        app_set_toast(mut st, st.pack.label(unhide_all_apps_toast(acted, st.french)), now_ns)
         app_rebuild_rows(mut st, host)
     } else if act is SystemAction.RestartFrontmostApp {
         if live_io && !st.rt.synthetic_catalog { host_refresh_running_apps(mut st.catalog.cat) }
         let (front_bid, front_name) = app_resolve_frontmost_app(st, host)
         if (front_bid.len() == 0 && front_name.len() == 0) || quit_front_is_self(front_bid, front_name) {
-            app_set_toast(mut st, "No frontmost app detected", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "No frontmost app detected", "Aucune application au premier plan"), now_ns)
             return ()
         }
         let target = front_bid.clone()
@@ -284,7 +284,7 @@ priv fn app_run_desktop_system_cmd(
             }
         }
         let _ = host_app_lifecycle(target, AppLifecycleVerb.Restart)
-        app_set_toast(mut st, app_lifecycle_toast(AppLifecycleVerb.Restart, disp_name), now_ns)
+        app_set_toast(mut st, app_lifecycle_toast(AppLifecycleVerb.Restart, disp_name, st.french), now_ns)
         st.panel.reset_to_root_on_show = true
         app_hide(mut st, host)
     }
@@ -301,13 +301,13 @@ priv fn app_reindex(mut st: LauncherState, mut vs: LauncherViewState, host: Host
         return ()
     }
     app_refresh_results(mut st, mut vs, host)
-    app_set_toast(mut st, "Reindexed apps & ${format_u64_commas(SearchIndex.len(st.idx))} files", now_ns)
+    app_set_toast(mut st, tr(st.french, "Reindexed apps & ${format_u64_commas(SearchIndex.len(st.idx))} files", "Applications et ${format_u64_commas(SearchIndex.len(st.idx))} fichiers réindexés"), now_ns)
 }
 
 priv fn app_run_session_action(mut st: LauncherState, host: HostHandle, act: SystemAction, now_ns: u64) needs { AppServices, std.sys.Clock } {
     if st.platform.is_windows() && act is SystemAction.OpenTrash {
         if !Apps.open_url("shell:RecycleBinFolder") {
-            app_set_toast(mut st, "Couldn't open Recycle Bin", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Couldn't open Recycle Bin", "Impossible d’ouvrir la corbeille"), now_ns)
             return ()
         }
         st.panel.reset_to_root_on_show = true
@@ -317,11 +317,11 @@ priv fn app_run_session_action(mut st: LauncherState, host: HostHandle, act: Sys
     let (prog, args) = cmd_program_for(act, st.platform)
     if prog.len() == 0 {
         if !st.platform.is_windows() {
-            app_set_toast(mut st, st.platform.unavailable(), now_ns)
+            app_set_toast(mut st, st.platform.unavailable(st.french), now_ns)
             return ()
         }
         if !host_windows_session_action(act) {
-            app_set_toast(mut st, "Windows couldn't complete that action", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Windows couldn't complete that action", "Windows n’a pas pu effectuer cette action"), now_ns)
             return ()
         }
     }

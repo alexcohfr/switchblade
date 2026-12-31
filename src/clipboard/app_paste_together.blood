@@ -75,25 +75,25 @@ priv fn app_paste_deck_on_hide(mut st: LauncherState) {
 }
 
 /// Build the two explicit Paste Together actions (newline and Markdown list) for a `⌘K` menu.
-priv fn paste_together_menu_actions(with_divider: bool) -> Vec<RowAction> {
+priv fn paste_together_menu_actions(with_divider: bool, french: bool) -> Vec<RowAction> {
     let lines = RowAction {
         keywords: "combine join merge all queue stack together lines newline plain",
         divider_before: with_divider,
-        ..act_make(RowActionKind.DeckPasteTogetherLines, "Paste Together (Newlines)", "text.alignleft", "⌘↵")
+        ..act_make(RowActionKind.DeckPasteTogetherLines, tr(french, "Paste Together (Newlines)", "Coller ensemble (retours à la ligne)"), "text.alignleft", "⌘↵")
     }
     let md = RowAction {
         keywords: "combine join merge all queue stack together markdown bullet list plain",
-        ..act_make(RowActionKind.DeckPasteTogetherMarkdown, "Paste Together (Markdown List)", "list.bullet.rectangle", "")
+        ..act_make(RowActionKind.DeckPasteTogetherMarkdown, tr(french, "Paste Together (Markdown List)", "Coller ensemble (liste Markdown)"), "list.bullet.rectangle", "")
     }
     [lines, md]
 }
 
-priv fn pt_insert_actions_before_tail(base: Vec<RowAction>, tail_keep: u64) -> Vec<RowAction> {
+priv fn pt_insert_actions_before_tail(base: Vec<RowAction>, tail_keep: u64, french: bool) -> Vec<RowAction> {
     let n = base.len()
     let cut = if n > tail_keep { n - tail_keep } else { n }
     let out: Vec<RowAction> = []
     for i: u64 in 0..cut { out.push(base[i].clone()) }
-    for a in paste_together_menu_actions(false) {
+    for a in paste_together_menu_actions(false, french) {
         out.push(RowAction { shortcut: "", ..a.clone() })
     }
     for i: u64 in cut..n { out.push(base[i].clone()) }
@@ -103,15 +103,16 @@ priv fn pt_insert_actions_before_tail(base: Vec<RowAction>, tail_keep: u64) -> V
 /// Build `⌘K` actions for `ViewMode.Clipboard` (Paste Deck overlay, selected clip, or empty list).
 priv fn app_build_clipboard_actions(st: LauncherState) -> Vec<RowAction> {
     let stack_len = st.clipboard.paste_stack.len()
+    let fr = st.french
     if st.overlay.paste_deck.open {
         let (filtered, avail) = paste_deck_avail(st)
-        build_paste_deck_actions(stack_len, filtered, avail, st.overlay.paste_deck)
+        build_paste_deck_actions(stack_len, filtered, avail, st.overlay.paste_deck, fr)
     } else if clip_selected_item_idx(st) is .Some(ci) {
-        let base = build_clipboard_actions_full(st.clipboard.items[ci], stack_len)
-        if stack_len > 1 { pt_insert_actions_before_tail(base, 2) } else { base }
+        let base = build_clipboard_actions_full_lang(st.clipboard.items[ci], stack_len, fr)
+        if stack_len > 1 { pt_insert_actions_before_tail(base, 2, fr) } else { base }
     } else {
-        let base = build_clipboard_empty_actions(stack_len)
-        if stack_len > 1 { pt_insert_actions_before_tail(base, 1) } else { base }
+        let base = build_clipboard_empty_actions_lang(stack_len, fr)
+        if stack_len > 1 { pt_insert_actions_before_tail(base, 1, fr) } else { base }
     }
 }
 
@@ -132,9 +133,9 @@ priv fn app_paste_together_set_format(mut st: LauncherState, format: PasteTogeth
 /// Open the Paste Together preview for `format`; blocks explicitly with a toast if any queued entry is non-text or missing.
 priv fn app_paste_together_open(mut st: LauncherState, format: PasteTogetherFormat, now_ns: u64) {
     match paste_together_prepare(st.clipboard, format) {
-        PasteTogetherPrep.Empty => app_set_toast(mut st, "Paste Deck is empty", now_ns)
+        PasteTogetherPrep.Empty => app_set_toast(mut st, st.pack.ui(st.french, "Paste Deck is empty", "La pile de collage est vide"), now_ns)
         PasteTogetherPrep.Blocked { image_count, missing_count } => {
-            app_set_toast(mut st, paste_together_blocked_msg(image_count, missing_count), now_ns)
+            app_set_toast(mut st, paste_together_blocked_msg(image_count, missing_count, st.french), now_ns)
         }
         PasteTogetherPrep.Ready { .. } => {
             if !st.overlay.paste_deck.open {
@@ -184,9 +185,9 @@ priv fn app_paste_dispatched(mut st: LauncherState, host: HostHandle, receipt: i
     // Partial delivery can also happen for a one-off paste or after the queue changed.
     // Warn without acknowledging an unrelated ticket or consuming any cards.
     if partial || (unchanged && receipt < 0) {
-        let msg = if !partial { "Paste interrupted · Queue kept" }
-            else if unchanged { "Partial paste · Check the text before retrying · Queue kept" }
-            else { "Partial paste · Check the text before retrying" }
+        let msg = if !partial { st.pack.ui(st.french, "Paste interrupted · Queue kept", "Collage interrompu · file conservée") }
+            else if unchanged { st.pack.ui(st.french, "Partial paste · Check the text before retrying · Queue kept", "Collage partiel · Vérifiez le texte avant de réessayer · file conservée") }
+            else { st.pack.ui(st.french, "Partial paste · Check the text before retrying", "Collage partiel · Vérifiez le texte avant de réessayer") }
         if !st.visible { host_ai_toast(host, msg, if partial { 3500 } else { 2000 }) }
         host_announce(host, msg)
         return app_set_toast(mut st, msg, now_ns)
@@ -218,7 +219,7 @@ priv fn app_paste_together_apply_outcome(
     outcome: PasteTogetherOutcome,
     now_ns: u64,
 ) needs { AppServices, std.sys.Clock } {
-    let msg = paste_together_outcome_toast(format, count, outcome)
+    let msg = paste_together_outcome_toast(format, count, outcome, st.french)
     match outcome {
         PasteTogetherOutcome.Pending { ticket } => app_await_paste(mut st, host, ticket, .None, now_ns)
         PasteTogetherOutcome.Pasted => {
@@ -249,11 +250,11 @@ priv fn app_paste_together_commit(mut st: LauncherState, host: HostHandle, forma
     match paste_together_prepare(st.clipboard, format) {
         PasteTogetherPrep.Empty => {
             app_paste_together_close(mut st)
-            app_set_toast(mut st, "Paste Deck is empty", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Paste Deck is empty", "La pile de collage est vide"), now_ns)
             false
         }
         PasteTogetherPrep.Blocked { image_count, missing_count } => {
-            app_set_toast(mut st, paste_together_blocked_msg(image_count, missing_count), now_ns)
+            app_set_toast(mut st, paste_together_blocked_msg(image_count, missing_count, st.french), now_ns)
             false
         }
         PasteTogetherPrep.Ready { text, count, .. } => {
@@ -310,16 +311,16 @@ priv fn app_handle_paste_together_down(mut st: LauncherState, host: HostHandle, 
 }
 
 /// Privacy-safe toast when a single queued-clip paste does not complete (queue entry stays intact).
-priv fn queued_clip_failure_toast(is_img: bool, outcome: PasteTogetherOutcome) -> str {
+priv fn queued_clip_failure_toast(is_img: bool, outcome: PasteTogetherOutcome, french: bool) -> str {
     match outcome {
-        PasteTogetherOutcome.PrimerOpened => "Accessibility needed — queue kept"
+        PasteTogetherOutcome.PrimerOpened => tr(french, "Accessibility needed — queue kept", "Accessibilité requise — file conservée")
         PasteTogetherOutcome.CopiedFallback => {
-            if is_img { "Couldn't paste — copied image (queue kept)" }
-            else { "Couldn't paste — copied clip (queue kept)" }
+            if is_img { tr(french, "Couldn't paste — copied image (queue kept)", "Collage impossible — image copiée (file conservée)") }
+            else { tr(french, "Couldn't paste — copied clip (queue kept)", "Collage impossible — extrait copié (file conservée)") }
         }
         PasteTogetherOutcome.Failed => {
-            if is_img { "Image file missing" }
-            else { "Couldn't paste clip (queue kept)" }
+            if is_img { tr(french, "Image file missing", "Fichier image introuvable") }
+            else { tr(french, "Couldn't paste clip (queue kept)", "Impossible de coller l’extrait (file conservée)") }
         }
         PasteTogetherOutcome.Pasted | PasteTogetherOutcome.Pending { .. } => ""
     }
@@ -375,10 +376,10 @@ priv fn app_stack_paste_next_apply(
             if st.is_live() {
                 app_hide(mut st, host)
             } else {
-                app_set_toast(mut st, if is_img { "Pasted image" } else { "Pasted stack" }, now_ns)
+                app_set_toast(mut st, if is_img { st.pack.ui(st.french, "Pasted image", "Image collée") } else { st.pack.ui(st.french, "Pasted stack", "Pile collée") }, now_ns)
             }
         }
-        _ => app_set_toast(mut st, queued_clip_failure_toast(is_img, outcome), now_ns)
+        _ => app_set_toast(mut st, queued_clip_failure_toast(is_img, outcome, st.french), now_ns)
     }
     st.dirty = true
 }
@@ -399,7 +400,7 @@ priv fn app_exec_deck_action(mut st: LauncherState, host: HostHandle, action: Ro
                     let outcome = app_deliver_queued_clip(mut st, host, entry)
                     app_stack_paste_next_apply(mut st, host, nid, is_img, outcome, now_ns)
                 } else {
-                    app_set_toast(mut st, "Clip no longer in history", now_ns)
+                    app_set_toast(mut st, st.pack.ui(st.french, "Clip no longer in history", "L’extrait n’est plus dans l’historique"), now_ns)
                 }
             }
             true
@@ -410,7 +411,7 @@ priv fn app_exec_deck_action(mut st: LauncherState, host: HostHandle, action: Ro
                 app_paste_deck_clear(mut st, host, now_ns)
             } else {
                 clip_stack_clear(mut st.clipboard)
-                app_set_toast(mut st, "Cleared Paste Stack", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Cleared Paste Stack", "File de collage vidée"), now_ns)
             }
             true
         }
@@ -445,33 +446,34 @@ priv fn app_exec_deck_action(mut st: LauncherState, host: HostHandle, action: Ro
 /// Emit semantic `UiElement`s for Paste Deck (stack, scoped empty state, or Paste Together preview).
 priv fn ui_emit_paste_deck(st: LauncherState, redact_clip: bool, mod_p: str, mut els: Vec<UiElement>) {
     let stack_n = st.clipboard.paste_stack.len()
+    let fr = st.french
     let eff_tot = std.num.max(st.overlay.paste_deck.session_total, stack_n)
-    let prog_val = if stack_n > 0 { "$stack_n of $eff_tot" } else { "0 queued" }
-    els.push(UiElement { ref_id: "clip:deck_toggle", role: UiRole.Pill, label: "Clipboard List", shortcut: "${mod_p}D", value: "$stack_n", rect: clip_stack_pill_rect() })
-    els.push(UiElement { ref_id: "deck:progress", role: UiRole.Pill, label: "Deck Progress", value: prog_val.clone(), rect: paste_deck_progress_rect(), interactive_override: Option<bool>.Some(false) })
-    els.push(UiElement { ref_id: "deck:overlay", role: UiRole.ModalCard, label: "Paste Deck", value: prog_val, rect: ui.Rect.new(0.0, HEADER_H, PANEL_W, LIST_BOTTOM - HEADER_H), layer: 1 })
+    let prog_val = if stack_n > 0 { tr(fr, "$stack_n of $eff_tot", "$stack_n sur $eff_tot") } else { tr(fr, "0 queued", "0 en attente") }
+    els.push(UiElement { ref_id: "clip:deck_toggle", role: UiRole.Pill, label: tr(fr, "Clipboard List", "Liste du presse-papiers"), shortcut: "${mod_p}D", value: "$stack_n", rect: clip_stack_pill_rect() })
+    els.push(UiElement { ref_id: "deck:progress", role: UiRole.Pill, label: tr(fr, "Deck Progress", "Progression de la pile"), value: prog_val.clone(), rect: paste_deck_progress_rect(), interactive_override: Option<bool>.Some(false) })
+    els.push(UiElement { ref_id: "deck:overlay", role: UiRole.ModalCard, label: tr(fr, "Paste Deck", "Pile de collage"), value: prog_val, rect: ui.Rect.new(0.0, HEADER_H, PANEL_W, LIST_BOTTOM - HEADER_H), layer: 1 })
     if st.overlay.paste_deck.together_open && stack_n > 0 {
         let fmt = st.overlay.paste_deck.together_format
         let (is_ready, preview_val, summary_val, paste_lbl) = match paste_together_prepare(st.clipboard, fmt) {
             PasteTogetherPrep.Ready { text, count, line_count, char_count } => (
                 true,
                 if redact_clip { REDACTED_CLIP } else { text.clone() },
-                paste_together_size_meta(line_count, char_count),
-                "Paste $count",
+                paste_together_size_meta(line_count, char_count, fr),
+                tr(fr, "Paste $count", "Coller $count"),
             )
             PasteTogetherPrep.Blocked { image_count, missing_count } => (
                 false,
                 "",
-                paste_together_blocked_msg(image_count, missing_count),
-                "Paste",
+                paste_together_blocked_msg(image_count, missing_count, fr),
+                tr(fr, "Paste", "Coller"),
             )
-            PasteTogetherPrep.Empty => (false, "", "Paste Deck is empty", "Paste")
+            PasteTogetherPrep.Empty => (false, "", tr(fr, "Paste Deck is empty", "La pile de collage est vide"), tr(fr, "Paste", "Coller"))
         }
-        els.push(UiElement { ref_id: "deck:together:card", parent_ref: "deck:overlay", role: UiRole.ModalCard, label: "Paste Together", subtitle: paste_together_header_meta(stack_n), rect: pt_card_rect(), layer: 2 })
-        els.push(UiElement { ref_id: "deck:together:newline", parent_ref: "deck:together:card", role: UiRole.Button, label: "Newlines", rect: pt_fmt_newline_rect(), layer: 2, selected: fmt is PasteTogetherFormat.Newline })
-        els.push(UiElement { ref_id: "deck:together:markdown", parent_ref: "deck:together:card", role: UiRole.Button, label: "Markdown list", rect: pt_fmt_md_rect(), layer: 2, selected: fmt is PasteTogetherFormat.MarkdownList })
-        els.push(UiElement { ref_id: "deck:together:preview", parent_ref: "deck:together:card", role: UiRole.Widget, label: "Combined Preview", subtitle: summary_val, value: preview_val, rect: pt_preview_rect(), layer: 2, interactive_override: Option<bool>.Some(false) })
-        els.push(UiElement { ref_id: "deck:together:cancel", parent_ref: "deck:together:card", role: UiRole.Button, label: "Cancel", shortcut: "Escape", rect: pt_cancel_btn_rect(), layer: 2 })
+        els.push(UiElement { ref_id: "deck:together:card", parent_ref: "deck:overlay", role: UiRole.ModalCard, label: tr(fr, "Paste Together", "Coller ensemble"), subtitle: paste_together_header_meta(stack_n, fr), rect: pt_card_rect(), layer: 2 })
+        els.push(UiElement { ref_id: "deck:together:newline", parent_ref: "deck:together:card", role: UiRole.Button, label: tr(fr, "Newlines", "Retours à la ligne"), rect: pt_fmt_newline_rect(), layer: 2, selected: fmt is PasteTogetherFormat.Newline })
+        els.push(UiElement { ref_id: "deck:together:markdown", parent_ref: "deck:together:card", role: UiRole.Button, label: tr(fr, "Markdown list", "Liste Markdown"), rect: pt_fmt_md_rect(), layer: 2, selected: fmt is PasteTogetherFormat.MarkdownList })
+        els.push(UiElement { ref_id: "deck:together:preview", parent_ref: "deck:together:card", role: UiRole.Widget, label: tr(fr, "Combined Preview", "Aperçu combiné"), subtitle: summary_val, value: preview_val, rect: pt_preview_rect(), layer: 2, interactive_override: Option<bool>.Some(false) })
+        els.push(UiElement { ref_id: "deck:together:cancel", parent_ref: "deck:together:card", role: UiRole.Button, label: tr(fr, "Cancel", "Annuler"), shortcut: "Escape", rect: pt_cancel_btn_rect(), layer: 2 })
         els.push(UiElement { ref_id: "deck:together:paste", parent_ref: "deck:together:card", role: UiRole.Button, label: paste_lbl, shortcut: "Enter", rect: pt_paste_btn_rect(), layer: 2, selected: is_ready, disabled: !is_ready })
         return ()
     }
@@ -481,8 +483,8 @@ priv fn ui_emit_paste_deck(st: LauncherState, redact_clip: bool, mod_p: str, mut
             ref_id: "empty:paste_deck",
             parent_ref: "deck:overlay",
             role: UiRole.EmptyState,
-            label: "Paste Deck is empty",
-            subtitle: paste_deck_empty_subtitle(filtered, avail, st.platform),
+            label: tr(fr, "Paste Deck is empty", "La pile de collage est vide"),
+            subtitle: paste_deck_empty_subtitle(filtered, avail, st.platform, fr),
             rect: paste_deck_empty_box_rect(),
             layer: 1,
         })
@@ -491,7 +493,7 @@ priv fn ui_emit_paste_deck(st: LauncherState, redact_clip: bool, mod_p: str, mut
                 ref_id: "deck:queue_top5",
                 parent_ref: "deck:overlay",
                 role: UiRole.Button,
-                label: paste_deck_queue_btn_label(filtered, avail),
+                label: paste_deck_queue_btn_label(filtered, avail, fr),
                 shortcut: "Enter",
                 rect: paste_deck_queue_btn_rect(),
                 layer: 1,

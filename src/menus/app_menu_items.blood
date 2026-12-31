@@ -122,7 +122,7 @@ priv fn app_menu_items_apply_payload(mut st: LauncherState, raw: str, now_s: i64
                 st.live.menu_items.status = MenuItemsStatus.Failed
             }
             if st.mode is ViewMode.MenuItems {
-                app_set_toast(mut st, "Couldn't read menu items", std.sys.Clock.now())
+                app_set_toast(mut st, st.pack.ui(st.french, "Couldn't read menu items", "Impossible de lire les éléments de menu"), std.sys.Clock.now())
             }
             return ()
         }
@@ -198,7 +198,7 @@ priv fn app_menu_items_activate_selected(mut st: LauncherState, host: HostHandle
         if st.platform.is_macos() {
             host_open_accessibility_settings()
         } else if st.is_live() {
-            app_set_toast(mut st, "Menu access unavailable", now_ns)
+            app_set_toast(mut st, st.pack.ui(st.french, "Menu access unavailable", "Accès aux menus indisponible"), now_ns)
         }
         return ()
     }
@@ -206,14 +206,14 @@ priv fn app_menu_items_activate_selected(mut st: LauncherState, host: HostHandle
         .None => ()
         .Some(item) => {
             if !item.enabled {
-                app_set_toast(mut st, "${item.title} is disabled", now_ns)
+                app_set_toast(mut st, tr(st.french, "${item.title} is disabled", "${item.title} est désactivé"), now_ns)
             } else if !st.is_live() {
-                app_set_toast(mut st, "Pressed ${item.path}", now_ns)
+                app_set_toast(mut st, tr(st.french, "Pressed ${item.path}", "Appuyé sur ${item.path}"), now_ns)
             } else if host_menu_items_press(host, st.live.menu_items.pid, item.press_spec) {
                 st.panel.reset_to_root_on_show = true
                 app_hide(mut st, host)
             } else {
-                app_set_toast(mut st, "Menu item unavailable", now_ns)
+                app_set_toast(mut st, st.pack.ui(st.french, "Menu item unavailable", "Élément de menu indisponible"), now_ns)
             }
         }
     }

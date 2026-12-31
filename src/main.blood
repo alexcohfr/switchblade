@@ -45,6 +45,8 @@ priv fn pack_present_flags(any_active: bool, rebuild_us: u64) -> u64 {
 pub struct LauncherState {
     // Host environment & frame loop
     pub platform: Platform = Platform.MacOS
+    pub pack: LanguagePack = LanguagePack {}
+    pub french: bool = false
     pub home: str = ""
     pub demo: bool = false
     pub headless: bool = false
@@ -60,6 +62,8 @@ pub struct LauncherState {
     pub storage: StorageState = StorageState {}
     pub screenshots: ScreenshotsState = ScreenshotsState {}
     pub weather: WeatherState = WeatherState.new()
+    /// A one-off city lookup in Root leaves the widget and the saved location intact.
+    pub previous_weather: Option<WeatherState> = .None
     pub scenery: WeatherScene = WeatherScene {}
     pub suggest: WeatherSuggestState = WeatherSuggestState {}
     pub chat: ChatState = ChatState.new(1)
@@ -90,15 +94,15 @@ pub struct LauncherState {
 priv fn app_encode_frame(mut st: LauncherState, mut vs: LauncherViewState, t_ns: u64) needs { TextMeasure, std.sys.Clock } {
     let (ql_name, ql_sym, arg_ph) = match st.input.active_arg {
         .Some(StagedRootArg.Quicklink { ql }) => (ql.name.clone(), ql.symbol.clone(), "")
-        .Some(StagedRootArg.Script { sc }) => (sc.title.clone(), sc.symbol.clone(), if sc.arg_placeholder.len() > 0 { sc.arg_placeholder.clone() } else { "Enter argument…" })
-        .Some(StagedRootArg.Ext { cmd }) => (cmd.title.clone(), cmd.symbol.clone(), if cmd.arg_placeholder.len() > 0 { cmd.arg_placeholder.clone() } else { "Enter argument…" })
-        .Some(StagedRootArg.CreateEvent { .. }) => ("Create Event", "calendar.badge.plus", "Describe your event")
+        .Some(StagedRootArg.Script { sc }) => (sc.title.clone(), sc.symbol.clone(), if sc.arg_placeholder.len() > 0 { sc.arg_placeholder.clone() } else { st.pack.ui(st.french, "Enter argument…", "Saisir un argument…") })
+        .Some(StagedRootArg.Ext { cmd }) => (cmd.title.clone(), cmd.symbol.clone(), if cmd.arg_placeholder.len() > 0 { cmd.arg_placeholder.clone() } else { st.pack.ui(st.french, "Enter argument…", "Saisir un argument…") })
+        .Some(StagedRootArg.CreateEvent { .. }) => (st.pack.ui(st.french, "Create Event", "Créer un événement"), "calendar.badge.plus", st.pack.ui(st.french, "Describe your event", "Décrivez votre événement"))
         .None => ("", "", "")
     }
     if screenshots_is_active(st) {
-        ql_name = SCREENSHOTS_PILL_TITLE
+        ql_name = screenshots_pill_title(st.french)
         ql_sym = SCREENSHOTS_PILL_SYMBOL
-        arg_ph = "Search screenshots…"
+        arg_ph = st.pack.ui(st.french, "Search screenshots…", "Rechercher des captures d’écran…")
     }
     let opts = FrameOptions {
         mode: st.mode,
@@ -131,11 +135,11 @@ priv fn app_running_announcement(mut st: LauncherState) -> str {
         if row.is_running_app() {
             if row.uri_key == st.panel.announced_running_uri { return "" }
             st.panel.announced_running_uri = row.uri_key.clone()
-            return "${row.title}, running"
+            return tr(st.french, "${row.title}, running", "${row.title}, en cours d’exécution")
         }
         if row.kind is DisplayRowKind.App && row.uri_key.len() > 0 && row.uri_key == st.panel.announced_running_uri {
             st.panel.announced_running_uri = ""
-            return "${row.title}, no longer running"
+            return tr(st.french, "${row.title}, no longer running", "${row.title}, fermée")
         }
     }
     st.panel.announced_running_uri = ""

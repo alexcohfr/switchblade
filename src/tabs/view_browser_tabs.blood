@@ -125,14 +125,24 @@ priv fn tabs_emit_row(mut vs: LauncherViewState, t: BrowserTab, ry: f32, is_sel:
 }
 
 /// The message under the header when there is nothing to show, or "" while rows exist.
-priv fn tabs_empty_message(tabs: TabsState, query: str, platform: Platform) -> str {
+priv fn tabs_empty_message(tabs: TabsState, query: str, platform: Platform, french: bool = false) -> str {
     let win = platform.is_windows()
-    let open_msg = if win { "Open a tab in Edge, Chrome, Firefox, or Brave to see it here" } else { "Open a tab in Safari, Brave, or Chrome to see it here" }
+    let open_msg = if win {
+        tr(french, "Open a tab in Edge, Chrome, Firefox, or Brave to see it here", "Ouvrez un onglet dans Edge, Chrome, Firefox ou Brave pour le voir ici")
+    } else {
+        tr(french, "Open a tab in Safari, Brave, or Chrome to see it here", "Ouvrez un onglet dans Safari, Brave ou Chrome pour le voir ici")
+    }
     match tabs.status {
         TabsStatus.Idle => open_msg,
-        TabsStatus.Loading => "Checking your active browser windows",
-        TabsStatus.Unsupported => if win { "Open a browser window to list its tabs" } else { "Tab enumeration needs macOS Automation access" },
-        TabsStatus.Ready => if query.len() > 0 { "Try another title, host, or browser name" } else { open_msg },
+        TabsStatus.Loading => tr(french, "Checking your active browser windows", "Vérification de vos fenêtres de navigateur actives"),
+        TabsStatus.Unsupported => if win {
+            tr(french, "Open a browser window to list its tabs", "Ouvrez une fenêtre de navigateur pour lister ses onglets")
+        } else {
+            tr(french, "Tab enumeration needs macOS Automation access", "La liste des onglets nécessite l’accès Automatisation de macOS")
+        },
+        TabsStatus.Ready => if query.len() > 0 {
+            tr(french, "Try another title, host, or browser name", "Essayez un autre titre, un autre hôte ou un autre navigateur")
+        } else { open_msg },
     }
 }
 
@@ -150,21 +160,22 @@ priv fn render_browser_tabs_view(
     full_clip: ui.Rect,
 ) needs { TextMeasure } {
     let cnt = tabs.filtered.len()
-    view_emit_counted_header(mut vs, query, query_w_pt, "Search open browser tabs…", cnt, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
+    let fr = vs.french
+    view_emit_counted_header(mut vs, query, query_w_pt, tr(fr, "Search open browser tabs…", "Rechercher dans les onglets ouverts…"), cnt, SearchInputOptions { sel_all: options.query_sel_all, hide_caret: actions.open }, full_clip)
 
     if cnt == 0 {
         let msg = if options.platform.is_windows() {
-            tabs_empty_message(tabs, query, options.platform)
+            tabs_empty_message(tabs, query, options.platform, fr)
         } else if vs.linux_keys && tabs.status is TabsStatus.Unsupported {
-            "Browser tabs are unavailable on this system"
+            tr(fr, "Browser tabs are unavailable on this system", "Les onglets de navigateur ne sont pas disponibles sur ce système")
         } else if vs.linux_keys && query.len() == 0 && !(tabs.status is TabsStatus.Loading) {
-            "Open a tab in Edge, Chrome, Firefox or Brave"
-        } else { tabs_empty_message(tabs, query, options.platform) }
+            tr(fr, "Open a tab in Edge, Chrome, Firefox or Brave", "Ouvrez un onglet dans Edge, Chrome, Firefox ou Brave")
+        } else { tabs_empty_message(tabs, query, options.platform, fr) }
         let head = match tabs.status {
-            TabsStatus.Unsupported => "Browser tabs unavailable",
-            TabsStatus.Loading => "Reading open tabs…",
-            TabsStatus.Ready => if query.len() > 0 { "No matching tabs" } else { "No open tabs" },
-            TabsStatus.Idle => "No open tabs",
+            TabsStatus.Unsupported => tr(fr, "Browser tabs unavailable", "Onglets de navigateur indisponibles"),
+            TabsStatus.Loading => tr(fr, "Reading open tabs…", "Lecture des onglets ouverts…"),
+            TabsStatus.Ready => if query.len() > 0 { tr(fr, "No matching tabs", "Aucun onglet correspondant") } else { tr(fr, "No open tabs", "Aucun onglet ouvert") },
+            TabsStatus.Idle => tr(fr, "No open tabs", "Aucun onglet ouvert"),
         }
         view_emit_empty_state(mut vs, EmptyState { symbol: "macwindow", headline: head, message: msg }, full_clip)
     } else {
@@ -196,5 +207,5 @@ priv fn render_browser_tabs_view(
             footer_actions_hint(),
         ]
     }
-    view_emit_footer(mut vs, FooterLeft { symbol: "globe", label: "Tabs" }, toast, hints, full_clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "globe", label: tr(fr, "Tabs", "Onglets") }, toast, hints, full_clip)
 }

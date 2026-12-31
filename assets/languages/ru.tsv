@@ -1,0 +1,1542 @@
+switchblade-language-v1	ru
+Search apps, files, and commands…	Поиск приложений, файлов и команд…
+Search files…	Поиск файлов…
+Ask	Спросить
+Actions	Действия
+Files	Файлы
+Screenshots	Снимки экрана
+1 result	1 результат
+{n} results	Результаты: {n}
+No results for “{q}”	Ничего не найдено по запросу «{q}»
+Check your spelling or press {key} to ask OpenCode	Проверьте написание или нажмите {key}, чтобы спросить OpenCode
+Check your spelling or try a different path	Проверьте написание или попробуйте другой путь
+No matching results	Нет подходящих результатов
+Search for an app, file, or command above	Найдите приложение, файл или команду выше
+Open Switchblade	Открыть Switchblade
+Settings	Настройки
+Hide Menu Bar Icon	Скрыть значок в строке меню
+View	Вид
+Enter Full Screen	Перейти в полноэкранный режим
+Use ⌘Space (Disable Spotlight)	Использовать ⌘Space (отключить Spotlight)
+Application	Приложение
+App	Приложение
+Applications	Приложения
+Command	Команда
+Commands	Команды
+Search	Поиск
+Open	Открыть
+Suggestions	Подсказки
+Recent	Недавние
+Pinned	Закреплённые
+Running	Работающие
+Show in Finder	Показать в Finder
+Copy	Копировать
+Paste	Вставить
+Back	Назад
+Continue	Продолжить
+Skip for Now	Пропустить пока
+Skip	Пропустить
+Done	Готово
+Delete	Удалить
+Cancel	Отмена
+Quit	Завершить
+Edit	Изменить
+Change	Изменить
+Pin	Закрепить
+Unpin	Открепить
+Remove	Убрать
+Save	Сохранить
+Close	Закрыть
+Start	Запустить
+Stop	Остановить
+Create	Создать
+Reset	Сбросить
+Try Again	Повторить
+Loading…	Загрузка…
+All	Все
+Add	Добавить
+Select	Выбрать
+Show	Показать
+Hide	Скрыть
+On	Вкл.
+Off	Выкл.
+System	Системная
+Light	Светлая
+Dark	Тёмная
+Automatic	Авто
+Enabled	Включено
+Disabled	Отключено
+Allow	Разрешить
+Granted	Разрешено
+Denied	Запрещено
+Limited	Ограничено
+Restricted	Запрещено
+Unavailable	Недоступно
+Required	Требуется
+Small	Малый
+Default	По умолчанию
+Large	Крупный
+None	Нет
+Always	Всегда
+Never	Никогда
+Copy Only	Только копировать
+Paste to App	Вставить в приложение
+Server default	По умолчанию сервера
+Filter settings…	Фильтр настроек…
+No matching settings	Нет подходящих настроек
+Try another word, like Clipboard or Accent	Попробуйте другое слово, например «Буфер» или «Акцент»
+No matching actions	Нет подходящих действий
+Filter actions…	Фильтр действий…
+Search actions…	Поиск действий…
+Step {n} of {total}	Шаг {n} из {total}
+All set	Готово
+No instant answer	Мгновенного ответа нет
+Try math, a date, a unit, or a feeling	Попробуйте математику, дату, единицы или чувства
+A fast, native launcher built in Blood.	Быстрый нативный лаунчер, написанный на Blood.
+Summon	Вызвать
+Bind this command to a shortcut	Назначить эту команду на сочетание клавиш
+in your compositor settings:	в настройках вашего композитора:
+Summon with	Вызывать с помощью
+Space	Пробел
+Replace Spotlight	Заменить Spotlight
+Alongside Spotlight	Вместе со Spotlight
+Alternative launcher shortcut	Альтернативное сочетание для лаунчера
+Default on Windows	По умолчанию в Windows
+Turns off Spotlight’s shortcut	Отключает сочетание Spotlight
+The classic launcher chord	Классическое сочетание для лаунчера
+Nothing else changes	Остальное не изменится
+Change it anytime in Settings.	Изменить можно в любой момент в Настройках.
+Instant answers, zero wait.	Мгновенные ответы, без ожидания.
+Math, dates, units and emoji, as you type.	Математика, даты, единицы и эмодзи — прямо при вводе.
+Type anything…	Введите что угодно…
+Paste & expand anywhere.	Вставляйте и раскрывайте где угодно.
+Accessibility lets Switchblade paste clipboard items and auto-expand snippets in other apps.	Универсальный доступ позволяет Switchblade вставлять элементы буфера и автоматически раскрывать сниппеты в других приложениях.
+Not granted yet	Пока не разрешено
+Open Accessibility Settings	Открыть «Универсальный доступ»
+Switchblade can paste and expand snippets now.	Switchblade уже может вставлять и раскрывать сниппеты.
+Optional. You can grant it later in Settings.	Необязательно. Можно разрешить позже в Настройках.
+Set your feel.	Настройте внешний вид.
+Every change applies right away.	Все изменения применяются сразу.
+Accent	Акцент
+Size	Размер
+Panel	Панель
+Expanded	Развёрнутая
+Compact	Компактная
+App Icon	Значок приложения
+Import from Raycast or Alfred…	Импорт из Raycast или Alfred…
+Try It	Попробовать
+Import from Raycast or Alfred	Импорт из Raycast или Alfred
+Appearance	Оформление
+General	Общие
+Hotkeys	Горячие клавиши
+Clipboard	Буфер обмена
+Extensions	Расширения
+OpenCode	OpenCode
+Permissions	Разрешения
+Updates	Обновления
+Labs	Лаборатория
+Interface Size	Размер интерфейса
+Default Panel	Панель по умолчанию
+Glass	Стекло
+Glass Knobs	Параметры стекла
+Widgets	Виджеты
+Launch at Login	Запускать при входе
+Show Dock Icon	Показывать значок в Dock
+Show Menu Bar Icon	Показывать значок в строке меню
+Meeting Reminders	Напоминания о встречах
+Auto-Expand Snippets	Автораскрытие сниппетов
+Hide from Screen Share	Скрывать при показе экрана
+Replace ⌘Tab Switcher	Заменить переключатель ⌘Tab
+Hyperkey	Гиперклавиша
+Window Gaps	Промежутки окон
+Aliases	Псевдонимы
+Fallback Commands	Резервные команды
+Summon Hotkey	Горячая клавиша вызова
+Clipboard History	История буфера обмена
+Retention	Хранение
+History Size	Размер истории
+Storage Limit	Лимит хранилища
+Return Key	Клавиша Return
+Ignored Apps	Игнорируемые приложения
+Ignored Patterns	Игнорируемые шаблоны
+Ignore API Keys & Secrets	Игнорировать API-ключи и секреты
+Link Previews	Предпросмотр ссылок
+Show Clipboard Items in Search	Показывать элементы буфера в поиске
+Show Files in Search	Показывать файлы в поиске
+Default Currency	Валюта по умолчанию
+Extensions Folder	Папка расширений
+Server URL	URL сервера
+Server Password	Пароль сервера
+Configure via CLI	Настройка через CLI
+Default AI Command Model	Модель ИИ по умолчанию для команд
+Accessibility	Универсальный доступ
+Camera	Камера
+Calendar	Календарь
+Contacts	Контакты
+Automatic Updates	Автоматические обновления
+Check for Updates	Проверить обновления
+Send Feedback	Отправить отзыв
+Expand Motion	Анимация раскрытия
+Hide Row Types	Скрывать типы строк
+Inline Autocomplete	Встроенное автодополнение
+GIF Mode	Режим GIF
+Search copied text & images	Поиск по скопированному тексту и изображениям
+Emoji	Эмодзи
+Search and copy emoji	Поиск и копирование эмодзи
+Preview and snap a photo	Предпросмотр и снимок фото
+Processes	Процессы
+Inspect processes & listening ports	Просмотр процессов и прослушиваемых портов
+Weather	Погода
+Current conditions & 7-day forecast	Текущие условия и прогноз на 7 дней
+Schedule	Расписание
+Upcoming calendar events & meetings	Предстоящие события календаря и встречи
+Search Files	Поиск файлов
+Browse and fuzzy-search all indexed files	Просмотр и нечёткий поиск по всем проиндексированным файлам
+Ask AI	Спросить ИИ
+Quick read-only answer via OpenCode	Быстрый ответ только для чтения через OpenCode
+Dictionary & Thesaurus	Словарь и тезаурус
+Definitions, synonyms & word origins	Определения, синонимы и происхождение слов
+Timers & Countdowns	Таймеры и обратный отсчёт
+Start countdowns & Pomodoro timers	Запуск обратного отсчёта и таймеров Pomodoro
+Browser Tabs	Вкладки браузера
+Search & switch open browser tabs	Поиск и переключение открытых вкладок браузера
+Switch Window	Переключение окна
+Search & switch open application windows	Поиск и переключение открытых окон приложений
+Storage	Хранилище
+Explore disk usage by folder and file	Изучение занятого места на диске по папкам и файлам
+Play / Pause Media	Воспроизведение / пауза
+Toggle playback on Music, Spotify or browser	Переключение воспроизведения в Music, Spotify или браузере
+Toggle playback on Spotify, browser or media player	Переключение воспроизведения в Spotify, браузере или медиаплеере
+Next Track	Следующий трек
+Skip to next track	Перейти к следующему треку
+Previous Track	Предыдущий трек
+Go back to previous track	Вернуться к предыдущему треку
+Copy Now Playing	Копировать текущий трек
+Copy current track title & artist	Копировать название и исполнителя текущего трека
+Pick Color	Выбрать цвет
+Sample a color from anywhere on screen	Взять образец цвета в любом месте экрана
+Glass Settings	Настройки стекла
+Tune glass opacity, backdrop, rim, and frost	Настройка прозрачности, фона, ободка и мороза стекла
+Customize Root widgets and follow a stock or crypto price	Настройка виджетов Root и отслеживание курса акций или криптовалют
+Sleep Displays	Отключить дисплеи
+Turn off monitors	Выключить мониторы
+Lock Screen	Заблокировать экран
+Lock your Mac	Заблокировать Mac
+Lock your session	Заблокировать сеанс
+Start Screen Saver	Запустить заставку
+Launch macOS screen saver	Запустить заставку macOS
+Toggle Dark Mode	Переключить тёмную тему
+Switch macOS appearance	Переключить оформление macOS
+Empty Trash	Очистить корзину
+Permanently empty Finder Trash	Безвозвратно очистить корзину Finder
+Reindex Apps & Files	Переиндексировать приложения и файлы
+Rescan applications and rebuild file index	Пересканировать приложения и перестроить индекс файлов
+Reload Applications	Перезагрузить приложения
+Rescan macOS application bundles	Пересканировать пакеты приложений macOS
+Rescan desktop application entries	Пересканировать записи настольных приложений
+Reset All Ranking	Сбросить все рейтинги
+Clear all learned frecency & query history	Очистить изученную историю частоты и запросов
+Unhide Hidden Items	Показать скрытые элементы
+Restore all hidden apps and excluded files	Восстановить все скрытые приложения и исключённые файлы
+Audio & Volume	Звук и громкость
+Switch input/output devices & control volume	Переключение устройств ввода/вывода и громкость
+Bluetooth	Bluetooth
+Connect & disconnect paired Bluetooth devices	Подключение и отключение сопряжённых устройств Bluetooth
+Toggle Mute	Переключить звук
+Mute or unmute system audio	Включить или выключить системный звук
+Volume Up	Громче
+Increase system volume by 10%	Увеличить системную громкость на 10%
+Volume Down	Тише
+Decrease system volume by 10%	Уменьшить системную громкость на 10%
+Next Output Device	Следующее устройство вывода
+Switch to the next audio output	Переключиться на следующее аудиоустройство вывода
+Next Input Device	Следующее устройство ввода
+Switch to the next audio input	Переключиться на следующее аудиоустройство ввода
+Screen OCR	OCR экрана
+Select screen region and copy text	Выделить область экрана и скопировать текст
+Snippets	Сниппеты
+Search and paste reusable text templates	Поиск и вставка шаблонов текста
+Create Snippet	Создать сниппет
+Save a reusable text template	Сохранить шаблон текста для повторного использования
+Paste Deck	Колода вставки
+Peel & paste queued clips in FIFO order	Извлекать и вставлять клипы из очереди в порядке FIFO
+Preview snippets and Quicklinks	Предпросмотр сниппетов и Quicklinks
+Quicklinks	Quicklinks
+Browse, add, and edit quicklinks in Switchblade	Просмотр, добавление и редактирование Quicklinks в Switchblade
+Save Current Page as Quicklink	Сохранить текущую страницу как Quicklink
+Save the active browser tab as a quicklink	Сохранить активную вкладку браузера как Quicklink
+Open Scripts Folder	Открыть папку скриптов
+Open ~/.config/switchblade/scripts in Finder	Открыть ~/.config/switchblade/scripts в Finder
+Open ~/.config/switchblade/scripts	Открыть ~/.config/switchblade/scripts
+Reload Scripts	Перезагрузить скрипты
+Rescan ~/.config/switchblade/scripts	Пересканировать ~/.config/switchblade/scripts
+Switch Summon Hotkey	Переключить горячую клавишу вызова
+Toggle between ⌘Space and ⌥Space	Переключение между ⌘Space и ⌥Space
+Restore Spotlight ⌘Space	Восстановить Spotlight ⌘Space
+Re-enable macOS Spotlight on ⌘Space and switch Switchblade to ⌥Space	Вновь включить Spotlight macOS на ⌘Space и переключить Switchblade на ⌥Space
+Toggle Dock Icon	Переключить значок в Dock
+Show or hide Switchblade in the macOS Dock	Показать или скрыть Switchblade в Dock macOS
+Toggle Menu Bar Icon	Переключить значок в строке меню
+Show or hide Switchblade in the macOS menu bar	Показать или скрыть Switchblade в строке меню macOS
+Choose the Vamp or Velvet app icon	Выбрать значок приложения Vamp или Velvet
+Copy Latest Download	Копировать последнюю загрузку
+Copy the newest file from ~/Downloads	Скопировать самый новый файл из ~/Downloads
+Open Latest Download	Открыть последнюю загрузку
+Open the newest file in ~/Downloads	Открыть самый новый файл в ~/Downloads
+Switchblade Settings	Настройки Switchblade
+Accent, glass, privacy and permissions	Акцент, стекло, приватность и разрешения
+Accent, clipboard, updates and labs	Акцент, буфер обмена, обновления и лаборатория
+Welcome Tour	Приветственный тур
+Replay the interactive first-run walkthrough	Повторить интерактивный тур первого запуска
+Confetti	Конфетти
+Flood the screen with blood from the top, then let it drain	Залить экран кровью сверху, затем дать ей стечь
+Open the GitHub issue form with version details	Открыть форму issues на GitHub с данными о версии
+Quit Switchblade	Завершить Switchblade
+Exit Switchblade	Выйти из Switchblade
+Restart	Перезагрузить
+Restart your Mac	Перезагрузить Mac
+Restart your computer	Перезагрузить компьютер
+Shut Down	Выключить
+Shut down your Mac	Выключить Mac
+Power off your computer	Выключить компьютер
+Log Out	Выйти из учётной записи
+Log out of your current user account	Выйти из текущей учётной записи пользователя
+End your current desktop session	Завершить текущий сеанс рабочего стола
+Sleep	Спящий режим
+Put your Mac to sleep	Перевести Mac в спящий режим
+Suspend your computer	Перевести компьютер в спящий режим
+Eject All Disks	Извлечь все диски
+Unmount and eject external drives & disk images	Размонтировать и извлечь внешние диски и образы дисков
+Toggle Microphone Mute	Переключить микрофон
+Mute or unmute default microphone	Включить или выключить микрофон по умолчанию
+Keep Awake	Не давать уснуть
+Toggle Hidden Files	Переключить скрытые файлы
+Show or hide hidden files in Finder	Показать или скрыть скрытые файлы в Finder
+Show Desktop	Показать рабочий стол
+Reveal desktop via Mission Control	Показать рабочий стол через Mission Control
+Hide All Apps Except Frontmost	Скрыть все приложения кроме активного
+Hide every open app except the current one	Скрыть все открытые приложения, кроме текущего
+Unhide All Apps	Показать все приложения
+Show windows for all hidden applications	Показать окна всех скрытых приложений
+Restart Frontmost App	Перезапустить активное приложение
+Quit and relaunch the active application	Закрыть и перезапустить активное приложение
+Dismiss Notifications	Закрыть уведомления
+Clear active Notification Center banners	Очистить активные баннеры Центра уведомлений
+Open Trash	Открыть корзину
+Open Trash in Finder	Открыть корзину в Finder
+Open Trash folder	Открыть папку корзины
+Search Menu Items	Поиск пунктов меню
+Search & press menu bar items of the frontmost app	Поиск и нажатие пунктов меню активного приложения
+Join Next Meeting	Присоединиться к следующей встрече
+Open the next calendar video call in Meet, Zoom, Teams or FaceTime	Открыть следующий видеозвонок календаря в Meet, Zoom, Teams или FaceTime
+Create Event	Создать событие
+Add a calendar event with natural language	Добавить событие календаря на естественном языке
+Calculator History	История калькулятора
+Browse, copy and paste recent calculations & conversions	Просмотр, копирование и вставка недавних вычислений и конвертаций
+Left Half	Левая половина
+Tile frontmost window to left half (cycles ½ → ⅔ → ⅓)	Пристыковать активное окно к левой половине (цикл ½ → ⅔ → ⅓)
+Right Half	Правая половина
+Tile frontmost window to right half (cycles ½ → ⅔ → ⅓)	Пристыковать активное окно к правой половине (цикл ½ → ⅔ → ⅓)
+Top Half	Верхняя половина
+Tile frontmost window to top half (cycles ½ → ⅔ → ⅓)	Пристыковать активное окно к верхней половине (цикл ½ → ⅔ → ⅓)
+Bottom Half	Нижняя половина
+Tile frontmost window to bottom half (cycles ½ → ⅔ → ⅓)	Пристыковать активное окно к нижней половине (цикл ½ → ⅔ → ⅓)
+First Third	Первая треть
+Tile frontmost window to leftmost third	Пристыковать активное окно к левой трети
+Center Third	Центральная треть
+Tile frontmost window to middle third	Пристыковать активное окно к средней трети
+Last Third	Последняя треть
+Tile frontmost window to rightmost third	Пристыковать активное окно к правой трети
+First Two Thirds	Первые две трети
+Tile frontmost window across left two thirds	Пристыковать активное окно к левым двум третям
+Last Two Thirds	Последние две трети
+Tile frontmost window across right two thirds	Пристыковать активное окно к правым двум третям
+Top-Left Quarter	Верхний левый угол
+Tile frontmost window to top-left corner	Пристыковать активное окно к левому верхнему углу
+Top-Right Quarter	Верхний правый угол
+Tile frontmost window to top-right corner	Пристыковать активное окно к правому верхнему углу
+Bottom-Left Quarter	Нижний левый угол
+Tile frontmost window to bottom-left corner	Пристыковать активное окно к левому нижнему углу
+Bottom-Right Quarter	Нижний правый угол
+Tile frontmost window to bottom-right corner	Пристыковать активное окно к правому нижнему углу
+Maximize	Развернуть
+Fill usable display area with frontmost window	Заполнить активным окном доступную область экрана
+Almost Maximize	Почти развернуть
+Resize frontmost window to 90% centered	Изменить размер активного окна до 90% по центру
+Maximize Width	Развернуть по ширине
+Stretch frontmost window horizontally across display	Растянуть активное окно по горизонтали на весь экран
+Maximize Height	Развернуть по высоте
+Stretch frontmost window vertically across display	Растянуть активное окно по вертикали на весь экран
+Center	По центру
+Center frontmost window on its display without resizing	Разместить активное окно по центру дисплея без изменения размера
+Reasonable Size	Разумный размер
+Resize and center frontmost window to comfortable dimensions	Изменить размер и отцентрировать активное окно до удобных параметров
+Restore	Восстановить
+Restore frontmost window to its previous frame	Вернуть активное окно к предыдущим границам
+Next Display	Следующий дисплей
+Move frontmost window to next display	Переместить активное окно на следующий дисплей
+Previous Display	Предыдущий дисплей
+Move frontmost window to previous display	Переместить активное окно на предыдущий дисплей
+Make Larger	Увеличить
+Grow frontmost window symmetrically	Увеличить активное окно симметрично
+Make Smaller	Уменьшить
+Shrink frontmost window symmetrically	Уменьшить активное окно симметрично
+Move Up	Переместить вверх
+Nudge frontmost window upward	Сдвинуть активное окно вверх
+Move Down	Переместить вниз
+Nudge frontmost window downward	Сдвинуть активное окно вниз
+Move Left	Переместить влево
+Nudge frontmost window left	Сдвинуть активное окно влево
+Move Right	Переместить вправо
+Nudge frontmost window right	Сдвинуть активное окно вправо
+Toggle Fullscreen	Переключить полноэкранный режим
+Enter or exit native fullscreen on frontmost window	Войти в полноэкранный режим активного окна или выйти из него
+Enter or exit fullscreen on frontmost window	Войти в полноэкранный режим активного окна или выйти из него
+Search contacts, birthdays & quick actions	Поиск контактов, дней рождения и быстрых действий
+System Monitor	Системный монитор
+CPU, memory, disk, battery & network	ЦП, память, диск, батарея и сеть
+Translate	Перевести
+Translate text side by side	Перевод текста рядом
+Set Default AI Command Model	Задать модель ИИ по умолчанию для команд
+Edit or reset the default in OpenCode settings	Изменить или сбросить значение по умолчанию в настройках OpenCode
+GIF	GIF
+Search your GIFs or turn a link into one	Поиск GIF или преобразование ссылки в GIF
+Search Screenshots	Поиск скриншотов
+Find screenshots on disk by name or text	Поиск скриншотов на диске по имени или тексту
+Quit All Apps	Закрыть все приложения
+Gracefully quit all open applications	Аккуратно закрыть все открытые приложения
+Quit All Apps Except Frontmost	Закрыть все приложения кроме активного
+Gracefully quit every app except the current one	Аккуратно закрыть все приложения, кроме текущего
+Start with Windows	Запускать с Windows
+Show Tray Icon	Показывать значок в трее
+Replace Alt+Tab Switcher	Заменить переключатель Alt+Tab
+Enter Key	Клавиша Enter
+Backdrop	Фон
+Search for a city…	Поиск города…
+Search City	Найти город
+Select City	Выберите город
+Fetching forecast…	Загрузка прогноза…
+Weather unavailable	Погода недоступна
+Checking current conditions and hourly outlook	Проверка текущих условий и почасового прогноза
+Current Location	Текущее местоположение
+Feels like	Ощущается как
+Precipitation	Осадки
+Humidity	Влажность
+Wind	Ветер
+Sunny	Солнечно
+Clear	Очистить
+Mostly Sunny	Преимущественно солнечно
+Mostly Clear	Преимущественно ясно
+Partly Cloudy	Переменная облачность
+Overcast	Пасмурно
+Fog	Туман
+Drizzle	Морось
+Freezing Rain	Ледяной дождь
+Rain	Дождь
+Snow	Снег
+Showers	Ливни
+Thunderstorm	Гроза
+Today	Сегодня
+Tomorrow	Завтра
+Yesterday	Вчера
+Now	Сейчас
+Mon	Пн
+Tue	Вт
+Wed	Ср
+Thu	Чт
+Fri	Пт
+Sat	Сб
+Sun	Вс
+Color	Цвет
+Quicklink	Quicklink
+Search Web	Поиск в интернете
+Process	Процесс
+Calculator	Калькулятор
+Convert	Конвертировать
+Currency	Валюта
+Date	Дата
+Time	Время
+Timestamp	Метка времени
+Duration	Длительность
+Time Zone	Часовой пояс
+World Clock	Мировое время
+Timer	Таймер
+New Event	Новое событие
+App Setting	Настройка приложения
+Setting	Настройка
+Snippet	Сниппет
+Script	Скрипт
+Extension	Расширение
+Transform	Преобразовать
+Font	Шрифт
+Screenshot	Скриншот
+Text match	Совпадение текста
+Password	Пароль
+Folder	Папка
+File	Файл
+Text	Текст
+Log	Журнал
+Executable	Исполняемый файл
+Installer	Установщик
+Shortcut	Ярлык
+Library	Библиотека
+Archive	Архив
+Registry	Реестр
+Config	Конфигурация
+Undo	Отменить
+Change Hotkey	Изменить горячую клавишу
+Choose	Выбрать
+Choose App	Выбрать приложение
+Complete	Завершить
+Confirm	Подтвердить
+Connect	Подключить
+Continue in Chat	Продолжить в чате
+Copy All	Копировать всё
+Copy Def	Копировать определение
+Copy Email	Копировать email
+Copy Field	Копировать поле
+Copy GIF	Копировать GIF
+Copy Origin	Копировать источник
+Copy Phone	Копировать телефон
+Copy URL	Копировать URL
+Deck	Колода
+Define	Определить
+Delete Alias	Удалить псевдоним
+Delete Hotkey	Удалить горячую клавишу
+Dictionary	Словарь
+Disconnect	Отключить
+Dismiss	Закрыть
+Drop	Сбросить
+Edit Alias	Изменить псевдоним
+Enter Password	Введите пароль
+Etymology	Этимология
+Explore	Обзор
+Finish	Завершить
+Focus	Фокус
+Follow	Отслеживать
+Force Quit	Принудительное завершение
+Get OpenCode	Получить OpenCode
+Inspect	Проверить
+Join	Присоединиться
+List	Список
+Look Up	Найти
+Make a Combo…	Создать комбинацию…
+Mark	Отметить
+Minimize	Свернуть
+Move	Переместить
+Move to Trash	Переместить в корзину
+Move to Recycle Bin	Переместить в корзину
+New Line	Новая строка
+Next	Далее
+Next Field	Следующее поле
+Open Settings	Открыть настройки
+Open OpenCode	Открыть OpenCode
+Open in OpenCode	Открыть в OpenCode
+Paste Next	Вставить следующий
+Play	Воспроизвести
+Play / Pause	Воспроизведение / пауза
+Presets	Пресеты
+Press	Нажать
+Preview	Предпросмотр
+Quick Look	Быстрый просмотр
+Queue 1 Match	Поставить в очередь 1 совпадение
+Quit & Deep Clean	Завершить и глубокая очистка
+Quit & Move to Trash	Завершить и переместить в корзину
+Quit & Move to Recycle Bin	Завершить и переместить в корзину
+Quit & Uninstall Cask	Завершить и удалить Cask
+Release to Switch	Отпустите, чтобы переключить
+Reload	Перезагрузить
+Remove Last	Убрать последний
+Reorder	Изменить порядок
+Resume	Продолжить
+Retry	Повторить
+Reveal	Показать
+Review Event	Проверить событие
+Run	Запустить
+Run Again	Запустить снова
+Run Test	Запустить тест
+Save…	Сохранить…
+Save Combo	Сохранить комбинацию
+Save Event	Сохранить событие
+Scan Again	Сканировать снова
+Send	Отправить
+Sink	В конец
+Sort by CPU	Сортировать по ЦП
+Sort by Memory	Сортировать по памяти
+Stack	Сложить в стопку
+Start OpenCode	Запустить OpenCode
+Start Preset	Запустить пресет
+Start Timer	Запустить таймер
+Steer	Направить
+Swap	Поменять местами
+Switch	Переключить
+Tab	Вкладка
+Thesaurus	Тезаурус
+Thread	Нить
+Toggle	Переключить
+Turn Off	Выключить
+Turn On	Включить
+Uninstall	Удалить
+Uninstall Cask	Удалить Cask
+Uninstall & Deep Clean	Удалить и глубокая очистка
+Unmark	Снять отметку
+Audio	Аудио
+Emoji Combo	Комбинация эмодзи
+Open With	Открыть с помощью
+Network	Сеть
+Tabs	Вкладки
+Root Widgets	Виджеты Root
+Window Layout	Раскладка окон
+Search audio devices…	Поиск аудиоустройств…
+Search calculator history…	Поиск в истории калькулятора…
+Ask anything…	Спросите что угодно…
+Ask a follow-up…	Задайте уточняющий вопрос…
+Working…	Выполняется…
+Search contacts…	Поиск контактов…
+Look up a word…	Найдите слово…
+Search GIFs or paste a link…	Поиск GIF или вставьте ссылку…
+Search screenshots…	Поиск скриншотов…
+Search menu items…	Поиск пунктов меню…
+Search…	Поиск…
+Search applications…	Поиск приложений…
+Search quicklinks…	Поиск Quicklinks…
+Search currencies…	Поиск валют…
+Search snippets…	Поиск сниппетов…
+Filter files and folders…	Фильтр файлов и папок…
+Search Bluetooth devices…	Поиск устройств Bluetooth…
+Search open browser tabs…	Поиск открытых вкладок браузера…
+Translating…	Перевод…
+Filter apps…	Фильтр приложений…
+Checking for updates…	Проверка обновлений…
+Filter processes or :port…	Фильтр процессов или :port…
+Search emoji…	Поиск эмодзи…
+Filter upcoming events…	Фильтр предстоящих событий…
+Search open windows…	Поиск открытых окон…
+Search clipboard…	Поиск в буфере обмена…
+No results	Нет результатов
+No items	Нет элементов
+No matching clips	Нет подходящих клипов
+No matching contacts	Нет подходящих контактов
+No matching applications	Нет подходящих приложений
+No matching quicklinks	Нет подходящих Quicklinks
+No matching snippets	Нет подходящих сниппетов
+No matching tabs	Нет подходящих вкладок
+No matching emoji	Нет подходящих эмодзи
+No matching events	Нет подходящих событий
+No matching windows	Нет подходящих окон
+No active timers	Нет активных таймеров
+No matching calculations	Нет подходящих вычислений
+No calculations yet	Вычислений пока нет
+No matching processes	Нет подходящих процессов
+No matching devices	Нет подходящих устройств
+No upcoming events	Нет предстоящих событий
+No entry found	Запись не найдена
+No custom hotkeys	Нет пользовательских горячих клавиш
+No clipboard text available	Нет доступного текста в буфере обмена
+No screenshots found	Скриншоты не найдены
+Results	Результаты
+Answer	Ответ
+Answers	Ответы
+Clear sky	Ясно
+Search {name} for "{q}"	Искать «{q}» в {name}
+@weather	погода в *|погода во *|погода *
+@to	в|во
+@convert	перевести
+@decimal	,
+@m	м|метр|метра|метров|метры
+@km	км|километр|километра|километров|километры
+@mi	миля|мили|миль
+@ft	фут|фута|футов|футы
+@in	дюйм|дюйма|дюймов|дюймы
+@lb	фунт|фунта|фунтов|фунты
+@hr	ч|час|часа|часов|часы
+@min	мин|минута|минуты|минут
+@s	сек|секунда|секунды|секунд
+Couldn’t copy to clipboard	Не удалось скопировать в буфер обмена
+Pasted image	Изображение вставлено
+Copied image	Изображение скопировано
+Show in File Explorer	Показать в Проводнике
+Show in Folder	Показать в папке
+Switch Output & Input	Поменять местами выход и вход
+Customize Root Widgets	Настроить виджеты главного экрана
+Refresh Menu Items	Обновить пункты меню
+Downloads unavailable in preview	Загрузки недоступны в предпросмотре
+Nothing playing	Ничего не воспроизводится
+No files in Downloads	В папке «Загрузки» нет файлов
+Unavailable on Linux	Недоступно в Linux
+Finish editing before importing	Завершите редактирование перед импортом
+Color picker disabled in demo	Выбор цвета отключён в демо-режиме
+Color picker unavailable	Выбор цвета недоступен
+Reloading apps…	Перезагрузка приложений…
+Reset all learned ranking	Сбросить весь изученный рейтинг
+Press ↵ again to reset all ranking	Нажмите ↵ ещё раз, чтобы сбросить весь рейтинг
+No hidden items	Нет скрытых элементов
+Open In… is unavailable on Linux	«Открыть в…» недоступно в Linux
+Reset timer	Сбросить таймер
+Removed timer	Таймер удалён
+Cleared finished timers	Завершённые таймеры очищены
+Browser does not expose this action	Браузер не предоставляет это действие
+Tab unavailable · Refresh the list	Вкладка недоступна · Обновите список
+Closed tab	Вкладка закрыта
+Copied tab URL	URL вкладки скопирован
+Cleared unpinned	Незакреплённые очищены
+plain text	обычный текст
+clip	фрагмент
+Image file missing	Файл изображения отсутствует
+Copied clip	Фрагмент скопирован
+Copied image text	Текст с изображения скопирован
+No text found in image	Текст на изображении не найден
+Copied Markdown link	Ссылка Markdown скопирована
+Copied preview text	Текст предпросмотра скопирован
+Unpinned	Откреплено
+Deleted	Удалено
+transform	преобразовать
+Nothing to transform	Нечего преобразовывать
+Protected system process	Защищённый системный процесс
+Refresh Processes	Обновить процессы
+Camera disabled in demo	Камера отключена в демо-режиме
+Photo saved & copied	Фото сохранено и скопировано
+Photo copied	Фото скопировано
+Waiting for frame…	Ожидание кадра…
+Opened scanned URL	Отсканированный URL открыт
+Switched camera	Камера переключена
+Switched to °F	Переключено на °F
+Switched to °C	Переключено на °C
+Using current location…	Используется текущее местоположение…
+Refreshing forecast…	Обновление прогноза…
+Copied weather summary	Сводка погоды скопирована
+Couldn't open calendar	Не удалось открыть календарь
+Copied meeting link	Ссылка на встречу скопирована
+Copied message	Сообщение скопировано
+Copied event details	Сведения о событии скопированы
+Refreshing schedule…	Обновление расписания…
+App changed — select it again	Приложение изменилось — выберите его снова
+Force quit	Принудительно завершить
+Couldn't copy password safely (needs wl-clipboard 2.3+ on Wayland)	Не удалось безопасно скопировать пароль (требуется wl-clipboard 2.3+ в Wayland)
+Couldn't copy password safely	Не удалось безопасно скопировать пароль
+Quicklinks changed. Choose a link again.	Быстрые ссылки изменились. Выберите ссылку снова.
+Run as Administrator (demo)	Запуск от имени администратора (демо)
+Quick Look disabled in demo	Быстрый просмотр отключён в демо-режиме
+Quick Look unavailable	Быстрый просмотр недоступен
+Packaged apps can't be shown in File Explorer	Упакованные приложения нельзя показать в Проводнике
+Couldn't open terminal	Не удалось открыть терминал
+Type a search query first	Сначала введите поисковый запрос
+Copied URL	URL скопирован
+Copied path	Путь скопирован
+Copied password	Пароль скопирован
+Demo prices are fixed	В демо-режиме цены фиксированы
+Price refresh unavailable	Обновление цен недоступно
+password	пароль
+answer	ответ
+Could not change Keep Awake	Не удалось изменить режим «Не засыпать»
+Could not change hidden files	Не удалось изменить показ скрытых файлов
+Explorer	Проводник
+Finder	Finder
+No microphone volume control	Нет регулировки громкости микрофона
+Microphone muted	Микрофон выключен
+Microphone unmuted	Микрофон включён
+No frontmost app detected	Активное приложение не определено
+Couldn't open Recycle Bin	Не удалось открыть корзину
+Windows couldn't complete that action	Windows не удалось выполнить это действие
+Copied system summary	Сводка системы скопирована
+Refreshed	Обновлено
+This output has no volume control	У этого выхода нет регулировки громкости
+Muted	Звук выключен
+Unmuted	Звук включён
+Refreshed audio devices	Аудиоустройства обновлены
+Screen OCR ready	Распознавание текста на экране готово
+Screen OCR is already running	Распознавание текста на экране уже выполняется
+Screen capture or text recognition failed	Не удалось захватить экран или распознать текст
+No text found in selection	В выделении текст не найден
+Audio device unavailable	Аудиоустройство недоступно
+No input devices	Нет устройств ввода
+No output devices	Нет устройств вывода
+Fixed	Исправлено
+Loading audio devices…	Загрузка аудиоустройств…
+Waiting for system audio	Ожидание системного звука
+No audio devices	Нет аудиоустройств
+Connect speakers, headphones, or a microphone	Подключите колонки, наушники или микрофон
+Try another device name or clear your filter	Попробуйте другое имя устройства или очистите фильтр
+Couldn't schedule meeting reminders	Не удалось запланировать напоминания о встречах
+Checking Calendar…	Проверка календаря…
+Meetings overlap · Choose one to join	Встречи пересекаются · Выберите одну для входа
+No upcoming meetings with a link	Нет предстоящих встреч со ссылкой
+Copy Event Details	Копировать сведения о событии
+Couldn't create event	Не удалось создать событие
+Allow Calendar access in Settings to save the event	Разрешите доступ к календарю в Настройках, чтобы сохранить событие
+No writable default calendar	Нет календаря по умолчанию с правом записи
+Check the event date and local time	Проверьте дату события и местное время
+Meeting reminders on	Напоминания о встречах включены
+Meeting reminders off	Напоминания о встречах выключены
+Saving event	Сохранение события
+Tab to edit details	Tab — редактировать сведения
+Event draft	Черновик события
+Can't start selection capture — reopen Switchblade	Не удалось начать захват выделения — откройте Switchblade заново
+Focus changed — select the text again	Фокус изменился — выделите текст снова
+Allow Accessibility to read the selection	Разрешите «Универсальный доступ», чтобы читать выделение
+Secure field excluded	Защищённое поле исключено
+App didn't respond — wait until it's ready	Приложение не ответило — дождитесь его готовности
+Couldn't confirm the editor — nothing was sent	Не удалось определить редактор — ничего не отправлено
+Selection unavailable — use another editor	Выделение недоступно — используйте другой редактор
+Selection changed — select the text again	Выделение изменилось — выделите текст снова
+Incomplete selection — select one block of text	Неполное выделение — выберите один блок текста
+Selection too large — select less text	Слишком большой выделенный фрагмент — выберите меньше текста
+Select some text first	Сначала выделите текст
+Can't paste into this app	Не удалось вставить в это приложение
+OpenCode server isn't reachable	Сервер OpenCode недоступен
+Continued in Chat	Продолжено в чате
+Wait for answer to finish	Дождитесь завершения ответа
+No answer to paste	Нет ответа для вставки
+No answer from OpenCode	Нет ответа от OpenCode
+OpenCode request failed	Запрос к OpenCode не выполнен
+Default changed via CLI. Save to replace it or press Esc to keep it.	Значение по умолчанию изменено через CLI. Сохраните, чтобы заменить его, или нажмите Esc, чтобы оставить.
+AI command model reset to server default	Модель AI-команд сброшена на значение сервера по умолчанию
+Default AI command model saved	Модель AI-команд по умолчанию сохранена
+Copied model	Модель скопирована
+OpenCode URL reset to auto-discovery	URL OpenCode сброшен на автообнаружение
+Use Server Password instead of user:pass@ in URL	Используйте пароль сервера вместо user:pass@ в URL
+Enter a valid http:// or https:// URL without query or fragment	Введите допустимый URL http:// или https:// без параметров запроса и фрагмента
+Free	Бесплатно
+Detached clipboard	Буфер обмена отсоединён
+Attached clipboard	Буфер обмена присоединён
+Copied answer	Ответ скопирован
+No answer to copy	Нет ответа для копирования
+Couldn't open session in OpenCode	Не удалось открыть сеанс в OpenCode
+Send a message first to open in OpenCode	Сначала отправьте сообщение, чтобы открыть в OpenCode
+No OpenCode session to open yet	Пока нет сеанса OpenCode для открытия
+Starting OpenCode…	Запуск OpenCode…
+Opening OpenCode…	Открытие OpenCode…
+Approved permission	Разрешение предоставлено
+Denied permission	Разрешение отклонено
+New thread	Новый диалог
+Interrupted session	Сеанс прерван
+Steer session…	Скорректировать сеанс…
+Steer follow-up…	Скорректировать продолжение…
+Copied	Скопировано
+Press ↵ to retry	Нажмите ↵, чтобы повторить
+Enter	Enter
+No models available	Нет доступных моделей
+Open OpenCode to add a provider or enable a model	Откройте OpenCode, чтобы добавить провайдера или включить модель
+Password required	Требуется пароль
+Enter your OpenCode server password in Settings	Введите пароль сервера OpenCode в Настройках
+OpenCode isn’t running	OpenCode не запущен
+Start OpenCode to chat and run AI commands	Запустите OpenCode для чата и AI-команд
+Free models included, no account needed · ⌘, for a remote server	Бесплатные модели включены, аккаунт не нужен · ⌘, для удалённого сервера
+Ask OpenCode	Спросить OpenCode
+Filter models or variants…	Фильтр моделей и вариантов…
+No matching models	Подходящих моделей нет
+Loading models from OpenCode…	Загрузка моделей из OpenCode…
+↓ Latest	↓ Новейшие
+No text to save as a snippet	Нет текста для сохранения как сниппет
+No text to ask about	Нет текста для запроса
+Attached the clip · ask anything	Фрагмент прикреплён · задайте любой вопрос
+last card	последняя карточка
+Clip no longer in history	Фрагмент больше не в истории
+Paste Deck empty	Колода вставки пуста
+Cycled card to bottom	Карточка перемещена в конец
+Cleared Paste Deck	Колода вставки очищена
+Paste Deck is empty	Колода вставки пуста
+Paste interrupted · Queue kept	Вставка прервана · Очередь сохранена
+Partial paste · Check the text before retrying · Queue kept	Частичная вставка · Проверьте текст перед повтором · Очередь сохранена
+Partial paste · Check the text before retrying	Частичная вставка · Проверьте текст перед повтором
+Pasted stack	Стек вставлен
+Cleared Paste Stack	Стек вставки очищен
+Search Screenshots is macOS-only	Поиск снимков экрана доступен только в macOS
+Refreshed screenshots	Снимки экрана обновлены
+0 queued	0 в очереди
+Link	Ссылка
++1 more line	+1 строка
+Paste Together	Вставить вместе
+Newlines	Переносы строк
+Markdown list	Список Markdown
+Tab to switch	Tab — переключить
+Drop non-text clips to combine. Queue stays unchanged.	Перетащите нетекстовые фрагменты для объединения. Очередь не изменится.
+Queue stays kept if paste fails	При ошибке вставки очередь сохранится
+Copied email	Эл. почта скопирована
+Copied phone number	Номер телефона скопирован
+Couldn't open contact	Не удалось открыть контакт
+Refreshing contacts…	Обновление контактов…
+Birthday	День рождения
+Email	Эл. почта
+Phone	Телефон
+Address	Адрес
+No Windows Contacts folder	Папка «Контакты Windows» отсутствует
+Contacts unavailable	Контакты недоступны
+Add .vcf or .contact cards to your Windows Contacts folder to search them here	Добавьте карточки .vcf или .contact в папку «Контакты Windows», чтобы искать их здесь
+Contacts integration is not supported on this platform	Интеграция с контактами не поддерживается на этой платформе
+Loading contacts…	Загрузка контактов…
+Reading your Windows Contacts folder	Чтение папки «Контакты Windows»
+Reading cards from Contacts	Чтение карточек из «Контактов»
+Allow Contacts Access	Разрешить доступ к контактам
+Switchblade searches your contacts and shows upcoming birthdays locally.	Switchblade ищет по контактам и показывает ближайшие дни рождения локально.
+Contacts Access Denied	Доступ к контактам запрещён
+Windows could not read your Contacts folder. Check the folder's access, then refresh.	Windows не удалось прочитать папку «Контакты». Проверьте доступ к папке и обновите.
+Enable Switchblade in Privacy & Security → Contacts, then return here.	Включите Switchblade в разделе «Конфиденциальность и безопасность» → «Контакты», затем вернитесь сюда.
+Contacts Access Restricted	Доступ к контактам ограничен
+Check Screen Time restrictions or ask your administrator to allow access.	Проверьте ограничения «Экранного времени» или попросите администратора разрешить доступ.
+Couldn’t Load Contacts	Не удалось загрузить контакты
+Check that you can open your Contacts folder in File Explorer.	Проверьте, что папка «Контакты» открывается в Проводнике.
+Check Switchblade’s access in System Settings › Privacy & Security › Contacts.	Проверьте доступ Switchblade в «Системных настройках» › «Конфиденциальность и безопасность» › «Контакты».
+Try another name, company, email or phone	Попробуйте другое имя, компанию, почту или телефон
+No shared contacts	Нет общих контактов
+Only contacts you share with Switchblade appear here	Здесь показаны только контакты, которыми вы поделились со Switchblade
+No contacts	Нет контактов
+Your Windows Contacts folder is empty	Папка «Контакты Windows» пуста
+Your contacts will appear here	Ваши контакты появятся здесь
+Contacts · Limited Access	Контакты · Ограниченный доступ
+OpenCode password saved	Пароль OpenCode сохранён
+OpenCode password cleared	Пароль OpenCode удалён
+Open Dictionary	Открыть словарь
+Copy Answer	Копировать ответ
+Look Up Selected Word	Найти выделенное слово
+Copy Selected Synonym	Копировать выбранный синоним
+Copy Definition	Копировать определение
+Copy Etymology	Копировать этимологию
+Copy Headword	Копировать заглавное слово
+Looking up…	Поиск…
+Copied definition	Определение скопировано
+Copied etymology	Этимология скопирована
+Definitions, synonyms, and word origins	Определения, синонимы и происхождение слов
+Look up any word	Найдите любое слово
+Searching definitions and thesaurus	Поиск определений и синонимов
+No exact match	Точного совпадения нет
+DERIVATIVES	ПРОИЗВОДНЫЕ
+No synonyms found	Синонимы не найдены
+synonyms	синонимы
+ANTONYMS	АНТОНИМЫ
+No origin recorded	Происхождение не указано
+ORIGIN	ПРОИСХОЖДЕНИЕ
+Add to Combo	Добавить в комбинацию
+Save Combo…	Сохранить комбинацию…
+Remove Last Emoji	Удалить последний эмодзи
+Cancel Combo	Отменить комбинацию
+Rename Combo…	Переименовать комбинацию…
+Remove Combo	Удалить комбинацию
+Unpin Favorite	Открепить из избранного
+Pin to Favorites	Закрепить в избранном
+Save Emoji Combo…	Сохранить комбинацию эмодзи…
+Pick at least one emoji first	Сначала выберите хотя бы один эмодзи
+Paste or copy a few emoji first	Сначала вставьте или скопируйте несколько эмодзи
+Couldn’t remove combo. Check emoji-combos.tsv.	Не удалось удалить комбинацию. Проверьте emoji-combos.tsv.
+Couldn’t save. Check emoji-combos.tsv for changes.	Не удалось сохранить. Проверьте изменения в emoji-combos.tsv.
+Give the combo a name first	Сначала задайте комбинации имя
+Couldn’t save. Check emoji-favorites.tsv.	Не удалось сохранить. Проверьте emoji-favorites.tsv.
+Rename Combo	Переименовать комбинацию
+Save Emoji Combo	Сохранить комбинацию эмодзи
+New combo	Новая комбинация
+Name, e.g. always has been	Имя, напр. always has been
+Search the name in Emoji to paste the whole combo	Найдите имя в эмодзи, чтобы вставить всю комбинацию
+Pick emoji to build a combo	Выберите эмодзи, чтобы собрать комбинацию
+an argument	аргумент
+Editing disabled in demo	Редактирование отключено в демо-режиме
+Bundled extension has no local manifest file	У встроенного расширения нет локального файла манифеста
+Extensions folder disabled in demo	Папка расширений отключена в демо-режиме
+Couldn't open extensions folder	Не удалось открыть папку расширений
+Still converting the last one…	Предыдущее ещё преобразуется…
+Couldn’t create a scratch folder	Не удалось создать временную папку
+Copy Path	Копировать путь
+Copy Source Link	Копировать исходную ссылку
+Reload Library	Перезагрузить библиотеку
+Edit GIF Settings	Настроить GIF
+Copied source link	Исходная ссылка скопирована
+Couldn’t open the folder	Не удалось открыть папку
+Couldn't start OpenCode	Не удалось запустить OpenCode
+Approve Permission	Разрешить
+Deny Permission	Отклонить
+Paste Answer	Вставить ответ
+Switch Model	Сменить модель
+Copy Session ID	Копировать ID сеанса
+Interrupt Session	Прервать сеанс
+New Thread	Новый диалог
+Quick-Steer in Chat	Быстрая корректировка в чате
+Use Current Location	Использовать текущее местоположение
+Switch to Celsius (°C)	Переключить на Цельсий (°C)
+Switch to Fahrenheit (°F)	Переключить на Фаренгейт (°F)
+Refresh Forecast	Обновить прогноз
+Copy Weather Summary	Копировать сводку погоды
+Paste Snippet	Вставить сниппет
+Copy Expanded	Копировать развёрнутым
+Edit Snippet	Редактировать сниппет
+Enter Argument	Введите аргумент
+Run on Selection & Paste Back	Запустить на выделении и вставить обратно
+Run on Clipboard & Copy	Запустить для буфера и скопировать
+Open in Editor	Открыть в редакторе
+Open Manifest in Editor	Открыть манифест в редакторе
+Copy Command Title	Копировать название команды
+New from Clipboard	Создать из буфера
+Delete Snippet	Удалить сниппет
+Save Current Browser Tab	Сохранить текущую вкладку браузера
+Open Quicklink	Открыть быструю ссылку
+Edit Quicklink	Редактировать быструю ссылку
+New Quicklink	Новая быстрая ссылка
+Edit quicklinks.tsv	Редактировать quicklinks.tsv
+Delete Quicklink	Удалить быструю ссылку
+Copy Meeting Link	Копировать ссылку на встречу
+Copy Running Late Message	Копировать сообщение об опоздании
+Refresh Schedule	Обновить расписание
+Uninstall App	Удалить приложение
+Run as Administrator	Запуск от имени администратора
+Copy Name	Копировать имя
+Open Folder	Открыть папку
+Open In…	Открыть в…
+Open in Terminal	Открыть в терминале
+Copy File	Копировать файл
+Copy Result	Копировать результат
+Copy Contrast Ratio	Копировать коэффициент контрастности
+Copy HEX	Копировать HEX
+Copy RGB	Копировать RGB
+Copy HSL	Копировать HSL
+Copy OKLCH	Копировать OKLCH
+Focus Search	Перейти к поиску
+Open in Browser	Открыть в браузере
+Quit Process (SIGTERM)	Завершить процесс (SIGTERM)
+Force Kill (SIGKILL)	Принудительно завершить (SIGKILL)
+Copy PID	Копировать PID
+Open Setting	Открыть настройку
+Copy Settings URL	Копировать URL настройки
+Paste Back	Вставить обратно
+Copy Transformed	Копировать результат преобразования
+Paste Emoji	Вставить эмодзи
+Copy Emoji	Копировать эмодзи
+Copy Emoji Name	Копировать имя эмодзи
+Run Command	Выполнить команду
+Open Scanned URL	Открыть отсканированный URL
+Copy Scanned URL	Копировать отсканированный URL
+Copy Photo	Копировать фото
+Save Photo	Сохранить фото
+Couldn’t save shortcuts	Не удалось сохранить сочетания клавиш
+Already your summon shortcut	Уже используется для вызова
+Reserved for Summon Switchblade	Зарезервировано для вызова Switchblade
+Shortcuts changed. Press the keys again.	Сочетания изменились. Нажмите клавиши снова.
+Multiple owners. Remove duplicates in Hotkeys.	Несколько владельцев. Удалите дубликаты в «Сочетаниях клавиш».
+Shortcut changed. Press the keys again.	Сочетание изменилось. Нажмите клавиши снова.
+Enable or reinstall this item first	Сначала включите или переустановите этот элемент
+Already using default shortcut	Уже используется сочетание по умолчанию
+No shortcut to remove	Нет сочетания для удаления
+Unsupported key for a shortcut	Неподдерживаемая клавиша для сочетания
+Restoring your previous keyboard mapping	Восстановление предыдущей раскладки клавиатуры
+Couldn’t restore the keyboard mapping. Press ⌘R to retry.	Не удалось восстановить раскладку клавиатуры. Нажмите ⌘R, чтобы повторить.
+Copied query	Запрос скопирован
+Refreshed processes	Процессы обновлены
+Stopped	Остановлено
+Stopped steering	Корректировка остановлена
+Copied code	Код скопирован
+Copied glass values	Значения стекла скопированы
+Move Up in Favorites	Переместить выше в избранном
+Move Down in Favorites	Переместить ниже в избранном
+None (unavailable)	Нет (недоступно)
+Turn off Spotlight’s ⌘Space shortcut in System Settings	Отключите сочетание Spotlight ⌘Space в «Системных настройках»
+Record Hotkey	Записать сочетание
+Use Alt+Space	Использовать Alt+Space
+Use Ctrl+Space	Использовать Ctrl+Space
+Use ⌥Space	Использовать ⌥Space
+Use ⌃Space	Использовать ⌃Space
+Reset to Default	Сбросить по умолчанию
+Cut	Вырезать
+Enter argument…	Введите аргумент…
+Describe your event	Опишите событие
+Couldn't read menu items	Не удалось прочитать пункты меню
+Menu access unavailable	Доступ к меню недоступен
+Menu item unavailable	Пункт меню недоступен
+Import Snippets…	Импортировать сниппеты…
+Import Quicklinks…	Импортировать быстрые ссылки…
+Undo Last Import	Отменить последний импорт
+Import undone	Импорт отменён
+Couldn't read this export. Check its format and size.	Не удалось прочитать экспорт. Проверьте формат и размер.
+Choose a Raycast JSON export or an Alfred collection	Выберите экспорт Raycast JSON или коллекцию Alfred
+Choose a Raycast snippet JSON or an Alfred collection	Выберите JSON сниппетов Raycast или коллекцию Alfred
+Choose a Raycast Quicklinks JSON export	Выберите экспорт Quicklinks JSON от Raycast
+snippet	сниппет
+snippets	сниппеты
+quicklink	быстрая ссылка
+quicklinks	быстрые ссылки
+Plugin pack not found	Пакет плагина не найден
+Plugin has no resolved .wasm module path	У плагина не определён путь к модулю .wasm
+Could not read plugin module (missing, symlink, or over 16 MiB)	Не удалось прочитать модуль плагина (отсутствует, символическая ссылка или больше 16 МиБ)
+Copied secret	Секрет скопирован
+plugin text	текст плагина
+No plugin module to reload	Нет модуля плагина для перезагрузки
+Could not read plugin module	Не удалось прочитать модуль плагина
+Plugin data cleared	Данные плагина очищены
+Plugin error	Ошибка плагина
+Waiting for plugin results	Ожидание результатов плагина
+Try a different search	Попробуйте другой запрос
+Nothing to show	Нечего показать
+Plugin	Плагин
+Form	Форма
+Plugin stopped	Плагин остановлен
+Couldn't load plugin	Не удалось загрузить плагин
+Submit	Отправить
+No plugin open	Нет открытого плагина
+Run a plugin command from Search.	Выполните команду плагина из поиска.
+Detail	Подробности
+Finish editing this Quicklink first	Сначала завершите редактирование этой быстрой ссылки
+No active browser tab found	Активная вкладка браузера не найдена
+This tab has no supported URL	У этой вкладки нет поддерживаемого URL
+Quicklink not found	Быстрая ссылка не найдена
+Couldn't save. Check quicklinks.tsv	Не удалось сохранить. Проверьте quicklinks.tsv
+No quicklink selected	Быстрая ссылка не выбрана
+This link changed elsewhere. Reopen it to edit the latest version.	Ссылка изменена в другом месте. Откройте её заново для редактирования последней версии.
+Couldn't save. Check for changes to quicklinks.tsv	Не удалось сохранить. Проверьте изменения в quicklinks.tsv
+Not installed	Не установлено
+System Default	По умолчанию в системе
+Try another name or clear the search	Попробуйте другое имя или очистите поиск
+Search ({query})	Поиск ({query})
+Direct URL	Прямой URL
+Built-in	Встроенная
+Custom	Пользовательская
+Trigger	Триггер
+Opens In	Открывается в
+Keyword	Ключевое слово
+Name	Имя
+Switchblade docs	Документация Switchblade
+https://example.com or …?q={query}	https://example.com или …?q={query}
+Add {query} to the link to create a search shortcut.	Добавьте {query} в ссылку, чтобы создать поисковый ярлык.
+Try another keyword or name	Попробуйте другое ключевое слово или имя
+No quicklinks yet	Быстрых ссылок пока нет
+Save search URLs or active browser tabs for instant launch	Сохраняйте поисковые URL или активные вкладки браузера для мгновенного запуска
+New quicklink	Новая быстрая ссылка
+Couldn’t save aliases	Не удалось сохранить псевдонимы
+Type an alias first	Сначала введите псевдоним
+Analyze Storage	Анализировать хранилище
+Reset Ranking	Сбросить рейтинг
+Bluetooth Device	Устройство Bluetooth
+Type a bundle ID or app name	Введите bundle ID или имя приложения
+Type a pattern to ignore	Введите шаблон для игнорирования
+Already ignored, or not a valid ID	Уже игнорируется или недопустимый ID
+Already ignored, or empty pattern	Уже игнорируется или пустой шаблон
+Couldn't clear the password	Не удалось очистить пароль
+Couldn't save that password	Не удалось сохранить пароль
+Type a password first	Сначала введите пароль
+No matching currencies	Подходящих валют нет
+Try a code or a name, like IDR or Rupiah	Попробуйте код или название, например IDR или рупия
+Accessibility enabled	Универсальный доступ включён
+Import disabled in demo	Импорт отключён в демо-режиме
+Tray icon	Значок в трее
+Menu bar icon	Значок в строке меню
+Clipboard History on	История буфера обмена включена
+Clipboard History off	История буфера обмена выключена
+Clipboard items shown in search	Элементы буфера обмена показываются в поиске
+Clipboard items hidden from search	Элементы буфера обмена скрыты из поиска
+Files shown in search	Файлы показываются в поиске
+Files hidden from search	Файлы скрыты из поиска
+Ignore API Keys & Secrets on	Игнорирование ключей API и секретов включено
+Ignore API Keys & Secrets off	Игнорирование ключей API и секретов выключено
+Link Previews on	Предпросмотр ссылок включён
+Link Previews off	Предпросмотр ссылок выключен
+Hidden from screen share	Скрыто при демонстрации экрана
+Visible in screen share	Видно при демонстрации экрана
+Panel starts compact	Панель открывается компактной
+Panel starts expanded	Панель открывается развёрнутой
+Alt+Tab window switcher on	Переключатель окон Alt+Tab включён
+Alt+Tab switcher on (shortcut hook unavailable)	Переключатель Alt+Tab включён (перехват сочетаний недоступен)
+⌘Tab window switcher on	Переключатель окон ⌘Tab включён
+⌘Tab switcher on (grant Accessibility in Permissions)	Переключатель ⌘Tab включён (предоставьте «Универсальный доступ» в разрешениях)
+Alt+Tab window switcher off	Переключатель окон Alt+Tab выключен
+⌘Tab window switcher off	Переключатель окон ⌘Tab выключен
+Copied CLI command	Команда CLI скопирована
+Row types hidden	Типы строк скрыты
+Row types shown	Типы строк показаны
+Inline autocomplete on	Встроенное автодополнение включено
+Inline autocomplete off	Встроенное автодополнение выключено
+GIF Mode on: search GIF in Root	Режим GIF включён: поиск GIF на главном экране
+GIF Mode off	Режим GIF выключен
+Reading Windows Contacts…	Чтение «Контактов Windows»…
+Check Screen Time or ask your administrator	Проверьте «Экранное время» или обратитесь к администратору
+Can’t verify access. Check Privacy & Security › Contacts.	Не удалось проверить доступ. Проверьте «Конфиденциальность и безопасность» › «Контакты».
+Restored Spotlight ⌘Space (⌥Space unavailable)	Сочетание Spotlight ⌘Space восстановлено (⌥Space недоступно)
+⌥Space unavailable — re-enable Spotlight in System Settings	⌥Space недоступно — снова включите Spotlight в «Системных настройках»
+Dock icon shown	Значок в Dock показан
+Dock icon hidden	Значок в Dock скрыт
+Start with Windows enabled	Запуск с Windows включён
+Launch at login enabled	Запуск при входе включён
+Start with Windows disabled	Запуск с Windows выключен
+Launch at login disabled	Запуск при входе выключен
+Approve Switchblade in System Settings › Login Items	Разрешите Switchblade в «Системных настройках» › «Объекты входа»
+Couldn't update startup setting	Не удалось обновить настройку автозапуска
+Couldn't update login item — install in Applications first	Не удалось обновить объект входа — сначала установите в «Программы»
+Feedback link disabled in demo	Ссылка для отзывов отключена в демо-режиме
+Couldn't open feedback page	Не удалось открыть страницу отзывов
+1 match	1 совпадение
+Uses X11 or GlobalShortcuts; otherwise bind switchblade --show.	Использует X11 или GlobalShortcuts; иначе назначьте switchblade --show.
+Add from an item	Добавить из элемента
+Hidden	Скрыто
+Try another name or an alias	Попробуйте другое имя или псевдоним
+No applications yet	Приложений пока нет
+They appear here once Switchblade has found them	Они появятся здесь, когда Switchblade их найдёт
+Custom URL	Пользовательский URL
+Auto-discovery	Автообнаружение
+http://127.0.0.1:49374 (leave empty for auto)	http://127.0.0.1:49374 (оставьте пустым для авто)
+Leave empty to auto-discover via service.json (49374, fallback 4096).	Оставьте пустым для автообнаружения через service.json (49374, запасной 4096).
+Remote servers	Удалённые серверы
+Enter an http:// or https:// base URL. Put credentials in Server Password.	Введите базовый URL http:// или https://. Укажите учётные данные в «Пароле сервера».
+Custom default	Пользовательское значение по умолчанию
+Filter models or type provider/model#variant	Фильтруйте модели или введите provider/model#variant
+Used for Ask AI and AI commands. ↑↓ to choose, ↵ to save.	Используется для «Спросить AI» и AI-команд. ↑↓ — выбрать, ↵ — сохранить.
+The variant is optional. For example: provider/model#variant	Вариант необязателен. Например: provider/model#variant
+No matching models. Press ↵ to save a custom provider/model.	Подходящих моделей нет. Нажмите ↵, чтобы сохранить пользовательскую provider/model.
+How Switchblade chooses a model	Как Switchblade выбирает модель
+A command’s own model takes priority. Otherwise it uses this default.	Модель самой команды имеет приоритет. В остальных случаях используется это значение по умолчанию.
+Without a default	Без значения по умолчанию
+Ask AI and AI commands use the OpenCode server’s default model.	«Спросить AI» и AI-команды используют модель сервера OpenCode по умолчанию.
+A password is stored for OpenCode	Для OpenCode сохранён пароль
+No password is stored	Пароль не сохранён
+Server password	Пароль сервера
+Sent as HTTP Basic auth (user: opencode). Stored locally, readable only by your account.	Передаётся как HTTP Basic auth (пользователь: opencode). Хранится локально, доступен только вашей учётной записи.
+Sent as HTTP Basic auth (user: opencode). Stored locally (0600).	Передаётся как HTTP Basic auth (пользователь: opencode). Хранится локально (0600).
+Nothing is ignored yet	Пока ничего не игнорируется
+No ignored apps	Нет игнорируемых приложений
+1 app skipped while recording	1 приложение пропускается при записи
+apps	приложений
+Clips copied from the apps you add here are never recorded	Фрагменты, скопированные из добавленных здесь приложений, никогда не записываются
+App name or .exe	Имя приложения или .exe
+App ID or window class	ID приложения или класс окна
+Bundle ID or app name	Bundle ID или имя приложения
+Matches active app on X11, Hyprland, and Sway	Сопоставляется с активным приложением в X11, Hyprland и Sway
+Ignore clips copied from an app	Игнорировать фрагменты, скопированные из приложения
+No patterns are ignored yet	Пока ни один шаблон не игнорируется
+No ignored patterns	Нет игнорируемых шаблонов
+1 pattern skipped while recording	1 шаблон пропускается при записи
+patterns	шаблонов
+Clips matching the patterns you add here are never recorded	Фрагменты, соответствующие добавленным здесь шаблонам, никогда не записываются
+Use * wildcards, e.g. sk-*, ghp_*, Bearer *	Используйте подстановочные знаки *, напр. sk-*, ghp_*, Bearer *
+This snippet changed. Reopen it before editing.	Этот сниппет изменился. Откройте его заново перед редактированием.
+Couldn't save. Check whether snippets.tsv changed or is read-only.	Не удалось сохранить. Проверьте, не изменился ли snippets.tsv и доступен ли он для записи.
+Snippet auto-expand on	Авторазвёртывание сниппетов включено
+Snippet auto-expand off	Авторазвёртывание сниппетов выключено
+Clipboard trimmed to 256 KB	Буфер обмена обрезан до 256 КБ
+Copy some text first	Сначала скопируйте текст
+Couldn't save snippets.tsv	Не удалось сохранить snippets.tsv
+No selection captured	Выделение не захвачено
+Scripts folder disabled in demo	Папка скриптов отключена в демо-режиме
+Couldn't open scripts folder	Не удалось открыть папку скриптов
+Loaded 1 script	Загружен 1 скрипт
+Template changed. Open it again.	Шаблон изменился. Откройте его снова.
+URL must start with https:// or http://	URL должен начинаться с https:// или http://
+Save as Snippet	Сохранить как сниппет
+Standup update	Апдейт для стендапа
+Optional, e.g. ;standup	Необязательно, напр. ;standup
+Type your snippet or insert a placeholder below	Введите сниппет или вставьте заполнитель ниже
+Symbol	Символ
+Optional, e.g. text.quote	Необязательно, напр. text.quote
+Tokens	Токены
+Length	Длина
+1 char	1 символ
+Try another keyword or phrase	Попробуйте другое ключевое слово или фразу
+No snippets yet	Сниппетов пока нет
+Save reusable text with {date}, {time}, or {clipboard} placeholders	Сохраняйте повторно используемый текст с заполнителями {date}, {time} или {clipboard}
+Optional	Необязательно
+Only the first 3 named fields are editable; extras stay as written.	Редактируются только первые 3 именованных поля; остальные остаются как написано.
+Tab moves between fields. Esc cancels.	Tab переходит между полями. Esc отменяет.
+Press Return to continue, or Esc to cancel.	Нажмите Return, чтобы продолжить, или Esc для отмены.
+PREVIEW	ПРЕДПРОСМОТР
+Empty output	Пустой результат
+Field	Поле
+Speedtest is off. Turn it on in Settings › Extensions.	Тест скорости выключен. Включите его в «Настройки» › «Расширения».
+Copy Results	Копировать результаты
+Back to Search	Назад к поиску
+Results copied	Результаты скопированы
+Not reported	Не указано
+Speed Test	Тест скорости
+Explore Folder	Изучить папку
+Reveal in Finder	Показать в Finder
+Mark for Trash	Пометить для корзины
+Review Marked Items	Проверить отмеченные элементы
+Rescan	Сканировать заново
+Scan Home Folder	Сканировать домашнюю папку
+Scan Data Volume	Сканировать том данных
+Path copied	Путь скопирован
+Item no longer available	Элемент больше недоступен
+Wait for the scan to finish	Дождитесь завершения сканирования
+This item is protected	Этот элемент защищён
+Mark an item with ⌘D first	Сначала отметьте элемент с помощью ⌘D
+Can’t start the move. Rescan and try again.	Не удалось начать перемещение. Просканируйте заново и повторите.
+Press ⌘↵ to move the marked items to Trash	Нажмите ⌘↵, чтобы переместить отмеченные элементы в корзину
+This app can’t be uninstalled here	Это приложение нельзя удалить здесь
+An uninstall is already in progress	Удаление уже выполняется
+Couldn’t start the scan.	Не удалось начать сканирование.
+Demo · No changes made	Демо · Изменения не внесены
+Couldn’t start uninstall	Не удалось начать удаление
+Couldn’t open Login Items	Не удалось открыть «Объекты входа»
+Go back	Назад
+Home	Домашняя папка
+Disk	Диск
+Moving to Trash…	Перемещение в корзину…
+Couldn’t move these items	Не удалось переместить эти элементы
+Review marked items	Проверьте отмеченные элементы
+Check permissions or rescan changed items	Проверьте разрешения или просканируйте изменённые элементы заново
+Space is freed when you empty Trash	Место освободится после очистки корзины
+Manage Bluetooth devices in Settings	Управляйте устройствами Bluetooth в настройках
+Bluetooth Settings	Настройки Bluetooth
+Battery	Батарея
+Start a timer, e.g. 12m pasta	Запустите таймер, напр. 12m pasta
+New Timer	Новый таймер
+Timers	Таймеры
+1 timer	1 таймер
+Translate prefs unreadable · OpenCode only	Настройки перевода нечитаемы · Только OpenCode
+Press Return to translate · OpenCode only	Нажмите Return для перевода · Только OpenCode
+OpenCode couldn’t translate this. Translate prefs are unreadable, so Google Translate fallback is off. Press Return to retry.	OpenCode не смог перевести. Настройки перевода нечитаемы, поэтому резервный Google Translate отключён. Нажмите Return, чтобы повторить.
+OpenCode isn't reachable, so Google Translate opened in the browser	OpenCode недоступен, поэтому Google Translate открыт в браузере
+Translation unavailable. Press Return to retry.	Перевод недоступен. Нажмите Return, чтобы повторить.
+Couldn’t save · Applies until you quit	Не удалось сохранить · Действует до выхода
+OpenCode only	Только OpenCode
+Google Translate fallback enabled	Резервный Google Translate включён
+Copied translation	Перевод скопирован
+Nothing to copy yet	Пока нечего копировать
+Nothing to paste yet	Пока нечего вставлять
+Type or paste text	Введите или вставьте текст
+Translates when you pause	Переводит при паузе
+Translation	Перевод
+Google Translate	Google Translate
+OpenCode · Google Translate fallback	OpenCode · Резервный Google Translate
+Scope	Область
+Event description	Описание события
+Glass Preset	Пресет стекла
+Search applications	Поиск приложений
+Price symbol	Символ цены
+Search for a city	Найдите город
+Scrollbar	Полоса прокрутки
+Press a shortcut	Нажмите сочетание клавиш
+Filter actions	Фильтр действий
+Accessibility Required	Требуется «Универсальный доступ»
+Not Now	Не сейчас
+Combo draft	Черновик комбинации
+Bundle ID	Bundle ID
+Pattern	Шаблон
+Use Hyperkey	Использовать Hyperkey
+Type a duration above, or start a quick preset	Введите длительность выше или запустите быстрый пресет
+Minimized	Свёрнуто
+Open Bluetooth Settings	Открыть настройки Bluetooth
+Open Privacy Settings	Открыть настройки конфиденциальности
+Allow Bluetooth	Разрешить Bluetooth
+Weather hero	Погодный блок
+Units	Единицы
+City suggestions	Подсказки городов
+Allow Calendar	Разрешить календарь
+Allow Camera	Разрешить камеру
+Snap	Снимок
+Dismiss Context	Убрать контекст
+Latest	Новейшие
+Copy Code	Копировать код
+Item	Элемент
+Root	Главный экран
+Scan failed	Сканирование не удалось
+Partial scan	Частичное сканирование
+Restart Switchblade to install update	Перезапустите Switchblade, чтобы установить обновление
+Automatic updates on	Автообновления включены
+Automatic updates off	Автообновления выключены
+Try another port or open Processes to inspect live sockets	Попробуйте другой порт или откройте «Процессы», чтобы проверить активные сокеты
+Set Alias	Задать псевдоним
+No aliases yet	Псевдонимов пока нет
+· Needed to paste into other apps	· Нужно для вставки в другие приложения
+Copied · Enable Switchblade in Privacy → Accessibility	Скопировано · Включите Switchblade в «Конфиденциальность» → «Универсальный доступ»
+No matching apps	Подходящих приложений нет
+Allow Accessibility for Windows	Разрешить «Универсальный доступ» для Windows
+Allow Accessibility to Paste	Разрешите «Универсальный доступ» для вставки
+Enable Switchblade in Privacy → Accessibility	Включите Switchblade в «Конфиденциальность» → «Универсальный доступ»
+Try a different app name or PID	Попробуйте другое имя приложения или PID
+Add emoji…	Добавить эмодзи…
+Add these emoji to your combo	Добавьте эти эмодзи в комбинацию
+Press ↵ to append them to the draft above	Нажмите ↵, чтобы добавить их в черновик выше
+Save these emoji as a combo	Сохраните эти эмодзи как комбинацию
+Press ↵ to name it, then search the name to paste it whole	Нажмите ↵, чтобы задать имя, затем найдите имя, чтобы вставить комбинацию целиком
+Try another keyword or clear your filter	Попробуйте другое ключевое слово или очистите фильтр
+Follow a stock or crypto symbol, like AAPL or BTC	Отслеживайте тикер акции или криптовалюты, например AAPL или BTC
+Up to 3 on Root	До 3 на главном экране
+No widgets on Root	На главном экране нет виджетов
+Enter a ticker symbol	Введите тикер
+Try AAPL for Apple or BTC for Bitcoin.	Попробуйте AAPL для Apple или BTC для Bitcoin.
+… +1 more line	… +1 строка
+Loading Calendar events…	Загрузка событий календаря…
+Reading upcoming meetings from Calendar	Чтение предстоящих встреч из календаря
+Try another title or calendar name	Попробуйте другое название или имя календаря
+Looking further ahead…	Поиск на более длительный срок…
+Scanning upcoming calendar events	Сканирование предстоящих событий календаря
+Clear schedule	Нет событий
+Refreshing price	Обновление цены
+Copy Price	Копировать цену
+Open on Yahoo Finance	Открыть на Yahoo Finance
+Quote unavailable	Котировка недоступна
+Loading chart…	Загрузка графика…
+DAY RANGE	ДНЕВНОЙ ДИАПАЗОН
+PREV CLOSE	ПРЕДЫДУЩЕЕ ЗАКРЫТИЕ
+52W RANGE	ДИАПАЗОН 52 НЕДЕЛЬ
+Save Window Layout…	Сохранить раскладку окон…
+Refresh Windows	Обновить окна
+Couldn't read saved layouts	Не удалось прочитать сохранённые раскладки
+Couldn't read open window frames	Не удалось прочитать расположение открытых окон
+Skipped ambiguous windows; nothing to save	Неоднозначные окна пропущены; сохранять нечего
+No resizable windows on this desktop	На этом рабочем столе нет окон с изменяемым размером
+Couldn't save. Reopen layouts to refresh.	Не удалось сохранить. Откройте раскладки заново для обновления.
+Give the layout a name first	Сначала задайте имя раскладке
+Couldn't save layout	Не удалось сохранить раскладку
+Couldn't focus window	Не удалось переключиться на окно
+Couldn’t read the window list. Try Restore again.	Не удалось прочитать список окон. Попробуйте восстановить снова.
+Couldn’t verify both windows. Try Restore again.	Не удалось проверить оба окна. Попробуйте восстановить снова.
+Window: Restored pair	Окно: пара восстановлена
+Switch to Window	Переключиться на окно
+Pair with Current	Объединить с текущим
+Restore Window	Восстановить окно
+Minimize Window	Свернуть окно
+Close Window	Закрыть окно
+Couldn't close window	Не удалось закрыть окно
+Closed window	Окно закрыто
+Couldn't update window	Не удалось обновить окно
+Restored window	Окно восстановлено
+Minimized window	Окно свёрнуто
+No active window to resize	Нет активного окна для изменения размера
+No previous frame to restore	Нет предыдущего размера для восстановления
+Couldn't move window	Не удалось переместить окно
+Use in Open Dialog	Использовать в диалоге открытия
+Copy for Open Dialog	Копировать для диалога открытия
+Reference rate	Базовый курс
+Rate	Курс
+Review text and languages before translating	Проверьте текст и языки перед переводом
+Open Browser Tabs	Открыть вкладки браузера
+Switch to Tab	Перейти к вкладке
+Close Tab	Закрыть вкладку
+Copy Tab URL	Копировать URL вкладки
+Save as Quicklink	Сохранить как Quicklink
+Refresh Tabs	Обновить вкладки
+Open Processes	Открыть процессы
+Copy Summary	Копировать сводку
+Refresh	Обновить
+Set as Default Input	Сделать языком ввода по умолчанию
+Set as Default Output	Сделать языком вывода по умолчанию
+Set as Default Output & Input	Сделать языком вывода и ввода по умолчанию
+Unpin from Favorites	Убрать из избранного
+Add to Favorites	Добавить в избранное
+Unmute	Включить звук
+Mute	Выключить звук
+Bluetooth Devices	Устройства Bluetooth
+Refresh Devices	Обновить устройства
+Copy Expression & Answer	Копировать выражение и ответ
+Delete Entry	Удалить запись
+Clear Calculator History	Очистить историю калькулятора
+Paste Result	Вставить результат
+Paste Together (Newlines)	Вставить вместе (через переносы строк)
+Paste Together (Markdown List)	Вставить вместе (списком Markdown)
+Unpin Entry	Открепить запись
+Pin Entry	Закрепить запись
+Copy to Clipboard	Копировать в буфер обмена
+Preview Image	Предпросмотр изображения
+Quick Look Image	Быстрый просмотр изображения
+Copy Image Text	Копировать текст с изображения
+Copy Markdown Link	Копировать ссылку Markdown
+Copy Body Text	Копировать основной текст
+Clear Unpinned	Очистить незакреплённые
+Paste as Plain Text	Вставить как обычный текст
+Paste Clean URL (Strip Tracking)	Вставить чистый URL (без трекеров)
+Paste Pretty JSON	Вставить отформатированный JSON
+Paste as Single Line	Вставить одной строкой
+Paste Trimmed	Вставить без лишних пробелов
+Paste Title Case	Вставить с заглавными буквами
+Paste UPPERCASE	Вставить ЗАГЛАВНЫМИ БУКВАМИ
+Paste lowercase	Вставить строчными буквами
+Ask AI About This Clip	Спросить AI об этом фрагменте
+Add to Paste Stack	Добавить в стек вставки
+Open Paste Deck	Открыть колоду вставки
+Clear Paste Stack	Очистить стек вставки
+Paste Combined Text	Вставить общий текст
+Switch to Markdown List	Переключить на список Markdown
+Switch to Newlines	Переключить на переносы строк
+Cancel Preview	Отменить предпросмотр
+Return to Clipboard List	Вернуться к списку буфера обмена
+Paste Top Card	Вставить верхнюю карту
+Sink Card to Bottom	Опустить карту вниз
+Drop Top Card from Deck	Убрать верхнюю карту из колоды
+Clear Paste Deck	Очистить колоду вставки
+Show Contact	Показать контакт
+Open Contact	Открыть контакт
+Open in Contacts	Открыть в Контактах
+Compose Email	Написать письмо
+FaceTime Video	Видео FaceTime
+FaceTime Audio	Аудио FaceTime
+Refresh Contacts	Обновить контакты
+JSON Web Token	Веб-токен JSON
+Text replacement	Замена текста
+Reload Plugin	Перезагрузить плагин
+Reset Plugin Data	Сбросить данные плагина
+Browse open browser tabs	Просмотреть открытые вкладки браузера
+Refresh Price	Обновить цену
+Press ↵ again to restart	Нажмите ↵ ещё раз для перезапуска
+Press ↵ again to shut down	Нажмите ↵ ещё раз для выключения
+Press ↵ again to sign out	Нажмите ↵ ещё раз для выхода из учётной записи
+Press ↵ again to log out	Нажмите ↵ ещё раз для выхода из системы
+Press ↵ again to empty Recycle Bin	Нажмите ↵ ещё раз для очистки корзины
+Press ↵ again to empty trash	Нажмите ↵ ещё раз для очистки корзины
+Press ↵ again to confirm	Нажмите ↵ ещё раз для подтверждения
+Allow Sleep	Разрешить спящий режим
+Prevent Sleep	Не давать уснуть
+Your PC stays awake when idle	ПК не засыпает при простое
+Your Mac stays awake when idle	Mac не засыпает при простое
+Showing hidden files in Finder	В Finder показаны скрытые файлы
+Showing hidden files in Explorer	В Проводнике показаны скрытые файлы
+Show or hide hidden files in Explorer	Показать или скрыть скрытые файлы в Проводнике
+Muted · Default microphone is muted	Звук выключен · Микрофон по умолчанию выключен
+Unmuted · Mute or unmute default microphone	Звук включён · Включить или выключить микрофон по умолчанию
+No other apps to hide	Нет других приложений для скрытия
+Hid 1 other app	Скрыто ещё 1 приложение
+No open apps to unhide	Нет открытых приложений для показа
+Unhid 1 app	Показано 1 приложение
+No ejectable disks	Нет дисков для извлечения
+Ejecting 1 disk…	Извлечение 1 диска…
+Grant Accessibility to dismiss notifications	Предоставьте «Универсальный доступ», чтобы закрывать уведомления
+No notifications to dismiss	Нет уведомлений для закрытия
+Dismissed 1 notification	Закрыто 1 уведомление
+Toggle Selected Item	Переключить выбранный элемент
+Toggle App and Files	Переключить приложение и файлы
+Review Login Items in System Settings	Проверить объекты входа в «Системных настройках»
+Memory	Память
+Disk Available	Свободно на диске
+Retry Translation	Повторить перевод
+Translate Now	Перевести сейчас
+Copy Translation	Копировать перевод
+Paste Translation	Вставить перевод
+Swap Languages	Поменять языки местами
+Change Target Language	Изменить язык перевода
+Change Source Language	Изменить исходный язык
+Allow Google Translate Fallback	Разрешить резервный Google Translate
+Use OpenCode Only	Использовать только OpenCode
+Change Price Symbol	Изменить символ цены
+Set Price Symbol	Задать символ цены
+No summon hotkey active · select to retry	Горячая клавиша вызова не активна · выберите, чтобы повторить
+Currently ⌘Space · switch to ⌥Space	Сейчас ⌘Space · переключиться на ⌥Space
+Currently {key} · switch to ⌘Space	Сейчас {key} · переключиться на ⌘Space
+Disable macOS Spotlight ⌘Space and switch from {key}	Отключить Spotlight macOS на ⌘Space и переключиться с {key}
+{n} matches	Совпадений: {n}
+Local	Моё местоположение
+Type	Тип
+Source	Источник
+Alias	Псевдоним
+Search {name}...	Поиск в {name}…
+Switch to {name}	Перейти к {name}
+Fetching USD price	Загрузка цены в USD
+USD price unavailable	Цена в USD недоступна
+Refreshing	Обновление
+Open Calendar Settings  ↵	Открыть настройки календаря  ↵
+Continue  ↵	Продолжить  ↵
+Section	Раздел
+H	Макс.
+L	Мин.
+@kg	кг|килограмм|килограмма|килограммы|килограммов
+@g	г|грамм|грамма|граммы|граммов
+@l	л|литр|литра|литры|литров
+Check Again	Проверить ещё раз
+Checking Accessibility…	Проверка универсального доступа…
+Checking automatically while you enable it.	Проверяем автоматически, пока вы включаете доступ.
+Next Meeting	Ближайшая встреча
+Live Weather	Погода сейчас
+Latest Clip	Последняя копия
+Live Timer	Активный таймер
+Now Playing	Сейчас играет
+Price	Курс
+Your next event in the coming 30 minutes, with Join	Подключайтесь к ближайшей встрече в течение следующих 30 минут
+Open Weather to set a location · Updates every 15 minutes on Root	Укажите город в разделе «Погода» · Обновление каждые 15 минут на главном экране
+The last thing you copied	Последний скопированный элемент
+Your latest OpenCode chat	Ваш последний чат в OpenCode
+Active countdown with one-click Pause	Приостановите отсчёт одним нажатием
+Current track with Play / Pause	Текущая композиция с кнопками запуска и паузы
+Type a stock or crypto symbol above to change it	Для смены введите выше символ акции или криптовалюты
+Live card from an installed plugin	Карточка установленного плагина с обновлением данных
+Data volume	Том данных

@@ -49,12 +49,12 @@ priv fn view_emit_emoji_run(mut vs: LauncherViewState, r: ui.Rect, clip: ui.Rect
 /// the run large on a card, and Save / Cancel / Remove in the footer.
 priv fn render_emoji_combo_editor_view(mut vs: LauncherViewState, ed: EmojiComboEditorState, toast: str, clip: ui.Rect) needs { TextMeasure } {
     let saved = ed.current.len() > 0
-    view_emit_settings_page_header(mut vs, if saved { "Rename Combo" } else { "Save Emoji Combo" }, if saved { ed.current } else { "New combo" }, clip)
-    view_emit_settings_field(mut vs, emoji_combo_input_rect(saved), ed.draft, "Name, e.g. always has been", clip)
+    view_emit_settings_page_header(mut vs, if saved { vs.pack.ui(vs.french, "Rename Combo", "Renommer la combinaison") } else { vs.pack.ui(vs.french, "Save Emoji Combo", "Enregistrer la combinaison d’émojis") }, if saved { ed.current } else { vs.pack.ui(vs.french, "New combo", "Nouvelle combinaison") }, clip)
+    view_emit_settings_field(mut vs, emoji_combo_input_rect(saved), ed.draft, vs.pack.ui(vs.french, "Name, e.g. always has been", "Nom, ex. always has been"), clip)
     if saved {
-        view_emit_header_pill(mut vs, emoji_combo_remove_rect(), HeaderPill { label: "Remove", shortcut: "⌘⌫" }, clip)
+        view_emit_header_pill(mut vs, emoji_combo_remove_rect(), HeaderPill { label: vs.pack.ui(vs.french, "Remove", "Retirer"), shortcut: "⌘⌫" }, clip)
     }
-    view_emit_settings_note(mut vs, ed.note, "Search the name in Emoji to paste the whole combo", clip)
+    view_emit_settings_note(mut vs, ed.note, vs.pack.ui(vs.french, "Search the name in Emoji to paste the whole combo", "Recherchez ce nom dans Émoji pour coller toute la combinaison"), clip)
     let card = emoji_combo_preview_rect()
     view_fill(mut vs, card, clip, RADIUS_INNER, view_glass_themed(vs.th, GlassTone.Tile))
     let n = emoji_clusters(ed.glyphs).len()
@@ -63,5 +63,5 @@ priv fn render_emoji_combo_editor_view(mut vs: LauncherViewState, ed: EmojiCombo
     if saved { hints.push(FooterHint { label: "Remove", keys: ["⌘", "⌫"] }) }
     hints.push(FooterHint { label: "Cancel", keys: ["⎋"] })
     hints.push(FooterHint { label: "Save", keys: ["↵"], primary: true })
-    view_emit_footer(mut vs, FooterLeft { symbol: "face.smiling", label: "Emoji Combo" }, toast, hints, clip)
+    view_emit_footer(mut vs, FooterLeft { symbol: "face.smiling", label: vs.pack.ui(vs.french, "Emoji Combo", "Combinaison d’émojis") }, toast, hints, clip)
 }
